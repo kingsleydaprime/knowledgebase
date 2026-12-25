@@ -81,7 +81,7 @@ echo "$GHCR_READ_TOKEN" | docker login ghcr.io -u you --password-stdin   # only 
 
 The server keeps **its own secrets**, made on the server, and they never leave it. CI never sees the Paystack key or the database passwords: it only tells the server which version to run. A leaked CI secret can trigger a deploy; it can't read customers' data.
 
-**DNS**: point `api.mamaput.ng`'s A record at the server's IP address, as [[backend/frameworks/net-http/08-production/094-dns-and-tls|DNS and TLS]] set out. The first time Caddy starts and gets a request for that name, it fetches a certificate from Let's Encrypt by itself (that lesson's staging warning applies: test with the staging CA first, or the rate limits will have opinions).
+**DNS**: point `api.mamaput.example`'s A record at the server's IP address, as [[backend/frameworks/net-http/08-production/094-dns-and-tls|DNS and TLS]] set out. The first time Caddy starts and gets a request for that name, it fetches a certificate from Let's Encrypt by itself (that lesson's staging warning applies: test with the staging CA first, or the rate limits will have opinions).
 
 **Backups.** Before the first real order, set up nightly backups, because a server's disk is one bad day from gone:
 
@@ -175,7 +175,7 @@ docker compose -f compose.yaml -f compose.prod.yaml run --rm migrate   # the sch
 docker compose -f compose.yaml -f compose.prod.yaml up -d --no-deps --wait worker notifications
 docker compose -f compose.yaml -f compose.prod.yaml up -d --wait       # anything else whose settings changed (Caddy, Prometheus)
 
-curl -fsS --max-time 5 https://api.mamaput.ng/ >/dev/null   # can the world reach it?
+curl -fsS --max-time 5 https://api.mamaput.example/ >/dev/null   # can the world reach it?
 echo "$(date -Is) $version" >> /srv/mama-put-deploys.log
 echo "deployed $version"
 ```
@@ -333,7 +333,7 @@ Try each one before you open the answer.
 1. Prepare a server as in step 3, point a domain (or a free subdomain) at it, and do a first deploy by hand with `deploy.sh <commit>`.
 2. Make the restricted deploy key and prove its limits: `ssh -i ci-deploy deploy@server` runs `deploy.sh`, and `ssh -i ci-deploy deploy@server anything-else` still runs `deploy.sh` (and refuses the input). No shell should ever appear.
 3. Add the `production` environment and the deploy job to GitHub, and let a push to `main` deploy by itself, after your approval.
-4. Run `curl` in a loop against the live API (`while true; do curl -s -o /dev/null -w '%{http_code}\n' https://api.mamaput.ng/; sleep 0.2; done`) during a deploy, and check every line says `200`.
+4. Run `curl` in a loop against the live API (`while true; do curl -s -o /dev/null -w '%{http_code}\n' https://api.mamaput.example/; sleep 0.2; done`) during a deploy, and check every line says `200`.
 5. Restore last night's backup into a scratch database on your laptop (`pg_restore -d mamaput_restore mamaput-YYYY-MM-DD.dump`) and count the orders.
 
 **Done when** a push to `main` publishes, waits for your approval, and deploys; the curl loop sees no failures during it; the deploy key cannot open a shell; and you've restored a backup at least once.

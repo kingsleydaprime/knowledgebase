@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a short link is
 <!-- bite: 3c66e4cd-55c3-4145-8706-eeae6491dfad -->
 
-Mama is printing 5,000 flyers for the December promo. The link to the promo page is 71 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? **`mamaput.ng/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect.** The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
+Mama is printing 5,000 flyers for the December promo. The link to the promo page is 85 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? **`mamaput.example/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect.** The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
 
 This is part 1 of 2. Here we make codes, check where links may point, and redirect. Part 2 makes redirects fast for a link everyone is clicking at once, and counts the clicks without slowing anything down.
 
@@ -30,10 +30,10 @@ This is part 1 of 2. Here we make codes, check where links may point, and redire
 Mama Put's pages have long addresses. The December promo is:
 
 ```text
-https://mamaput.ng/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
+https://mamaput.example/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
 ```
 
-That's 71 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
+That's 85 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
 
 Caching with Redis 1 made the menu fast with a cache. The same ideas will make short links fast in part 2. First we need the links.
 
@@ -133,9 +133,9 @@ Sequential codes have one weakness: they can be guessed in order. Anyone who see
 ## Step 4: safe destinations, validated in Pydantic
 <!-- bite: b5b684c4-7b00-4bff-b7f5-f00436b18c6e -->
 
-A redirect sends people wherever the link says, with `mamaput.ng` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.ng/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
+A redirect sends people wherever the link says, with `mamaput.example` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.example/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
 
-Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.ng,www.mamaput.ng`. In this subject the check lives in the Pydantic model itself, so an untrusted destination is refused at the door with the usual 422 `validation_failed` shape:
+Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.example,www.mamaput.example`. In this subject the check lives in the Pydantic model itself, so an untrusted destination is refused at the door with the usual 422 `validation_failed` shape:
 
 `app/links/schemas.py`:
 
@@ -146,7 +146,7 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel, Field, field_validator
 
 ALLOWED_HOSTS = frozenset(
-    h.strip() for h in os.environ.get("LINK_HOSTS", "mamaput.ng,www.mamaput.ng").split(",") if h.strip()
+    h.strip() for h in os.environ.get("LINK_HOSTS", "mamaput.example,www.mamaput.example").split(",") if h.strip()
 )
 
 
@@ -169,11 +169,11 @@ class CreateLinkIn(BaseModel):
 
 Why `urlsplit` and an **exact** set membership test? The obvious shortcuts all let attackers through:
 
-1. **`"mamaput.ng" in url`** passes `https://evil.example/mamaput.ng`.
-2. **`hostname.endswith("mamaput.ng")`** passes `evilmamaput.ng`, a domain anyone can buy.
-3. **`url.startswith("https://mamaput.ng")`** passes `https://mamaput.ng.evil.example`.
+1. **`"mamaput.example" in url`** passes `https://evil.example/mamaput.example`.
+2. **`hostname.endswith("mamaput.example")`** passes `evilmamaput.example`. With a real ending like `.com`, anyone can buy such a name.
+3. **`url.startswith("https://mamaput.example")`** passes `https://mamaput.example.evil.example`.
 
-`urlsplit` does the hard part: it finds the real host name the browser will use. `https://mamaput.ng@evil.example` has host name `evil.example`, and the set refuses it (the username check catches it too).
+`urlsplit` does the hard part: it finds the real host name the browser will use. `https://mamaput.example@evil.example` has host name `evil.example`, and the set refuses it (the username check catches it too).
 
 And only `https`. A link to `javascript:alert(1)` or `data:...` runs code in the browser, under our site's name.
 
@@ -233,7 +233,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 CODE_RE = re.compile(r"^[0-9a-zA-Z]{4,11}$")
 NOT_FOUND_PAGE = "<h1>That link doesn't exist</h1><p>Check the code and try again.</p>"
-ENDED_PAGE = "<h1>This promo has ended</h1><p><a href=\"https://mamaput.ng/menu\">See today's menu</a></p>"
+ENDED_PAGE = "<h1>This promo has ended</h1><p><a href=\"https://mamaput.example/menu\">See today's menu</a></p>"
 
 
 @app.get("/l/{code}", include_in_schema=False)
@@ -342,16 +342,16 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: mcq id="cdd183fc" -->
-   `LINK_HOSTS` is `mamaput.ng`. Which destination does `CreateLinkIn` accept?
+   `LINK_HOSTS` is `mamaput.example`. Which destination does `CreateLinkIn` accept?
 
-   - [x] `https://mamaput.ng/menu?promo=dec`
-   - [ ] `https://mamaput.ng.evil.example/pay`
-   - [ ] `https://evilmamaput.ng/pay`
-   - [ ] `http://mamaput.ng/menu`
+   - [x] `https://mamaput.example/menu?promo=dec`
+   - [ ] `https://mamaput.example.evil.example/pay`
+   - [ ] `https://evilmamaput.example/pay`
+   - [ ] `http://mamaput.example/menu`
 
    <details><summary>Answer</summary>
 
-   Only the first. The second's host is `mamaput.ng.evil.example` and the third's is `evilmamaput.ng`, neither of which is exactly `mamaput.ng`. The fourth is `http`, not `https`.
+   Only the first. The second's host is `mamaput.example.evil.example` and the third's is `evilmamaput.example`, neither of which is exactly `mamaput.example`. The fourth is `http`, not `https`.
 
    </details>
 
@@ -385,7 +385,7 @@ Try each one before you open the answer.
 2. Mount `GET /l/{code}` and make the 404 and 410 pages.
 3. Try to create links to the five destinations from question 3 and the Step 4 list, plus `javascript:alert(1)`.
 
-**Done when** only the `https://mamaput.ng/...` destination is accepted; `curl -i` on a new link shows `302` with the right `Location`; a disabled link and an expired one both give `410`; a code like `ab!` gives `404` without a database query; and `GET /v2/links` shows the click count going up.
+**Done when** only the `https://mamaput.example/...` destination is accepted; `curl -i` on a new link shows `302` with the right `Location`; a disabled link and an expired one both give `410`; a code like `ab!` gives `404` without a database query; and `GET /v2/links` shows the click count going up.
 
 ## Before moving on
 <!-- bite: acd27015-020d-4a0c-a49d-2c01f6f40394 -->

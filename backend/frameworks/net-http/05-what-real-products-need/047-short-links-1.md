@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What a short link is
 <!-- bite: 8b969db4-6b93-45aa-aad6-ad93f51a57fe -->
 
-Mama is printing 5,000 flyers for the December promo. The link to the promo page is 71 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? **`mamaput.ng/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect.** The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
+Mama is printing 5,000 flyers for the December promo. The link to the promo page is 85 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? **`mamaput.example/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect.** The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
 
 This is part 1 of 2. Here we make codes, check where links may point, and redirect. Part 2 makes redirects fast for a link everyone is clicking at once, and counts the clicks without slowing anything down.
 
@@ -34,10 +34,10 @@ This is part 1 of 2. Here we make codes, check where links may point, and redire
 Mama Put's pages have long addresses. The December promo is:
 
 ```text
-https://mamaput.ng/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
+https://mamaput.example/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
 ```
 
-That's 71 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
+That's 85 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
 
 Caching with Redis 1 made the menu fast with a cache. The same ideas will make short links fast in part 2. First we need the links.
 
@@ -155,9 +155,9 @@ Sequential codes have one weakness: they can be guessed in order. Anyone who see
 ## Step 4: safe destinations
 <!-- bite: de572172-10b8-4a4c-86b3-9b47ada35ce5 -->
 
-A redirect sends people wherever the link says, with `mamaput.ng` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.ng/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
+A redirect sends people wherever the link says, with `mamaput.example` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.example/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
 
-Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.ng,www.mamaput.ng` in `.env`, parsed once in `run` into a set the service keeps.
+Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.example,www.mamaput.example` in `.env`, parsed once in `run` into a set the service keeps.
 
 The request is validated like every other ([[backend/frameworks/net-http/02-the-core-backend/008-validation-2|Input Validation 2]]), then the destination is checked in the service:
 
@@ -191,11 +191,11 @@ func (s *Service) checkDestination(raw string) error {
 
 Compare host names **exactly**, with a map used as a set. The obvious shortcuts all let attackers through:
 
-1. **`strings.Contains(url, "mamaput.ng")`** passes `https://evil.example/mamaput.ng`.
-2. **`strings.HasSuffix(hostname, "mamaput.ng")`** passes `evilmamaput.ng`, a domain anyone can buy.
-3. **`strings.HasPrefix(url, "https://mamaput.ng")`** passes `https://mamaput.ng.evil.example`.
+1. **`strings.Contains(url, "mamaput.example")`** passes `https://evil.example/mamaput.example`.
+2. **`strings.HasSuffix(hostname, "mamaput.example")`** passes `evilmamaput.example`. With a real ending like `.com`, anyone can buy such a name.
+3. **`strings.HasPrefix(url, "https://mamaput.example")`** passes `https://mamaput.example.evil.example`.
 
-`url.Parse` does the hard part: `u.Hostname()` is the real host name the browser will use, with any port stripped. `https://mamaput.ng@evil.example` parses with hostname `evil.example` — and a username, which the check above refuses too. Exact map lookup refuses all three tricks at once.
+`url.Parse` does the hard part: `u.Hostname()` is the real host name the browser will use, with any port stripped. `https://mamaput.example@evil.example` parses with hostname `evil.example` — and a username, which the check above refuses too. Exact map lookup refuses all three tricks at once.
 
 And only `https`. A link to `javascript:alert(1)` or `data:...` runs code in the browser, under our site's name; `u.Scheme` refuses both.
 
@@ -234,7 +234,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 }
 ```
 
-`create` decodes with `httpx.Decode[createLink]` (a `url` string, an optional `expiresAt`), checks the destination, stores, and answers 201 with the short URL built from `PUBLIC_URL`: `https://mamaput.ng/l/4c92`. `GET /v2/links` lists newest first with their click counts, paged by a keyset cursor on `id` (`?after=<id>` — [[backend/frameworks/net-http/03-designing-the-api-properly/019-listing-3|Listing 3]]'s cursor idea, over a plain id).
+`create` decodes with `httpx.Decode[createLink]` (a `url` string, an optional `expiresAt`), checks the destination, stores, and answers 201 with the short URL built from `PUBLIC_URL`: `https://mamaput.example/l/4c92`. `GET /v2/links` lists newest first with their click counts, paged by a keyset cursor on `id` (`?after=<id>` — [[backend/frameworks/net-http/03-designing-the-api-properly/019-listing-3|Listing 3]]'s cursor idea, over a plain id).
 
 ## Step 6: the redirect
 <!-- bite: 4658be61-db9c-4837-a440-5a48daef2af5 -->
@@ -381,16 +381,16 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: mcq id="c4651bd3-2b58-4a40-9715-32681c8bf21f" -->
-   `LINK_HOSTS` is `mamaput.ng`. Which destination does `checkDestination` accept?
+   `LINK_HOSTS` is `mamaput.example`. Which destination does `checkDestination` accept?
 
-   - [x] `https://mamaput.ng/menu?promo=dec`
-   - [ ] `https://mamaput.ng.evil.example/pay`
-   - [ ] `https://evilmamaput.ng/pay`
-   - [ ] `http://mamaput.ng/menu`
+   - [x] `https://mamaput.example/menu?promo=dec`
+   - [ ] `https://mamaput.example.evil.example/pay`
+   - [ ] `https://evilmamaput.example/pay`
+   - [ ] `http://mamaput.example/menu`
 
    <details><summary>Answer</summary>
 
-   Only the first. The second's hostname is `mamaput.ng.evil.example` and the third's is `evilmamaput.ng`, neither of which is exactly `mamaput.ng` in the set. The fourth is `http:`, not `https:`. And `https://mamaput.ng@evil.example/pay` fails twice: hostname `evil.example`, and a username present.
+   Only the first. The second's hostname is `mamaput.example.evil.example` and the third's is `evilmamaput.example`, neither of which is exactly `mamaput.example` in the set. The fourth is `http:`, not `https:`. And `https://mamaput.example@evil.example/pay` fails twice: hostname `evil.example`, and a username present.
 
    </details>
 
@@ -416,12 +416,12 @@ Try each one before you open the answer.
 <!-- bite: b46ed993-45a4-4a80-9f76-d417ccb8d851 -->
 
 1. Write `LinksWrite`'s policy row and `TestPermissions` entries: customer creating a link is 403, staff is 201, and `GET /v2/links` with a made-up code in `Disable` is 404.
-2. Write `checkDestination` tests for the table in Step 4's tricks, plus `https://mamaput.ng@evil.example`, `https://mamaput.ng:8443/menu` (accepted — `Hostname()` strips the port; decide if that's what Mama wants), and `javascript:alert(1)`.
+2. Write `checkDestination` tests for the table in Step 4's tricks, plus `https://mamaput.example@evil.example`, `https://mamaput.example:8443/menu` (accepted — `Hostname()` strips the port; decide if that's what Mama wants), and `javascript:alert(1)`.
 3. Write the redirect tests through the whole app with `apptest`: a live code gives 302 with the right `Location` and `clicks` incremented; a disabled code gives 410; an expired code gives 410; an unknown well-shaped code gives 404; a wrong-shaped code never queries (count the store calls).
 4. Add a `POST /v2/links/{code}/enable` that clears `disabled_at`, for staff who switched a link off by mistake — and check a browser that cached nothing (302) sees it live again.
 5. List endpoints: `GET /v2/links?after=<id>` pages newest-first without repeats or gaps when links are created between pages. Test that.
 
-**Done when** a flyer link prints as `mamaput.ng/l/4c92`-shaped text; opening it lands on the promo with one click counted; a link to `https://evil.example` is refused at creation with `link-host-not-allowed`; disabling a link turns 302s into 410s within the request; and `make test` passes.
+**Done when** a flyer link prints as `mamaput.example/l/4c92`-shaped text; opening it lands on the promo with one click counted; a link to `https://evil.example` is refused at creation with `link-host-not-allowed`; disabling a link turns 302s into 410s within the request; and `make test` passes.
 
 ## Before moving on
 <!-- bite: 12e09ba3-a26c-4f84-a6a2-623aa85025d4 -->

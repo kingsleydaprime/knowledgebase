@@ -92,22 +92,22 @@ MCP uses OAuth, and the shape is set by the specification, so every client and s
 
    ```text
    HTTP/1.1 401 Unauthorized
-   WWW-Authenticate: Bearer resource_metadata="https://api.mamaput.ng/.well-known/oauth-protected-resource/mcp"
+   WWW-Authenticate: Bearer resource_metadata="https://api.mamaput.example/.well-known/oauth-protected-resource/mcp"
    ```
 
 2. **The client reads our protected resource metadata**, which names the authorization server:
 
    ```json
    {
-     "resource": "https://api.mamaput.ng/mcp",
-     "authorization_servers": ["https://auth.mamaput.ng"],
+     "resource": "https://api.mamaput.example/mcp",
+     "authorization_servers": ["https://auth.mamaput.example"],
      "scopes_supported": ["orders:read", "orders:write"],
      "bearer_methods_supported": ["header"]
    }
    ```
 
 3. **The client sends Bayo to the authorization server's login page**, in his browser. He logs in to Mama Put (on Mama Put's page, never the assistant's) and sees: "*Bayo's Assistant* wants to: see your orders, place orders for you." He approves.
-4. **The client gets an access token**, with the **audience** set to our MCP server's address, `https://api.mamaput.ng/mcp`. (It asked for that by sending a `resource` parameter during the login. That's part of the spec, so a token can't be taken from one MCP server and used at another.)
+4. **The client gets an access token**, with the **audience** set to our MCP server's address, `https://api.mamaput.example/mcp`. (It asked for that by sending a `resource` parameter during the login. That's part of the spec, so a token can't be taken from one MCP server and used at another.)
 5. **Every call to `/mcp` now carries `Authorization: Bearer <token>`**, and we check it.
 
 Steps 2 to 4 are the client's and the authorization server's job. Ours is to publish the metadata, answer 401 correctly, and **check every token properly**.
@@ -164,8 +164,8 @@ type Keys interface {
 // TokenCheck checks access tokens issued for the MCP server by our authorization server.
 type TokenCheck struct {
 	Keys     Keys
-	Issuer   string // https://auth.mamaput.ng
-	Resource string // https://api.mamaput.ng/mcp: tokens must be issued for exactly this
+	Issuer   string // https://auth.mamaput.example
+	Resource string // https://api.mamaput.example/mcp: tokens must be issued for exactly this
 	Users    Users
 	Now      func() time.Time
 	Log      *slog.Logger
@@ -442,7 +442,7 @@ Try each one before you open the answer.
    Bayo gave a "Recipes" app a token from the same authorization server. Which check stops that token from working on our MCP server?
 
    - [ ] The signature check: the Recipes app's token is signed with a different key
-   - [x] The audience check: its `aud` names the Recipes app, not `https://api.mamaput.ng/mcp`
+   - [x] The audience check: its `aud` names the Recipes app, not `https://api.mamaput.example/mcp`
    - [ ] The scope check: it carries no `orders:write` scope
    - [ ] The expiry check: tokens for other apps expire sooner
 

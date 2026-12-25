@@ -197,7 +197,7 @@ The phone keeps `last`, the number of the last message it showed. When a message
 2. **Number = `last` + 1**: show it, and add one to `last`.
 3. **Number > `last` + 1**: a gap. Hold the message, and send `{ "type": "history", "after": last }`. Part 1's `history` answers with everything after `last`, and the phone shows them in order, then the one it was holding.
 
-The same `after` is used when the phone reconnects: `wss://mamaput.ng/v2/chat?ticket=...&after=9`. A rider back from a tunnel gets exactly what he missed, no more.
+The same `after` is used when the phone reconnects: `wss://mamaput.example/v2/chat?ticket=...&after=9`. A rider back from a tunnel gets exactly what he missed, no more.
 
 None of this is new server code. Part 1 already numbered messages and answered `history`. The numbers were the plan all along.
 

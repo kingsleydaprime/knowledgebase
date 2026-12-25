@@ -6,7 +6,7 @@
 <text x="90.0" y="35.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Phone (client)</text>
 <line x1="90.0" y1="48.0" x2="90.0" y2="350.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,4"/>
 <rect x="500.0" y="14.0" width="140.0" height="34.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
-<text x="570.0" y="35.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">mamaput.ng</text>
+<text x="570.0" y="35.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">mamaput.example</text>
 <line x1="570.0" y1="48.0" x2="570.0" y2="350.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,4"/>
 <line x1="90.0" y1="82.0" x2="566.0" y2="96.0" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#m1)"/>
 <text x="330.0" y="78.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ClientHello + key share</text>
@@ -16,7 +16,7 @@
 <text x="330.0" y="180.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">my half of the key; both sides now share a secret</text>
 <line x1="570.0" y1="214.0" x2="94.0" y2="228.0" stroke="#059669" stroke-width="1.8" marker-end="url(#m4)"/>
 <text x="330.0" y="210.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Certificate + signature + Finished</text>
-<text x="330.0" y="246.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">proof I own the name mamaput.ng</text>
+<text x="330.0" y="246.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">proof I own the name mamaput.example</text>
 <line x1="90.0" y1="280.0" x2="566.0" y2="294.0" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#m3)"/>
 <text x="330.0" y="276.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Finished + GET /menu (encrypted)</text>
 <text x="330.0" y="312.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the request rides on the second flight</text>

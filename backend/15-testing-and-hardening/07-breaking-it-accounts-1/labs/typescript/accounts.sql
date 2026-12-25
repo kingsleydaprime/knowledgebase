@@ -5,7 +5,7 @@ CREATE TABLE customers (
   failed_logins int NOT NULL DEFAULT 0,
   locked_until  timestamptz
 );
--- One account per email, whatever its case: Ada@MamaPut.ng and ada@mamaput.ng are the same person.
+-- One account per email, whatever its case: Ada@MamaPut.example and ada@mamaput.example are the same person.
 CREATE UNIQUE INDEX customers_email ON customers (lower(email));
 
 -- Reset links are stored as a hash of the token, so a leaked database can't be used to reset anyone.

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a short link is
 <!-- bite: 085207f2-ab32-4058-b272-43232fe12938 -->
 
-Mama is printing 5,000 flyers for the December promo. The link to the promo page is 71 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? **`mamaput.ng/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect.** The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
+Mama is printing 5,000 flyers for the December promo. The link to the promo page is 85 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? **`mamaput.example/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect.** The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
 
 This is part 1 of 2. Here we make codes, check where links may point, and redirect. Part 2 makes redirects fast for a link everyone is clicking at once, and counts the clicks without slowing anything down.
 
@@ -30,10 +30,10 @@ This is part 1 of 2. Here we make codes, check where links may point, and redire
 Mama Put's pages have long addresses. The December promo is:
 
 ```text
-https://mamaput.ng/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
+https://mamaput.example/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
 ```
 
-That's 71 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
+That's 85 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
 
 Caching with Redis 1 made the menu fast with a cache. The same ideas will make short links fast in part 2. First we need the links.
 
@@ -132,9 +132,9 @@ Sequential codes have one weakness: they can be guessed in order. Anyone who see
 ## Step 4: safe destinations
 <!-- bite: 513cb768-48cf-45a3-97ef-73a54e651d3c -->
 
-A redirect sends people wherever the link says, with `mamaput.ng` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.ng/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
+A redirect sends people wherever the link says, with `mamaput.example` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.example/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
 
-Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.ng,www.mamaput.ng`.
+Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.example,www.mamaput.example`.
 
 `src/links/links.schemas.ts`:
 
@@ -161,11 +161,11 @@ function checkDestination(url: string, allowedHosts: Set<string>) {
 
 Compare host names **exactly**, with a `Set`. The obvious shortcuts all let attackers through:
 
-1. **`url.includes("mamaput.ng")`** passes `https://evil.example/mamaput.ng`.
-2. **`hostname.endsWith("mamaput.ng")`** passes `evilmamaput.ng`, a domain anyone can buy.
-3. **`url.startsWith("https://mamaput.ng")`** passes `https://mamaput.ng.evil.example`.
+1. **`url.includes("mamaput.example")`** passes `https://evil.example/mamaput.example`.
+2. **`hostname.endsWith("mamaput.example")`** passes `evilmamaput.example`. With a real ending like `.com`, anyone can buy such a name.
+3. **`url.startsWith("https://mamaput.example")`** passes `https://mamaput.example.evil.example`.
 
-`new URL()` does the hard part: it finds the real host name the browser will use. `https://mamaput.ng@evil.example` has the host name `evil.example`, and the `Set` refuses it (the username check catches it too).
+`new URL()` does the hard part: it finds the real host name the browser will use. `https://mamaput.example@evil.example` has the host name `evil.example`, and the `Set` refuses it (the username check catches it too).
 
 And only `https:`. A link to `javascript:alert(1)` or `data:...` runs code in the browser, under our site's name.
 
@@ -194,7 +194,7 @@ The routes, in `links.routes.ts`, behind a new policy action, `links:write`, for
 router.post("/links", requirePermission("links:write"), async (req, res) => {
   const body = validate(CreateLinkSchema, req.body);
   const link = await linksService.create(req.user!, body);
-  res.status(201).json({ data: presentLink(link, publicUrl) });   // includes shortUrl: https://mamaput.ng/l/4c92
+  res.status(201).json({ data: presentLink(link, publicUrl) });   // includes shortUrl: https://mamaput.example/l/4c92
 });
 router.post("/links/:code/disable", requirePermission("links:write"), async (req, res) => {
   res.json({ data: presentLink(await linksService.disable(req.params.code), publicUrl) });
@@ -318,16 +318,16 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: mcq id="233d472d" -->
-   `LINK_HOSTS` is `mamaput.ng`. Which destination does `checkDestination` accept?
+   `LINK_HOSTS` is `mamaput.example`. Which destination does `checkDestination` accept?
 
-   - [x] `https://mamaput.ng/menu?promo=dec`
-   - [ ] `https://mamaput.ng.evil.example/pay`
-   - [ ] `https://evilmamaput.ng/pay`
-   - [ ] `http://mamaput.ng/menu`
+   - [x] `https://mamaput.example/menu?promo=dec`
+   - [ ] `https://mamaput.example.evil.example/pay`
+   - [ ] `https://evilmamaput.example/pay`
+   - [ ] `http://mamaput.example/menu`
 
    <details><summary>Answer</summary>
 
-   Only the first. The second's host is `mamaput.ng.evil.example` and the third's is `evilmamaput.ng`, neither of which is exactly `mamaput.ng`. The fourth is `http:`, not `https:`.
+   Only the first. The second's host is `mamaput.example.evil.example` and the third's is `evilmamaput.example`, neither of which is exactly `mamaput.example`. The fourth is `http:`, not `https:`.
 
    </details>
 
@@ -361,7 +361,7 @@ Try each one before you open the answer.
 2. Mount `GET /l/:code` and make the 404 and 410 pages.
 3. Try to create links to the five destinations from question 3 and the step 4 list, plus `javascript:alert(1)`.
 
-**Done when** only the `https://mamaput.ng/...` destination is accepted; `curl -i` on a new link shows `302` with the right `Location`; a disabled link and an expired one both give `410`; a code like `ab!` gives `404` without a database query; and `GET /v2/links` shows the click count going up.
+**Done when** only the `https://mamaput.example/...` destination is accepted; `curl -i` on a new link shows `302` with the right `Location`; a disabled link and an expired one both give `410`; a code like `ab!` gives `404` without a database query; and `GET /v2/links` shows the click count going up.
 
 ## Before moving on
 <!-- bite: 1293b3d1-804f-4ad8-a99f-6a32214a759b -->

@@ -1895,7 +1895,7 @@ def rebinding_picture():
         if addr_is_loopback and host not in ('127.0.0.1', 'localhost'):
             return 403
         return 200
-    assert guard(True, 'evil.example') == 403 and guard(True, 'localhost') == 200 and guard(False, 'api.mamaput.ng') == 200
+    assert guard(True, 'evil.example') == 403 and guard(True, 'localhost') == 200 and guard(False, 'api.mamaput.example') == 200
     graph('dns-rebinding', 'The Go SDK\'s DNS rebinding guard: a request arriving on 127.0.0.1 but naming another host in its Host header gets 403, so a web page in your browser cannot reach an MCP server running on your own machine; on the internet the guard does not bite, except through a proxy on the same machine that passes the public Host through', f"""
       page [label="a web page in Bayo's browser\\nPOSTs to 127.0.0.1, Host: evil.example", fillcolor="{FILL['bad']}"];
       g [label="SDK guard\\nloopback address, foreign Host", fillcolor="{FILL['cache']}"];
@@ -2886,7 +2886,7 @@ def config_check_nh_picture():
     bad = {'APP_ENV': 'production', 'PUBLIC_URL': 'http://localhost:8080', 'DB_MAX_CONNS': '500'}
     issues = load_problems(bad)
     assert [n for n, _ in issues] == ['JWT_SECRET', 'PUBLIC_URL', 'DB_MAX_CONNS']
-    assert load_problems({'APP_ENV': 'production', 'PUBLIC_URL': 'https://mamaput.ng',
+    assert load_problems({'APP_ENV': 'production', 'PUBLIC_URL': 'https://mamaput.example',
                           'JWT_SECRET': 'x' * 32, 'DB_MAX_CONNS': '10'}) == []
     lines = '\\n'.join(f'{n}: {m}' for n, m in issues).replace('"', '\\"')
     graph('config-check', 'An environment in production with no JWT_SECRET, an http PUBLIC_URL and DB_MAX_CONNS 500: '
@@ -3159,10 +3159,10 @@ def dns_records_nh_picture():
             ('TXT', '_dmarc', 'v=DMARC1; p=quarantine')]
     assert sum(1 for t, *_ in recs if t == 'TXT') == 3
     rows = '\\l'.join(f'{t:5} {n:22} {v}'.replace('"', '\\"') for t, n, v in recs) + '\\l'
-    graph('dns-records', 'Mama Put\'s DNS records: A and AAAA send api.mamaput.ng to the server\'s addresses; CAA lets '
+    graph('dns-records', 'Mama Put\'s DNS records: A and AAAA send api.mamaput.example to the server\'s addresses; CAA lets '
           'only Let\'s Encrypt issue certificates; three TXT records (SPF, DKIM, DMARC) let mail servers trust the '
           'receipts notifications sends', f"""
-      z [label="mamaput.ng\\l{rows}", fillcolor="{FILL['client']}", fontname="monospace"];
+      z [label="mamaput.example\\l{rows}", fillcolor="{FILL['client']}", fontname="monospace"];
       w [label="web: A, AAAA, CAA", fillcolor="{FILL['lb']}"]; m [label="email: SPF, DKIM, DMARC", fillcolor="{FILL['cache']}"];
       z -> w; z -> m;""")
 
@@ -3186,7 +3186,7 @@ def cert_renewal_nh_picture():
     assert expires == date(2027, 3, 14) and renew == date(2027, 2, 12)
     q_exp = date(2027, 3, 16) + timedelta(days=90)
     assert q_exp == date(2027, 6, 14) and q_exp - timedelta(days=30) == date(2027, 5, 15)   # quiz 3
-    graph('cert-renewal', 'Caddy\'s certificate for api.mamaput.ng: issued 14 December 2026, valid 90 days to 14 March '
+    graph('cert-renewal', 'Caddy\'s certificate for api.mamaput.example: issued 14 December 2026, valid 90 days to 14 March '
           '2027; Caddy renews when a third of its life is left, on 12 February, so a failed renewal has 30 days of '
           'retries before anything expires', f"""
       i [label="14 Dec 2026\nissued (HTTP-01 on port 80)", fillcolor="{FILL['ok']}"];

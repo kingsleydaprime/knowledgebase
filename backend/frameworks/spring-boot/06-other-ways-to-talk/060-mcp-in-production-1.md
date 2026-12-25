@@ -65,22 +65,22 @@ MCP uses OAuth, and the shape is set by the specification, so every client and s
 
    ```text
    HTTP/1.1 401 Unauthorized
-   WWW-Authenticate: Bearer resource_metadata="https://mamaput.ng/.well-known/oauth-protected-resource"
+   WWW-Authenticate: Bearer resource_metadata="https://mamaput.example/.well-known/oauth-protected-resource"
    ```
 
 2. **The client reads our protected resource metadata**, which names the authorization server:
 
    ```json
    {
-     "resource": "https://mamaput.ng/mcp",
-     "authorization_servers": ["https://auth.mamaput.ng"],
+     "resource": "https://mamaput.example/mcp",
+     "authorization_servers": ["https://auth.mamaput.example"],
      "scopes_supported": ["menu:read", "orders:read", "orders:write"],
      "bearer_methods_supported": ["header"]
    }
    ```
 
 3. **The client sends Bayo to the authorization server's login page**, in his browser. He logs in on Mama Put's identity provider's page — never the assistant's — and sees: “Bayo's Assistant wants to: see the menu, see your orders, place orders for you.” He approves.
-4. **The client gets an access token**, with the **audience** set to our MCP server's address, `https://mamaput.ng/mcp`, asked for with a `resource` parameter during the login. A token therefore cannot be replayed from one MCP server to another.
+4. **The client gets an access token**, with the **audience** set to our MCP server's address, `https://mamaput.example/mcp`, asked for with a `resource` parameter during the login. A token therefore cannot be replayed from one MCP server to another.
 5. **Every call to `/mcp` now carries `Authorization: Bearer <token>`**, and every one is checked.
 
 Steps 2 to 4 are the client's and the authorization server's job. Ours is to publish the metadata, answer 401 correctly, and check every token properly.
@@ -108,8 +108,8 @@ public class McpMetadataController {
     private final String issuer;
 
     public McpMetadataController(
-            @Value("${mama.put.mcp.resource-url:https://mamaput.ng/mcp}") String resourceUrl,
-            @Value("${mama.put.mcp.issuer:https://auth.mamaput.ng}") String issuer) {
+            @Value("${mama.put.mcp.resource-url:https://mamaput.example/mcp}") String resourceUrl,
+            @Value("${mama.put.mcp.issuer:https://auth.mamaput.example}") String issuer) {
         this.resourceUrl = resourceUrl;
         this.issuer = issuer;
     }
@@ -128,7 +128,7 @@ public class McpMetadataController {
 | Moment | Wire truth | Decided by |
 |---|---|---|
 | First POST, no token | 401, `WWW-Authenticate` pointing at the metadata URL | `McpAuthFilter` (Step 2) |
-| Client fetches metadata | Resource `https://mamaput.ng/mcp`, one authorization server, three scopes | `McpMetadataController` |
+| Client fetches metadata | Resource `https://mamaput.example/mcp`, one authorization server, three scopes | `McpMetadataController` |
 | Bayo approves `menu:read` only | Token issued for audience `/mcp` with that one scope | the authorization server |
 | `search_menu` call | Token accepted; scope `menu:read` present; menu read proceeds | filter, then the tool's scope check |
 | `my_orders` call, same token | Authenticated, then refused as a tool error naming `orders:read` | the tool's scope check (Step 3) |
@@ -286,9 +286,9 @@ public class McpAuthFilter extends OncePerRequestFilter {
     private final String metadataUrl;
 
     public McpAuthFilter(JwtDecoder decoder, UsersRepository users,
-                         @Value("${mama.put.mcp.issuer:https://auth.mamaput.ng}") String issuer,
-                         @Value("${mama.put.mcp.resource-url:https://mamaput.ng/mcp}") String resourceUrl,
-                         @Value("${mama.put.mcp.metadata-url:https://mamaput.ng/.well-known/oauth-protected-resource}")
+                         @Value("${mama.put.mcp.issuer:https://auth.mamaput.example}") String issuer,
+                         @Value("${mama.put.mcp.resource-url:https://mamaput.example/mcp}") String resourceUrl,
+                         @Value("${mama.put.mcp.metadata-url:https://mamaput.example/.well-known/oauth-protected-resource}")
                          String metadataUrl) {
         this.decoder = decoder;
         this.users = users;

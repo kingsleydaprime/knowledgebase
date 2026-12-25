@@ -49,7 +49,7 @@ But how do you know the box you're locking belongs to your friend and not to a j
 
 Four more, about proving who the server is:
 
-5. **Certificate**: This is a file that says "this public key belongs to `mamaput.ng`", signed by a CA. The server sends it during the handshake.
+5. **Certificate**: This is a file that says "this public key belongs to `mamaput.example`", signed by a CA. The server sends it during the handshake.
 6. **CA (certificate authority)**: This is an organisation trusted to sign certificates, like Let's Encrypt or DigiCert. Phones and browsers ship with a list of trusted root CAs.
 7. **Certificate chain**: This is the server's certificate, signed by an intermediate CA, whose certificate is signed by a root CA your device already trusts.
 8. **SNI (Server Name Indication)**: This is the name the client puts in its first message, so a server hosting many sites knows which certificate to send.
@@ -65,7 +65,7 @@ TLS gives three promises:
 
 What it does **not** give, and people get wrong:
 
-1. **The padlock doesn't mean the site is honest.** `mamaput-payments.ng` can get a valid certificate just as easily as `mamaput.ng`. The padlock only says you're really talking to whoever owns that name.
+1. **The padlock doesn't mean the site is honest.** `mamaput-payments.example` can get a valid certificate just as easily as `mamaput.example`. The padlock only says you're really talking to whoever owns that name.
 2. **It doesn't protect the data once it arrives.** Ada's card number is encrypted on the wire and in plain text in your logs if you log request bodies. TLS ends at your server.
 3. **It hides the content, not the fact of the connection.** An eavesdropper still sees which IP address you talk to, roughly how much, and usually the site name in the SNI.
 
@@ -96,14 +96,14 @@ Count the round trips to Ada's first answer at 80 ms each: TCP handshake 80, TLS
 
 The server sends a chain, not just one certificate:
 
-![Chain of trust: a root CA already in the phone signs an intermediate CA, which signs the mamaput.ng certificate](../../images/bn-chain-of-trust.svg)
+![Chain of trust: a root CA already in the phone signs an intermediate CA, which signs the mamaput.example certificate](../../images/bn-chain-of-trust.svg)
 
 ## What the phone checks
 <!-- bite: 040ecc52-960e-46df-a8ef-7f80fcdaafc9 -->
 
 When the chain arrives, the phone checks it from the bottom up:
 
-1. Does the `mamaput.ng` certificate name the site I asked for? Has it expired?
+1. Does the `mamaput.example` certificate name the site I asked for? Has it expired?
 2. Is it signed by the intermediate? Is the intermediate's certificate signed by a root I already trust?
 3. Did the server prove it holds the private key (the signature in the handshake)?
 
@@ -150,16 +150,16 @@ curl -o /dev/null -s -w 'tcp %{time_connect}s\ntls %{time_appconnect}s\ntotal %{
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="776ca591" -->
-   A phishing site `rnamaput.ng` shows a valid padlock. What does the padlock prove?
+   A phishing site `rnamaput.example` shows a valid padlock. What does the padlock prove?
 
    - [ ] the site belongs to Mama Put
-   - [x] the connection is encrypted, and the server really owns the name `rnamaput.ng`
+   - [x] the connection is encrypted, and the server really owns the name `rnamaput.example`
    - [ ] the site has been checked for scams
    - [ ] the site will store your card number safely
 
    <details><summary>Answer</summary>
 
-   Only that you're privately connected to whoever owns `rnamaput.ng`. Anyone can get a certificate for a name they own.
+   Only that you're privately connected to whoever owns `rnamaput.example`. Anyone can get a certificate for a name they own.
 
    </details>
 

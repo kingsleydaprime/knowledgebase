@@ -95,16 +95,16 @@ The rest of the terms are the three checks that tell an email server whether a m
 5. **SPF (Sender Policy Framework)**: The letters stand for those words. It's a DNS record listing which servers may send email for a domain.
 6. **DKIM (DomainKeys Identified Mail)**: The letters stand for those words. It's a digital signature on each email, made with the sending domain's private key.
 7. **DMARC (Domain-based Message Authentication, Reporting and Conformance)**: The letters stand for those words. It's a DNS record telling receivers what to do with mail that fails SPF and DKIM for that domain: nothing, spam folder, or reject.
-8. **Lookalike domain**: This is a domain that resembles a real one, like `mamaput-ng.com` for `mamaput.ng`, registered by an attacker.
+8. **Lookalike domain**: This is a domain that resembles a real one, like `mama-put.example` for `mamaput.example`, registered by an attacker.
 
 ## 4. What email checks can and can't stop
 <!-- bite: b0152e6d-c966-4f67-9a3a-99610eac0b1a -->
 
 Email was designed in the 1970s with no proof of who sent a message; anyone can type any "From" address. SPF, DKIM and DMARC were added later to fix that, and together they let a receiving server check: **did this really come from the domain in the From line?**
 
-If Mama Put publishes a strict DMARC record for `mamaput.ng`, an attacker *cannot* send convincing email from `owner@mamaput.ng`: it fails the checks and is rejected. That's a big win, and it's why every domain should have one.
+If Mama Put publishes a strict DMARC record for `mamaput.example`, an attacker *cannot* send convincing email from `owner@mamaput.example`: it fails the checks and is rejected. That's a big win, and it's why every domain should have one.
 
-But notice what it doesn't cover. An attacker who registers `mamaput-ng.com` controls that domain, so their email passes SPF, DKIM and DMARC perfectly, **for their own domain**. The checks prove the email came from `mamaput-ng.com`; they can't tell you that's not who you meant. So email checks stop exact spoofing, and people and processes have to catch the lookalikes.
+But notice what it doesn't cover. An attacker who registers `mama-put.example` controls that domain, so their email passes SPF, DKIM and DMARC perfectly, **for their own domain**. The checks prove the email came from `mama-put.example`; they can't tell you that's not who you meant. So email checks stop exact spoofing, and people and processes have to catch the lookalikes.
 
 ## Worked example — two scams aimed at Mama Put
 <!-- bite: ca421647-b629-47c4-a503-e87260e4a192 -->
@@ -130,13 +130,13 @@ Urgency ("2 hours", "losing today's settlements"), fear ("SUSPENDED"), authority
 **Scam 2, an email to Mama Put's bookkeeper, Ada.** Here are the important headers, the part most email apps hide (in Gmail: *Show original*):
 
 ```text
-From: "Mama Put" <owner@mamaput-ng.com>
+From: "Mama Put" <owner@mama-put.example>
 Reply-To: owner.mamaput@gmail.com
 Subject: Urgent - supplier payment today
 Authentication-Results: mx.example.net;
-       spf=pass smtp.mailfrom=mamaput-ng.com;
-       dkim=pass header.d=mamaput-ng.com;
-       dmarc=pass header.from=mamaput-ng.com
+       spf=pass smtp.mailfrom=mama-put.example;
+       dkim=pass header.d=mama-put.example;
+       dmarc=pass header.from=mama-put.example
 
 Ada, pay the rice supplier's invoice today to their NEW account below.
 I'm in a meeting, don't call, just do it. Will explain later.
@@ -147,7 +147,7 @@ I'm in a meeting, don't call, just do it. Will explain later.
 ## Worked example: reading the headers
 <!-- bite: d448373a-2deb-45d6-8eda-e57856d3e040 -->
 
-No. Read the domain, not the result. Every `pass` is for `mamaput-ng.com`, a lookalike the attacker registered. Mama Put's real domain is `mamaput.ng`. The checks honestly report that this email really came from the attacker's domain.
+No. Read the domain, not the result. Every `pass` is for `mama-put.example`, a lookalike the attacker registered. Mama Put's real domain is `mamaput.example`. The checks honestly report that this email really came from the attacker's domain.
 
 The other signs are all social: authority (the owner), urgency ("today"), a reason not to verify ("don't call"), a *new* bank account, and a `Reply-To` that sends Ada's answer to a Gmail address. That's textbook BEC.
 
@@ -159,11 +159,11 @@ The other signs are all social: authority (the owner), urgency ("today"), a reas
 Now check whether a domain you own (or any domain you're curious about) protects itself against exact spoofing:
 
 ```bash
-dig +short TXT mamaput.ng | grep spf          # the SPF record: who may send
-dig +short TXT _dmarc.mamaput.ng              # the DMARC record: what to do with failures
+dig +short TXT mamaput.example | grep spf          # the SPF record: who may send
+dig +short TXT _dmarc.mamaput.example              # the DMARC record: what to do with failures
 ```
 
-A strong DMARC record looks like `v=DMARC1; p=reject; rua=mailto:dmarc@mamaput.ng`. `p=reject` tells receivers to refuse mail that fails; `p=none` only watches, and `rua` asks for daily reports so you can see who is sending as you. No `_dmarc` record at all means anyone can send mail as your exact domain. Put `mamaput.ng` aside and run it against your own domain, or a big company's, and compare.
+A strong DMARC record looks like `v=DMARC1; p=reject; rua=mailto:dmarc@mamaput.example`. `p=reject` tells receivers to refuse mail that fails; `p=none` only watches, and `rua` asks for daily reports so you can see who is sending as you. No `_dmarc` record at all means anyone can send mail as your exact domain. `mamaput.example` is a made-up name, so it answers nothing. Put your own domain there, or a big company's, and compare.
 
 ## Common pitfalls and traps
 <!-- bite: ba03640f-9daa-4314-85e6-cb4f4ed3ccae -->

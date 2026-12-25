@@ -253,7 +253,7 @@ public class ChatHandshakeInterceptor implements HandshakeInterceptor {
 
     public ChatHandshakeInterceptor(
             StreamTickets tickets,
-            @Value("${mama.put.chat-allowed-origins:https://mamaput.ng}") List<String> allowedOrigins) {
+            @Value("${mama.put.chat-allowed-origins:https://mamaput.example}") List<String> allowedOrigins) {
         this.tickets = tickets;
         this.allowedOrigins = allowedOrigins;
     }
@@ -336,10 +336,10 @@ The dependency behind it is one line in `pom.xml` — argued aloud against the s
 
 | Attempt | Origin | Ticket | Answer | Why |
 |---|---|---|---|---|
-| Ada's app reconnects | mamaput.ng | fresh, order 42 | **101** | all checks pass; attributes stash user + order |
+| Ada's app reconnects | mamaput.example | fresh, order 42 | **101** | all checks pass; attributes stash user + order |
 | A stranger's website in Ada's browser | evil.example | Ada's fresh ticket | **403** | origin refused before the ticket is even consumed |
-| Second tab reuses the copied URL | mamaput.ng | the same ticket | **401** | GETDEL already spent it at the first open |
-| Kitchen screen's ticket presented to chat | mamaput.ng | valid, but order-less | **401** | a stream ticket is not a chat ticket |
+| Second tab reuses the copied URL | mamaput.example | the same ticket | **401** | GETDEL already spent it at the first open |
+| Kitchen screen's ticket presented to chat | mamaput.example | valid, but order-less | **401** | a stream ticket is not a chat ticket |
 | GET /menu with `Upgrade: websocket` | — | — | no handshake | only `/chat` is registered; nothing upgrades |
 
 The 403 row is the order of checks earning its keep: a hostile page never gets to spend (or probe) Ada's ticket, because refusal happens first and consumes nothing.

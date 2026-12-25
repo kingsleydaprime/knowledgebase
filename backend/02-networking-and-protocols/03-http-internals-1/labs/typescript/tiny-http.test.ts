@@ -5,10 +5,10 @@ import { once } from "node:events";
 import { parseHead, respond, startServer } from "./tiny-http.ts";
 
 test("parses the request line and headers", () => {
-  const head = parseHead("POST /orders HTTP/1.1\r\nHost: mamaput.ng\r\nContent-Length: 25");
+  const head = parseHead("POST /orders HTTP/1.1\r\nHost: mamaput.example\r\nContent-Length: 25");
   assert.equal(head.method, "POST");
   assert.equal(head.path, "/orders");
-  assert.equal(head.headers["host"], "mamaput.ng");
+  assert.equal(head.headers["host"], "mamaput.example");
   assert.equal(head.headers["content-length"], "25");
 });
 

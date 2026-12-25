@@ -485,7 +485,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class DeprecationInterceptor implements HandlerInterceptor {
 
     private static final Instant DEPRECATED_AT = Instant.parse("2026-12-01T00:00:00Z");
-    private static final String GUIDE = "https://mamaput.ng/docs/moving-to-v2";
+    private static final String GUIDE = "https://mamaput.example/docs/moving-to-v2";
 
     // The day needs two digits. Java's own RFC_1123_DATE_TIME writes "Tue, 1 Jun 2027".
     private static final DateTimeFormatter SUNSET_FORMAT =
@@ -508,7 +508,7 @@ public class DeprecationInterceptor implements HandlerInterceptor {
         if (!Instant.now().isBefore(sunsetAt)) {
             Object id = request.getAttribute("requestId");
             Problem body = new Problem(
-                    "https://mamaput.ng/problems/version-retired",
+                    "https://mamaput.example/problems/version-retired",
                     "Version retired",
                     HttpStatus.GONE.value(),
                     "This API version has been switched off. See " + GUIDE,
@@ -545,7 +545,7 @@ curl -si http://localhost:8080/v1/menu/1 | head -8
 # (some lines left out)
 # Deprecation: @1796083200
 # Sunset: Tue, 01 Jun 2027 00:00:00 GMT
-# Link: <https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"
+# Link: <https://mamaput.example/docs/moving-to-v2>; rel="deprecation"
 ```
 
 **2. Measure who is still on it.** `LogRequestsFilter` already writes a line for every request, like `GET /v1/menu/1 -> 200 (83 ms)`, and the version is in the path. So you can count:
@@ -563,7 +563,7 @@ grep -c "GET /v2/menu" server.log    # v2
 **4. Switch it off kindly.** After the sunset date, the interceptor answers **410 Gone** and says where to go. We set the date in the past, and `/v1/menu` answered:
 
 ```json
-{"type":"https://mamaput.ng/problems/version-retired","title":"Version retired","status":410,"detail":"This API version has been switched off. See https://mamaput.ng/docs/moving-to-v2","code":"version-retired","requestId":"0fb9fab4-2381-4d89-8ac6-568b5a0713cf"}
+{"type":"https://mamaput.example/problems/version-retired","title":"Version retired","status":410,"detail":"This API version has been switched off. See https://mamaput.example/docs/moving-to-v2","code":"version-retired","requestId":"0fb9fab4-2381-4d89-8ac6-568b5a0713cf"}
 ```
 
 A clear 410 is far better than a confusing 404 or, worse, quietly returning v2 data to a v1 client.

@@ -58,12 +58,12 @@ The kitchen screen sends:
 
 ```http
 GET /live HTTP/1.1
-Host: api.mamaput.ng
+Host: api.mamaput.example
 Upgrade: websocket
 Connection: Upgrade
 Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
 Sec-WebSocket-Version: 13
-Origin: https://kitchen.mamaput.ng
+Origin: https://kitchen.mamaput.example
 ```
 
 ## The server's answer
@@ -229,7 +229,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: mcq id="16251cda" -->
-   A page on `https://evil.example` opens `new WebSocket("wss://api.mamaput.ng/live")` while the user is logged in to Mama Put. What should stop it?
+   A page on `https://evil.example` opens `new WebSocket("wss://api.mamaput.example/live")` while the user is logged in to Mama Put. What should stop it?
 
    - [ ] CORS, as for `fetch`
    - [ ] the `Sec-WebSocket-Accept` check

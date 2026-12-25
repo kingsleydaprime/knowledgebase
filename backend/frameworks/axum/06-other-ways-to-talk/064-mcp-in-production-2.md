@@ -42,7 +42,7 @@ pub struct Gate {
     pub tokens: TokenCheck,
     /// Tool calls per person, shared by every copy of the app.
     pub per_person: SharedLimit,
-    /// `https://api.mamaput.ng/.well-known/oauth-protected-resource/mcp`
+    /// `https://api.mamaput.example/.well-known/oauth-protected-resource/mcp`
     pub metadata_url: String,
 }
 

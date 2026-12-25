@@ -4,7 +4,7 @@ id: 5aa75af5-e804-4a4d-97bf-b17aed2b16cd
 
 # DNS for Backend Engineers
 
-**DNS turns a name like `api.mamaput.ng` into a server's IP address, and every answer has a time-to-live saying how long it may be remembered.**
+**DNS turns a name like `api.mamaput.example` into a server's IP address, and every answer has a time-to-live saying how long it may be remembered.**
 
 ## Before you start
 <!-- bite: f519efa1-0e26-41e5-bb8d-c8297125f959 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What DNS is
 <!-- bite: de30862e-8886-4f17-bf22-473d8f848612 -->
 
-Every connection in TCP/IP 1 started with an IP address. Users never type one. They type `mamaput.ng`, and something has to turn the name into a number before the SYN can go out. That something is **DNS (Domain Name System)**.
+Every connection in TCP/IP 1 started with an IP address. Users never type one. They type `mamaput.example`, and something has to turn the name into a number before the SYN can go out. That something is **DNS (Domain Name System)**.
 
 For a backend engineer, DNS shows up in three places: pointing your domain at your servers, proving you own a domain (to Let's Encrypt, to an email provider), and finding other services by name inside your own system. It's also behind a surprising share of outages, because a wrong answer gets *remembered* by resolvers all over the world.
 
@@ -44,8 +44,8 @@ Your mum is the resolver. Grandma and Aunty Bisi are the name servers, each know
 
 1. **DNS (Domain Name System)**: This is the worldwide system that maps names to addresses and other information.
 2. **Record**: This is one answer stored in DNS: a name, a type, a value and a TTL.
-3. **A record**: This is a name pointing to an IPv4 address, like `api.mamaput.ng → 203.0.113.10`. An **AAAA record** is the same for IPv6.
-4. **CNAME record**: This is a name pointing to *another name*, like `www.mamaput.ng → mamaput.netlify.app`. The lookup continues with the new name.
+3. **A record**: This is a name pointing to an IPv4 address, like `api.mamaput.example → 203.0.113.10`. An **AAAA record** is the same for IPv6.
+4. **CNAME record**: This is a name pointing to *another name*, like `www.mamaput.example → mamaput.netlify.app`. The lookup continues with the new name.
 5. **TXT record**: This is a piece of text attached to a name, used to prove you own a domain and for email rules (SPF, DKIM).
 
 ## More terms used in DNS
@@ -53,7 +53,7 @@ Your mum is the resolver. Grandma and Aunty Bisi are the name servers, each know
 
 And four more, about mail and the servers that answer:
 
-6. **MX record**: This is the mail server for a domain. Without it, nobody can email `hello@mamaput.ng`.
+6. **MX record**: This is the mail server for a domain. Without it, nobody can email `hello@mamaput.example`.
 7. **Recursive resolver**: This is the server that does the asking for you: your ISP's, or a public one like `1.1.1.1` or `8.8.8.8`.
 8. **Authoritative name server**: This is the server that holds a domain's records for real, usually at your DNS provider (Cloudflare, Route 53).
 9. **TTL (time to live)**: This is how many seconds an answer may be cached before it must be asked again.
@@ -61,9 +61,9 @@ And four more, about mail and the servers that answer:
 ## Following one lookup
 <!-- bite: fcb96da5-d869-4ce0-89c6-e6d653d5bf41 -->
 
-Here's what happens the first time anyone asks for `api.mamaput.ng`:
+Here's what happens the first time anyone asks for `api.mamaput.example`:
 
-![Resolving api.mamaput.ng: the laptop asks its resolver, which asks the root servers, then the .ng servers, then the mamaput.ng name server, and caches the answer for 300 seconds](../../images/bn-dns-resolution.svg)
+![Resolving api.mamaput.example: the laptop asks its resolver, which asks the root servers, then the .example servers, then the mamaput.example name server, and caches the answer for 300 seconds](../../images/bn-dns-resolution.svg)
 
 ## The lookup, step by step
 <!-- bite: d6e919cd-6bf7-41f5-9010-350964904753 -->
@@ -71,10 +71,12 @@ Here's what happens the first time anyone asks for `api.mamaput.ng`:
 Here is each step of the picture in words:
 
 1. Your laptop asks its resolver.
-2. The resolver asks a **root** server, which says "I don't know, but here are the `.ng` servers."
-3. A `.ng` server says "ask `mamaput.ng`'s name server."
+2. The resolver asks a **root** server, which says "I don't know, but here are the `.example` servers."
+3. A `.example` server says "ask `mamaput.example`'s name server."
 4. That authoritative server answers: `A 203.0.113.10, TTL 300`.
 5. The resolver hands it back and **caches** it for 300 seconds. Anyone else using that resolver gets the cached answer instantly.
+
+(Names that end in `.example` are reserved for books and lessons, so `mamaput.example` doesn't really exist. A real one ends in `.com` or `.ng`, and works the same way.)
 
 Usually most of these steps are already cached, so a lookup takes a few milliseconds. A cold lookup can take 100 ms or more, which is why the first request to a new host is slower.
 
@@ -97,7 +99,7 @@ On Windows, `nslookup github.com` and `nslookup -type=TXT github.com` do the sam
 ## Step 2: plan a server move
 <!-- bite: a2c2db2e-3392-4578-b022-edf6c560267c -->
 
-You're moving `api.mamaput.ng` from an old server to a new one, and its A record has a TTL of 3600 seconds. You change the record at 12:00. A resolver that cached the old answer at 11:59 will keep sending users to the old server until 12:59.
+You're moving `api.mamaput.example` from an old server to a new one, and its A record has a TTL of 3600 seconds. You change the record at 12:00. A resolver that cached the old answer at 11:59 will keep sending users to the old server until 12:59.
 
 ![Moving servers: with a TTL of 3600 seconds some users still reach the old server for up to 60 minutes; with 300 seconds, up to 5](../../images/bn-dns-ttl.svg)
 
@@ -121,7 +123,7 @@ Write this plan for your own domain (or an imaginary one): the times, the TTL va
 1. **"It works for me but not for them."** Different resolvers, different cached answers. Ask several: `dig @1.1.1.1`, `dig @8.8.8.8`.
 2. **Long-running processes keep old addresses.** Some HTTP clients and database drivers look a name up once, at start-up, and never again. After a database fails over to a new IP, the app keeps calling the dead one until it restarts. Check your client's DNS caching settings.
 3. **Lookups that block.** In Node, `dns.lookup` (what `fetch` and `net.connect` use) runs on a small thread pool shared with file reads. Thousands of slow lookups can stall unrelated work. Cache or reuse connections.
-4. **A CNAME at the bare domain.** You can't put a CNAME on `mamaput.ng` itself, only on `www.mamaput.ng`. DNS providers offer `ALIAS` records or "CNAME flattening" for this.
+4. **A CNAME at the bare domain.** You can't put a CNAME on `mamaput.example` itself, only on `www.mamaput.example`. DNS providers offer `ALIAS` records or "CNAME flattening" for this.
 5. **Inside your own system**, names are how services find each other: in Kubernetes, `orders.default.svc.cluster.local` is a DNS name. That's service discovery, in System Design.
 
 ## Check your understanding
@@ -130,7 +132,7 @@ Write this plan for your own domain (or an imaginary one): the times, the TTL va
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="2afae0c9" -->
-   You want `www.mamaput.ng` to point at your hosting provider's name `mamaput.vercel.app`. Which record type?
+   You want `www.mamaput.example` to point at your hosting provider's name `mamaput.vercel.app`. Which record type?
 
    - [ ] A
    - [ ] MX

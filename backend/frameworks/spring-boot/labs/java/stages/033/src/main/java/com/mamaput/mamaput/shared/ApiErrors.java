@@ -127,7 +127,7 @@ public class ApiErrors {
     private ResponseEntity<Problem> problemWith(int status, String code, String title, String detail,
                                                 List<InputIssue> errors) {
         Problem body = new Problem(
-                "https://mamaput.ng/problems/" + code, title, status, detail, code,
+                "https://mamaput.example/problems/" + code, title, status, detail, code,
                 currentRequestId(), errors);
         ResponseEntity.BodyBuilder answer = ResponseEntity.status(status)
                 .contentType(MediaType.APPLICATION_PROBLEM_JSON);

@@ -1308,7 +1308,7 @@ def redirect_codes():
           'click comes back to us; 301 would let the browser remember it and skip us', f"""
       r [label="GET /l/4c92", fillcolor="{FILL['client']}"];
       a [label="wrong shape,\\nor no such code\\n404"]; b [label="disabled, or expired\\n410 Gone", fillcolor="{FILL['cache']}"];
-      c [label="302 Found (chosen, not 307)\\nLocation: https://mamaput.ng/...\\ncount the click", fillcolor="{FILL['ok']}"];
+      c [label="302 Found (chosen, not 307)\\nLocation: https://mamaput.example/...\\ncount the click", fillcolor="{FILL['ok']}"];
       d [label="301 would be cached by the browser:\\nlater clicks never reach us", fillcolor="{FILL['bad']}"];
       r -> a; r -> b; r -> c; c -> d [style=dotted, label="not 301"];""", rankdir='TB')
 

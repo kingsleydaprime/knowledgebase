@@ -48,6 +48,8 @@ DNS is the painted sign on Mama's gate plus the keke driver's memory of where sh
 ## Step 1: the records
 <!-- bite: 58a3c90d-a15f-4185-a979-5b021777934a -->
 
+(`mamaput.example` is a name reserved for examples; use your own domain wherever it appears.)
+
 Register the domain with a registrar (a `.ng` name through a NiRA-accredited registrar works the same way), and either use its DNS service or move the DNS to a provider like Cloudflare. If you use Cloudflare, leave the record **DNS only** (grey cloud). Its proxy (orange cloud) would end TLS at Cloudflare and put another hop in front of Caddy, which changes our `BEHIND_PROXY_HOPS` count from Production Config and Docker 1 (gateway 1, API 2 — a third hop nobody configured).
 
 The web records:

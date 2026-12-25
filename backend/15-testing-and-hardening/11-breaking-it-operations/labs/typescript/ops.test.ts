@@ -14,7 +14,7 @@ const dir = mkdtempSync(join(tmpdir(), "mama-put-backup-"));
 before(async () => {
   await db.query(`DROP TABLE IF EXISTS emails, orders, customers; ${schema}`);
   await db.query(`INSERT INTO customers (email, name, password_hash, staff_notes)
-                  SELECT 'c' || g || '@mamaput.ng', 'Customer ' || g, 'scrypt$' || md5(g::text), 'refund abuse?'
+                  SELECT 'c' || g || '@mamaput.example', 'Customer ' || g, 'scrypt$' || md5(g::text), 'refund abuse?'
                     FROM generate_series(1, 50) g`);
   for (let i = 1; i <= 200; i++) await placeOrder(db, 1 + (i % 50), 1000 + i);
 });

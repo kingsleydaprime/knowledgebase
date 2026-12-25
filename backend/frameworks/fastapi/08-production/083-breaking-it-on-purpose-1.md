@@ -179,7 +179,7 @@ So the token is made at the last possible moment, by the API, for the one servic
 
 1. Notifications handles `password.reset-requested` like any event: it plans a delivery with the template `password-reset` (category **urgent**, so Splitting Out 4's quiet hours don't hold it until 07:00).
 2. When the sender is about to send it, it calls a new gRPC method on the API, `IssueResetLink(resetId)`, with a service token carrying a new scope, `accounts:issue-reset-link` (Calling Safely 3's machinery — the completeness test gains the new method's row).
-3. The API makes 32 random bytes (`secrets.token_urlsafe(32)`), stores only their SHA-256 hash in `token_hash`, and returns the link: `https://mamaput.ng/reset#token=…`. If the row is used, voided or expired, it returns `FAILED_PRECONDITION` and nothing is sent.
+3. The API makes 32 random bytes (`secrets.token_urlsafe(32)`), stores only their SHA-256 hash in `token_hash`, and returns the link: `https://mamaput.example/reset#token=…`. If the row is used, voided or expired, it returns `FAILED_PRECONDITION` and nothing is sent.
 4. The sender fills the blank and sends. The `deliveries` row records the template and version, never the rendered body.
 
 If the send fails and is retried, the retry calls `IssueResetLink` again, which makes a new token and overwrites the hash. Only the link actually delivered works. The token after `#` is the **fragment**: browsers never send it to any server, so it can't end up in a proxy's or Caddy's logs.

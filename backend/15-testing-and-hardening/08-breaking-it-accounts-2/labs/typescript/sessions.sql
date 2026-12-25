@@ -5,4 +5,4 @@ CREATE TABLE sessions (
   customer_id bigint NOT NULL REFERENCES customers ON DELETE CASCADE,
   expires_at  timestamptz NOT NULL
 );
-INSERT INTO customers (email, address) VALUES ('ada@mamaput.ng', '12 Herbert Macaulay Way');
+INSERT INTO customers (email, address) VALUES ('ada@mamaput.example', '12 Herbert Macaulay Way');

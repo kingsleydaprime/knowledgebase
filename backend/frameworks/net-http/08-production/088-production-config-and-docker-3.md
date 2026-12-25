@@ -254,10 +254,10 @@ secrets:
 
 ```text
 {
-	email ops@mamaput.ng
+	email ops@mamaput.example
 }
 
-api.mamaput.ng {
+api.mamaput.example {
 	@compressible not path /v2/kitchen/orders/stream /v2/orders/*/stream
 	encode @compressible zstd gzip
 
@@ -269,7 +269,7 @@ api.mamaput.ng {
 }
 ```
 
-1. **`api.mamaput.ng {`**: Caddy gets and renews a free HTTPS certificate for this name from Let's Encrypt, by itself. That's most of why we chose it. (`email` is where Let's Encrypt writes if something's wrong.) [[backend/frameworks/net-http/08-production/094-dns-and-tls|DNS and TLS]] teaches the records behind the name.
+1. **`api.mamaput.example {`**: Caddy gets and renews a free HTTPS certificate for this name from Let's Encrypt, by itself. That's most of why we chose it. (`email` is where Let's Encrypt writes if something's wrong.) [[backend/frameworks/net-http/08-production/094-dns-and-tls|DNS and TLS]] teaches the records behind the name.
 2. **`reverse_proxy gateway:8080`**: one upstream, the gateway service from [[backend/frameworks/net-http/07-more-than-one-service/071-api-gateway|API Gateway]] — the only door inside. In production ([[backend/frameworks/net-http/08-production/095-ci-and-deployment-2|CI and Deployment 2]]) there are two gateway copies and Caddy balances them; here there is one.
 3. **`lb_try_duration 5s` and `fail_duration 10s`**: if the gateway refuses a connection (it is mid-shutdown), try again for up to 5 seconds, and avoid a failed upstream for 10. Together with Production Config and Docker 1's drain, a restart drops nothing.
 4. **`flush_interval -1`**: pass every byte on at once, without buffering. [[backend/frameworks/net-http/05-what-real-products-need/049-real-time-1|Real-time Updates 1]]' server-sent events need it, or the kitchen screen's events would wait in Caddy.
@@ -323,7 +323,7 @@ docker compose ps                   # each service and its health
 docker compose logs -f api          # follow the API's logs (both copies)
 ```
 
-`docker compose ps` should show `migrate` as `exited (0)` and every Go service as `healthy` within half a minute. On a laptop, `api.mamaput.ng` won't point at you, so add a `compose.override.yaml` (Compose reads it automatically, and it stays out of git) that publishes the API's port directly for development:
+`docker compose ps` should show `migrate` as `exited (0)` and every Go service as `healthy` within half a minute. On a laptop, `api.mamaput.example` won't point at you, so add a `compose.override.yaml` (Compose reads it automatically, and it stays out of git) that publishes the API's port directly for development:
 
 ```yaml
 services:

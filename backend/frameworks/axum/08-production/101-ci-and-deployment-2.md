@@ -102,7 +102,7 @@ Three things to notice in that file, plus the migrations:
 
 One more container sits in front of everything, and the server needs a little setting up once.
 
-`deploy/Caddyfile` is the one from [[backend/frameworks/axum/08-production/100-dns-and-tls|DNS and TLS]]: Caddy answers for `api.mamaput.ng`, gets and renews its certificate by itself, redirects HTTP to HTTPS, and shares requests between `gateway:8080` and `gateway-2:8080`, checking each one's `/readyz` every 2 seconds. (`encode` compresses responses; `flush_interval -1` keeps the kitchen stream flowing at once.)
+`deploy/Caddyfile` is the one from [[backend/frameworks/axum/08-production/100-dns-and-tls|DNS and TLS]]: Caddy answers for `api.mamaput.example`, gets and renews its certificate by itself, redirects HTTP to HTTPS, and shares requests between `gateway:8080` and `gateway-2:8080`, checking each one's `/readyz` every 2 seconds. (`encode` compresses responses; `flush_interval -1` keeps the kitchen stream flowing at once.)
 
 On the server, once:
 
@@ -110,7 +110,7 @@ On the server, once:
 2. Log Docker in to `ghcr.io` with a token that can only *read* packages.
 3. Open only ports 22 (SSH), 80 and 443 in the firewall.
 
-Paystack's webhook URL becomes `https://api.mamaput.ng/webhooks/paystack`, with the **live** key in production's `.env` ([[backend/frameworks/axum/08-production/092-production-config-and-docker-1|Production Config and Docker 1]]' config check makes sure it's not the test one).
+Paystack's webhook URL becomes `https://api.mamaput.example/webhooks/paystack`, with the **live** key in production's `.env` ([[backend/frameworks/axum/08-production/092-production-config-and-docker-1|Production Config and Docker 1]]' config check makes sure it's not the test one).
 
 ## Seeing the server
 <!-- bite: e256e544-c16c-4ed8-adf6-27219cc5a80f -->
@@ -162,7 +162,7 @@ ROLL="api-1 api-2 api-3 gateway gateway-2"
 
 ready() {                                  # is the public URL answering?
   for i in $(seq 1 30); do
-    curl -fsS https://api.mamaput.ng/readyz > /dev/null && return 0
+    curl -fsS https://api.mamaput.example/readyz > /dev/null && return 0
     sleep 2
   done
   return 1
@@ -314,7 +314,7 @@ Try each one before you open the answer.
 2. Add the `deploy` job with an approval, and deploy.
 3. Deploy a version whose `/readyz` always fails, and watch it roll back by itself.
 
-**Done when** a deploy runs migrations first, checks health from outside, and rolls itself back if the check fails; and `https://api.mamaput.ng/v2/menu` answers over HTTPS with nothing else on the server reachable from the internet except SSH.
+**Done when** a deploy runs migrations first, checks health from outside, and rolls itself back if the check fails; and `https://api.mamaput.example/v2/menu` answers over HTTPS with nothing else on the server reachable from the internet except SSH.
 
 ## Before moving on
 <!-- bite: 93689c48-fbb6-41e1-8e6f-9e01e40a2dd7 -->

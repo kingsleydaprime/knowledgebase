@@ -35,7 +35,7 @@ test("random 5-character codes collide long before they run out (the birthday pr
 });
 
 test("only http(s) links to other sites are accepted", () => {
-  const cases = ["https://mamaput.ng/menu", "javascript:alert(1)", "ftp://x.ng/f", "https://mpt.ng/abcd", "not a url"];
+  const cases = ["https://mamaput.example/menu", "javascript:alert(1)", "ftp://x.ng/f", "https://mpt.ng/abcd", "not a url"];
   const ok = cases.map((u) => safeUrl(u, "mpt.ng"));
   report(cases.map((u, i) => `${u} → ${ok[i]}`).join("; "));
   assert.deepEqual(ok, [true, false, false, false, false]);
@@ -43,7 +43,7 @@ test("only http(s) links to other sites are accepted", () => {
 
 test("a small cache answers most redirects, because a few links get most clicks", async () => {
   const codes: string[] = [];
-  for (let i = 0; i < 2000; i++) codes.push(await createLink(db, `https://mamaput.ng/dish/${i}`));
+  for (let i = 0; i < 2000; i++) codes.push(await createLink(db, `https://mamaput.example/dish/${i}`));
   const cache = new Lru<string>(200);
   // Zipf-like popularity: link k is clicked about 1/k as often as link 1.
   const weights = codes.map((_, k) => 1 / (k + 1)), total = weights.reduce((a, b) => a + b, 0);
@@ -55,7 +55,7 @@ test("a small cache answers most redirects, because a few links get most clicks"
 });
 
 test("counting clicks: an UPDATE per redirect against one batched UPDATE, same totals", async () => {
-  const code = await createLink(db, "https://mamaput.ng/jollof");
+  const code = await createLink(db, "https://mamaput.example/jollof");
   let t = performance.now();
   for (let i = 0; i < 1000; i++) await db.query("UPDATE links SET clicks = clicks + 1 WHERE code = $1", [code]);
   const perClick = performance.now() - t;

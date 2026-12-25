@@ -4,7 +4,7 @@ id: 6df04dd0-1321-4b6f-858f-f4fbe69a6a34
 
 # DNS and TLS: A Name and a Padlock
 
-**DNS is the internet's address book: it turns a name like `api.mamaput.ng` into the server's address, and every answer may be kept for as long as its TTL says.**
+**DNS is the internet's address book: it turns a name like `api.mamaput.example` into the server's address, and every answer may be kept for as long as its TTL says.**
 
 ## Before you start
 <!-- bite: da4ade3e-62a5-4dff-a8f2-7ae45dba6468 -->
@@ -23,14 +23,14 @@ After this lesson you will be able to:
 ## What DNS and TLS are
 <!-- bite: ccfc2eeb-4d98-4436-aa3f-fa4f72bea780 -->
 
-The pipeline builds and checks every change, and the images are ready. But the phone app still says `http://localhost:8080`. Customers need a name they can type, which leads to your server and nobody else's, behind a padlock their phone trusts. And Ada's receipts keep landing in spam. What does it take for `api.mamaput.ng` to lead to Mama Put, safely, and for Mama Put's emails to be believed? **TLS is what puts the padlock on a connection: it proves the server really owns the name, with a certificate signed by an authority the phone trusts, and then encrypts everything sent.**
+The pipeline builds and checks every change, and the images are ready. But the phone app still says `http://localhost:8080`. Customers need a name they can type, which leads to your server and nobody else's, behind a padlock their phone trusts. And Ada's receipts keep landing in spam. What does it take for `api.mamaput.example` to lead to Mama Put, safely, and for Mama Put's emails to be believed? **TLS is what puts the padlock on a connection: it proves the server really owns the name, with a certificate signed by an authority the phone trusts, and then encrypts everything sent.**
 
-The two work together. A certificate authority will only sign a certificate for `api.mamaput.ng` once your server proves it controls that name, and it checks that through DNS and a request to the server.
+The two work together. A certificate authority will only sign a certificate for `api.mamaput.example` once your server proves it controls that name, and it checks that through DNS and a request to the server.
 
 ## Where we stopped
 <!-- bite: 28f2a61e-8644-44b7-9e3b-326387052b78 -->
 
-Locally, the gateway is on `127.0.0.1:8080`. In the next lesson, Caddy runs on a server in front of two gateway copies. In between, the server needs a name, the name needs records, and Caddy needs a certificate. (`mamaput.ng` is a name reserved for examples; use your own domain wherever it appears.)
+Locally, the gateway is on `127.0.0.1:8080`. In the next lesson, Caddy runs on a server in front of two gateway copies. In between, the server needs a name, the name needs records, and Caddy needs a certificate. (`mamaput.example` is a name reserved for examples; use your own domain wherever it appears.)
 
 ## Think of it like this
 <!-- bite: 96abc5c7-61c3-4319-8f17-d38d80858804 -->
@@ -53,7 +53,7 @@ DNS is like the phone book at a bus park: you look up "Mama Put" and get a numbe
 
 Register the domain with a registrar (a `.ng` name through a NiRA-accredited registrar works the same way), and either use its DNS service or move the DNS to a provider like Cloudflare. If you use Cloudflare, leave the record **DNS only** (grey cloud). Its proxy (orange cloud) would end TLS at Cloudflare and put another hop in front of Caddy, which changes the `ClientIP(hops)` count from [[backend/frameworks/net-http/04-who-can-do-what/032-security-2|Security 2]].
 
-![Mama Put's DNS records: A and AAAA send api.mamaput.ng to the server's addresses; CAA lets only Let's Encrypt issue certificates; three TXT records (SPF, DKIM, DMARC) let mail servers trust the receipts notifications sends](../../../images/nh-dns-records.svg)
+![Mama Put's DNS records: A and AAAA send api.mamaput.example to the server's addresses; CAA lets only Let's Encrypt issue certificates; three TXT records (SPF, DKIM, DMARC) let mail servers trust the receipts notifications sends](../../../images/nh-dns-records.svg)
 
 The web records:
 
@@ -65,10 +65,10 @@ TTL: leave the default (often 3,600 seconds, an hour) for records that rarely ch
 Check from your own terminal, then from a public resolver, which shows what the rest of the internet sees:
 
 ```bash
-dig +short api.mamaput.ng A
-dig +short api.mamaput.ng AAAA @1.1.1.1
-dig +short mamaput.ng CAA
-dig +trace api.mamaput.ng        # every step, from the root servers down to yours
+dig +short api.mamaput.example A
+dig +short api.mamaput.example AAAA @1.1.1.1
+dig +short mamaput.example CAA
+dig +trace api.mamaput.example        # every step, from the root servers down to yours
 ```
 
 ## Step 2: moving to a new server
@@ -89,19 +89,19 @@ Both servers talk to the same database during the switch, which is fine: they're
 
 Notifications sends receipts and reset links by email (Splitting Out a Microservice 4 and Breaking It on Purpose 1). Gmail, Yahoo and Outlook check every message against three records, and since 2024 the big ones refuse or spam-folder bulk mail without them:
 
-1. **SPF** (a TXT record at `@`): `v=spf1 include:<your email provider> -all`. The provider's servers may send as `@mamaput.ng`; nothing else may.
+1. **SPF** (a TXT record at `@`): `v=spf1 include:<your email provider> -all`. The provider's servers may send as `@mamaput.example`; nothing else may.
 2. **DKIM** (a TXT record at `<selector>._domainkey`, given to you by the provider): a public key. The provider signs each message with the private key; mail servers check the signature, so they know the message wasn't changed or forged.
-3. **DMARC** (a TXT record at `_dmarc`): what to do when SPF and DKIM fail, and where to send reports. Start with `v=DMARC1; p=none; rua=mailto:dmarc@mamaput.ng`, read the reports for two weeks to be sure nothing real fails, then move to `p=quarantine`.
+3. **DMARC** (a TXT record at `_dmarc`): what to do when SPF and DKIM fail, and where to send reports. Start with `v=DMARC1; p=none; rua=mailto:dmarc@mamaput.example`, read the reports for two weeks to be sure nothing real fails, then move to `p=quarantine`.
 
 The scenario from Breaking It 2 ("check signup, payment and reset emails") now has a manual twin: send a receipt to a Gmail address and open **Show original**. It should say `SPF: PASS`, `DKIM: PASS`, `DMARC: PASS`.
 
 ## Step 4: how Caddy gets a certificate
 <!-- bite: a08571d9-b65d-41fd-8d3a-31886c976c27 -->
 
-When Caddy starts with a site called `api.mamaput.ng`, it asks Let's Encrypt for a certificate using ACME's **HTTP-01** challenge:
+When Caddy starts with a site called `api.mamaput.example`, it asks Let's Encrypt for a certificate using ACME's **HTTP-01** challenge:
 
 1. Let's Encrypt gives Caddy a random token.
-2. Caddy serves it at `http://api.mamaput.ng/.well-known/acme-challenge/<token>`.
+2. Caddy serves it at `http://api.mamaput.example/.well-known/acme-challenge/<token>`.
 3. Let's Encrypt looks up the name in DNS, connects to that address **on port 80**, and checks the token.
 4. It signs a certificate for 90 days. Caddy keeps it, and the private key, in its `caddy_data` volume.
 
@@ -111,7 +111,7 @@ Let's Encrypt limits how many certificates you can get (for example, a handful o
 
 ```text
 {
-	email ops@mamaput.ng
+	email ops@mamaput.example
 	# acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
 }
 ```
@@ -123,7 +123,7 @@ The `email` is where Let's Encrypt writes if something is wrong with your certif
 
 Caddy renews by itself, long before the end:
 
-![Caddy's certificate for api.mamaput.ng: issued 14 December 2026, valid 90 days to 14 March 2027; Caddy renews when a third of its life is left, on 12 February, so a failed renewal has 30 days of retries before anything expires](../../../images/nh-cert-renewal.svg)
+![Caddy's certificate for api.mamaput.example: issued 14 December 2026, valid 90 days to 14 March 2027; Caddy renews when a third of its life is left, on 12 February, so a failed renewal has 30 days of retries before anything expires](../../../images/nh-cert-renewal.svg)
 
 Renewing with a third of the life left means a renewal that fails (port 80 blocked by a new firewall rule, a DNS mistake) has **30 days** of retries before customers see an error. Let's Encrypt is shortening certificate lifetimes over the next few years; with Caddy, nothing changes on your side.
 
@@ -136,10 +136,10 @@ Thirty days of warning is only useful if someone hears it. A blackbox check in P
 
 ```text
 {
-	email ops@mamaput.ng
+	email ops@mamaput.example
 }
 
-api.mamaput.ng {
+api.mamaput.example {
 	reverse_proxy gateway:8080 {
 		lb_policy least_conn
 		health_uri /readyz
@@ -163,9 +163,9 @@ Inside the server, Caddy reaches the gateways over plain HTTP on Docker's own ne
 <!-- bite: 7cd1ffb0-616c-45d3-8c23-dc35ee650e77 -->
 
 ```bash
-curl -sSI https://api.mamaput.ng/v2/menu | head -5          # 200, and the HSTS header
-curl -sSI http://api.mamaput.ng/v2/menu | head -3           # 308 to https
-echo | openssl s_client -connect api.mamaput.ng:443 -servername api.mamaput.ng 2>/dev/null \
+curl -sSI https://api.mamaput.example/v2/menu | head -5          # 200, and the HSTS header
+curl -sSI http://api.mamaput.example/v2/menu | head -3           # 308 to https
+echo | openssl s_client -connect api.mamaput.example:443 -servername api.mamaput.example 2>/dev/null \
   | openssl x509 -noout -issuer -dates -ext subjectAltName
 ```
 
@@ -178,7 +178,7 @@ The last one shows who signed the certificate (Let's Encrypt), when it expires, 
 mama-put/
 ├── deploy/
 │   ├── Caddyfile                        ← NEW: email, two gateways, least_conn, 2 s checks, compression
-│   ├── prometheus.yml                   ← + blackbox probe of https://api.mamaput.ng
+│   ├── prometheus.yml                   ← + blackbox probe of https://api.mamaput.example
 │   └── alerts.yml                       ← certificate expires in under 14 days
 └── RUNBOOK.md                           ← moving servers: TTL down a day before; DNS records listed
 ```
@@ -250,7 +250,7 @@ Try each one before you open the answer.
 
    - [x] The DKIM record doesn't match the key the provider signs with, for example a wrong selector or a mistyped key
    - [ ] The SPF record is missing
-   - [ ] The certificate on `api.mamaput.ng` has expired
+   - [ ] The certificate on `api.mamaput.example` has expired
    - [ ] The A record points at the wrong server
 
    <details><summary>Answer</summary>
@@ -268,7 +268,7 @@ Try each one before you open the answer.
 4. Add the blackbox probe and the 14-day certificate alert.
 5. Write the DNS records and the server-move steps in `RUNBOOK.md`.
 
-**Done when** `dig` shows your records from a public resolver; `curl -sSI https://api.mamaput.ng/v2/menu` answers 200 with an HSTS header and `http://` answers with a redirect; the certificate's issuer is Let's Encrypt, not staging; a receipt shows SPF, DKIM and DMARC as PASS; and Prometheus shows the certificate's expiry date.
+**Done when** `dig` shows your records from a public resolver; `curl -sSI https://api.mamaput.example/v2/menu` answers 200 with an HSTS header and `http://` answers with a redirect; the certificate's issuer is Let's Encrypt, not staging; a receipt shows SPF, DKIM and DMARC as PASS; and Prometheus shows the certificate's expiry date.
 
 ## Before moving on
 <!-- bite: bfc660fc-79f5-47d5-a928-2b1f0fcc7e0b -->

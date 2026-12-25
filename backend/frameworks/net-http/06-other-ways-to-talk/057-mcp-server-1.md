@@ -126,7 +126,7 @@ type Menu interface {
 
 type Deps struct {
 	Menu      Menu
-	PublicURL string // like https://api.mamaput.ng, for photo links
+	PublicURL string // like https://api.mamaput.example, for photo links
 	Log       *slog.Logger
 }
 

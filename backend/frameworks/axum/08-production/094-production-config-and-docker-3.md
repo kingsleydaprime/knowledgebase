@@ -231,7 +231,7 @@ And Caddy, in front of the gateway:
 }
 ```
 
-Caddy gets HTTPS certificates by itself for a real domain (`SITE_ADDRESS=api.mamaput.ng`), and checks the API's `/readyz` (which the gateway's fallback proxies) every 2 seconds, so a draining copy gets nothing new. `flush_interval -1` sends live streams ([[backend/frameworks/axum/05-what-real-products-need/053-real-time-1|Real-time Updates 1]]' kitchen events, MCP) to the client at once instead of in batches.
+Caddy gets HTTPS certificates by itself for a real domain (`SITE_ADDRESS=api.mamaput.example`), and checks the API's `/readyz` (which the gateway's fallback proxies) every 2 seconds, so a draining copy gets nothing new. `flush_interval -1` sends live streams ([[backend/frameworks/axum/05-what-real-products-need/053-real-time-1|Real-time Updates 1]]' kitchen events, MCP) to the client at once instead of in batches.
 
 ### Two networks
 

@@ -59,7 +59,7 @@ Four more, about gRPC and what goes wrong with REST:
 
 ```http
 GET /branches/yaba/menu HTTP/1.1
-Host: api.mamaput.ng
+Host: api.mamaput.example
 Accept: application/json
 ```
 
@@ -79,7 +79,7 @@ What REST is good at: it's plain HTTP, so every tool understands it (`curl`, bro
 
 ```http
 POST /graphql HTTP/1.1
-Host: api.mamaput.ng
+Host: api.mamaput.example
 Content-Type: application/json
 
 {"query":"{ branch(id: \"yaba\") { menu { name price vendor { name } } } }"}

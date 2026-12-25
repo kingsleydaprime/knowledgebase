@@ -197,7 +197,7 @@ def http_anatomy():
     body = '{"dish":"jollof","qty":2}'
     assert len(body.encode()) == 25
     lines = [('POST /orders HTTP/1.1', 'request line: method, path, version', '#dbeafe'),
-             ('Host: mamaput.ng', 'headers: one "Name: value" per line', '#e0e7ff'),
+             ('Host: mamaput.example', 'headers: one "Name: value" per line', '#e0e7ff'),
              ('Content-Type: application/json', '', '#e0e7ff'),
              (f'Content-Length: {len(body.encode())}', 'how many body bytes to read', '#fde68a'),
              ('', 'a blank line: headers are over', '#f3f4f6'),
@@ -273,19 +273,19 @@ def tls_handshake():
     tls12 = (1 + 2 + 1) * rtt
     assert (tls13, tls12) == (240, 320)
     sequence('tls13', 'The TLS 1.3 handshake: ClientHello with a key share, ServerHello with certificate and Finished, then the encrypted request',
-             ['Phone (client)', 'mamaput.ng'],
-             [('Phone (client)', 'mamaput.ng', 'ClientHello + key share', PIX, 'ciphers I know, my half of the key'),
-              ('mamaput.ng', 'Phone (client)', 'ServerHello + key share', ACCENT, 'my half of the key; both sides now share a secret'),
-              ('mamaput.ng', 'Phone (client)', 'Certificate + signature + Finished', ACCENT, 'proof I own the name mamaput.ng'),
-              ('Phone (client)', 'mamaput.ng', 'Finished + GET /menu (encrypted)', ORANGE, 'the request rides on the second flight')],
+             ['Phone (client)', 'mamaput.example'],
+             [('Phone (client)', 'mamaput.example', 'ClientHello + key share', PIX, 'ciphers I know, my half of the key'),
+              ('mamaput.example', 'Phone (client)', 'ServerHello + key share', ACCENT, 'my half of the key; both sides now share a secret'),
+              ('mamaput.example', 'Phone (client)', 'Certificate + signature + Finished', ACCENT, 'proof I own the name mamaput.example'),
+              ('Phone (client)', 'mamaput.example', 'Finished + GET /menu (encrypted)', ORANGE, 'the request rides on the second flight')],
              note='TLS 1.3 costs 1 round trip after TCP. At 80 ms: TCP 80 + TLS 80 + request 80 = 240 ms to the answer.')
 
 
 def chain_of_trust():
-    graph('chain-of-trust', 'Chain of trust: a root certificate in your phone signs an intermediate, which signs the mamaput.ng certificate',
+    graph('chain-of-trust', 'Chain of trust: a root certificate in your phone signs an intermediate, which signs the mamaput.example certificate',
           f'root [label="Root CA\\n(already in the phone)", fillcolor="{FILL["ok"]}"];\n'
           f'inter [label="Intermediate CA\\n(sent by the server)", fillcolor="{FILL["lb"]}"];\n'
-          f'leaf [label="mamaput.ng certificate\\n(sent by the server)", fillcolor="{FILL["cache"]}"];\n'
+          f'leaf [label="mamaput.example certificate\\n(sent by the server)", fillcolor="{FILL["cache"]}"];\n'
           'root -> inter [label="  signs"]; inter -> leaf [label="  signs"];', rankdir='TB')
 
 
@@ -301,12 +301,12 @@ def tls_termination():
 # ---------------------------------------------------------------- DNS
 
 def dns_resolution():
-    graph('dns-resolution', 'Resolving api.mamaput.ng: the laptop asks its resolver, which asks the root, then .ng, then the mamaput.ng name server',
+    graph('dns-resolution', 'Resolving api.mamaput.example: the laptop asks its resolver, which asks the root, then .example, then the mamaput.example name server',
           f'laptop [label="Your laptop\\n(stub resolver)", fillcolor="{FILL["client"]}"];\n'
           f'res [label="Recursive resolver\\n(ISP, 1.1.1.1 or 8.8.8.8)", fillcolor="{FILL["lb"]}"];\n'
-          'root [label="Root servers"]; ng [label=".ng servers"]; auth [label="mamaput.ng name server\\n(authoritative)"];\n'
-          'laptop -> res [label=" 1. api.mamaput.ng?"];\n'
-          'res -> root [label=" 2. ask .ng"]; res -> ng [label=" 3. ask mamaput.ng\'s server"];\n'
+          'root [label="Root servers"]; ng [label=".example servers"]; auth [label="mamaput.example name server\\n(authoritative)"];\n'
+          'laptop -> res [label=" 1. api.mamaput.example?"];\n'
+          'res -> root [label=" 2. ask .example"]; res -> ng [label=" 3. ask mamaput.example\'s server"];\n'
           'res -> auth [label=" 4. A 203.0.113.10, TTL 300"];\n'
           'res -> laptop [label=" 5. answer (cached for 300 s)", style=dashed];')
 

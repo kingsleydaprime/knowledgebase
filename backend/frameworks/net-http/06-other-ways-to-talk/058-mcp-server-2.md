@@ -366,7 +366,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="463dcf06-1c1a-42cc-a7db-ab7b089a6aee" -->
-   You put a proxy on the same machine as the API; it connects over `127.0.0.1` and passes the public `Host: api.mamaput.ng` through. Every MCP request now gets 403. Why?
+   You put a proxy on the same machine as the API; it connects over `127.0.0.1` and passes the public `Host: api.mamaput.example` through. Every MCP request now gets 403. Why?
 
    - [x] The SDK's DNS-rebinding guard: a loopback address with a foreign Host header is refused
    - [ ] Our mux rejects `/mcp` on the loopback interface specifically

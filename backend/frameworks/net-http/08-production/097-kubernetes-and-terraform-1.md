@@ -370,7 +370,7 @@ Try each one before you open the answer.
 3. Add `infra.yml` with the plan comment, the approved apply and the nightly drift check.
 4. Change a firewall rule by hand in the provider's website, run the drift check, and fix it with a pull request.
 
-**Done when** `terraform plan` on a clean checkout says "No changes"; three nodes show `Ready` and a fourth appears with `count = 4` and one applied change; `nc -z <node public address> 443` from outside fails while `dig +short api.mamaput.ng` returns the load balancer's address; and a manual change makes the nightly job exit with code 2.
+**Done when** `terraform plan` on a clean checkout says "No changes"; three nodes show `Ready` and a fourth appears with `count = 4` and one applied change; `nc -z <node public address> 443` from outside fails while `dig +short api.mamaput.example` returns the load balancer's address; and a manual change makes the nightly job exit with code 2.
 
 ## Before moving on
 <!-- bite: 1d8004db-c325-46ec-b752-212dbb4a2e30 -->

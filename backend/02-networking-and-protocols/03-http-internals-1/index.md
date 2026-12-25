@@ -45,7 +45,7 @@ That's an HTTP request. The top line is the request line, the boxes are headers,
 1. **HTTP (Hypertext Transfer Protocol)**: This is the set of rules browsers, apps and servers use to ask for things and answer. HTTP/1.1, the version here, is plain text.
 2. **Request line**: This is the first line of a request: the method, the path and the version, like `POST /orders HTTP/1.1`.
 3. **Method**: This is the verb saying what you want done: `GET` reads, `POST` creates, `PUT` and `PATCH` change, `DELETE` removes.
-4. **Header**: This is one `Name: value` line of extra information, like `Host: mamaput.ng` or `Content-Type: application/json`. Header names ignore capital letters.
+4. **Header**: This is one `Name: value` line of extra information, like `Host: mamaput.example` or `Content-Type: application/json`. Header names ignore capital letters.
 
 ## More terms used in HTTP messages
 <!-- bite: 24deec32-c228-422d-bce7-13c42757ef5c -->

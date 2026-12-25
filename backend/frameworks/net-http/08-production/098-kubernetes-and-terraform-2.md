@@ -139,9 +139,9 @@ metadata:
   annotations: { cert-manager.io/cluster-issuer: letsencrypt }
 spec:
   ingressClassName: traefik
-  tls: [{ hosts: [api.mamaput.ng], secretName: api-tls }]
+  tls: [{ hosts: [api.mamaput.example], secretName: api-tls }]
   rules:
-    - host: api.mamaput.ng
+    - host: api.mamaput.example
       http:
         paths: [{ path: /, pathType: Prefix, backend: { service: { name: gateway, port: { number: 8080 } } } }]
 ```
@@ -316,7 +316,7 @@ Try each one before you open the answer.
 4. Switch CI's deploy job to `kubectl` with the limited service account, and deploy a version whose readiness always fails, to watch `rollout undo`.
 5. Move DNS over (the DNS and TLS lesson's TTL steps, with the records now in Terraform), and switch off the old VPS when its log goes quiet.
 
-**Done when** the API's pods run on three nodes; a rollout and a drain during the lunch rush both finish with zero failed requests in k6's report; powering off one node in the provider's website causes no failed requests either; a broken release is rolled back by CI by itself; and `https://api.mamaput.ng` shows a certificate issued through cert-manager.
+**Done when** the API's pods run on three nodes; a rollout and a drain during the lunch rush both finish with zero failed requests in k6's report; powering off one node in the provider's website causes no failed requests either; a broken release is rolled back by CI by itself; and `https://api.mamaput.example` shows a certificate issued through cert-manager.
 
 ## The end of the road, and the start of the next
 <!-- bite: b0161d38-fb82-4d7b-807b-35249fe3e5f0 -->

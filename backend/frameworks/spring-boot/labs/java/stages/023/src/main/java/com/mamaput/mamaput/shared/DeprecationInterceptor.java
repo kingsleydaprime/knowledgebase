@@ -16,7 +16,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class DeprecationInterceptor implements HandlerInterceptor {
 
     private static final Instant DEPRECATED_AT = Instant.parse("2026-12-01T00:00:00Z");
-    private static final String GUIDE = "https://mamaput.ng/docs/moving-to-v2";
+    private static final String GUIDE = "https://mamaput.example/docs/moving-to-v2";
 
     // The day needs two digits. Java's own RFC_1123_DATE_TIME writes "Tue, 1 Jun 2027".
     private static final DateTimeFormatter SUNSET_FORMAT =
@@ -39,7 +39,7 @@ public class DeprecationInterceptor implements HandlerInterceptor {
         if (!Instant.now().isBefore(sunsetAt)) {
             Object id = request.getAttribute("requestId");
             Problem body = new Problem(
-                    "https://mamaput.ng/problems/version-retired",
+                    "https://mamaput.example/problems/version-retired",
                     "Version retired",
                     HttpStatus.GONE.value(),
                     "This API version has been switched off. See " + GUIDE,

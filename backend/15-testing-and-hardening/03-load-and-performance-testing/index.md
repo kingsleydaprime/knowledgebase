@@ -183,7 +183,7 @@ export const options = {
 };
 
 export default function () {
-  const res = http.get("https://staging.mamaput.ng/menu");
+  const res = http.get("https://staging.mamaput.example/menu");
   check(res, { "status is 200": (r) => r.status === 200 });
 }
 ```

@@ -593,7 +593,7 @@ The three answers from our run:
 ```text
 {"data":{"id":1,"email":"ada@example.com","name":"Ada","role":"customer"}}
 {"data":{"id":1,"dishId":1,"quantity":2,"totalNaira":3000,"status":"pending","createdAt":"2026-12-24T13:28:41.152038Z","customerId":1}}
-{"type":"https://mamaput.ng/problems/login-required","title":"Login required","status":401,"detail":"Please log in first.","code":"login-required","requestId":"3c12c2c5-42da-4a23-bc16-c2ad501b8642"}
+{"type":"https://mamaput.example/problems/login-required","title":"Login required","status":401,"detail":"Please log in first.","code":"login-required","requestId":"3c12c2c5-42da-4a23-bc16-c2ad501b8642"}
 ```
 
 Now attack it. Guess each answer first:

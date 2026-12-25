@@ -69,7 +69,7 @@ Advice methods run inside the request, so Spring offers the current request thro
     private ResponseEntity<Problem> problemWith(int status, String code, String title, String detail,
                                                 List<InputIssue> errors) {
         Problem body = new Problem(
-                "https://mamaput.ng/problems/" + code, title, status, detail, code,
+                "https://mamaput.example/problems/" + code, title, status, detail, code,
                 currentRequestId(), errors);
         return ResponseEntity.status(status)
                 .contentType(MediaType.APPLICATION_PROBLEM_JSON)
@@ -151,7 +151,7 @@ One caller still builds `Problem` by hand: `KitchenOnlyInterceptor`, which write
 ```java
         Object id = request.getAttribute("requestId");
         Problem body = new Problem(
-                "https://mamaput.ng/problems/kitchen-only",
+                "https://mamaput.example/problems/kitchen-only",
                 "Kitchen staff only",
                 HttpStatus.UNAUTHORIZED.value(),
                 "Only kitchen staff can change the menu.",
@@ -214,7 +214,7 @@ curl -s http://localhost:8080/menu/2
 # {"data":{"id":2,"name":"Beans and plantain","priceNaira":1200,"available":true}}
 
 curl -s http://localhost:8080/menu/99
-# {"type":"https://mamaput.ng/problems/dish-not-found","title":"Dish not found","status":404,
+# {"type":"https://mamaput.example/problems/dish-not-found","title":"Dish not found","status":404,
 #  "detail":"Dish 99 was not found.","code":"dish-not-found","requestId":"..."}
 
 curl -s -X POST http://localhost:8080/orders -H "Content-Type: application/json" \

@@ -198,7 +198,7 @@ public class KitchenOnlyInterceptor implements HandlerInterceptor {
             return true;
         }
         Problem body = new Problem(
-                "https://mamaput.ng/problems/kitchen-only",
+                "https://mamaput.example/problems/kitchen-only",
                 "Kitchen staff only",
                 HttpStatus.UNAUTHORIZED.value(),
                 "Only kitchen staff can change the menu.",
@@ -295,7 +295,7 @@ public class ApiErrors {
 
     private ResponseEntity<Problem> problem(int status, String code, String title, String detail) {
         Problem body = new Problem(
-                "https://mamaput.ng/problems/" + code, title, status, detail, code);
+                "https://mamaput.example/problems/" + code, title, status, detail, code);
         return ResponseEntity.status(status)
                 .contentType(MediaType.APPLICATION_PROBLEM_JSON)
                 .body(body);
@@ -308,7 +308,7 @@ Try the four shapes with `curl`:
 ```bash
 curl -i -X PATCH http://localhost:8080/menu/2 -H "Content-Type: application/json" -d '{"priceNaira":1400}'
 # HTTP/1.1 401 ...
-# {"type":"https://mamaput.ng/problems/kitchen-only","title":"Kitchen staff only","status":401,...,"code":"kitchen-only"}
+# {"type":"https://mamaput.example/problems/kitchen-only","title":"Kitchen staff only","status":401,...,"code":"kitchen-only"}
 
 curl -i http://localhost:8080/menu/99
 # 404, problem+json, code dish-not-found

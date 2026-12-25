@@ -62,7 +62,7 @@ Four more, about crowds, catching up and shutting down:
 The browser's `WebSocket` can't send an `Authorization` header. The usual options:
 
 1. **A cookie.** If the page and the WebSocket are on the same site, the session cookie goes with the upgrade request. Check it in the `upgrade` handler before sending `101`, and **check `Origin`** too (Real-time 2 showed why).
-2. **A short-lived ticket in the URL.** The client first calls `POST /ws-ticket` with its normal token and gets a random ticket that's valid once, for 30 seconds. It connects to `wss://api.mamaput.ng/live?ticket=...`. The server checks and deletes the ticket. Never put the real long-lived token in the URL: URLs end up in proxy logs and browser history.
+2. **A short-lived ticket in the URL.** The client first calls `POST /ws-ticket` with its normal token and gets a random ticket that's valid once, for 30 seconds. It connects to `wss://api.mamaput.example/live?ticket=...`. The server checks and deletes the ticket. Never put the real long-lived token in the URL: URLs end up in proxy logs and browser history.
 3. **A first message.** Accept the connection, but ignore everything until the first frame is `{"type":"auth","token":"..."}`, and close with 1008 (policy violation) if it doesn't come within 5 seconds.
 
 And log in **once per connection, then keep checking.** A token can expire, or the user can log out or delete their account, while the connection stays open for hours. Close sockets for a user when they log out (it's on your list of scenarios to test in [[backend/15-testing-and-hardening/index|Testing and Hardening]]: "access is revoked after logout or account deletion").

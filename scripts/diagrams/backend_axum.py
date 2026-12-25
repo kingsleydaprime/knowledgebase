@@ -1997,10 +1997,10 @@ def mcp_roles():
 
 
 def mcp_stateless():
-    allowed = ['localhost', '127.0.0.1', 'api.mamaput.ng']
+    allowed = ['localhost', '127.0.0.1', 'api.mamaput.example']
     def guard(host):
         return 200 if host in allowed else 403
-    assert guard('evil.example') == 403 and guard('localhost') == 200 and guard('api.mamaput.ng') == 200
+    assert guard('evil.example') == 403 and guard('localhost') == 200 and guard('api.mamaput.example') == 200
     graph('mcp-stateless', 'A stateless MCP endpoint in Axum: with legacy session mode off every POST /mcp stands alone, so any copy of the app can answer any request and a 64 KB body limit applies; rmcp refuses any request whose Host header is not localhost, 127.0.0.1 or the public host from PUBLIC_URL, so a foreign Host such as evil.example gets 403, which stops DNS rebinding against a server on your own computer', f"""
       p1 [label="POST /mcp tools/list\\nHost localhost: answered alone, no session kept", fillcolor="{FILL['client']}"];
       p2 [label="POST /mcp tools/call search_menu\\nHost localhost: answered alone, no session kept", fillcolor="{FILL['client']}"];

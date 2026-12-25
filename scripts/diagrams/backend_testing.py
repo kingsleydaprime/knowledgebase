@@ -148,7 +148,7 @@ def soak():
 # ---------------------------------------------------------------- Breaking It (labs 07-11)
 
 def signup_race():
-    two_ways('signup-race', '10 signups for ada@mamaput.ng at the same moment',
+    two_ways('signup-race', '10 signups for ada@mamaput.example at the same moment',
              ('check, then insert', RED, ['all 10: SELECT … → none found', 'all 10 wait a moment', 'all 10: INSERT → 10 accounts']),
              ('INSERT … ON CONFLICT on lower(email)', GREEN, ['all 10 INSERT at once', 'the unique index lets one in', '1 account, 9 "already registered"']))
 

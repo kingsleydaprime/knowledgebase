@@ -224,7 +224,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 57f672d8-92ac-4533-acc1-0843998542f9 -->
 
-You've now got a server that's reachable, framed properly and encrypted. But Ada's phone found it by name, `mamaput.ng`, not by IP address. In [[backend/02-networking-and-protocols/07-dns/index|DNS]] we see how that name turns into an address, and why a careless DNS change can send half your users to a server you've switched off.
+You've now got a server that's reachable, framed properly and encrypted. But Ada's phone found it by name, `mamaput.example`, not by IP address. In [[backend/02-networking-and-protocols/07-dns/index|DNS]] we see how that name turns into an address, and why a careless DNS change can send half your users to a server you've switched off.
 
 ## Related
 <!-- bite: ef081367-05a8-4b8f-9494-c7e6568acca1 -->

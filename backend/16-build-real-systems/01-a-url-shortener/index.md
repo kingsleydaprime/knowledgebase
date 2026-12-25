@@ -9,7 +9,7 @@ id: 2daf522d-410b-4bd6-b3ad-1db5178266f6
 ## What the system must do
 <!-- bite: b5192748-63e7-45be-90e2-00e1594a81b4 -->
 
-Mama Put prints menu links on flyers and sends them in texts: `mamaput.ng/menu/yaba/lunch?promo=dec`, too long for an SMS and too ugly for paper. The shortener makes `mpt.ng/4dXa` and sends anyone who opens it to the long one.
+Mama Put prints menu links on flyers and sends them in texts: `mamaput.example/menu/yaba/lunch?promo=dec`, too long for an SMS and too ugly for paper. The shortener makes `mpt.ng/4dXa` and sends anyone who opens it to the long one.
 
 **Must do**: create a short code for a link; redirect the code to the link; count clicks per link. **Must be**: fast to redirect (it's in front of every flyer), never sending a code to the wrong link, and never usable to send people somewhere dangerous. **Scale**, for a year of Mama Put's campaigns: about 10,000 new links a month and 100 redirects a second at a busy lunchtime, with a few links (today's promo) taking most of the clicks.
 

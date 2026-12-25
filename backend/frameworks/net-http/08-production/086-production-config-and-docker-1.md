@@ -265,7 +265,7 @@ logger.Info("starting", "config", cfg)
 ```
 
 ```json
-{"msg":"starting","config":{"Env":"production","Addr":":8080","AdminAddr":":9100","GRPCAddr":"127.0.0.1:50051","PublicURL":"https://api.mamaput.ng","DatabaseURL":"[secret]","QueueRedisURL":"[secret]","CacheRedisURL":"[secret]","NATSURL":"nats://127.0.0.1:4222","JWTSecret":"[secret]","PaystackSecret":"[secret]","OTELEndpoint":"","TraceSampling":0.1,"ShutdownTimeout":20000000000,"DBMaxConns":10}}
+{"msg":"starting","config":{"Env":"production","Addr":":8080","AdminAddr":":9100","GRPCAddr":"127.0.0.1:50051","PublicURL":"https://api.mamaput.example","DatabaseURL":"[secret]","QueueRedisURL":"[secret]","CacheRedisURL":"[secret]","NATSURL":"nats://127.0.0.1:4222","JWTSecret":"[secret]","PaystackSecret":"[secret]","OTELEndpoint":"","TraceSampling":0.1,"ShutdownTimeout":20000000000,"DBMaxConns":10}}
 ```
 
 (Database URLs are secrets because they contain the password.)

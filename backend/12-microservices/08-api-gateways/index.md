@@ -11,7 +11,7 @@ id: 33e649f5-4515-41d1-a093-2254ec3635b5
 
 After the split, Mama Put's app would have to know four addresses (orders, menu, payments, customers), send its login token to each, and make four round trips over a phone network to draw one screen. Every service would check tokens and limit rates on its own, each slightly differently.
 
-An **API gateway** sits in front of them all. The app calls `api.mamaput.ng` only. The gateway checks the token, counts the request against the customer's rate limit, and forwards it by path: `/menu/…` to the menu service, `/orders/…` to orders. Services sit on a private network that only the gateway can reach, and learn who the customer is from a header the gateway sets.
+An **API gateway** sits in front of them all. The app calls `api.mamaput.example` only. The gateway checks the token, counts the request against the customer's rate limit, and forwards it by path: `/menu/…` to the menu service, `/orders/…` to orders. Services sit on a private network that only the gateway can reach, and learn who the customer is from a header the gateway sets.
 
 A gateway can also **aggregate**: answer `GET /app/my-order/512` by making the four calls from [[backend/12-microservices/02-service-boundaries-2/index|Service Boundaries 2]] itself, inside the data centre, and returning one answer. A gateway built for one kind of client, the phone app or the website, is called a **backend for frontend**. This lesson builds a gateway and tests each job.
 

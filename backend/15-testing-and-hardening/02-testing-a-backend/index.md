@@ -133,7 +133,7 @@ The fix is in the repository: `return Number(rows[0].spent)`, or `sum(total_kobo
 ## Step 3: what else the fake doesn't know
 <!-- bite: e6670adc-f765-4e03-b40a-05718899efa6 -->
 
-Add `ada@mamaput.ng` as a customer, then `Ada@MamaPut.ng`, to each.
+Add `ada@mamaput.example` as a customer, then `Ada@MamaPut.example`, to each.
 
 <details><summary>What you should see</summary>
 
@@ -291,4 +291,4 @@ The database is real now. Time isn't: a reset link that expires in an hour can't
 
 - **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on testing a backend, backend section 15. Rewritten 2026-11-30 from the earlier single "Testing a Backend" lesson; its sections on time, auth, flakiness and what not to test moved to part 2.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and asserts: after a 5,000-kobo order, `spentAfter(…, 1500)` gives 6,500 with the fake and the string `"50001500"` with PostgreSQL; the fake accepts `Ada@MamaPut.ng` after `ada@mamaput.ng` and PostgreSQL refuses it; of 200 tests sharing 10 phones, 190 fail with no isolation, none with truncation or rollback, and rollback is faster. Step 7 is the learner's own and isn't in the lab.
+- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and asserts: after a 5,000-kobo order, `spentAfter(…, 1500)` gives 6,500 with the fake and the string `"50001500"` with PostgreSQL; the fake accepts `Ada@MamaPut.example` after `ada@mamaput.example` and PostgreSQL refuses it; of 200 tests sharing 10 phones, 190 fail with no isolation, none with truncation or rollback, and rollback is faster. Step 7 is the learner's own and isn't in the lab.

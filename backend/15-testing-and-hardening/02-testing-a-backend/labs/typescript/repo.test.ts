@@ -22,11 +22,11 @@ test("the same test, fake and real: the fake passes, PostgreSQL shows the bug", 
 
 test("the fake lets a duplicate email through if only its case differs; PostgreSQL's index refuses it", async () => {
   const fake = fakeRepo(), real = pgRepo(db);
-  await fake.addCustomer("ada@mamaput.ng");
-  const fakeAccepted = await fake.addCustomer("Ada@MamaPut.ng").then(() => true, () => false);
-  await real.addCustomer("ada@mamaput.ng");
-  const realAccepted = await real.addCustomer("Ada@MamaPut.ng").then(() => true, () => false);
-  report(`Ada@MamaPut.ng after ada@mamaput.ng: fake ${fakeAccepted ? "accepted" : "refused"}, postgres ${realAccepted ? "accepted" : "refused"}`);
+  await fake.addCustomer("ada@mamaput.example");
+  const fakeAccepted = await fake.addCustomer("Ada@MamaPut.example").then(() => true, () => false);
+  await real.addCustomer("ada@mamaput.example");
+  const realAccepted = await real.addCustomer("Ada@MamaPut.example").then(() => true, () => false);
+  report(`Ada@MamaPut.example after ada@mamaput.example: fake ${fakeAccepted ? "accepted" : "refused"}, postgres ${realAccepted ? "accepted" : "refused"}`);
   assert.equal(fakeAccepted, true);
   assert.equal(realAccepted, false);
 });

@@ -10,20 +10,20 @@ const fakeClock = (iso: string) => { let now = new Date(iso); return { clock: ()
 
 test("a reset link works at 59 minutes 59 seconds and not at 60 minutes, without waiting an hour", () => {
   const c = fakeClock("2026-11-30T09:00:00Z"), links = resetLinks(c.clock);
-  const a = links.issue("ada@mamaput.ng"), b = links.issue("bola@mamaput.ng");
+  const a = links.issue("ada@mamaput.example"), b = links.issue("bola@mamaput.example");
   c.advance(59 * 60_000 + 59_000);
   const justInTime = links.redeem(a);
   c.advance(1000);
   const tooLate = links.redeem(b);
   report(`at 59:59 → ${justInTime}; at 60:00 → ${tooLate}`);
-  assert.equal(justInTime, "ada@mamaput.ng");
+  assert.equal(justInTime, "ada@mamaput.example");
   assert.equal(tooLate, null);
 });
 
 test("a reset link works once", () => {
   const links = resetLinks(fakeClock("2026-11-30T09:00:00Z").clock);
-  const t = links.issue("ada@mamaput.ng");
-  assert.equal(links.redeem(t), "ada@mamaput.ng");
+  const t = links.issue("ada@mamaput.example");
+  assert.equal(links.redeem(t), "ada@mamaput.example");
   assert.equal(links.redeem(t), null);
 });
 

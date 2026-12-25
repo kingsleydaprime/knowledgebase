@@ -40,13 +40,13 @@ test("each guess costs a guesser thousands of times more with scrypt", () => {
 });
 
 test("an unknown email and a wrong password get the same answer, after the same amount of hashing", () => {
-  const users = new Map([["ada@mamaput.ng", hashPassword("jollof123")]]);
+  const users = new Map([["ada@mamaput.example", hashPassword("jollof123")]]);
   const time = (email: string, pw: string) => {
     const t = performance.now();
     const answer = logIn(users, email, pw);
     return { answer, ms: performance.now() - t };
   };
-  const right = time(" Ada@MamaPut.ng", "jollof123"), wrong = time("ada@mamaput.ng", "nope"), unknown = time("tunde@mamaput.ng", "nope");
+  const right = time(" Ada@MamaPut.example", "jollof123"), wrong = time("ada@mamaput.example", "nope"), unknown = time("tunde@mamaput.example", "nope");
   report(`right password: "${right.answer}"`);
   report(`wrong password: "${wrong.answer}" in ${wrong.ms.toFixed(0)} ms; unknown email: "${unknown.answer}" in ${unknown.ms.toFixed(0)} ms`);
   assert.equal(right.answer, "welcome");

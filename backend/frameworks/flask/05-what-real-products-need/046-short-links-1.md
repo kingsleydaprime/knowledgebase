@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What a short link is
 <!-- bite: 47ad8227-727a-4594-a765-9885252c7d2d -->
 
-A flyer can carry a short address people actually type: `mamaput.ng/l/4c92`. So how do we mint codes that never collide, send browsers to the right place with the right status, and stop a short link becoming an open redirect anyone can abuse? The code is the product: printable on a flyer, speakable on the radio, unforgeable into someone else's destination because the mapping lives in our database, not in the code itself.
+A flyer can carry a short address people actually type: `mamaput.example/l/4c92`. So how do we mint codes that never collide, send browsers to the right place with the right status, and stop a short link becoming an open redirect anyone can abuse? The code is the product: printable on a flyer, speakable on the radio, unforgeable into someone else's destination because the mapping lives in our database, not in the code itself.
 
 This is part 1 of 2. Here we mint codes, guard destinations, and answer redirects correctly. Part 2 puts a local cache in front of a hot link and counts clicks behind a flush loop.
 
 ## Where we stopped
 <!-- bite: e41bb97a-71c8-4760-93b1-5f49d099e104 -->
 
-Caching 2 ended with the menu prompt and the limits shared. Meanwhile Mama prints flyers with a long URL nobody types, and SMS promos carry links that break in copy-paste. She wants `mamaput.ng/l/4c92` on paper — short enough to read off a poster, and pointing only where Mama says.
+Caching 2 ended with the menu prompt and the limits shared. Meanwhile Mama prints flyers with a long URL nobody types, and SMS promos carry links that break in copy-paste. She wants `mamaput.example/l/4c92` on paper — short enough to read off a poster, and pointing only where Mama says.
 
 ## Think of it like this
 <!-- bite: 53911d91-f090-48af-9156-d92fce59b5a1 -->
@@ -40,7 +40,7 @@ A short link is a cloakroom ticket. You hand over your bag (the long address), t
 <!-- bite: 422e5f13-9b6f-4b46-aa8e-a29ed9d096c8 -->
 
 1. **Code**: This is the short string in the URL, like `4c92`. It names the link's row; it does not encode the destination.
-2. **Open redirect**: This is a redirect that sends people to an attacker-chosen address under a trusted name. It is how a real-looking `mamaput.ng/l/…` link phishing-pages Ada.
+2. **Open redirect**: This is a redirect that sends people to an attacker-chosen address under a trusted name. It is how a real-looking `mamaput.example/l/…` link phishing-pages Ada.
 3. **302 / 404 / 410**: These are the three answers this lesson chooses deliberately: Found (go there, and come back next time), Not Found (never existed), Gone (existed, ended on purpose).
 
 ## Step 1: the numbers
@@ -121,9 +121,9 @@ Sequential codes have one weakness: they can be guessed in order. Anyone who see
 ## Step 4: safe destinations, validated in the pydantic guard
 <!-- bite: 9e7adde1-f25d-4113-b116-696583e4cd45 -->
 
-A redirect sends people wherever the link says, with `mamaput.ng` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.ng/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
+A redirect sends people wherever the link says, with `mamaput.example` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.example/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
 
-Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.ng,www.mamaput.ng`. In this subject the check lives in the Pydantic model itself, so an untrusted destination is refused at the door with this subject's usual **400** `invalid-request` shape (the guard's door since Input Validation 1 — the FastAPI sibling's 422 is its own dialect, not ours):
+Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `LINK_HOSTS=mamaput.example,www.mamaput.example`. In this subject the check lives in the Pydantic model itself, so an untrusted destination is refused at the door with this subject's usual **400** `invalid-request` shape (the guard's door since Input Validation 1 — the FastAPI sibling's 422 is its own dialect, not ours):
 
 `app/links/schemas.py`:
 
@@ -134,7 +134,7 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 ALLOWED_HOSTS = frozenset(
-    h.strip() for h in os.environ.get("LINK_HOSTS", "mamaput.ng,www.mamaput.ng").split(",") if h.strip()
+    h.strip() for h in os.environ.get("LINK_HOSTS", "mamaput.example,www.mamaput.example").split(",") if h.strip()
 )
 
 
@@ -158,11 +158,11 @@ class CreateLinkIn(BaseModel):
 
 Why `urlsplit` and an **exact** set membership test? The obvious shortcuts all let attackers through:
 
-1. **`"mamaput.ng" in url`** passes `https://evil.example/mamaput.ng`.
-2. **`hostname.endswith("mamaput.ng")`** passes `evilmamaput.ng`, a domain anyone can buy.
-3. **`url.startswith("https://mamaput.ng")`** passes `https://mamaput.ng.evil.example`.
+1. **`"mamaput.example" in url`** passes `https://evil.example/mamaput.example`.
+2. **`hostname.endswith("mamaput.example")`** passes `evilmamaput.example`, a domain anyone can buy.
+3. **`url.startswith("https://mamaput.example")`** passes `https://mamaput.example.evil.example`.
 
-`urlsplit` does the hard part: it finds the real host name the browser will use. `https://mamaput.ng@evil.example` has host name `evil.example`, and the set refuses it (the username check catches it too).
+`urlsplit` does the hard part: it finds the real host name the browser will use. `https://mamaput.example@evil.example` has host name `evil.example`, and the set refuses it (the username check catches it too).
 
 And only `https`. A link to `javascript:alert(1)` or `data:...` runs code in the browser, under our site's name.
 
@@ -229,7 +229,7 @@ from flask import Blueprint, make_response, redirect
 
 CODE_RE = re.compile(r"^[0-9a-zA-Z]{4,11}$")
 NOT_FOUND_PAGE = "<h1>That link doesn't exist</h1><p>Check the code and try again.</p>"
-ENDED_PAGE = "<h1>This promo has ended</h1><p><a href=\"https://mamaput.ng/menu\">See today's menu</a></p>"
+ENDED_PAGE = "<h1>This promo has ended</h1><p><a href=\"https://mamaput.example/menu\">See today's menu</a></p>"
 
 
 def _html(page: str, status: int):
@@ -302,7 +302,7 @@ Only the new and changed files are shown.
 ## Common mistakes
 <!-- bite: 23b9b55a-3415-4b04-9841-fb706c70c50f -->
 
-1. **Substring host checks.** `"mamaput.ng" in url`, `endswith`, and `startswith` each wave a named attacker past. Parse with `urlsplit`, compare the hostname exactly against a frozenset.
+1. **Substring host checks.** `"mamaput.example" in url`, `endswith`, and `startswith` each wave a named attacker past. Parse with `urlsplit`, compare the hostname exactly against a frozenset.
 2. **Trusting the scheme check away.** `javascript:` and `data:` destinations execute under our name. `https` only, in the validator.
 3. **301 because it's "permanent".** Browsers cache it and never come back: no click counts, no off switch. 302, stated, with `no-store`.
 4. **Putting the redirect under `/v2`.** Printed links outlive API versions. One mount, outside the versions, like the webhook route.
@@ -315,7 +315,7 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="72fa1ad5" -->
-   A staff account is phished and used to create a link to `https://mamaput.ng@evil.example/pay`. What stops it?
+   A staff account is phished and used to create a link to `https://mamaput.example@evil.example/pay`. What stops it?
 
    - [x] The guard: `urlsplit` reads the real hostname as `evil.example`, which is not in the exact-host frozenset, so creation is refused 400 before any row exists
    - [ ] Nothing; staff are trusted
@@ -324,7 +324,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Destinations are judged once, at the door, in `CreateLinkIn`. The userinfo trick (`mamaput.ng@evil.example`) is exactly what `urlsplit().hostname` exists to defeat, and the username/password check refuses it a second way.
+   Destinations are judged once, at the door, in `CreateLinkIn`. The userinfo trick (`mamaput.example@evil.example`) is exactly what `urlsplit().hostname` exists to defeat, and the username/password check refuses it a second way.
 
    </details>
 
@@ -387,7 +387,7 @@ Try each one before you open the answer.
 <!-- bite: bd8062f3-ec33-47c7-9e09-0f6405e6156d -->
 
 1. Create ten links and confirm the codes walk `1000`, `1001`, … with no repeats; disable the third and confirm its redirect flips to 410 while the others still 302.
-2. Try the four attacker URLs from Step 4 plus `https://evilmamaput.ng/` and `https://mamaput.ng.evil.example/` — all should refuse at the door with 400 and leave no row behind.
+2. Try the four attacker URLs from Step 4 plus `https://evilmamaput.example/` and `https://mamaput.example.evil.example/` — all should refuse at the door with 400 and leave no row behind.
 
 **Done when** the first link is `1000`, a staff-created promo link 302s with `no-store`, a disabled or expired link answers 410, an unknown code answers 404 without a database hit on shape, and every attacker destination is refused at creation.
 

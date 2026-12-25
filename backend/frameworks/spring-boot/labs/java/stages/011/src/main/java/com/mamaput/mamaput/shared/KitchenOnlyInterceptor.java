@@ -28,7 +28,7 @@ public class KitchenOnlyInterceptor implements HandlerInterceptor {
         }
         Object id = request.getAttribute("requestId");
         Problem body = new Problem(
-                "https://mamaput.ng/problems/kitchen-only",
+                "https://mamaput.example/problems/kitchen-only",
                 "Kitchen staff only",
                 HttpStatus.UNAUTHORIZED.value(),
                 "Only kitchen staff can change the menu.",

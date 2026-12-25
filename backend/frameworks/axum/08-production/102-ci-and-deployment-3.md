@@ -73,7 +73,7 @@ Code is easy to roll back: run the previous image. Data isn't: if a migration de
 When the new version is live and something's wrong (the health check passed, but checkout is failing):
 
 ```bash
-ssh deploy@api.mamaput.ng
+ssh deploy@api.mamaput.example
 cd /srv/mama-put
 cat .current-tag              # the bad one
 ./deploy.sh <previous-sha>    # the good one
