@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_FILES = {"BUILD-PLAN.md", "COURSE-STANDARD.md"}
+SKIP_FILES = {"BUILD-PLAN.md", "BUILD-PLAN-DONE.md", "COURSE-STANDARD.md"}
 # terms that look like maths but are names: W^X (write xor execute), and
 # mechatronics tutorial sheets named T_4, T_5, T_6 in the UNILAG source, and
 # Unreal asset names (BP_Ada, M_Sky, IA_Move, BB_Goat, BT_Goat)
