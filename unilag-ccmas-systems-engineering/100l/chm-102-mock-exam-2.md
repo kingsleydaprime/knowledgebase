@@ -26,11 +26,13 @@ This mock covers all of CHM 102: groups IA, IIA and IVA; transition metals; the 
 
 **(ii)** **Diamminesilver(I)** and **hexaaquairon(III)** (2 marks).
 
-**(iii)**
+**(iii)** $n = 5$, $\mu = ?$.
 
 $$\begin{aligned}
-\mu &= \sqrt{n(n + 2)} &&\text{put n = 5 in} \\
-&= \sqrt{5 \times 7} &&\text{work it out} \\
+\mu &= \sqrt{n(n + 2)} &&\text{put the values in} \\
+&= \sqrt{5 (5 + 2)} &&\text{add under the root} \\
+&= \sqrt{5 \times 7} &&\text{multiply under the root} \\
+&= \sqrt{35} &&\text{take the square root} \\
 &= \mathbf{5.92 \text{ BM}}
 \end{aligned}$$
 
@@ -52,6 +54,8 @@ This earns (2 marks).
 **(i)** Dissolved **calcium or magnesium ions** (1 mark). Temporary hardness comes from the hydrogencarbonate and goes when you **boil** it. Permanent hardness, from the sulfate, **stays** (2 marks).
 
 **(ii)** $\text{Ca}^{2+} + \text{CO}_3^{2-} \rightarrow \text{CaCO}_3$: one for one, so 0.0125 mol, with $M = 106$ g/mol.
+
+$n = 0.0125$ mol, $M = 106$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\
@@ -78,11 +82,12 @@ This earns (3 marks).
 
 **(i)** A hollow **ball** of 60 carbons with 12 pentagons and 20 hexagons (1 mark). It could **carry medicines** (or serve in solar cells) (1 mark).
 
-**(ii)**
+**(ii)** $m = 1.80$ g, $M = 720$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
 
 $$\begin{aligned}
 N &= \frac mM\,N_A &&\text{put the values in; M = 720 g/mol} \\
-&= \frac{1.80}{720} \times 6.02 \times 10^{23} &&\text{work it out} \\
+&= \frac{1.80}{720} \times 6.02 \times 10^{23} &&\text{divide} \\
+&= 0.0025 \times 6.02 \times 10^{23} &&\text{multiply} \\
 &= \mathbf{1.51 \times 10^{21}}
 \end{aligned}$$
 
@@ -103,21 +108,27 @@ This earns (3 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $C = 3$, $H = 6$, $DU = ?$.
 
 $$\begin{aligned}
 DU &= \frac{2C + 2 - H}{2} &&\text{put the values in} \\
-&= \frac{2 \times 3 + 2 - 6}{2} &&\text{work it out} \\
+&= \frac{2 \times 3 + 2 - 6}{2} &&\text{multiply 2 by 3} \\
+&= \frac{6 + 2 - 6}{2} &&\text{add 2 on top} \\
+&= \frac{8 - 6}{2} &&\text{subtract on top} \\
+&= \frac{2}{2} &&\text{divide} \\
 &= \mathbf{1}
 \end{aligned}$$
 
 1715 is $\text{C}{=}\text{O}$. All six hydrogens are alike, and next to $\text{C}{=}\text{O}$: $\text{CH}_3{-}\text{CO}{-}\text{CH}_3$, **propanone** (4 marks).
 
-**(ii)**
+**(ii)** $V_w = 60$ cm³, $K_D = 3.0$, $V_e = 20$ cm³, $q^2 = ?$.
 
 $$\begin{aligned}
 q^2 &= \left(\frac{V_w}{V_w + K_DV_e}\right)^2 &&\text{put the values in} \\
-&= \left(\frac{60}{60 + 3.0 \times 20}\right)^2 &&\text{work it out} \\
+&= \left(\frac{60}{60 + 3.0 \times 20}\right)^2 &&\text{multiply 3.0 by 20} \\
+&= \left(\frac{60}{60 + 60}\right)^{2} &&\text{add below} \\
+&= \left(\frac{60}{120}\right)^{2} &&\text{divide} \\
+&= 0.5^{2} &&\text{square 0.5} \\
 &= \mathbf{0.25}
 \end{aligned}$$
 
@@ -199,7 +210,7 @@ This earns (3 marks).
 
 **(ii)** **Nothing**: $\text{OH}^{-}$ takes no part in the slow step (1 mark).
 
-**(iii)**
+**(iii)** $k = 1.5 \times 10^{-3}$ per second, $t_{1/2} = ?$.
 
 $$\begin{aligned}
 t_{1/2} &= \frac{0.693}{k} &&\text{put k in} \\
@@ -209,11 +220,12 @@ t_{1/2} &= \frac{0.693}{k} &&\text{put k in} \\
 
 This earns (2 marks).
 
-**(iv)**
+**(iv)** $k = 1.5 \times 10^{-3}$ per second, $t = 900$ s, $\frac{\lbrack\text{RBr}\rbrack}{\lbrack\text{RBr}\rbrack_0} = ?$.
 
 $$\begin{aligned}
 \frac{\lbrack\text{RBr}\rbrack}{\lbrack\text{RBr}\rbrack_0} &= e^{-kt} &&\text{put t = 900 s in} \\
-&= e^{-1.5 \times 10^{-3} \times 900} &&\text{work it out} \\
+&= e^{-1.5 \times 10^{-3} \times 900} &&\text{multiply in the power} \\
+&= e^{-1.35} &&\text{work out the power} \\
 &= \mathbf{0.26}
 \end{aligned}$$
 
@@ -236,8 +248,20 @@ This earns (2 marks).
 
 **(ii)** Each molecule gives $\frac{60}{20} = 3$ $\text{CO}_2$, so it has 3 carbons (1 mark). It needs $\frac{90}{20} = 4.5$ $\text{O}_2$: 3 for the carbon, and one for every 4 hydrogens.
 
+$V(\text{O}_2) = 90$ cm³, $V(\text{hydrocarbon}) = 20$ cm³, $\text{O}_2\text{ for each molecule} = ?$.
+
 $$\begin{aligned}
-3 + \frac y4 &= 4.5 &&\text{subtract 3, and multiply by 4} \\
+\text{O}_2\text{ for each molecule} &= \frac{V(\text{O}_2)}{V(\text{hydrocarbon})} &&\text{put the values in} \\
+&= \frac{90}{20} &&\text{divide} \\
+&= 4.5
+\end{aligned}$$
+
+$x = 3$, $\text{O}_2$ for each molecule $= 4.5$, $y = ?$.
+
+$$\begin{aligned}
+x + \frac y4 &= \text{O}_2 \text{ for each molecule} &&\text{put the values in} \\
+3 + \frac y4 &= 4.5 &&\text{take 3 from both sides} \\
+\frac y4 &= 1.5 &&\text{multiply both sides by 4} \\
 y &= \mathbf{6}
 \end{aligned}$$
 
@@ -296,8 +320,12 @@ It is **$\text{C}_3\text{H}_6$** (3 marks).
 
 **(ii)** $\frac{13.7}{137} = 0.100$ mol, so at most 8.7 g (1 mark).
 
+mass obtained $= 6.1$ g, mass possible $= 8.7$ g, $\text{yield} = ?$.
+
 $$\begin{aligned}
-\text{yield} &= \frac{6.1}{8.7} \times 100\% &&\text{work it out} \\
+\text{yield} &= \frac{\text{mass obtained}}{\text{mass possible}} \times 100\% &&\text{put the values in} \\
+&= \frac{6.1}{8.7} \times 100\% &&\text{divide} \\
+&= 0.7011 \times 100\% &&\text{multiply} \\
 &= \mathbf{70\%}
 \end{aligned}$$
 

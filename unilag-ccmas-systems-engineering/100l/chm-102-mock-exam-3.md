@@ -43,9 +43,12 @@ This mock covers all of CHM 102: groups IA, IIA and IVA; transition metals; the 
 
 **(ii)** ${-}\text{NO}_2$ takes electrons (−I and −M) and **spreads the charge** of the ion further, so the ion is more stable (1 mark).
 
+$\text{p}K_{a,2} = 10.0$, $\text{p}K_{a,1} = 7.15$, $\frac{K_{a,1}}{K_{a,2}} = ?$.
+
 $$\begin{aligned}
 \frac{K_{a,1}}{K_{a,2}} &= 10^{\,\text{p}K_{a,2} - \text{p}K_{a,1}} &&\text{put the values in} \\
-&= 10^{\,10.0 - 7.15} &&\text{work it out} \\
+&= 10^{\,10.0 - 7.15} &&\text{subtract in the power} \\
+&= 10^{2.85} &&\text{work out the power} \\
 &= \mathbf{708}
 \end{aligned}$$
 
@@ -87,9 +90,13 @@ Chromium ions make an emerald green. (i) Write the configuration of $\text{Cr}^{
 
 **(ii)** **Hexaamminechromium(III)** (1 mark). It has 3 single electrons:
 
+$n = 3$, $\mu = ?$.
+
 $$\begin{aligned}
-\mu &= \sqrt{n(n + 2)} &&\text{put n = 3 in} \\
-&= \sqrt{3 \times 5} &&\text{work it out} \\
+\mu &= \sqrt{n(n + 2)} &&\text{put the values in} \\
+&= \sqrt{3 (3 + 2)} &&\text{add under the root} \\
+&= \sqrt{3 \times 5} &&\text{multiply under the root} \\
+&= \sqrt{15} &&\text{take the square root} \\
 &= \mathbf{3.87 \text{ BM}}
 \end{aligned}$$
 
@@ -114,17 +121,24 @@ This earns (2 marks).
 
 **(i)** The making and study of particles between about **1 and 100 nm** (1 mark).
 
-**(ii)**
+**(ii)** $r = 2.0 \times 10^{-7}$ cm, $V = ?$.
 
 $$\begin{aligned}
 V &= \tfrac43\pi r^3 &&\text{put r = 2.0 × 10⁻⁷ cm in} \\
-&= \tfrac43\pi(2.0 \times 10^{-7})^3 &&\text{work it out} \\
+&= \tfrac43\pi(2.0 \times 10^{-7})^3 &&\text{divide 4 by 3} \\
+&= 1.333 \pi \times (2.0 \times 10^{-7})^{3} &&\text{cube} \\
+&= 1.333 \pi \times 8 \times 10^{-21} &&\text{multiply 1.333 by π} \\
+&= 4.188 \times 8 \times 10^{-21} &&\text{multiply} \\
 &= 3.35 \times 10^{-20} \text{ cm}^3
 \end{aligned}$$
 
+$\rho = 19.3$ g/cm³, $V = 3.35 \times 10^{-20}$ cm³, $M = 197$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
+
 $$\begin{aligned}
 N &= \frac{\rho V}{M}\,N_A &&\text{put the values in} \\
-&= \frac{19.3 \times 3.35 \times 10^{-20}}{197} \times 6.02 \times 10^{23} &&\text{work it out} \\
+&= \frac{19.3 \times 3.35 \times 10^{-20}}{197} \times 6.02 \times 10^{23} &&\text{multiply on top} \\
+&= \frac{6.4655 \times 10^{-19}}{197} \times 6.02 \times 10^{23} &&\text{divide} \\
+&= 3.282 \times 10^{-21} \times 6.02 \times 10^{23} &&\text{multiply} \\
 &= \mathbf{1980}
 \end{aligned}$$
 
@@ -162,21 +176,37 @@ A compound of $\text{C}$, $\text{H}$ and $\text{O}$ has a molar mass of 108 g/mo
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $m(\text{CO}_2) = 1.54$ g, $m(\text{H}_2\text{O}) = 0.36$ g, $m = 0.54$ g, $n(\text{C}) = ?$, $n(\text{H}) = ?$, $n(\text{O}) = ?$.
 
 $$\begin{aligned}
-n(\text{C}) &= \frac{1.54}{44} = 0.0350 \text{ mol} &&\text{and the hydrogen} \\
-n(\text{H}) &= 2 \times \frac{0.36}{18} = 0.0400 \text{ mol} &&\text{the rest of the mass is oxygen} \\
-m(\text{O}) &= 0.54 - 0.42 - 0.04 = 0.08 \text{ g} &&\text{divide by 16} \\
-n(\text{O}) &= \frac{0.08}{16} = 0.0050 \text{ mol}
+n(\text{C}) &= \frac{m(\text{CO}_2)}{44} &&\text{put the value in} \\
+&= \frac{1.54}{44} &&\text{divide} \\
+&= 0.035 \text{ mol} &&\text{now the hydrogen; each water has two} \\
+n(\text{H}) &= 2 \times \frac{m(\text{H}_2\text{O})}{18} &&\text{put the value in} \\
+&= 2 \times \frac{0.36}{18} &&\text{divide} \\
+&= 2 \times 0.02 &&\text{multiply} \\
+&= 0.040 \text{ mol} &&\text{the rest of the mass is oxygen} \\
+m(\text{O}) &= m - 12\,n(\text{C}) - 1\,n(\text{H}) &&\text{put the values in} \\
+&= 0.54 - 12 \times 0.035 - 1 \times 0.040 &&\text{multiply 12 by 0.035} \\
+&= 0.54 - 0.42 - 1 \times 0.040 &&\text{multiply 1 by 0.040} \\
+&= 0.54 - 0.42 - 0.04 &&\text{take 0.42 away} \\
+&= 0.12 - 0.04 &&\text{subtract} \\
+&= 0.08 \text{ g} &&\text{divide by 16 to get moles} \\
+n(\text{O}) &= \frac{m(\text{O})}{16} &&\text{put the value in} \\
+&= \frac{0.08}{16} &&\text{divide} \\
+&= 0.0050 \text{ mol}
 \end{aligned}$$
 
 The ratio is $7 : 8 : 1$. $\text{C}_7\text{H}_8\text{O}$ has 108 g/mol: **$\text{C}_7\text{H}_8\text{O}$** (4 marks).
 
-**(ii)**
+**(ii)** $C = 7$, $H = 8$, $DU = ?$.
 
 $$\begin{aligned}
-DU &= \frac{2 \times 7 + 2 - 8}{2} &&\text{work it out} \\
+DU &= \frac{2C + 2 - H}{2} &&\text{put the values in} \\
+&= \frac{2 \times 7 + 2 - 8}{2} &&\text{multiply 2 by 7} \\
+&= \frac{14 + 2 - 8}{2} &&\text{add 2 on top} \\
+&= \frac{16 - 8}{2} &&\text{subtract on top} \\
+&= \frac{8}{2} &&\text{divide} \\
 &= \mathbf{4}
 \end{aligned}$$
 
@@ -218,13 +248,15 @@ Probably a **benzene ring**: one ring and three pi bonds (3 marks).
 
 **(i)** The negative charge of $\text{R}{-}\text{COO}^{-}$ is **spread over two oxygens** (resonance), so the ion is stable (2 marks).
 
-**(ii)**
+**(ii)** $c = 0.25$ mol/dm³, $V = 0.0400$ dm³, $n = ?$.
 
 $$\begin{aligned}
 n &= cV &&\text{put the values in, with V in dm³} \\
 &= 0.25 \times 0.0400 &&\text{multiply} \\
 &= 0.0100 \text{ mol}
 \end{aligned}$$
+
+$m = 0.88$ g, $n = 0.0100$ mol, $M = ?$.
 
 $$\begin{aligned}
 M &= \frac mn &&\text{put the values in} \\
@@ -251,13 +283,15 @@ $\text{COOH}$ has 45, and 43 are left: $\text{C}_3\text{H}_7$. It is **butanoic 
 
 **(ii)** To the **ortho and para** places (1 mark), because ${-}\text{CH}_3$ **pushes electrons** there (1 mark).
 
-**(iii)**
+**(iii)** $m = 3200$ g, $M = 64$ g/mol, $n = ?$.
 
 $$\begin{aligned}
 n &= \frac mM &&\text{put the values in} \\
 &= \frac{3200}{64} &&\text{divide} \\
 &= 50 \text{ mol}
 \end{aligned}$$
+
+$n = 50$ mol, $V = ?$.
 
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the value in} \\
@@ -299,11 +333,15 @@ This earns (4 marks).
 
 **(i)** $\frac{45}{180} = 0.25$ mol of glucose, so 0.50 mol of each product (1 mark).
 
+$n = 0.50$ mol, $M = 46$ g/mol, $m = ?$.
+
 $$\begin{aligned}
 m &= nM &&\text{put the ethanol in} \\
 &= 0.50 \times 46 &&\text{multiply} \\
 &= \mathbf{23 \text{ g}}
 \end{aligned}$$
+
+$n = 0.50$ mol, $V = ?$.
 
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the gas in} \\

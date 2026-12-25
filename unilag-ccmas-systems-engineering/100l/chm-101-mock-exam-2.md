@@ -26,13 +26,16 @@ This mock covers all of CHM 101: atoms, elements and compounds; atomic structure
 
 **(ii)** With 7.0 g of iron each time, the oxygen is $2.0 : 3.0 = \mathbf{2 : 3}$ (1 mark).
 
-**(iii)**
+**(iii)** $m(\text{Fe}) = 7.0$ g, $m_A(\text{O}) = 2.0$ g, $m_B(\text{O}) = 3.0$ g, $M(\text{Fe}) = 56$ g/mol, $M(\text{O}) = 16$ g/mol, $n = ?$ for each.
 
 $$\begin{aligned}
-n &= \frac mM &&\text{put the iron in, then the oxygen of A and of B} \\
-n(\text{Fe}) &= \frac{7.0}{56} = 0.125 \text{ mol} &&\text{and the oxygen of A} \\
-n_A(\text{O}) &= \frac{2.0}{16} = 0.125 \text{ mol} &&\text{and the oxygen of B} \\
-n_B(\text{O}) &= \frac{3.0}{16} = 0.1875 \text{ mol}
+n &= \frac mM &&\text{put the iron in} \\
+n(\text{Fe}) &= \frac{7.0}{56} &&\text{divide} \\
+&= 0.125 \text{ mol} &&\text{now the oxygen of A} \\
+n_A(\text{O}) &= \frac{2.0}{16} &&\text{divide} \\
+&= 0.125 \text{ mol} &&\text{now the oxygen of B} \\
+n_B(\text{O}) &= \frac{3.0}{16} &&\text{divide} \\
+&= 0.1875 \text{ mol}
 \end{aligned}$$
 
 A is $1 : 1$, so $\text{FeO}$. B is $1 : 1.5 = 2 : 3$, so $\text{Fe}_2\text{O}_3$ (4 marks).
@@ -50,17 +53,27 @@ A is $1 : 1$, so $\text{FeO}$. B is $1 : 1.5 = 2 : 3$, so $\text{Fe}_2\text{O}_3
 
 **(i)** It can only be on certain **energy levels**, and it sends out a photon when it falls to a lower one (1 mark).
 
-**(ii)**
+**(ii)** $n_1 = 2$, $n_2 = 4$, $\Delta E = ?$.
 
 $$\begin{aligned}
-\Delta E &= 13.6\left(\frac{1}{2^2} - \frac{1}{4^2}\right) &&\text{work it out} \\
-&= \mathbf{2.55 \text{ eV}} &&\text{change it into joules} \\
+\Delta E &= 13.6\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) &&\text{put the values in} \\
+&= 13.6\left(\frac{1}{2^2} - \frac{1}{4^2}\right) &&\text{square 2} \\
+&= 13.6\left(\frac{1}{4} - \frac{1}{4^2}\right) &&\text{square 4} \\
+&= 13.6\left(\frac{1}{4} - \frac{1}{16}\right) &&\text{divide 1 by 4} \\
+&= 13.6\left(0.25 - \frac{1}{16}\right) &&\text{divide 1 by 16} \\
+&= 13.6(0.25 - 0.0625) &&\text{subtract in the bracket} \\
+&= 13.6 \times 0.1875 &&\text{multiply} \\
+&= \mathbf{2.55 \text{ eV}} &&\text{change it into joules: 1 eV is 1.60 × 10⁻¹⁹ J} \\
+&= 2.55 \times 1.60 \times 10^{-19} &&\text{multiply} \\
 &= 4.08 \times 10^{-19} \text{ J}
 \end{aligned}$$
 
+$h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s, $\Delta E = 4.08 \times 10^{-19}$ J, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{hc}{\Delta E} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{4.08 \times 10^{-19}} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{4.08 \times 10^{-19}} &&\text{multiply on top} \\
+&= \frac{1.989 \times 10^{-25}}{4.08 \times 10^{-19}} &&\text{divide} \\
 &= \mathbf{4.88 \times 10^{-7} \text{ m}}
 \end{aligned}$$
 
@@ -104,15 +117,23 @@ Water takes a proton: $\text{H}_2\text{O} + \text{H}^{+} \rightarrow \text{H}_3\
 
 **(ii)** Oxygen has 6 outer electrons, 2 of them in its lone pair now, and 6 in bonds.
 
+$V = 6$, $L = 2$, $B = 6$, $\text{formal charge} = ?$.
+
 $$\begin{aligned}
 \text{formal charge} &= V - L - \frac B2 &&\text{put oxygen in} \\
-&= 6 - 2 - \frac62 &&\text{work it out} \\
+&= 6 - 2 - \frac62 &&\text{divide 6 by 2} \\
+&= 6 - 2 - 3 &&\text{subtract 2} \\
+&= 4 - 3 &&\text{subtract} \\
 &= \mathbf{+1}
 \end{aligned}$$
 
+$V = 1$, $L = 0$, $B = 2$, $\text{formal charge} = ?$.
+
 $$\begin{aligned}
 \text{formal charge} &= V - L - \frac B2 &&\text{put hydrogen in} \\
-&= 1 - 0 - \frac22 &&\text{work it out} \\
+&= 1 - 0 - \frac22 &&\text{divide 2 by 2} \\
+&= 1 - 0 - 1 &&\text{subtract 0} \\
+&= 1 - 1 &&\text{subtract} \\
 &= \mathbf{0}
 \end{aligned}$$
 
@@ -156,22 +177,25 @@ Propene is $\text{CH}_3{-}\text{CH}{=}\text{CH}_2$. (i) What is hybridisation? (
 
 **(i)** A crystalline solid has a **regular pattern** that repeats, for example salt. An amorphous one has **none**, for example glass (3 marks).
 
-**(ii)**
+**(ii)** 8 corners and 1 inside, $n = ?$.
 
 $$\begin{aligned}
 n &= \tfrac18 \times \text{corners} + 1 \times \text{inside} &&\text{put the values in} \\
-&= \tfrac18 \times 8 + 1 &&\text{work it out} \\
+&= \tfrac18 \times 8 + 1 &&\text{divide 1 by 8} \\
+&= 0.125 \times 8 + 1 &&\text{multiply} \\
+&= 1 + 1 &&\text{add} \\
 &= \mathbf{2}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $a = 316$ pm, $r = ?$.
 
 $$\begin{aligned}
 4r &= \sqrt3\,a &&\text{divide both sides by 4} \\
 r &= \frac{\sqrt3\,a}{4} &&\text{put the edge in} \\
-&= \frac{1.732 \times 316}{4} &&\text{work it out} \\
+&= \frac{1.732 \times 316}{4} &&\text{multiply on top} \\
+&= \frac{547.312}{4} &&\text{divide} \\
 &= \mathbf{137 \text{ pm}}
 \end{aligned}$$
 
@@ -192,29 +216,35 @@ A 10.0 dm³ drum at 27 °C holds 3.2 g of oxygen and 5.6 g of nitrogen. (i) Find
 
 **(i)** Oxygen: $\frac{3.2}{32} = 0.10$ mol. Nitrogen: $\frac{5.6}{28} = 0.20$ mol. Together 0.30 mol (2 marks).
 
+$n = 0.30$ mol, $R = 8.31$ J/mol K, $T = 300$ K, $V = 0.0100$ m³, $p = ?$.
+
 $$\begin{aligned}
 p &= \frac{nRT}{V} &&\text{put the values in, with V in m³} \\
-&= \frac{0.30 \times 8.31 \times 300}{0.0100} &&\text{work it out} \\
+&= \frac{0.30 \times 8.31 \times 300}{0.0100} &&\text{multiply 0.30 by 8.31} \\
+&= \frac{2.493 \times 300}{0.0100} &&\text{multiply on top} \\
+&= \frac{747.9}{0.0100} &&\text{divide} \\
 &= \mathbf{74\,800 \text{ Pa}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(ii)**
+**(ii)** $n(\text{O}_2) = 0.10$ mol, $n = 0.30$ mol, $p = 74.8$ kPa, $p_A = ?$.
 
 $$\begin{aligned}
 p_A &= x_A\,p &&\text{put the values in} \\
-&= \frac{0.10}{0.30} \times 74.8 &&\text{work it out} \\
+&= \frac{0.10}{0.30} \times 74.8 &&\text{divide} \\
+&= 0.3333 \times 74.8 &&\text{multiply} \\
 &= \mathbf{24.9 \text{ kPa}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $M_2 = 36.5$ g/mol, $M_1 = 17$ g/mol, $\frac{r_1}{r_2} = ?$.
 
 $$\begin{aligned}
 \frac{r_1}{r_2} &= \sqrt{\frac{M_2}{M_1}} &&\text{put HCl on top and ammonia below} \\
-&= \sqrt{\frac{36.5}{17}} &&\text{work it out} \\
+&= \sqrt{\frac{36.5}{17}} &&\text{divide} \\
+&= \sqrt{2.147} &&\text{take the square root} \\
 &= \mathbf{1.47}
 \end{aligned}$$
 
@@ -233,17 +263,20 @@ This earns (2 marks).
 
 **(i)** **Endothermic**: it takes heat from the water (1 mark).
 
-**(ii)**
+**(ii)** $m = 100$ g, $c = 4.2$ J/(g K), $\Delta T = 5.6$ K, $Q = ?$.
 
 $$\begin{aligned}
 Q &= mc\Delta T &&\text{put the values in} \\
-&= 100 \times 4.2 \times 5.6 &&\text{multiply} \\
+&= 100 \times 4.2 \times 5.6 &&\text{multiply 100 by 4.2} \\
+&= 420 \times 5.6 &&\text{multiply} \\
 &= \mathbf{2350 \text{ J}}
 \end{aligned}$$
 
 This earns (3 marks).
 
 **(iii)** $M = 80$ g/mol, so 8.0 g is 0.10 mol (1 mark).
+
+$Q = 2.35$ kJ, $n = 0.10$ mol, $\Delta H = ?$.
 
 $$\begin{aligned}
 \Delta H &= \frac Qn &&\text{put the values in; it takes heat in, so plus} \\
@@ -268,13 +301,18 @@ This earns (2 marks).
 
 **(i)** Higher **concentration** (or pressure of a gas), higher **temperature**, a larger **surface**, a **catalyst** (4 marks).
 
-**(ii)**
+**(ii)** $\frac{k_2}{k_1} = 2$, $T_1 = 300$ K, $T_2 = 310$ K, $R = 8.31$ J/(mol K), $E_a = ?$.
 
 $$\begin{aligned}
 \ln\frac{k_2}{k_1} &= \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) &&\text{put the values in} \\
-0.693 &= \frac{E_a}{8.31}\left(\frac{1}{300} - \frac{1}{310}\right) &&\text{work out the bracket} \\
-0.693 &= \frac{E_a}{8.31} \times 1.075 \times 10^{-4} &&\text{multiply by 8.31, and divide by the bracket} \\
-E_a &= \mathbf{53\,600 \text{ J/mol}}
+\ln 2 &= \frac{E_a}{8.31}\left(\frac{1}{300} - \frac{1}{310}\right) &&\text{take ln on the left} \\
+0.6931 &= \frac{E_a}{8.31}\left(\frac{1}{300} - \frac{1}{310}\right) &&\text{divide 1 by 300} \\
+0.6931 &= \frac{E_a}{8.31}\left(3.3333 \times 10^{-3} - \frac{1}{310}\right) &&\text{divide 1 by 310} \\
+0.6931 &= \frac{E_a}{8.31}(3.3333 \times 10^{-3} - 3.2258 \times 10^{-3}) &&\text{subtract in the bracket} \\
+0.6931 &= \frac{E_a}{8.31} \times 1.075 \times 10^{-4} &&\text{multiply both sides by 8.31} \\
+5.76 &= E_a \times 1.075 \times 10^{-4} &&\text{divide both sides by the number after E_a} \\
+E_a &= \frac{5.76}{1.075 \times 10^{-4}} &&\text{divide} \\
+&= \mathbf{53\,600 \text{ J/mol}}
 \end{aligned}$$
 
 That is 53.6 kJ/mol (3 marks).
@@ -290,11 +328,14 @@ At one temperature $2\,\text{SO}_2 + \text{O}_2 \rightleftharpoons 2\,\text{SO}_
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $p(\text{SO}_3) = 60$ kPa, $p(\text{SO}_2) = 20$ kPa, $p(\text{O}_2) = 10$ kPa, $K_p = ?$.
 
 $$\begin{aligned}
 K_p &= \frac{p(\text{SO}_3)^2}{p(\text{SO}_2)^2\,p(\text{O}_2)} &&\text{put the values in} \\
-&= \frac{60^2}{20^2 \times 10} &&\text{work it out} \\
+&= \frac{60^2}{20^2 \times 10} &&\text{square 60} \\
+&= \frac{3600}{20^{2} \times 10} &&\text{square 20} \\
+&= \frac{3600}{400 \times 10} &&\text{multiply below} \\
+&= \frac{3600}{4000} &&\text{divide} \\
 &= \mathbf{0.90 \text{ 1/kPa}}
 \end{aligned}$$
 
@@ -317,21 +358,32 @@ Methanoic acid $\text{HCOOH}$, the acid of ants, has $K_a = 1.8 \times 10^{-4}$.
 
 **(i)** A substance that **gives a proton** (1 mark). The conjugate base is $\text{HCOO}^{-}$ (1 mark).
 
-**(ii)**
+**(ii)** $K_a = 1.8 \times 10^{-4}$, $c = 0.050$ mol/dm³, $\lbrack \text{H}^{+}\rbrack = ?$.
 
 $$\begin{aligned}
 \lbrack \text{H}^{+}\rbrack  &= \sqrt{K_ac} &&\text{put the values in} \\
-&= \sqrt{1.8 \times 10^{-4} \times 0.050} &&\text{work it out} \\
+&= \sqrt{1.8 \times 10^{-4} \times 0.050} &&\text{multiply under the root} \\
+&= \sqrt{9 \times 10^{-6}} &&\text{take the square root} \\
 &= 3.0 \times 10^{-3} \text{ mol/dm}^3
 \end{aligned}$$
 
 So the pH is $-\log_{10}(3.0 \times 10^{-3}) = \mathbf{2.52}$. This earns (3 marks).
 
-**(iii)** $\text{p}K_a = -\log_{10}(1.8 \times 10^{-4}) = 3.74$.
+**(iii)** $K_a = 1.8 \times 10^{-4}$, $\text{p}K_a = ?$.
+
+$$\begin{aligned}
+\text{p}K_a &= -\log_{10}K_a &&\text{put the value in} \\
+&= -\log_{10}(1.8 \times 10^{-4}) &&\text{take the log} \\
+&= 3.745
+\end{aligned}$$
+
+$\text{p}K_a = 3.745$, $\lbrack \text{A}^{-}\rbrack = 0.10$ mol/dm³, $\lbrack \text{HA}\rbrack = 0.050$ mol/dm³, $\text{pH} = ?$.
 
 $$\begin{aligned}
 \text{pH} &= \text{p}K_a + \log_{10}\frac{\lbrack \text{A}^{-}\rbrack }{\lbrack \text{HA}\rbrack } &&\text{put the values in} \\
-&= 3.74 + \log_{10}\frac{0.10}{0.050} &&\text{work it out} \\
+&= 3.745 + \log_{10}\frac{0.10}{0.050} &&\text{divide} \\
+&= 3.745 + \log_{10}2 &&\text{take the log} \\
+&= 3.745 + 0.301 &&\text{add} \\
 &= \mathbf{4.05}
 \end{aligned}$$
 
@@ -348,20 +400,22 @@ It is a **buffer**: its pH hardly changes when a little acid or base comes in (3
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** O is $-2$, $x = ?$.
 
 $$\begin{aligned}
-x + 2(-2) &= 0 &&\text{add 4 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 2(-2) &= 0 &&\text{multiply 2 by −2} \\
+x - 4 &= 0 &&\text{add 4 to both sides} \\
 x &= \mathbf{+4}
 \end{aligned}$$
 
 This earns (1 mark).
 
-**(ii)**
+**(ii)** $E^\circ_{\text{cathode}} = 0.80$ V, $E^\circ_{\text{anode}} = -0.76$ V, $E^\circ_{\text{cell}} = ?$.
 
 $$\begin{aligned}
 E^\circ_{\text{cell}} &= E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} &&\text{put the values in} \\
-&= 0.80 - (-0.76) &&\text{work it out} \\
+&= 0.80 - (-0.76) &&\text{subtract} \\
 &= \mathbf{1.56 \text{ V}}
 \end{aligned}$$
 

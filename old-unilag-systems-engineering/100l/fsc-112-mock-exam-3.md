@@ -39,28 +39,42 @@ This mock covers all of FSC 112: atoms, elements and compounds; atomic structure
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $A_1 = 235$, $A_2 = 207$, $\text{alphas} = ?$.
 
 $$\begin{aligned}
-\text{alphas} &= \frac{235 - 207}{4} &&\text{work it out} \\
+\text{alphas} &= \frac{A_1 - A_2}{4} &&\text{put the values in} \\
+&= \frac{235 - 207}{4} &&\text{subtract on top} \\
+&= \frac{28}{4} &&\text{divide} \\
 &= \mathbf{7}
 \end{aligned}$$
 
 7 alphas lower $Z$ by 14, to 78.
 
+$Z_1 = 92$, $Z_2 = 82$, $\text{alphas} = 7$, $\text{betas} = ?$.
+
 $$\begin{aligned}
-\text{betas} &= 82 - 78 &&\text{subtract} \\
+\text{betas} &= Z_2 - (Z_1 - 2 \times \text{alphas}) &&\text{put the values in} \\
+&= 82 - (92 - 2 \times 7) &&\text{multiply} \\
+&= 82 - (92 - 14) &&\text{subtract in the bracket} \\
+&= 82 - 78 &&\text{subtract} \\
 &= \mathbf{4}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(ii)**
+**(ii)** $t_{1/2} = 5730$ years, $\frac{N}{N_0} = 0.35$, $t = ?$.
 
 $$\begin{aligned}
-\lambda &= \frac{0.693}{t_{1/2}} = \frac{0.693}{5730} = 1.209 \times 10^{-4} &&\text{put it into the law of decay} \\
-\ln 0.35 &= -1.209 \times 10^{-4}\,t &&\text{divide both sides by the number before t} \\
-t &= \mathbf{8680 \text{ years}}
+\lambda &= \frac{0.693}{t_{1/2}} &&\text{put the value in} \\
+&= \frac{0.693}{5730} &&\text{divide} \\
+&= 1.209 \times 10^{-4} \text{ per year} &&\text{use the law of decay} \\
+N &= N_0e^{-\lambda t} &&\text{divide both sides by N₀} \\
+\frac{N}{N_0} &= e^{-\lambda t} &&\text{take ln of both sides} \\
+\ln\frac{N}{N_0} &= -\lambda t &&\text{divide both sides by −λ} \\
+t &= -\frac{\ln(N/N_0)}{\lambda} &&\text{put the values in} \\
+&= -\frac{\ln 0.35}{1.209 \times 10^{-4}} &&\text{take ln} \\
+&= \frac{1.0498}{1.209 \times 10^{-4}} &&\text{divide} \\
+&= \mathbf{8680 \text{ years}}
 \end{aligned}$$
 
 This earns (3 marks).
@@ -82,9 +96,14 @@ This earns (3 marks).
 
 **(i)** Let $x$ be the share of boron-10.
 
+$m_1 = 10$, $m_2 = 11$, $A_r = 10.8$, $x = ?$.
+
 $$\begin{aligned}
-10x + 11(1 - x) &= 10.8 &&\text{open the bracket} \\
-11 - x &= 10.8 &&\text{solve for x} \\
+A_r &= m_1x + m_2(1 - x) &&\text{put the values in} \\
+10.8 &= 10x + 11(1 - x) &&\text{open the bracket} \\
+10.8 &= 10x + 11 - 11x &&\text{collect the x terms} \\
+10.8 &= 11 - x &&\text{add x to both sides} \\
+10.8 + x &= 11 &&\text{take 10.8 from both sides} \\
 x &= \mathbf{0.20}
 \end{aligned}$$
 
@@ -126,12 +145,17 @@ So **20%** is boron-10 and **80%** is boron-11 (3 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\text{S}$ has $V = 6$ and $X = 2$, $\text{Si}$ has $V = 4$ and $X = 4$, both have $q = 0$, $\text{groups} = ?$.
 
 $$\begin{aligned}
-\text{groups} &= \frac{V + X - q}{2} &&\text{put S in, then Si} \\
-\text{H}_2\text{S}{:}\quad \frac{6 + 2}{2} &= \mathbf{4} &&\text{and the silicon} \\
-\text{SiH}_4{:}\quad \frac{4 + 4}{2} &= \mathbf{4}
+\text{groups} &= \frac{V + X - q}{2} &&\text{put S in} \\
+&= \frac{6 + 2 - 0}{2} &&\text{add on top} \\
+&= \frac82 &&\text{divide} \\
+&= \mathbf{4} &&\text{now put Si in} \\
+\text{groups} &= \frac{V + X - q}{2} &&\text{put the values in} \\
+&= \frac{4 + 4 - 0}{2} &&\text{add on top} \\
+&= \frac82 &&\text{divide} \\
+&= \mathbf{4}
 \end{aligned}$$
 
 $\text{H}_2\text{S}$ has 2 lone pairs: **bent**, and **polar**. $\text{SiH}_4$ has none: **tetrahedral**, and **not polar** (4 marks).
@@ -155,12 +179,13 @@ $\text{H}_2\text{S}$ has 2 lone pairs: **bent**, and **polar**. $\text{SiH}_4$ h
 
 **(ii)** Only **sodium** (1 mark).
 
-**(iii)**
+**(iii)** $a = 495$ pm, $r = ?$.
 
 $$\begin{aligned}
 4r &= \sqrt2\,a &&\text{divide both sides by 4} \\
 r &= \frac{\sqrt2\,a}{4} &&\text{put the edge in} \\
-&= \frac{1.414 \times 495}{4} &&\text{work it out} \\
+&= \frac{1.414 \times 495}{4} &&\text{multiply on top} \\
+&= \frac{699.93}{4} &&\text{divide} \\
 &= \mathbf{175 \text{ pm}}
 \end{aligned}$$
 
@@ -181,6 +206,8 @@ $\text{Fe}_2\text{O}_3 + 3\,\text{CO} \rightarrow 2\,\text{Fe} + 3\,\text{CO}_2$
 
 **(i)** $M(\text{Fe}_2\text{O}_3) = 160$ g/mol: $\frac{16.0}{160} = 0.100$ mol. It gives 0.200 mol of $\text{Fe}$ (2 marks).
 
+$n = 0.200$ mol, $M = 56$ g/mol, $m = ?$.
+
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\
 &= 0.200 \times 56 &&\text{multiply} \\
@@ -189,17 +216,28 @@ m &= nM &&\text{put the values in} \\
 
 This earns (1 mark).
 
-**(ii)**
+**(ii)** $\text{what you got} = 9.5$ g, $\text{what the equation promised} = 11.2$ g, $\text{percentage yield} = ?$.
 
 $$\begin{aligned}
 \text{percentage yield} &= \frac{\text{what you got}}{\text{what the equation promised}} \times 100\% &&\text{put the values in} \\
-&= \frac{9.5}{11.2} \times 100\% &&\text{work it out} \\
+&= \frac{9.5}{11.2} \times 100\% &&\text{divide} \\
+&= 0.8482 \times 100\% &&\text{multiply} \\
 &= \mathbf{84.8\%}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)** $M = 106$ g/mol, so $n = \frac{5.3}{106} = 0.050$ mol (1 mark).
+**(iii)** $m = 5.3$ g, $M = 106$ g/mol, $n = ?$.
+
+$$\begin{aligned}
+n &= \frac mM &&\text{put the values in} \\
+&= \frac{5.3}{106} &&\text{divide} \\
+&= 0.050 \text{ mol}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$n = 0.050$ mol, $V = 0.250$ dm³, $c = ?$.
 
 $$\begin{aligned}
 c &= \frac nV &&\text{put the values in, with V in litres} \\
@@ -226,17 +264,27 @@ This earns (2 marks).
 
 **(ii)** $101.3 - 3.6 = \mathbf{97.7}$ **kPa** (1 mark).
 
-**(iii)**
+**(iii)** $p = 97\,700$ Pa, $V = 5.00 \times 10^{-4}$ m³, $R = 8.31$ J/mol K, $T = 300$ K, $n = ?$.
 
 $$\begin{aligned}
 n &= \frac{pV}{RT} &&\text{put the values in, with V in m³} \\
-&= \frac{97\,700 \times 5.00 \times 10^{-4}}{8.31 \times 300} &&\text{work it out} \\
+&= \frac{97\,700 \times 5.00 \times 10^{-4}}{8.31 \times 300} &&\text{multiply on top} \\
+&= \frac{48.85}{8.31 \times 300} &&\text{multiply below} \\
+&= \frac{48.85}{2493} &&\text{divide} \\
 &= \mathbf{0.0196 \text{ mol}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-$m = nM = 0.0196 \times 2 = \mathbf{0.0392}$ **g** (2 marks).
+$n = 0.0196$ mol, $M = 2$ g/mol, $m = ?$.
+
+$$\begin{aligned}
+m &= nM &&\text{put the values in} \\
+&= 0.0196 \times 2 &&\text{multiply} \\
+&= \mathbf{0.0392 \text{ g}}
+\end{aligned}$$
+
+This earns (2 marks).
 
 **Revise:** [[chemistry/08-gases-and-the-kinetic-theory|Gases and the Kinetic Theory]].
 
@@ -251,21 +299,24 @@ $m = nM = 0.0196 \times 2 = \mathbf{0.0392}$ **g** (2 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\Delta H_f^\circ$ in kJ/mol: $\text{CaCO}_3$ $-1207$, $\text{CaO}$ $-635$, $\text{CO}_2$ $-394$, $\Delta H^\circ = ?$.
 
 $$\begin{aligned}
 \Delta H^\circ &= \sum\Delta H_f^\circ(\text{products}) - \sum\Delta H_f^\circ(\text{reactants}) &&\text{put the values in} \\
-&= (-635 - 394) - (-1207) &&\text{work it out} \\
+&= (-635 - 394) - (-1207) &&\text{subtract in the bracket} \\
+&= -1029 - (-1207) &&\text{subtract} \\
 &= \mathbf{+178 \text{ kJ/mol}}
 \end{aligned}$$
 
 This earns (3 marks). It is positive, so it is **endothermic**: a lime kiln needs fire all the time (2 marks).
 
-**(ii)**
+**(ii)** $E$ in kJ/mol: H–H $436$, Br–Br $193$, H–Br $366$, $\Delta H = ?$.
 
 $$\begin{aligned}
 \Delta H &= \sum E(\text{bonds broken}) - \sum E(\text{bonds made}) &&\text{put the values in} \\
-&= (436 + 193) - 2 \times 366 &&\text{work it out} \\
+&= (436 + 193) - 2 \times 366 &&\text{add in the bracket} \\
+&= 629 - 2 \times 366 &&\text{multiply} \\
+&= 629 - 732 &&\text{subtract} \\
 &= \mathbf{-103 \text{ kJ/mol}}
 \end{aligned}$$
 
@@ -282,13 +333,18 @@ This earns (3 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\frac{k_2}{k_1} = 8.0$, $T_1 = 300$ K, $T_2 = 340$ K, $R = 8.31$ J/(mol K), $E_a = ?$.
 
 $$\begin{aligned}
 \ln\frac{k_2}{k_1} &= \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) &&\text{put the values in} \\
-\ln 8.0 &= \frac{E_a}{8.31}\left(\frac{1}{300} - \frac{1}{340}\right) &&\text{work both sides out} \\
-2.079 &= \frac{E_a}{8.31} \times 3.922 \times 10^{-4} &&\text{solve for the activation energy} \\
-E_a &= \mathbf{44\,100 \text{ J/mol}}
+\ln 8.0 &= \frac{E_a}{8.31}\left(\frac{1}{300} - \frac{1}{340}\right) &&\text{take ln on the left} \\
+2.079 &= \frac{E_a}{8.31}\left(\frac{1}{300} - \frac{1}{340}\right) &&\text{divide 1 by 300} \\
+2.079 &= \frac{E_a}{8.31}\left(3.3333 \times 10^{-3} - \frac{1}{340}\right) &&\text{divide 1 by 340} \\
+2.079 &= \frac{E_a}{8.31}(3.3333 \times 10^{-3} - 2.9412 \times 10^{-3}) &&\text{subtract in the bracket} \\
+2.079 &= \frac{E_a}{8.31} \times 3.921 \times 10^{-4} &&\text{multiply both sides by 8.31} \\
+17.28 &= E_a \times 3.921 \times 10^{-4} &&\text{divide both sides by the number after E_a} \\
+E_a &= \frac{17.28}{3.921 \times 10^{-4}} &&\text{divide} \\
+&= \mathbf{44\,100 \text{ J/mol}}
 \end{aligned}$$
 
 That is 44.1 kJ/mol (4 marks).
@@ -308,11 +364,14 @@ In $\text{N}_2 + 3\,\text{H}_2 \rightleftharpoons 2\,\text{NH}_3$ the equilibriu
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\lbrack \text{NH}_3\rbrack = 0.10$ mol/dm³, $\lbrack \text{N}_2\rbrack = 0.50$ mol/dm³, $\lbrack \text{H}_2\rbrack = 0.20$ mol/dm³, $K_c = ?$.
 
 $$\begin{aligned}
 K_c &= \frac{\lbrack \text{NH}_3\rbrack ^2}{\lbrack \text{N}_2\rbrack \lbrack \text{H}_2\rbrack ^3} &&\text{put the values in} \\
-&= \frac{0.10^2}{0.50 \times 0.20^3} &&\text{work it out} \\
+&= \frac{0.10^2}{0.50 \times 0.20^3} &&\text{square 0.10} \\
+&= \frac{0.01}{0.50 \times 0.20^{3}} &&\text{cube 0.20} \\
+&= \frac{0.01}{0.50 \times 0.008} &&\text{multiply below} \\
+&= \frac{0.01}{0.004} &&\text{divide} \\
 &= \mathbf{2.5 \text{ dm⁶/mol}^2}
 \end{aligned}$$
 
@@ -333,7 +392,18 @@ This earns (3 marks).
 
 <details><summary>Solution</summary>
 
-**(i)** $\text{pOH} = -\log_{10} 0.025 = 1.60$, so the pH is $14 - 1.60 = \mathbf{12.40}$ (2 marks).
+**(i)** $\lbrack \text{OH}^{-}\rbrack = 0.025$ mol/dm³, $\text{pH} = ?$.
+
+$$\begin{aligned}
+\text{pOH} &= -\log_{10}\lbrack \text{OH}^{-}\rbrack &&\text{put the value in} \\
+&= -\log_{10} 0.025 &&\text{take the log} \\
+&= 1.60 &&\text{use the sum of 14} \\
+\text{pH} &= 14 - \text{pOH} &&\text{put the value in} \\
+&= 14 - 1.60 &&\text{subtract} \\
+&= \mathbf{12.40}
+\end{aligned}$$
+
+This earns (2 marks).
 
 **(ii)** Cathode: **hydrogen**. Anode: **chlorine**. What is left is **sodium hydroxide** (3 marks).
 

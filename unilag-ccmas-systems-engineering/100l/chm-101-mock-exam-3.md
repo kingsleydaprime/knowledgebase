@@ -24,7 +24,7 @@ This mock covers all of CHM 101: atoms, elements and compounds; atomic structure
 
 **(i)** Alpha: **helium nuclei**, stopped by paper. Beta: **fast electrons**, stopped by a few mm of aluminium. Gamma: **electromagnetic waves**, weakened by thick lead (3 marks).
 
-**(ii)**
+**(ii)** $t_{1/2} = 5730$ years, $\lambda = ?$.
 
 $$\begin{aligned}
 \lambda &= \frac{0.693}{t_{1/2}} &&\text{put the half-life in} \\
@@ -32,10 +32,16 @@ $$\begin{aligned}
 &= 1.209 \times 10^{-4} \text{ per year}
 \end{aligned}$$
 
+$\lambda = 1.209 \times 10^{-4}$ per year, $\frac{N}{N_0} = 0.60$, $t = ?$.
+
 $$\begin{aligned}
-N &= N_0e^{-\lambda t} &&\text{put 0.60 in, and take ln of both sides} \\
-\ln 0.60 &= -1.209 \times 10^{-4}\,t &&\text{divide both sides by the number before t} \\
-t &= \mathbf{4220 \text{ years}}
+N &= N_0e^{-\lambda t} &&\text{divide both sides by N₀} \\
+\frac{N}{N_0} &= e^{-\lambda t} &&\text{take ln of both sides} \\
+\ln\frac{N}{N_0} &= -\lambda t &&\text{divide both sides by −λ} \\
+t &= -\frac{\ln(N/N_0)}{\lambda} &&\text{put the values in} \\
+&= -\frac{\ln 0.60}{1.209 \times 10^{-4}} &&\text{take ln} \\
+&= \frac{0.5108}{1.209 \times 10^{-4}} &&\text{divide} \\
+&= \mathbf{4220 \text{ years}}
 \end{aligned}$$
 
 This earns (3 marks).
@@ -53,11 +59,12 @@ This earns (3 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $h = 6.63 \times 10^{-34}$ J s, $m = 9.11 \times 10^{-31}$ kg, $v = 3.0 \times 10^6$ m/s, $\lambda = ?$.
 
 $$\begin{aligned}
 \lambda &= \frac{h}{mv} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 3.0 \times 10^6} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 3.0 \times 10^6} &&\text{multiply below} \\
+&= \frac{6.63 \times 10^{-34}}{2.733 \times 10^{-24}} &&\text{divide} \\
 &= \mathbf{2.43 \times 10^{-10} \text{ m}}
 \end{aligned}$$
 
@@ -124,11 +131,14 @@ This earns (3 marks).
 
 **(ii)** $\text{Na}^{+}$: $1 + 12 \times \frac14 = \mathbf{4}$. $\text{Cl}^{-}$: $8 \times \frac18 + 6 \times \frac12 = \mathbf{4}$ (2 marks).
 
-**(iii)**
+**(iii)** $M = 58.5$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $a = 5.64 \times 10^{-8}$ cm, $\rho = ?$.
 
 $$\begin{aligned}
 \rho &= \frac{4M}{N_Aa^3} &&\text{put the values in; M = 58.5 g/mol} \\
-&= \frac{4 \times 58.5}{6.02 \times 10^{23} \times (5.64 \times 10^{-8})^3} &&\text{work it out} \\
+&= \frac{4 \times 58.5}{6.02 \times 10^{23} \times (5.64 \times 10^{-8})^3} &&\text{multiply 4 by 58.5} \\
+&= \frac{234}{6.02 \times 10^{23} \times (5.64 \times 10^{-8})^{3}} &&\text{cube} \\
+&= \frac{234}{6.02 \times 10^{23} \times 1.794 \times 10^{-22}} &&\text{multiply below} \\
+&= \frac{234}{108.0} &&\text{divide} \\
 &= \mathbf{2.17 \text{ g/cm}^3}
 \end{aligned}$$
 
@@ -151,11 +161,12 @@ This earns (3 marks).
 
 **(iii)** $M(\text{C}_3\text{H}_4\text{O}_3) = 88$, and $\frac{176}{88} = 2$: $\text{C}_6\text{H}_8\text{O}_6$ (1 mark).
 
-**(iv)**
+**(iv)** $m = 1.00$ g, $M = 176$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
 
 $$\begin{aligned}
 N &= \frac mM\,N_A &&\text{put the values in} \\
-&= \frac{1.00}{176} \times 6.02 \times 10^{23} &&\text{work it out} \\
+&= \frac{1.00}{176} \times 6.02 \times 10^{23} &&\text{divide} \\
+&= 0.005682 \times 6.02 \times 10^{23} &&\text{multiply} \\
 &= \mathbf{3.42 \times 10^{21}}
 \end{aligned}$$
 
@@ -174,15 +185,33 @@ Baking powder gives gas with an acid: $\text{NaHCO}_3 + \text{HCl} \rightarrow \
 
 <details><summary>Solution</summary>
 
-**(i)** $M = 84$ g/mol, so $n = \frac{4.2}{84} = \mathbf{0.050}$ **mol**, and the $\text{CO}_2$ is the same (2 marks).
+**(i)** $m = 4.2$ g, $M = 84$ g/mol, $n = ?$.
 
-**(ii)** $V = 0.050 \times 22.4 = \mathbf{1.12}$ **dm³**. This earns (1 mark).
+$$\begin{aligned}
+n &= \frac mM &&\text{put the values in} \\
+&= \frac{4.2}{84} &&\text{divide} \\
+&= \mathbf{0.050 \text{ mol}}
+\end{aligned}$$
 
-**(iii)**
+The $\text{CO}_2$ is the same (2 marks).
+
+**(ii)** $n = 0.050$ mol, $V = ?$.
+
+$$\begin{aligned}
+V &= n \times 22.4 &&\text{put the value in} \\
+&= 0.050 \times 22.4 &&\text{multiply} \\
+&= \mathbf{1.12 \text{ dm}^3}
+\end{aligned}$$
+
+This earns (1 mark).
+
+**(iii)** $n = 0.050$ mol, $R = 8.31$ J/mol K, $T = 303$ K, $p = 100\,000$ Pa, $V = ?$.
 
 $$\begin{aligned}
 V &= \frac{nRT}{p} &&\text{put the values in} \\
-&= \frac{0.050 \times 8.31 \times 303}{100\,000} &&\text{work it out} \\
+&= \frac{0.050 \times 8.31 \times 303}{100\,000} &&\text{multiply 0.050 by 8.31} \\
+&= \frac{0.4155 \times 303}{100\,000} &&\text{multiply on top} \\
+&= \frac{125.9}{100\,000} &&\text{divide} \\
 &= 1.26 \times 10^{-3} \text{ m}^3 &&\text{change it into litres} \\
 &= \mathbf{1.26 \text{ dm}^3}
 \end{aligned}$$
@@ -206,9 +235,14 @@ The bond energies in kJ/mol are: $\text{N}{\equiv}\text{N}$ 945, $\text{H}{-}\te
 
 **(ii)** Broken: 1 $\text{N}{\equiv}\text{N}$ and 3 $\text{H}{-}\text{H}$. Made: 6 $\text{N}{-}\text{H}$.
 
+$E$ in kJ/mol: N≡N $945$, H–H $436$, N–H $391$, $\Delta H = ?$.
+
 $$\begin{aligned}
 \Delta H &= \sum E(\text{bonds broken}) - \sum E(\text{bonds made}) &&\text{put the values in} \\
-&= (945 + 3 \times 436) - 6 \times 391 &&\text{work it out} \\
+&= (945 + 3 \times 436) - 6 \times 391 &&\text{multiply 3 by 436} \\
+&= (945 + 1308) - 6 \times 391 &&\text{add in the bracket} \\
+&= 2253 - 6 \times 391 &&\text{multiply} \\
+&= 2253 - 2346 &&\text{subtract} \\
 &= \mathbf{-93 \text{ kJ/mol}}
 \end{aligned}$$
 
@@ -229,7 +263,7 @@ A medicine leaves the blood in a first-order way with a half-life of 6.0 hours. 
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $t_{1/2} = 6.0$ hours, $k = ?$.
 
 $$\begin{aligned}
 k &= \frac{0.693}{t_{1/2}} &&\text{put the half-life in} \\
@@ -239,11 +273,13 @@ k &= \frac{0.693}{t_{1/2}} &&\text{put the half-life in} \\
 
 This earns (2 marks).
 
-**(ii)**
+**(ii)** $\lbrack A\rbrack _0 = 200$ mg, $k = 0.1155$ per hour, $t = 15$ hours, $\lbrack A\rbrack = ?$.
 
 $$\begin{aligned}
 \lbrack A\rbrack  &= \lbrack A\rbrack _0e^{-kt} &&\text{put the values in} \\
-&= 200\,e^{-0.1155 \times 15} &&\text{work it out} \\
+&= 200\,e^{-0.1155 \times 15} &&\text{multiply 0.1155 by 15} \\
+&= 200 e^{-1.7325} &&\text{work out the power} \\
+&= 200 \times 0.1768 &&\text{multiply} \\
 &= \mathbf{35.4 \text{ mg}}
 \end{aligned}$$
 
@@ -266,11 +302,14 @@ $\text{CO} + \text{H}_2\text{O} \rightleftharpoons \text{CO}_2 + \text{H}_2$ has
 
 **(i)** Let $x$ mol/dm³ react. Then there is $1.0 - x$ of each reactant and $x$ of each product.
 
+$K_c = 2.0$, $x = ?$.
+
 $$\begin{aligned}
-K_c &= \frac{\lbrack \text{CO}_2\rbrack \lbrack \text{H}_2\rbrack }{\lbrack \text{CO}\rbrack \lbrack \text{H}_2\text{O}\rbrack } &&\text{put the values in} \\
-4.0 &= \frac{x^2}{(1.0 - x)^2} &&\text{take the root of both sides} \\
-2.0 &= \frac{x}{1.0 - x} &&\text{multiply out} \\
-2.0 - 2.0x &= x &&\text{solve for x} \\
+K_c &= \frac{\lbrack \text{CO}_2\rbrack }{\lbrack \text{CO}\rbrack } &&\text{put the end values in} \\
+2.0 &= \frac{x}{1.0 - x} &&\text{multiply both sides by 1.0 − x} \\
+2.0(1.0 - x) &= x &&\text{open the bracket} \\
+2.0 - 2.0x &= x &&\text{add 2.0x to both sides} \\
+2.0 &= 3.0x &&\text{divide both sides by 3.0} \\
 x &= \mathbf{0.67 \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -295,20 +334,27 @@ This earns (4 marks).
 
 **(i)** Each unit gives two $\text{OH}^{-}$: 0.0080 mol/dm³ (1 mark).
 
+$\lbrack \text{OH}^{-}\rbrack = 0.0080$ mol/dm³, $\text{pH} = ?$.
+
 $$\begin{aligned}
-\text{pOH} &= -\log_{10} 0.0080 = 2.10 &&\text{take it away from 14} \\
-\text{pH} &= 14 - 2.10 = \mathbf{11.90}
+\text{pOH} &= -\log_{10}\lbrack \text{OH}^{-}\rbrack &&\text{put the value in} \\
+&= -\log_{10}(0.0080) &&\text{take the log} \\
+&= 2.10 &&\text{use the sum of 14} \\
+\text{pH} &= 14 - \text{pOH} &&\text{put the value in} \\
+&= 14 - 2.10 &&\text{subtract} \\
+&= \mathbf{11.90}
 \end{aligned}$$
 
 This earns (2 marks).
 
 **(ii)** $\text{NH}_4\text{Cl}$: **acidic** (weak base, strong acid). $\text{KNO}_3$: **neutral** (both strong) (2 marks).
 
-**(iii)**
+**(iii)** $K_{sp} = 1.1 \times 10^{-10}$, $s = ?$.
 
 $$\begin{aligned}
-K_{sp} &= s^2 &&\text{take the root of both sides} \\
-s &= \sqrt{1.1 \times 10^{-10}} &&\text{work it out} \\
+K_{sp} &= s^2 &&\text{take the square root of both sides} \\
+s &= \sqrt{K_{sp}} &&\text{put the value in} \\
+&= \sqrt{1.1 \times 10^{-10}} &&\text{take the square root} \\
 &= \mathbf{1.0 \times 10^{-5} \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -329,11 +375,14 @@ This earns (2 marks).
 
 **(ii)** The **anode**. The copper is **oxidised** and dissolves: $\text{Cu} \rightarrow \text{Cu}^{2+} + 2\text{e}^{-}$ (2 marks).
 
-**(iii)**
+**(iii)** $I = 5.00$ A, $t = 3600$ s, $M = 63.5$ g/mol, $z = 2$, $F = 96\,500$ C/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac{ItM}{zF} &&\text{put the values in; one hour is 3600 s} \\
-&= \frac{5.00 \times 3600 \times 63.5}{2 \times 96\,500} &&\text{work it out} \\
+&= \frac{5.00 \times 3600 \times 63.5}{2 \times 96\,500} &&\text{multiply 5.00 by 3600} \\
+&= \frac{18\,000 \times 63.5}{2 \times 96\,500} &&\text{multiply 18 000 by 63.5} \\
+&= \frac{1\,143\,000}{2 \times 96\,500} &&\text{multiply below} \\
+&= \frac{1\,143\,000}{193\,000} &&\text{divide} \\
 &= \mathbf{5.92 \text{ g}}
 \end{aligned}$$
 

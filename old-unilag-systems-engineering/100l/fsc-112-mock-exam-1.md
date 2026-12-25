@@ -24,7 +24,17 @@ A lighter holds 2.9 g of butane, $\text{C}_4\text{H}_{10}$. (i) Balance the equa
 
 **(i)** $2\,\text{C}_4\text{H}_{10} + 13\,\text{O}_2 \rightarrow 8\,\text{CO}_2 + 10\,\text{H}_2\text{O}$ (2 marks).
 
-**(ii)** $M = 58$ g/mol, so $n = \frac{2.9}{58} = 0.050$ mol (1 mark). Each mole gives 4 mol of $\text{CO}_2$: 0.20 mol.
+**(ii)** $m = 2.9$ g, $M = 58$ g/mol, $n = ?$.
+
+$$\begin{aligned}
+n &= \frac mM &&\text{put the values in} \\
+&= \frac{2.9}{58} &&\text{divide} \\
+&= 0.050 \text{ mol}
+\end{aligned}$$
+
+This earns (1 mark). Each mole gives 4 mol of $\text{CO}_2$: 0.20 mol.
+
+$n = 0.20$ mol, $M = 44$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\
@@ -35,6 +45,8 @@ m &= nM &&\text{put the values in} \\
 This earns (2 marks).
 
 **(iii)** Each mole needs $\frac{13}{2} = 6.5$ mol of $\text{O}_2$: 0.325 mol.
+
+$n = 0.325$ mol, $V = ?$.
 
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the value in} \\
@@ -59,10 +71,15 @@ This earns (2 marks).
 
 **(i)** Most went **straight through**, so an atom is mostly **empty space**. A few came **back**, so it has a **small, heavy, positive nucleus** (3 marks).
 
-**(ii)**
+**(ii)** 79% has mass 24, 10% has mass 25, 11% has mass 26, $A_r = ?$.
 
 $$\begin{aligned}
-A_r &= 0.79 \times 24 + 0.10 \times 25 + 0.11 \times 26 &&\text{work it out} \\
+A_r &= \text{share}_1 \times m_1 + \text{share}_2 \times m_2 + \text{share}_3 \times m_3 &&\text{put the values in} \\
+&= 0.79 \times 24 + 0.10 \times 25 + 0.11 \times 26 &&\text{multiply 0.79 by 24} \\
+&= 18.96 + 0.10 \times 25 + 0.11 \times 26 &&\text{multiply 0.10 by 25} \\
+&= 18.96 + 2.5 + 0.11 \times 26 &&\text{multiply 0.11 by 26} \\
+&= 18.96 + 2.5 + 2.86 &&\text{add 2.5} \\
+&= 21.46 + 2.86 &&\text{add} \\
 &= \mathbf{24.3}
 \end{aligned}$$
 
@@ -121,9 +138,13 @@ Calcium fluoride is $\text{CaF}_2$. (i) Describe how it forms from its atoms. (i
 
 **(i)** The oxygens with a double bond count 0, so $X = 0$, and $q = -1$.
 
+$V = 5$, $X = 0$, $q = -1$, $\text{groups} = ?$.
+
 $$\begin{aligned}
 \text{groups} &= \frac{V + X - q}{2} &&\text{put the values in} \\
-&= \frac{5 + 0 + 1}{2} &&\text{work it out} \\
+&= \frac{5 + 0 + 1}{2} &&\text{add 0 on top} \\
+&= \frac{5 + 1}{2} &&\text{add on top} \\
+&= \frac{6}{2} &&\text{divide} \\
 &= \mathbf{3}
 \end{aligned}$$
 
@@ -148,9 +169,12 @@ Three groups, no lone pair: **trigonal planar**, 120° (3 marks).
 
 **(ii)** $8 \times \frac18 = \mathbf{1}$ atom (1 mark). The atoms touch along the edge:
 
+$a = 336$ pm, $r = ?$.
+
 $$\begin{aligned}
 a &= 2r &&\text{divide both sides by 2} \\
-r &= \frac{336}{2} &&\text{divide} \\
+r &= \frac a2 &&\text{put the value in} \\
+&= \frac{336}{2} &&\text{divide} \\
 &= \mathbf{168 \text{ pm}}
 \end{aligned}$$
 
@@ -169,24 +193,37 @@ A steel cylinder of 10.0 dm³ holds oxygen at $1.50 \times 10^7$ Pa and 27 °C. 
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $p = 1.50 \times 10^7$ Pa, $V = 0.0100$ m³, $R = 8.31$ J/mol K, $T = 300$ K, $n = ?$.
 
 $$\begin{aligned}
 n &= \frac{pV}{RT} &&\text{put the values in, with V in m³} \\
-&= \frac{1.50 \times 10^7 \times 0.0100}{8.31 \times 300} &&\text{work it out} \\
+&= \frac{1.50 \times 10^7 \times 0.0100}{8.31 \times 300} &&\text{multiply on top} \\
+&= \frac{150\,000}{8.31 \times 300} &&\text{multiply below} \\
+&= \frac{150\,000}{2493} &&\text{divide} \\
 &= \mathbf{60.2 \text{ mol}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(ii)** $m = nM = 60.2 \times 32 = \mathbf{1930}$ **g**. This earns (1 mark).
+**(ii)** $n = 60.2$ mol, $M = 32$ g/mol, $m = ?$.
+
+$$\begin{aligned}
+m &= nM &&\text{put the values in} \\
+&= 60.2 \times 32 &&\text{multiply} \\
+&= \mathbf{1930 \text{ g}}
+\end{aligned}$$
+
+This earns (1 mark).
 
 **(iii)** The volume stays, so $\frac pT$ stays.
+
+$p_1 = 1.50 \times 10^7$ Pa, $T_2 = 330$ K, $T_1 = 300$ K, $p_2 = ?$.
 
 $$\begin{aligned}
 \frac{p_1}{T_1} &= \frac{p_2}{T_2} &&\text{multiply both sides by the new temperature} \\
 p_2 &= p_1\frac{T_2}{T_1} &&\text{put the values in} \\
-&= 1.50 \times 10^7 \times \frac{330}{300} &&\text{work it out} \\
+&= 1.50 \times 10^7 \times \frac{330}{300} &&\text{divide} \\
+&= 1.50 \times 10^7 \times 1.1 &&\text{multiply} \\
 &= \mathbf{1.65 \times 10^7 \text{ Pa}}
 \end{aligned}$$
 
@@ -205,9 +242,13 @@ Methane forms in a dump: $\text{C} + 2\,\text{H}_2 \rightarrow \text{CH}_4$. Nob
 
 **(i)** Burn the reactants, and then go **backwards** along the combustion of methane:
 
+$\Delta H_c$ in kJ/mol: $\text{C}$ $-394$, $\text{H}_2$ $-286$, $\text{CH}_4$ $-890$, $\Delta H = ?$.
+
 $$\begin{aligned}
 \Delta H &= \Delta H_c(\text{C}) + 2\,\Delta H_c(\text{H}_2) - \Delta H_c(\text{CH}_4) &&\text{put the values in} \\
-&= -394 + 2(-286) + 890 &&\text{work it out} \\
+&= -394 + 2(-286) + 890 &&\text{multiply 2 by -286} \\
+&= -394 + (-572) + 890 &&\text{add -572} \\
+&= -966 + 890 &&\text{add} \\
 &= \mathbf{-76 \text{ kJ/mol}}
 \end{aligned}$$
 
@@ -242,17 +283,23 @@ For $A + B \to$ products:
 
 **(ii)** $[A]$ doubles and the rate doubles: order **1**. $[B]$ triples and the rate grows 9 times, $9 = 3^2$: order **2** (2 marks). So $\text{rate} = k[A][B]^2$ (1 mark).
 
-**(iii)**
+**(iii)** $\text{rate} = 2.0 \times 10^{-3}$ mol/dm³ s, $\lbrack A\rbrack = 0.10$ mol/dm³, $\lbrack B\rbrack = 0.10$ mol/dm³, $k = ?$.
 
 $$\begin{aligned}
 k &= \frac{\text{rate}}{\lbrack A\rbrack \lbrack B\rbrack ^2} &&\text{put the first row in} \\
-&= \frac{2.0 \times 10^{-3}}{0.10 \times 0.10^2} &&\text{work it out} \\
+&= \frac{2.0 \times 10^{-3}}{0.10 \times 0.10^2} &&\text{square 0.10} \\
+&= \frac{2.0 \times 10^{-3}}{0.10 \times 0.010} &&\text{multiply below} \\
+&= \frac{2.0 \times 10^{-3}}{1.0 \times 10^{-3}} &&\text{divide} \\
 &= \mathbf{2.0 \text{ dm⁶/mol}^2\text{ s}}
 \end{aligned}$$
 
+$k = 2.0$ dm⁶/mol² s, $\lbrack A\rbrack = 0.20$ mol/dm³, $\lbrack B\rbrack = 0.20$ mol/dm³, $\text{rate} = ?$.
+
 $$\begin{aligned}
 \text{rate} &= k\lbrack A\rbrack \lbrack B\rbrack ^2 &&\text{put the values in} \\
-&= 2.0 \times 0.20 \times 0.20^2 &&\text{work it out} \\
+&= 2.0 \times 0.20 \times 0.20^2 &&\text{square 0.20} \\
+&= 2.0 \times 0.20 \times 0.040 &&\text{multiply 2.0 by 0.20} \\
+&= 0.40 \times 0.040 &&\text{multiply} \\
 &= \mathbf{0.016 \text{ mol/dm}^3\text{ s}}
 \end{aligned}$$
 
@@ -271,11 +318,12 @@ $\text{N}_2\text{O}_4 \rightleftharpoons 2\,\text{NO}_2$ takes in heat. $\text{N
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\lbrack \text{NO}_2\rbrack = 0.012$ mol/dm³, $\lbrack \text{N}_2\text{O}_4\rbrack = 0.036$ mol/dm³, $K_c = ?$.
 
 $$\begin{aligned}
 K_c &= \frac{\lbrack \text{NO}_2\rbrack ^2}{\lbrack \text{N}_2\text{O}_4\rbrack } &&\text{put the values in} \\
-&= \frac{0.012^2}{0.036} &&\text{work it out} \\
+&= \frac{0.012^2}{0.036} &&\text{square 0.012} \\
+&= \frac{1.44 \times 10^{-4}}{0.036} &&\text{divide} \\
 &= \mathbf{0.0040 \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -298,12 +346,14 @@ This earns (3 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $a = 2$, $b = 1$, $c_A = 0.100$ mol/dm³, $V_A = 30.0$ cm³, $c_B = ?$.
 
 $$\begin{aligned}
 \frac{c_AV_A}{c_BV_B} &= \frac ab &&\text{put in the acid (2) and the carbonate (1)} \\
 \frac{0.100 \times 30.0}{c_B \times 25.0} &= \frac21 &&\text{make the unknown the subject} \\
-c_B &= \frac{0.100 \times 30.0}{2 \times 25.0} &&\text{work it out} \\
+c_B &= \frac{0.100 \times 30.0}{2 \times 25.0} &&\text{multiply 0.100 by 30.0} \\
+&= \frac{3}{2 \times 25.0} &&\text{multiply below} \\
+&= \frac{3}{50} &&\text{divide} \\
 &= \mathbf{0.0600 \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -324,14 +374,29 @@ A cell is built from iron ($E^\circ = -0.44$ V, $\text{Fe}^{2+}$ at 1.0 mol/dm³
 
 <details><summary>Solution</summary>
 
-**(i)** $E^\circ_{\text{cell}} = 0.80 - (-0.44) = \mathbf{1.24}$ **V** (2 marks).
-
-**(ii)**
+**(i)** $E^\circ_{\text{cathode}} = +0.80$ V, $E^\circ_{\text{anode}} = -0.44$ V, $E^\circ_{\text{cell}} = ?$.
 
 $$\begin{aligned}
-Q &= \frac{\lbrack \text{Fe}^{2+}\rbrack }{\lbrack \text{Ag}^{+}\rbrack ^2} = \frac{1.0}{0.10^2} = 100 &&\text{put it into the Nernst equation} \\
-E &= E^\circ - \frac{0.0592}{n}\log_{10}Q &&\text{put the values in, with n = 2} \\
-&= 1.24 - \frac{0.0592}{2} \times 2 &&\text{work it out} \\
+E^\circ_{\text{cell}} &= E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} &&\text{put the values in} \\
+&= 0.80 - (-0.44) &&\text{taking away a minus is adding} \\
+&= 0.80 + 0.44 &&\text{add} \\
+&= \mathbf{1.24 \text{ V}}
+\end{aligned}$$
+
+This earns (2 marks).
+
+**(ii)** $\lbrack \text{Fe}^{2+}\rbrack = 1.0$ mol/dm³, $\lbrack \text{Ag}^{+}\rbrack = 0.10$ mol/dm³, $E^\circ = 1.24$ V, $n = 2$, $E = ?$.
+
+$$\begin{aligned}
+Q &= \frac{\lbrack \text{Fe}^{2+}\rbrack }{\lbrack \text{Ag}^{+}\rbrack ^2} &&\text{put the values in} \\
+&= \frac{1.0}{0.10^2} &&\text{square 0.10} \\
+&= \frac{1.0}{0.010} &&\text{divide} \\
+&= 100 &&\text{use the Nernst equation} \\
+E &= E^\circ - \frac{0.0592}{n}\log_{10}Q &&\text{put the values in} \\
+&= 1.24 - \frac{0.0592}{2}\log_{10}100 &&\text{take the log} \\
+&= 1.24 - \frac{0.0592}{2} \times 2 &&\text{divide 0.0592 by 2} \\
+&= 1.24 - 0.0296 \times 2 &&\text{multiply} \\
+&= 1.24 - 0.0592 &&\text{subtract} \\
 &= \mathbf{1.18 \text{ V}}
 \end{aligned}$$
 

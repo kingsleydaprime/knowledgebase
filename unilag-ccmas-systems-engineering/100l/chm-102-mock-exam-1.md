@@ -24,7 +24,7 @@ This mock covers all of CHM 102: groups IA, IIA and IVA; transition metals; the 
 
 **(i)** The outer electrons are **farther away** and **better shielded** from the nucleus, so they leave more easily (2 marks).
 
-**(ii)**
+**(ii)** $V = 0.448$ dm³, $n(\text{H}_2) = ?$.
 
 $$\begin{aligned}
 n(\text{H}_2) &= \frac{V}{22.4} &&\text{put the value in} \\
@@ -33,6 +33,8 @@ n(\text{H}_2) &= \frac{V}{22.4} &&\text{put the value in} \\
 \end{aligned}$$
 
 One atom of a group IIA metal gives one $\text{H}_2$, so there was 0.0200 mol of the metal.
+
+$m = 2.74$ g, $n = 0.0200$ mol, $M = ?$.
 
 $$\begin{aligned}
 M &= \frac mn &&\text{put the values in} \\
@@ -61,9 +63,12 @@ It is **barium** (4 marks).
 
 **(iii)** Before: $6 \times 2.0^2 = \mathbf{24}$ **cm²** (1 mark). 50 nm $= 5.0 \times 10^{-6}$ cm.
 
+$6L^2 = 24$ cm², $L = 2.0$ cm, $d = 5.0 \times 10^{-6}$ cm, $A_{\text{new}} = ?$.
+
 $$\begin{aligned}
 A_{\text{new}} &= 6L^2 \times \frac{L}{d} &&\text{put the values in} \\
-&= 24 \times \frac{2.0}{5.0 \times 10^{-6}} &&\text{work it out} \\
+&= 24 \times \frac{2.0}{5.0 \times 10^{-6}} &&\text{divide} \\
+&= 24 \times 400\,000 &&\text{multiply} \\
 &= \mathbf{9.6 \times 10^{6} \text{ cm}^2}
 \end{aligned}$$
 
@@ -105,9 +110,12 @@ This earns (2 marks).
 
 **(iii)** Fluorine **pulls** electrons along the sigma bonds and spreads the charge of the ion, so the ion is more stable (2 marks).
 
+$\text{p}K_{a,2} = 4.76$, $\text{p}K_{a,1} = 2.59$, $\frac{K_{a,1}}{K_{a,2}} = ?$.
+
 $$\begin{aligned}
 \frac{K_{a,1}}{K_{a,2}} &= 10^{\,\text{p}K_{a,2} - \text{p}K_{a,1}} &&\text{put the values in} \\
-&= 10^{\,4.76 - 2.59} &&\text{work it out} \\
+&= 10^{\,4.76 - 2.59} &&\text{subtract in the power} \\
+&= 10^{2.17} &&\text{work out the power} \\
 &= \mathbf{148}
 \end{aligned}$$
 
@@ -128,26 +136,34 @@ This earns (2 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $m(\text{CO}_2) = 2.20$ g, $m(\text{H}_2\text{O}) = 1.08$ g, $m = 0.72$ g, $n(\text{C}) = ?$, $n(\text{H}) = ?$.
 
 $$\begin{aligned}
-n(\text{C}) &= \frac{2.20}{44} = 0.050 \text{ mol} &&\text{and the hydrogen, two in each water} \\
-n(\text{H}) &= 2 \times \frac{1.08}{18} = 0.120 \text{ mol}
+n(\text{C}) &= \frac{m(\text{CO}_2)}{44} &&\text{put the value in} \\
+&= \frac{2.20}{44} &&\text{divide} \\
+&= 0.050 \text{ mol} &&\text{now the hydrogen; each water has two} \\
+n(\text{H}) &= 2 \times \frac{m(\text{H}_2\text{O})}{18} &&\text{put the value in} \\
+&= 2 \times \frac{1.08}{18} &&\text{divide} \\
+&= 2 \times 0.06 &&\text{multiply} \\
+&= 0.120 \text{ mol}
 \end{aligned}$$
 
 The ratio is $5 : 12$, so $\text{C}_5\text{H}_{12}$, with 72 g/mol: **$\text{C}_5\text{H}_{12}$** (4 marks).
 
-**(ii)**
+**(ii)** $C = 5$, $H = 12$, $DU = ?$.
 
 $$\begin{aligned}
 DU &= \frac{2C + 2 - H}{2} &&\text{put the values in} \\
-&= \frac{2 \times 5 + 2 - 12}{2} &&\text{work it out} \\
+&= \frac{2 \times 5 + 2 - 12}{2} &&\text{multiply 2 by 5} \\
+&= \frac{10 + 2 - 12}{2} &&\text{add 2 on top} \\
+&= \frac{12 - 12}{2} &&\text{subtract on top} \\
+&= \frac{0}{2} &&\text{divide} \\
 &= \mathbf{0}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $\text{distance of the spot} = 3.6$ cm, $\text{distance of the liquid} = 9.0$ cm, $R_f = ?$.
 
 $$\begin{aligned}
 R_f &= \frac{\text{distance of the spot}}{\text{distance of the liquid}} &&\text{put the values in} \\
@@ -172,11 +188,12 @@ This earns (2 marks).
 
 **(ii)** $\text{CH}_3{-}\text{CHBr}{-}\text{C}_2\text{H}_5$: its carbon holds **four different** groups. In the other one two are $\text{CH}_3$ (2 marks).
 
-**(iii)**
+**(iii)** $\alpha = 17.72$°, $l = 2.0$ dm, $c = 0.20$ g/cm³, $\lbrack\alpha\rbrack = ?$.
 
 $$\begin{aligned}
 \lbrack\alpha\rbrack &= \frac{\alpha}{l \times c} &&\text{put the values in} \\
-&= \frac{17.72}{2.0 \times 0.20} &&\text{work it out} \\
+&= \frac{17.72}{2.0 \times 0.20} &&\text{multiply below} \\
+&= \frac{17.72}{0.4} &&\text{divide} \\
 &= \mathbf{+44.3 \text{ °}}
 \end{aligned}$$
 
@@ -205,11 +222,13 @@ For $\text{RBr} + \text{OH}^- \to \text{ROH} + \text{Br}^-$:
 
 **(i)** $\text{RBr}$ triples and the rate triples: order 1. $\text{OH}^{-}$ doubles and the rate doubles: order 1. Two particles in the slow step: **SN2** (3 marks).
 
-**(ii)**
+**(ii)** $\text{rate} = 2.4 \times 10^{-4}$ mol/dm³ s, $\lbrack\text{RBr}\rbrack = 0.10$ mol/dm³, $\lbrack\text{OH}^-\rbrack = 0.10$ mol/dm³, $k = ?$.
 
 $$\begin{aligned}
+\text{rate} &= k\lbrack\text{RBr}\rbrack\lbrack\text{OH}^-\rbrack &&\text{divide both sides by the two concentrations} \\
 k &= \frac{\text{rate}}{\lbrack\text{RBr}\rbrack\lbrack\text{OH}^-\rbrack} &&\text{put the first row in} \\
-&= \frac{2.4 \times 10^{-4}}{0.10 \times 0.10} &&\text{work it out} \\
+&= \frac{2.4 \times 10^{-4}}{0.10 \times 0.10} &&\text{multiply below} \\
+&= \frac{2.4 \times 10^{-4}}{0.010} &&\text{divide} \\
 &= \mathbf{0.024 \text{ dm}^3\text{/mol s}}
 \end{aligned}$$
 
@@ -233,6 +252,8 @@ This earns (2 marks).
 **(i)** The hydrogen goes to the carbon that already has **more hydrogens** (1 mark). The product is **butan-2-ol** (1 mark).
 
 **(ii)** Propene, $\text{C}_3\text{H}_6$, has 42 g/mol.
+
+$M_{\text{polymer}} = 126\,000$ g/mol, $M_{\text{monomer}} = 42$ g/mol, $n = ?$.
 
 $$\begin{aligned}
 n &= \frac{M_{\text{polymer}}}{M_{\text{monomer}}} &&\text{put the values in} \\
@@ -261,6 +282,8 @@ This earns (3 marks).
 
 **(ii)** **Ethene**: $\text{C}_2\text{H}_5\text{OH} \rightarrow \text{C}_2\text{H}_4 + \text{H}_2\text{O}$ (1 mark). $\frac{23}{46} = 0.50$ mol.
 
+$n = 0.50$ mol, $V = ?$.
+
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the value in} \\
 &= 0.50 \times 22.4 &&\text{multiply} \\
@@ -286,8 +309,13 @@ This earns (3 marks).
 
 **(ii)** Acid: $\frac{9.2}{46} = 0.20$ mol. Ethanol: 0.30 mol. The acid runs out first, so at most 0.20 mol of ester (2 marks).
 
+mass obtained $= 11.1$ g, mass possible $= 0.20 \times 74$ g, $\text{yield} = ?$.
+
 $$\begin{aligned}
-\text{yield} &= \frac{11.1}{0.20 \times 74} \times 100\% &&\text{work it out} \\
+\text{yield} &= \frac{\text{mass obtained}}{\text{mass possible}} \times 100\% &&\text{put the values in} \\
+&= \frac{11.1}{0.20 \times 74} \times 100\% &&\text{multiply 0.20 by 74} \\
+&= \frac{11.1}{14.8} \times 100\% &&\text{divide} \\
+&= 0.75 \times 100\% &&\text{multiply} \\
 &= \mathbf{75\%}
 \end{aligned}$$
 
@@ -312,17 +340,24 @@ This earns (2 marks).
 
 **(ii)** The lone pair of its nitrogen is **drawn into the ring**, so it is hardly free to take a proton (2 marks).
 
-**(iii)**
+**(iii)** $K_b = 5.6 \times 10^{-4}$, $c = 0.050$ mol/dm³, $\lbrack \text{OH}^{-}\rbrack = ?$.
 
 $$\begin{aligned}
 \lbrack \text{OH}^{-}\rbrack  &= \sqrt{K_bc} &&\text{put the values in} \\
-&= \sqrt{5.6 \times 10^{-4} \times 0.050} &&\text{work it out} \\
+&= \sqrt{5.6 \times 10^{-4} \times 0.050} &&\text{multiply under the root} \\
+&= \sqrt{2.8 \times 10^{-5}} &&\text{take the square root} \\
 &= 5.3 \times 10^{-3} \text{ mol/dm}^3
 \end{aligned}$$
 
+$\lbrack \text{OH}^{-}\rbrack = 5.3 \times 10^{-3}$ mol/dm³, $\text{pH} = ?$.
+
 $$\begin{aligned}
-\text{pOH} &= -\log_{10}(5.3 \times 10^{-3}) = 2.28 &&\text{take it away from 14} \\
-\text{pH} &= 14 - 2.28 = \mathbf{11.7}
+\text{pOH} &= -\log_{10}\lbrack \text{OH}^{-}\rbrack &&\text{put the value in} \\
+&= -\log_{10}(5.3 \times 10^{-3}) &&\text{take the log} \\
+&= 2.28 &&\text{use the sum of 14} \\
+\text{pH} &= 14 - \text{pOH} &&\text{put the value in} \\
+&= 14 - 2.28 &&\text{subtract} \\
+&= \mathbf{11.7}
 \end{aligned}$$
 
 This earns (3 marks).
@@ -338,30 +373,35 @@ Cobalt makes the blue ion $\lbrack \text{CoCl}_4\rbrack ^{2-}$. (i) Find the oxi
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** Cl is $-1$, the charge is $-2$, $x = ?$.
 
 $$\begin{aligned}
-x + 4(-1) &= -2 &&\text{add 4 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 4(-1) &= -2 &&\text{multiply 4 by −1} \\
+x - 4 &= -2 &&\text{add 4 to both sides} \\
 x &= \mathbf{+2}
 \end{aligned}$$
 
 It is **tetrachloridocobaltate(II)** (2 marks).
 
-**(ii)**
+**(ii)** $n = 3$, $\mu = ?$.
 
 $$\begin{aligned}
-\mu &= \sqrt{n(n + 2)} &&\text{put n = 3 in} \\
-&= \sqrt{3 \times 5} &&\text{work it out} \\
+\mu &= \sqrt{n(n + 2)} &&\text{put the values in} \\
+&= \sqrt{3 (3 + 2)} &&\text{add under the root} \\
+&= \sqrt{3 \times 5} &&\text{multiply under the root} \\
+&= \sqrt{15} &&\text{take the square root} \\
 &= \mathbf{3.87 \text{ BM}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s, $\lambda = 650 \times 10^{-9}$ m, $\Delta = ?$.
 
 $$\begin{aligned}
 \Delta &= \frac{hc}{\lambda} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{650 \times 10^{-9}} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{650 \times 10^{-9}} &&\text{multiply on top} \\
+&= \frac{1.989 \times 10^{-25}}{650 \times 10^{-9}} &&\text{divide} \\
 &= \mathbf{3.1 \times 10^{-19} \text{ J}}
 \end{aligned}$$
 

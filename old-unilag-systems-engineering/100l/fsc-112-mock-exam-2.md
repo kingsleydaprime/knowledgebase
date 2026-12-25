@@ -24,12 +24,18 @@ This mock covers all of FSC 112: atoms, elements and compounds; atomic structure
 
 **(i)** The energy that belongs to the **mass defect**, the difference between the mass of the separate protons and neutrons and that of the nucleus (1 mark).
 
-**(ii)**
+**(ii)** $m_p = 1.00728$ u, $m_n = 1.00866$ u, $m_{\text{nucleus}} = 7.01436$ u; 3 protons and 4 neutrons, $\Delta m = ?$.
 
 $$\begin{aligned}
-\Delta m &= 3 \times 1.00728 + 4 \times 1.00866 - 7.01436 &&\text{work it out} \\
+\Delta m &= 3m_p + 4m_n - m_{\text{nucleus}} &&\text{put the values in} \\
+&= 3 \times 1.00728 + 4 \times 1.00866 - 7.01436 &&\text{multiply 3 by 1.00728} \\
+&= 3.02184 + 4 \times 1.00866 - 7.01436 &&\text{multiply 4 by 1.00866} \\
+&= 3.02184 + 4.03464 - 7.01436 &&\text{add 4.03464} \\
+&= 7.05648 - 7.01436 &&\text{subtract} \\
 &= 0.04212 \text{ u}
 \end{aligned}$$
+
+$\Delta m = 0.04212$ u, $\frac EA = ?$.
 
 $$\begin{aligned}
 E &= \Delta m \times 931 &&\text{put the value in} \\
@@ -53,17 +59,27 @@ This earns (4 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $n_1 = 1$, $n_2 = 3$, $\Delta E = ?$.
 
 $$\begin{aligned}
-\Delta E &= 13.6\left(\frac{1}{1^2} - \frac{1}{3^2}\right) &&\text{work it out} \\
-&= \mathbf{12.1 \text{ eV}} &&\text{change it into joules} \\
+\Delta E &= 13.6\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) &&\text{put the values in} \\
+&= 13.6\left(\frac{1}{1^2} - \frac{1}{3^2}\right) &&\text{square 1} \\
+&= 13.6\left(\frac{1}{1} - \frac{1}{3^2}\right) &&\text{square 3} \\
+&= 13.6\left(\frac{1}{1} - \frac{1}{9}\right) &&\text{divide 1 by 1} \\
+&= 13.6\left(1 - \frac{1}{9}\right) &&\text{divide 1 by 9} \\
+&= 13.6(1 - 0.1111) &&\text{subtract in the bracket} \\
+&= 13.6 \times 0.8889 &&\text{multiply} \\
+&= \mathbf{12.1 \text{ eV}} &&\text{change it into joules: 1 eV is 1.60 × 10⁻¹⁹ J} \\
+&= 12.09 \times 1.60 \times 10^{-19} &&\text{multiply} \\
 &= 1.93 \times 10^{-18} \text{ J}
 \end{aligned}$$
 
+$h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s, $\Delta E = 1.93 \times 10^{-18}$ J, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{hc}{\Delta E} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{1.93 \times 10^{-18}} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{1.93 \times 10^{-18}} &&\text{multiply on top} \\
+&= \frac{1.989 \times 10^{-25}}{1.93 \times 10^{-18}} &&\text{divide} \\
 &= \mathbf{1.03 \times 10^{-7} \text{ m}}
 \end{aligned}$$
 
@@ -105,12 +121,17 @@ Carbon monoxide has a triple bond, with one lone pair on each atom. (i) Count it
 
 **(i)** $4 + 6 = \mathbf{10}$ electrons (1 mark). 6 in the bond and 2 on each atom: each has $6 + 2 = 8$ (1 mark).
 
-**(ii)**
+**(ii)** carbon has $V = 4$, oxygen has $V = 6$; each has $L = 2$ and $B = 6$, $\text{formal charge} = ?$.
 
 $$\begin{aligned}
-\text{formal charge} &= V - L - \frac B2 &&\text{put carbon in, then oxygen} \\
-\text{C}{:}\quad 4 - 2 - \frac62 &= \mathbf{-1} &&\text{and the oxygen} \\
-\text{O}{:}\quad 6 - 2 - \frac62 &= \mathbf{+1}
+\text{formal charge} &= V - L - \frac B2 &&\text{put carbon in} \\
+&= 4 - 2 - \frac62 &&\text{divide 6 by 2} \\
+&= 4 - 2 - 3 &&\text{subtract} \\
+&= \mathbf{-1} &&\text{now put oxygen in} \\
+\text{formal charge} &= V - L - \frac B2 &&\text{put the values in} \\
+&= 6 - 2 - \frac62 &&\text{divide 6 by 2} \\
+&= 6 - 2 - 3 &&\text{subtract} \\
+&= \mathbf{+1}
 \end{aligned}$$
 
 This earns (2 marks).
@@ -149,15 +170,36 @@ Propanone is $\text{CH}_3{-}\text{CO}{-}\text{CH}_3$; the oxygen has a double bo
 
 **(i)** A face-centred cell has **4** atoms.
 
+$n = 4$, $M = 27$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $a = 4.05 \times 10^{-8}$ cm, $\rho = ?$.
+
 $$\begin{aligned}
 \rho &= \frac{nM}{N_Aa^3} &&\text{put the values in, with a in cm} \\
-&= \frac{4 \times 27}{6.02 \times 10^{23} \times (4.05 \times 10^{-8})^3} &&\text{work it out} \\
+&= \frac{4 \times 27}{6.02 \times 10^{23} \times (4.05 \times 10^{-8})^3} &&\text{multiply 4 by 27} \\
+&= \frac{108}{6.02 \times 10^{23} \times (4.05 \times 10^{-8})^{3}} &&\text{cube} \\
+&= \frac{108}{6.02 \times 10^{23} \times 6.643 \times 10^{-23}} &&\text{multiply below} \\
+&= \frac{108}{39.99} &&\text{divide} \\
 &= \mathbf{2.70 \text{ g/cm}^3}
 \end{aligned}$$
 
 This earns (4 marks).
 
-**(ii)** $n = \frac{540}{27} = \mathbf{20}$ **mol**, and $N = 20 \times 6.02 \times 10^{23} = \mathbf{1.20 \times 10^{25}}$ (2 marks).
+**(ii)** $m = 540$ g, $M = 27$ g/mol, $n = ?$.
+
+$$\begin{aligned}
+n &= \frac mM &&\text{put the values in} \\
+&= \frac{540}{27} &&\text{divide} \\
+&= \mathbf{20 \text{ mol}}
+\end{aligned}$$
+
+$n = 20$ mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
+
+$$\begin{aligned}
+N &= nN_A &&\text{put the values in} \\
+&= 20 \times 6.02 \times 10^{23} &&\text{multiply} \\
+&= \mathbf{1.20 \times 10^{25}}
+\end{aligned}$$
+
+This earns (2 marks).
 
 **(iii)** It is **amorphous**: its particles have no pattern, so some bonds are weaker than others, and they give way one after another (2 marks).
 
@@ -174,23 +216,27 @@ This earns (4 marks).
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $p = 100\,000$ Pa, $M = 0.064$ kg/mol, $R = 8.31$ J/mol K, $T = 300$ K, $\rho = ?$.
 
 $$\begin{aligned}
 \rho &= \frac{pM}{RT} &&\text{put the values in, with M in kg/mol} \\
-&= \frac{100\,000 \times 0.064}{8.31 \times 300} &&\text{work it out} \\
+&= \frac{100\,000 \times 0.064}{8.31 \times 300} &&\text{multiply 100 000 by 0.064} \\
+&= \frac{6400}{8.31 \times 300} &&\text{multiply below} \\
+&= \frac{6400}{2493} &&\text{divide} \\
 &= \mathbf{2.57 \text{ kg/m}^3}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(ii)**
+**(ii)** $\frac{r_1}{r_2} = \frac12$, $M_2 = 32$ g/mol, $M_1 = ?$.
 
 $$\begin{aligned}
-\frac{r_1}{r_2} &= \sqrt{\frac{M_2}{M_1}} &&\text{put the unknown gas first} \\
-\frac12 &= \sqrt{\frac{32}{M}} &&\text{square both sides} \\
-\frac14 &= \frac{32}{M} &&\text{solve for M} \\
-M &= \mathbf{128 \text{ g/mol}}
+\frac{r_1}{r_2} &= \sqrt{\frac{M_2}{M_1}} &&\text{square both sides} \\
+\left(\frac{r_1}{r_2}\right)^2 &= \frac{M_2}{M_1} &&\text{multiply both sides by M₁} \\
+M_1\left(\frac{r_1}{r_2}\right)^2 &= M_2 &&\text{put the values in} \\
+M_1 \times \left(\frac12\right)^2 &= 32 &&\text{square one half} \\
+M_1 \times \frac14 &= 32 &&\text{multiply both sides by 4} \\
+M_1 &= \mathbf{128 \text{ g/mol}}
 \end{aligned}$$
 
 This earns (3 marks).
@@ -210,11 +256,12 @@ A spirit lamp burns 0.92 g of ethanol ($\text{C}_2\text{H}_5\text{OH}$) and warm
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $m = 200$ g, $c = 4.2$ J/(g K), $\Delta T = 25.0$ K, $Q = ?$.
 
 $$\begin{aligned}
 Q &= mc\Delta T &&\text{put the values in} \\
-&= 200 \times 4.2 \times 25.0 &&\text{multiply} \\
+&= 200 \times 4.2 \times 25.0 &&\text{multiply 200 by 4.2} \\
+&= 840 \times 25.0 &&\text{multiply} \\
 &= \mathbf{21\,000 \text{ J}}
 \end{aligned}$$
 
@@ -237,7 +284,7 @@ Magnesium in $\text{HCl}$ gives 48 cm³ of hydrogen in the first 40 s. (i) Find 
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\text{volume} = 48$ cm³, $\text{time} = 40$ s, $\text{rate} = ?$.
 
 $$\begin{aligned}
 \text{rate} &= \frac{\text{volume}}{\text{time}} &&\text{put the values in} \\
@@ -264,11 +311,12 @@ This earns (2 marks).
 
 **(i)** $\text{PCl}_3$ is the same, **0.040** mol/dm³. $\text{PCl}_5$ is $0.10 - 0.040 = \mathbf{0.060}$ mol/dm³ (2 marks).
 
-**(ii)**
+**(ii)** $\lbrack \text{PCl}_3\rbrack = 0.040$ mol/dm³, $\lbrack \text{Cl}_2\rbrack = 0.040$ mol/dm³, $\lbrack \text{PCl}_5\rbrack = 0.060$ mol/dm³, $K_c = ?$.
 
 $$\begin{aligned}
 K_c &= \frac{\lbrack \text{PCl}_3\rbrack \lbrack \text{Cl}_2\rbrack }{\lbrack \text{PCl}_5\rbrack } &&\text{put the values in} \\
-&= \frac{0.040 \times 0.040}{0.060} &&\text{work it out} \\
+&= \frac{0.040 \times 0.040}{0.060} &&\text{multiply on top} \\
+&= \frac{0.0016}{0.060} &&\text{divide} \\
 &= \mathbf{0.027 \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -291,11 +339,12 @@ Blood holds $\text{H}_2\text{CO}_3$ (p$K_a$ = 6.1) and $\text{HCO}_3^{-}$. (i) T
 
 <details><summary>Solution</summary>
 
-**(i)**
+**(i)** $\text{p}K_a = 6.1$, $\frac{\lbrack \text{A}^{-}\rbrack}{\lbrack \text{HA}\rbrack} = 20$, $\text{pH} = ?$.
 
 $$\begin{aligned}
 \text{pH} &= \text{p}K_a + \log_{10}\frac{\lbrack \text{A}^{-}\rbrack }{\lbrack \text{HA}\rbrack } &&\text{put the values in} \\
-&= 6.1 + \log_{10} 20 &&\text{work it out} \\
+&= 6.1 + \log_{10} 20 &&\text{take the log} \\
+&= 6.1 + 1.301 &&\text{add} \\
 &= \mathbf{7.4}
 \end{aligned}$$
 
@@ -320,20 +369,27 @@ This earns (3 marks).
 
 **(i)** **Neither**: it is only a layer of one on the other. A compound has two or more elements joined **chemically** in a **fixed ratio** (2 marks).
 
-**(ii)**
+**(ii)** H is $+1$, O is $-2$, $x = ?$.
 
 $$\begin{aligned}
-2(+1) + x + 4(-2) &= 0 &&\text{tidy up, and solve for x} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 2(+1) + 4(-2) &= 0 &&\text{multiply 2 by 1} \\
+x + 2 + 4(-2) &= 0 &&\text{multiply 4 by −2} \\
+x + 2 - 8 &= 0 &&\text{add the numbers} \\
+x - 6 &= 0 &&\text{add 6 to both sides} \\
 x &= \mathbf{+6}
 \end{aligned}$$
 
 This earns (1 mark).
 
-**(iii)**
+**(iii)** $I = 1.00$ A, $t = 965$ s, $M = 108$ g/mol, $z = 1$, $F = 96\,500$ C/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac{ItM}{zF} &&\text{put the values in, with z = 1} \\
-&= \frac{1.00 \times 965 \times 108}{1 \times 96\,500} &&\text{work it out} \\
+&= \frac{1.00 \times 965 \times 108}{1 \times 96\,500} &&\text{multiply 1.00 by 965} \\
+&= \frac{965 \times 108}{1 \times 96\,500} &&\text{multiply 965 by 108} \\
+&= \frac{104\,220}{1 \times 96\,500} &&\text{multiply below} \\
+&= \frac{104\,220}{96\,500} &&\text{divide} \\
 &= \mathbf{1.08 \text{ g}}
 \end{aligned}$$
 
