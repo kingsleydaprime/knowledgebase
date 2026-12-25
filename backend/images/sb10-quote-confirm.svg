@@ -1,39 +1,68 @@
-<svg role="img" width="1067pt" height="73pt"
- viewBox="0.00 0.00 1067.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>No spending on a guess: prepare order checks the dish and saves a quote for 2 plates at 300000 kobo for 5 minutes, place order takes that one quote once, the person confirms outside the model, and the unpaid order waits for Bayo to pay himself.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1048.65,-55.08 1048.65,18 -18,18"/>
+<svg role="img" width="995pt" height="135pt"
+ viewBox="0.00 0.00 995.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>From a wish to an order. The AI gets a quote, which orders nothing. It wants to place the order, and our app asks Bayo on his own screen. After his yes there is an order without money. Only Bayo pays.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 976.85,-117.08 976.85,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M266.1,-37.08C266.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 266.1,0 266.1,0 272.1,0 278.1,-6 278.1,-12 278.1,-12 278.1,-25.08 278.1,-25.08 278.1,-31.08 272.1,-37.08 266.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="139.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prepare_order quantity at most 5</text>
-<text xml:space="preserve" text-anchor="middle" x="139.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quote 2 times jollof 300000 kobo, 5 minutes</text>
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M102.6,-57.08C102.6,-57.08 12,-57.08 12,-57.08 6,-57.08 0,-51.08 0,-45.08 0,-45.08 0,-32 0,-32 0,-26 6,-20 12,-20 12,-20 102.6,-20 102.6,-20 108.6,-20 114.6,-26 114.6,-32 114.6,-32 114.6,-45.08 114.6,-45.08 114.6,-51.08 108.6,-57.08 102.6,-57.08"/>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-39.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prepare_order</text>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-26.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 plates of jollof</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M528.2,-37.08C528.2,-37.08 322.1,-37.08 322.1,-37.08 316.1,-37.08 310.1,-31.08 310.1,-25.08 310.1,-25.08 310.1,-12 310.1,-12 310.1,-6 316.1,0 322.1,0 322.1,0 528.2,0 528.2,0 534.2,0 540.2,-6 540.2,-12 540.2,-12 540.2,-25.08 540.2,-25.08 540.2,-31.08 534.2,-37.08 528.2,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="425.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">place_order takes only the quote id</text>
-<text xml:space="preserve" text-anchor="middle" x="425.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GETDEL once, only for its owner</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M265.95,-58.2C265.95,-58.2 159.6,-58.2 159.6,-58.2 153.6,-58.2 147.6,-52.2 147.6,-46.2 147.6,-46.2 147.6,-30.88 147.6,-30.88 147.6,-24.88 153.6,-18.88 159.6,-18.88 159.6,-18.88 265.95,-18.88 265.95,-18.88 271.95,-18.88 277.95,-24.88 277.95,-30.88 277.95,-30.88 277.95,-46.2 277.95,-46.2 277.95,-52.2 271.95,-58.2 265.95,-58.2"/>
+<text xml:space="preserve" text-anchor="middle" x="212.77" y="-40.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a quote</text>
+<text xml:space="preserve" text-anchor="middle" x="212.77" y="-27.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">₦3,000, 5 minutes</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M278.35,-18.54C285.7,-18.54 293.05,-18.54 300.34,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="300.02,-21.34 308.02,-18.54 300.02,-15.74 300.02,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M115.01,-38.54C122.42,-38.54 130.09,-38.54 137.73,-38.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="137.5,-41.34 145.5,-38.54 137.5,-35.74 137.5,-41.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M782.8,-37.08C782.8,-37.08 584.2,-37.08 584.2,-37.08 578.2,-37.08 572.2,-31.08 572.2,-25.08 572.2,-25.08 572.2,-12 572.2,-12 572.2,-6 578.2,0 584.2,0 584.2,0 782.8,0 782.8,0 788.8,0 794.8,-6 794.8,-12 794.8,-12 794.8,-25.08 794.8,-25.08 794.8,-31.08 788.8,-37.08 782.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="683.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">person confirms in the host dialog</text>
-<text xml:space="preserve" text-anchor="middle" x="683.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the model cannot answer for them</text>
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M427.8,-57.08C427.8,-57.08 322.95,-57.08 322.95,-57.08 316.95,-57.08 310.95,-51.08 310.95,-45.08 310.95,-45.08 310.95,-32 310.95,-32 310.95,-26 316.95,-20 322.95,-20 322.95,-20 427.8,-20 427.8,-20 433.8,-20 439.8,-26 439.8,-32 439.8,-32 439.8,-45.08 439.8,-45.08 439.8,-51.08 433.8,-57.08 427.8,-57.08"/>
+<text xml:space="preserve" text-anchor="middle" x="375.37" y="-39.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">place_order</text>
+<text xml:space="preserve" text-anchor="middle" x="375.37" y="-26.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only the quote&#39;s id</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M540.83,-18.54C548.05,-18.54 555.32,-18.54 562.56,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="562.19,-21.34 570.19,-18.54 562.19,-15.74 562.19,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M278.17,-38.54C285.74,-38.54 293.51,-38.54 301.18,-38.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="300.97,-41.34 308.97,-38.54 300.97,-35.74 300.97,-41.34"/>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1018.65,-37.08C1018.65,-37.08 838.8,-37.08 838.8,-37.08 832.8,-37.08 826.8,-31.08 826.8,-25.08 826.8,-25.08 826.8,-12 826.8,-12 826.8,-6 832.8,0 838.8,0 838.8,0 1018.65,0 1018.65,0 1024.65,0 1030.65,-6 1030.65,-12 1030.65,-12 1030.65,-25.08 1030.65,-25.08 1030.65,-31.08 1024.65,-37.08 1018.65,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="928.73" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unpaid order plus payment link</text>
-<text xml:space="preserve" text-anchor="middle" x="928.73" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo pays, the AI never does</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M605.4,-57.08C605.4,-57.08 484.8,-57.08 484.8,-57.08 478.8,-57.08 472.8,-51.08 472.8,-45.08 472.8,-45.08 472.8,-32 472.8,-32 472.8,-26 478.8,-20 484.8,-20 484.8,-20 605.4,-20 605.4,-20 611.4,-20 617.4,-26 617.4,-32 617.4,-32 617.4,-45.08 617.4,-45.08 617.4,-51.08 611.4,-57.08 605.4,-57.08"/>
+<text xml:space="preserve" text-anchor="middle" x="545.1" y="-39.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo&#39;s screen:</text>
+<text xml:space="preserve" text-anchor="middle" x="545.1" y="-26.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Order 2 × Jollof rice?</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M795.44,-18.54C802.66,-18.54 809.93,-18.54 817.16,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="816.75,-21.34 824.75,-18.54 816.75,-15.74 816.75,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M440.26,-38.54C447.7,-38.54 455.36,-38.54 462.99,-38.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="462.75,-41.34 470.75,-38.54 462.75,-35.74 462.75,-41.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M753.5,-99.08C753.5,-99.08 702.65,-99.08 702.65,-99.08 696.65,-99.08 690.65,-93.08 690.65,-87.08 690.65,-87.08 690.65,-74 690.65,-74 690.65,-68 696.65,-62 702.65,-62 702.65,-62 753.5,-62 753.5,-62 759.5,-62 765.5,-68 765.5,-74 765.5,-74 765.5,-87.08 765.5,-87.08 765.5,-93.08 759.5,-99.08 753.5,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="728.07" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an order,</text>
+<text xml:space="preserve" text-anchor="middle" x="728.07" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not paid</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M617.89,-55.2C639.26,-60.16 662.08,-65.46 681.31,-69.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="680.54,-72.61 688.97,-71.7 681.81,-67.16 680.54,-72.61"/>
+<text xml:space="preserve" text-anchor="middle" x="641.65" y="-62.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M778.25,-37.08C778.25,-37.08 677.9,-37.08 677.9,-37.08 671.9,-37.08 665.9,-31.08 665.9,-25.08 665.9,-25.08 665.9,-12 665.9,-12 665.9,-6 671.9,0 677.9,0 677.9,0 778.25,0 778.25,0 784.25,0 790.25,-6 790.25,-12 790.25,-12 790.25,-25.08 790.25,-25.08 790.25,-31.08 784.25,-37.08 778.25,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="728.07" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing ordered,</text>
+<text xml:space="preserve" text-anchor="middle" x="728.07" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the quote is gone</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M618.01,-29.07C623.22,-28.45 628.39,-27.85 633.4,-27.29 640.73,-26.48 648.39,-25.68 656.03,-24.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="656.12,-27.72 663.81,-24.15 655.58,-22.14 656.12,-27.72"/>
+<text xml:space="preserve" text-anchor="middle" x="641.65" y="-28.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M946.85,-99.08C946.85,-99.08 835.25,-99.08 835.25,-99.08 829.25,-99.08 823.25,-93.08 823.25,-87.08 823.25,-87.08 823.25,-74 823.25,-74 823.25,-68 829.25,-62 835.25,-62 835.25,-62 946.85,-62 946.85,-62 952.85,-62 958.85,-68 958.85,-74 958.85,-74 958.85,-87.08 958.85,-87.08 958.85,-93.08 952.85,-99.08 946.85,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="891.05" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo pays</text>
+<text xml:space="preserve" text-anchor="middle" x="891.05" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">on Paystack&#39;s page</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M766.01,-80.54C780.18,-80.54 796.94,-80.54 813.47,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="813.1,-83.34 821.1,-80.54 813.1,-77.74 813.1,-83.34"/>
 </g>
 </g>
 </svg>

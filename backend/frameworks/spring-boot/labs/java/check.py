@@ -1002,7 +1002,7 @@ def grpc_requests(stage, sql, same, port) -> None:
         caller.wait(5)
 
 
-def mcp_requests(stage, ok, sql, same, start) -> None:
+def mcp_requests(stage, ok, sql, same, port, start, limits_port) -> None:
     """The door for AI assistants, in the 2026-07-28 version of MCP: one POST for each message, and no sessions."""
     def ask(method, status=200, h=None, **params):
         about = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {},
@@ -1020,7 +1020,7 @@ def mcp_requests(stage, ok, sql, same, start) -> None:
     sql("UPDATE dishes SET available = true, price_naira = 1500, portions_left = 40 WHERE id = 1; UPDATE dishes SET portions_left = 0 WHERE id = 2", "")
     time.sleep(1)
     tools = ask("tools/list")["result"]["tools"]
-    same("the tools", sorted((t["name"], t["annotations"]["readOnlyHint"]) for t in tools), [("get_dish", True), *[("my_orders", True)] * (stage >= "060"), ("search_menu", True)])
+    same("the tools", sorted((t["name"], t["annotations"]["readOnlyHint"]) for t in tools), [("get_dish", True), *[("my_orders", True)] * (stage >= "060"), *[("place_order", False), ("prepare_order", True)] * (stage >= "061"), ("search_menu", True)])
     same("rice", use("search_menu", search="rice"),
          (False, '{"found":1,"dishes":[{"id":1,"name":"Jollof rice","price":"₦1,500","available":true}]}'))
     same("an empty pot", json.loads(use("get_dish", id=2)[1])["available"], False)
@@ -1037,11 +1037,13 @@ def mcp_requests(stage, ok, sql, same, start) -> None:
         same("not a budget", ask("prompts/get", 400, name="plan_lunch", arguments={"budget": "3000.50"})["error"]["code"], -32602)
         same("no streams", ask("subscriptions/listen", 404, notifications={"toolsListChanged": True})["error"]["code"], -32601)
     if stage >= "060":
-        assistant_requests(ok, sql, same, start, ask, use)
+        bayo, token_for = assistant_requests(stage, ok, sql, same, start, ask, use)
+    if stage >= "061":
+        order_requests(ok, sql, same, port, start, use, bayo, token_for, limits_port)
     sql("UPDATE dishes SET portions_left = 25 WHERE id = 2", "")
 
 
-def assistant_requests(ok, sql, same, start, ask, use) -> None:
+def assistant_requests(stage, ok, sql, same, start, ask, use) -> tuple:
     """Somebody connects an assistant, and logs in at the fake login server, step by step like a real assistant."""
     _, output = start("FakeLogin")
     login = int(output.read_text().rsplit(":", 1)[1].split()[0])
@@ -1072,7 +1074,7 @@ def assistant_requests(ok, sql, same, start, ask, use) -> None:
 
     # The whole way: read where to log in, register, ask Bayo, bring the code, get the token.
     where = json.loads(ok("GET", "/.well-known/oauth-protected-resource/mcp", 200, '"resource":"%s"' % us))
-    same("what an assistant may ask for", where["scopes_supported"], ["orders:read"])
+    same("what an assistant may ask for", where["scopes_supported"], ["orders:read", *["orders:write"] * (stage >= "061")])
     back, secret = "http://localhost:7777/callback", "a-secret-that-only-the-assistant-knows-0123456789"
     app = json.loads(send(login, "POST", "/register", {"client_name": "Check", "redirect_uris": [back]})[1])["client_id"]
     seal = base64.urlsafe_b64encode(hashlib.sha256(secret.encode()).digest()).decode().rstrip("=")
@@ -1098,6 +1100,106 @@ def assistant_requests(ok, sql, same, start, ask, use) -> None:
     same("Bayo's orders", [(o["dish"], o["plates"], o["total"], o["paid"]) for o in orders],
          [("Jollof rice", 2, "₦3,000", False), ("Jollof rice", 1, "₦1,500", False)])
     same("the menu with a login", use("get_dish", id=1, h=bearer(token))[0], False)
+    return bayo, token_for
+
+
+def order_requests(ok, sql, same, port, start, use, bayo, token_for, limits_port) -> None:
+    """The assistant orders for Bayo: a quote, his yes on another copy of the app, a link to pay, and the end of an order nobody pays."""
+    may = bearer(token_for("bayo", "orders:read orders:write"))
+    YES = {"order": {"action": "accept", "content": {"yes": True}}}
+    NO = {"order": {"action": "decline"}}
+
+    def place(quote, where=port, **more):
+        """place_order from an app that can show a question. Gives the whole answer."""
+        about = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {"elicitation": {"form": {}}},
+                 "io.modelcontextprotocol/clientInfo": {"name": "check", "version": "1"}}
+        body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "place_order", "arguments": {"quoteId": quote}, "_meta": about} | more}
+        return json.loads(send(where, "POST", "/mcp", body, may | {"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "tools/call", "Mcp-Name": "place_order",
+                                                                  "Accept": "application/json, text/event-stream"})[1])
+
+    def said(answer):
+        return answer["result"]["isError"], answer["result"]["content"][0]["text"]
+
+    def quote_for(plates):
+        return json.loads(use("prepare_order", h=may, dishId=1, plates=plates)[1])["quoteId"]
+
+    def ordered(answer):
+        failed, text = said(answer)
+        return (failed, text) if failed else json.loads(text)
+
+    plates = lambda: int(sql.look("SELECT portions_left FROM dishes WHERE id = 1"))
+    mine = "(SELECT id FROM users WHERE email = 'bayo-assistant@example.com')"
+    count = lambda: int(sql.look(f"SELECT count(*) FROM orders WHERE customer_id = {mine}"))
+    sql("UPDATE dishes SET available = true, price_naira = 1500, portions_left = 40 WHERE id = 1", "")
+    ok("POST", "/mcp", 403, "missing-scope", b={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "prepare_order", "arguments": {"dishId": 1, "plates": 2}}}, ct=PROBLEM,
+       h=bearer(token_for("bayo", "orders:read")) | {"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "tools/call", "Mcp-Name": "prepare_order", "Accept": "application/json, text/event-stream"})
+    broken = (True, "Something went wrong at Mama Put. Tell the person, and don't try again now.")
+    same("no Redis, no quote", use("prepare_order", h=may, dishId=1, plates=2), broken)
+
+    before = count()
+    with redis(limits_port, *KEEP_ALL):
+        same("Redis is back", wait_for(lambda: not use("prepare_order", h=may, dishId=1, plates=1)[0]), True)
+        quote = json.loads(use("prepare_order", h=may, dishId=1, plates=2)[1])
+        same("the quote", (quote["dish"], quote["plates"], quote["total"]), ("Jollof rice", 2, "₦3,000"))
+        key = redis_cli(limits_port, "--scan", "--pattern", f"quote:*:{quote['quoteId']}")
+        same("five minutes at most", 0 < int(redis_cli(limits_port, "ttl", key)) <= 300, True)
+        same("six plates", use("prepare_order", h=may, dishId=1, plates=6)[0], True)
+        question = place(quote["quoteId"])["result"]
+        same("the question", (question["resultType"], question["inputRequests"]["order"]["params"]["message"]),
+             ("input_required", "Order 2 × Jollof rice for ₦3,000? You pay later, on the payment page."))
+
+        # Nobody was asked, or something else was asked: then a yes is worth nothing.
+        big, state = quote_for(5), question["requestState"]
+        same("a yes without our question", place(big, inputResponses=YES)["result"]["resultType"], "input_required")
+        same("a yes to another question", place(big, inputResponses=YES, requestState=state)["result"]["resultType"], "input_required")
+        same("a seal of their own", place(big, inputResponses=YES, requestState=big)["error"]["message"], "Invalid or expired requestState")
+        same("a no", said(place(big, inputResponses=NO, requestState=place(big)["result"]["requestState"]))[1].split(",")[0], "The person didn't say yes")
+        same("no means no", said(place(big))[1].split(".")[0], "We don't have this quote")
+        same("nothing is ordered yet", (plates(), count()), (40, before))
+
+        # The question came from one copy of the app, and the answer goes to another.
+        _, output = start("copy")
+        other = int(re.search(r"port (\d+) \(http\)", output.read_text())[1])
+        yes = {"inputResponses": YES, "requestState": state}
+        placed = ordered(place(quote["quoteId"], other, **yes))
+        same("ordered, but not paid", (placed["order"]["plates"], placed["order"]["total"], placed["order"]["paid"]), (2, "₦3,000", False))
+        again = [ordered(place(quote["quoteId"], where, **yes))["order"]["id"] for where in (port, other)]
+        same("the same again", (again, plates(), count()), ([placed["order"]["id"]] * 2, 38, before + 1))
+
+        rush = quote_for(3)
+        yes["requestState"] = place(rush)["result"]["requestState"]
+        with cf.ThreadPoolExecutor(8) as pool:
+            ids = {ordered(answer)["order"]["id"] for answer in pool.map(lambda i: place(rush, (port, other)[i % 2], **yes), range(8))}
+        same("eight at the same moment", (len(ids), plates(), count()), (1, 35, before + 2))
+
+        dearer = quote_for(1)
+        yes["requestState"] = place(dearer)["result"]["requestState"]
+        sql("UPDATE dishes SET price_naira = 1600 WHERE id = 1", "")
+        same("another price", said(place(dearer, **yes))[1].split(".")[0], "The price has changed since we told you")
+        sql("UPDATE dishes SET price_naira = 1500 WHERE id = 1", "")
+        failed, text = use("place_order", h=may, quoteId=quote_for(1))   # this app has no way to ask
+        same("the payment is the question", (failed, json.loads(text)["order"]["paid"], plates()), (False, False, 34))
+        link = json.loads(text)["payHere"]
+
+    # Nobody pays for the first two. The third one is paid, but Paystack's news about it gets lost.
+    paystack, late = link.split("/pay/")[0], json.loads(text)["order"]["id"]
+    visit(f"{paystack}/mood/silent")
+    visit(f"{link}?card=good")
+    sql(f"UPDATE orders SET created_at = now() - interval '31 minutes' WHERE id IN ({placed['order']['id']}, {late}); "
+        "DELETE FROM jobs WHERE kind = 'cancel-unpaid'", "")
+    worker, printed = start("worker")
+    same("the job ran", wait_for(lambda: "orders that nobody paid" in printed.read_text(), 30), True)
+    state_of = lambda number: sql.look(f"SELECT status, paid_at IS NOT NULL FROM orders WHERE id = {number}")
+    same("cancelled, still young, and paid", [state_of(n) for n in (placed["order"]["id"], *ids, late)], ["cancelled|f", "pending|f", "pending|t"])
+    same("two plates are back", plates(), 36)
+    ok("POST", f"/orders/{placed['order']['id']}/payments", 409, "order-cancelled", h=bayo | {"Idempotency-Key": str(uuid.uuid4())})
+    ok("GET", "/orders?status=cancelled", 200, f'"id":{placed["order"]["id"]},', h=bayo)
+    visit(f"{paystack}/mood/normal")   # Bayo still has the page open, and pays now
+    visit(f"{placed['payHere']}?card=good")
+    sent_back = f"SELECT count(*) FROM refunds r JOIN payments p ON p.id = r.payment_id WHERE p.order_id = {placed['order']['id']}"
+    same("money that comes too late goes back", (wait_for(lambda: sql.look(sent_back) == "1"), state_of(placed["order"]["id"])), (True, "cancelled|f"))
+    worker.send_signal(signal.SIGTERM)
+    worker.wait(timeout=40)
 
 
 def security_requests(stage, ok, together, same, port) -> None:
@@ -1399,7 +1501,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1452,7 +1554,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1466,7 +1568,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1509,7 +1611,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "056":
             grpc_requests(stage, sql, same, grpc_port)
         if stage >= "058":
-            mcp_requests(stage, ok, sql, same, start)
+            mcp_requests(stage, ok, sql, same, port, start, limits_port)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
@@ -1561,7 +1663,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
     env["CACHE_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # nobody listens there until cache_requests starts one
     env["LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # the same, until limits_requests
-    env |= {"WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms"}   # so that these checks wait less
+    env |= {"MCP_STATE_SECRET": "only-for-these-checks-9876543210-9876543210", "WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms"}   # so that these checks wait less
     others = []
     if database:
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}"

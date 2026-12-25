@@ -2,18 +2,8 @@
 
     python3 scripts/diagrams/spring_batch10.py      # run from the vault root
 
-Output: backend/images/sb10-*.svg. Where a picture makes a claim the lessons also make (the
-operations pin staying 58 through gRPC and the MCP endpoint counting as framework-held, the
-metadata operation moving the pin to 59, policy cells staying 33, migrations V020 and V021,
-the proto wire size against the JSON fragment, the 100-id batch cap, the deadline arithmetic,
-the portions stream sequence, the naira formatting, the quote arithmetic with its 5-minute life and one-use take, and the
-30-minute unpaid cancellation returning portions), the claim is worked out here by a tiny model
-and asserted before anything is drawn, so a picture cannot disagree with its lesson.
-
-Authoring note (2026-12-15): no Maven and no Spring, gRPC or Spring AI jars were available
-locally and no network installs were made, so every codegen, gRPC transport, MCP transport,
-token-decoder and elicitation behaviour pictured here is this subject's chosen shape, not
-observed framework behaviour. Every such behaviour is on this batch's live-check entry (LIVE 169).
+Output: backend/images/sb10-*.svg. Where a picture says something that a lesson says too, a tiny model works it out here
+first, so the two can't disagree. The code of the lessons itself runs in backend/frameworks/spring-boot/labs/java.
 """
 import os
 import sys
@@ -40,42 +30,11 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # ---------------------------------------------------------------- pin, cells, migrations
 
 def pin_model():
-    """58 = 15 public + 10 login + 33 permission at lesson 055; inventory 59 incl POST /graphql."""
-    public, login, permission = 15, 10, 33
-    assert public + login + permission == 58
-    inventory = 58 + 1                                              # framework-held POST /graphql
-    assert inventory == 59
-    # 056-057: the gRPC listener on 50051 is not an MVC handler mapping and emits no
-    # springdoc operation, so both numbers stay exactly where they were.
-    assert public + login + permission == 58 and inventory == 59    # after 056
-    assert public + login + permission == 58 and inventory == 59    # after 057
-    # 058: POST /mcp is one framework-held MVC handler, like POST /graphql: +0 operations.
-    inventory += 1
-    assert public + login + permission == 58 and inventory == 60    # after 058
-    assert public + login + permission == 58 and inventory == 60    # after 059 (config only)
-    # 060: our own metadata controller is a real MVC operation springdoc can describe.
-    public += 1
-    inventory += 1
-    assert (public, login, permission) == (16, 10, 33) and public + login + permission == 59
-    assert inventory == 61                                          # 59 pin + /graphql + /mcp
-    assert public + login + permission == 59 and inventory == 61    # after 061
-    return public, login, permission, inventory
-
-
-def cells_model():
-    """Eleven actions since lesson 050; MCP scopes are not policy actions, so cells stay 33."""
-    actions = 11
-    assert 3 * actions == 33
-    assert 3 * actions == 33                                        # 056-061 add no Action
-
-
-def migration_model():
-    """V019 was lesson 052's migration; V020 arrives in 060 and V021 in 061, each derived aloud."""
-    migrations = [None, None, None, None, 'V020 mcp_identity', 'V021 cancelled_orders']
-    numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [20, 21], numbers
-    assert 19 + 1 == 20 and 20 + 1 == 21
-    assert 19 + 2 == 21                                             # two migrations in the batch
+    """Operations in the OpenAPI document and routes with a lock, as labs/java/check.py counts them. gRPC and /mcp aren't in it."""
+    operations, locked = 56, 33                                     # 055 to 059
+    operations, locked = operations + 2, locked + 1                 # 060: the metadata, POST /auth/me/assistant
+    assert (operations, locked) == (58, 34)                         # and 061 adds none
+    return operations, locked
 
 
 # ---------------------------------------------------------------- 056 proto wire and batch cap
@@ -166,69 +125,47 @@ def naira_model():
 
 # ---------------------------------------------------------------- 061 quotes, confirmation, cancel
 
-def quote_arithmetic_model():
-    price_naira, quantity = 1500, 2
-    total_naira = price_naira * quantity
-    assert total_naira == 3000
-    assert total_naira * 100 == 300000                              # kobo in the quote and the checkout
-    assert 5 * price_naira == 7500 and 5 * 100 * price_naira == 750000
-    assert quantity <= 5 < 6                                        # 6 plates is refused at the tool door
+def quote_model():
+    """A quote is kept for one person. A no throws it away. A yes makes one order, however often it's sent."""
+    kept, orders = {(7, 'q1'): 2 * 1500, (7, 'q2'): 5 * 1500}, {}
 
-
-def quote_lifecycle_model():
-    saved_at, ttl_seconds = 0, 300                                  # 5 minutes
-    expires_at = saved_at + ttl_seconds
-    assert expires_at == 300 and 301 > expires_at                   # a take at t=301 finds nothing
-    store = {'mcp-quote:7:q1': ('dish', 1, 2, 300000)}
-    key = 'mcp-quote:7:q1'
-    assert store.pop(key) == ('dish', 1, 2, 300000)                 # GETDEL: read and delete in one step
-    assert key not in store                                         # second take, same thread or racing twin: empty
-    assert 'mcp-quote:8:q1' not in store                            # another user's key never matches
-
-
-def idempotency_model():
-    placed = {}
-
-    def place(quote_id):
-        key = 'mcp-' + quote_id
-        if key not in placed:
-            placed[key] = 42                                        # the first call creates order 42
-        return placed[key]
-    assert place('q1') == 42 and place('q1') == 42 and len(placed) == 1
+    def place(person, quote, answer):
+        if (person, 'quote-' + quote) in orders:
+            return 'ordered'
+        if (person, quote) not in kept:
+            return 'gone'
+        if answer != 'yes':
+            del kept[person, quote]
+            return 'said no'
+        orders[person, 'quote-' + quote] = kept[person, quote]
+        return 'ordered'
+    assert place(8, 'q1', 'yes') == 'gone'                          # somebody else's
+    assert [place(7, 'q2', 'no'), place(7, 'q2', 'yes')] == ['said no', 'gone']
+    assert [place(7, 'q1', 'yes'), place(7, 'q1', 'yes')] == ['ordered'] * 2 and list(orders.values()) == [3000]
 
 
 def cancel_model():
-    cutoff_seconds = 30 * 60
-    assert cutoff_seconds == 1800
-    created_at, now = 0, 1900
-    stale = now - created_at > cutoff_seconds
-    assert stale is True                                            # 1900 > 1800: cancelled by the sweep
-    assert (now - created_at) == 1900
-    portions = 40 - 2                                               # the unpaid order took 2
-    assert portions == 38
-    portions += 2                                                   # the sweep gives them back
-    assert portions == 40
-    # A paid order and a ready order are never in the stale set, however old.
-    def cancellable(status, paid):
-        return status == 'pending' and not paid
-    assert cancellable('pending', False) is True
-    assert cancellable('pending', True) is False
-    assert cancellable('ready', False) is False
+    def after(minutes, status, paid, paystack_says_paid):
+        """What the job does with an order. True: cancelled."""
+        if status != 'pending' or paid or minutes <= 30:
+            return False
+        return not paystack_says_paid
+    assert after(31, 'pending', False, False)
+    assert not after(29, 'pending', False, False)
+    assert not after(31, 'pending', True, False)
+    assert not after(31, 'pending', False, True)                    # the news got lost, so we ask
+    assert 40 - 2 + 2 == 40
 
 
 def all_models():
     pin_model()
-    cells_model()
-    migration_model()
     batch_cap_model()
     id_check_model()
     deadline_model()
     stream_model()
     reserved_model()
     naira_model()
-    quote_arithmetic_model()
-    quote_lifecycle_model()
-    idempotency_model()
+    quote_model()
     cancel_model()
 
 
@@ -334,25 +271,21 @@ def scope_lock():
 
 def quote_confirm():
     all_models()
-    graph('quote-confirm', 'No spending on a guess: prepare order checks the dish and saves a quote '
-          'for 2 plates at 300000 kobo for 5 minutes, place order takes that one quote once, the '
-          'person confirms outside the model, and the unpaid order waits for Bayo to pay himself', f'''
-      prep [label="prepare_order quantity at most 5\\nquote 2 times jollof 300000 kobo, 5 minutes"];
-      place [label="place_order takes only the quote id\\nGETDEL once, only for its owner"];
-      confirm [label="person confirms in the host dialog\\nthe model cannot answer for them"];
-      pay [label="unpaid order plus payment link\\nBayo pays, the AI never does", fillcolor="{FILL['ok']}"];
-      prep -> place -> confirm -> pay;''')
+    graph('quote-confirm', 'From a wish to an order. The AI gets a quote, which orders nothing. It wants to place the order, and our app '
+          'asks Bayo on his own screen. After his yes there is an order without money. Only Bayo pays', f'''
+      prep [label="prepare_order\\n2 plates of jollof", fillcolor="#fef9c3"]; quote [label="a quote\\n₦3,000, 5 minutes"];
+      place [label="place_order\\nonly the quote's id", fillcolor="#fef9c3"]; ask [label="Bayo's screen:\\nOrder 2 × Jollof rice?"];
+      order [label="an order,\\nnot paid"]; pay [label="Bayo pays\\non Paystack's page", fillcolor="{FILL['ok']}"]; no [label="nothing ordered,\\nthe quote is gone", fillcolor="{RED}"];
+      prep -> quote -> place -> ask; ask -> order [label="yes"]; ask -> no [label="no"]; order -> pay;''')
 
 
 def unpaid_cancel():
     all_models()
-    graph('unpaid-cancel', 'Clearing away unpaid orders: an order placed at time zero and still '
-          'pending and unpaid at 1900 seconds is past the 1800 second line, the sweep cancels it and '
-          'returns its 2 portions, and paid or ready orders are never in the stale set', f'''
-      stale [label="pending and unpaid, created 1900 seconds ago\\ncutoff is 1800 seconds"];
-      cancel [label="status becomes cancelled\\nportions 38 plus 2 back to 40"];
-      safe [label="paid and ready orders excluded\\nthe kitchen cooks paid orders only", fillcolor="{FILL['ok']}"];
-      stale -> cancel -> safe;''')
+    graph('unpaid-cancel', 'An order that nobody paid for half an hour. First we ask Paystack. If it was paid, it stays. If we get no answer, '
+          'it waits for the next round. If it was not paid, it is cancelled and the plates go back into the pot', f'''
+      old [label="not paid\\nafter 30 minutes"]; ask [label="Paystack,\\ndid money come?"];
+      paid [label="it stays,\\nMama cooks", fillcolor="{FILL['ok']}"]; wait [label="ask again\\nin 5 minutes", fillcolor="#fef9c3"]; gone [label="cancelled,\\n2 plates go back", fillcolor="{RED}"];
+      old -> ask; ask -> paid [label="yes"]; ask -> wait [label="no answer"]; ask -> gone [label="no"];''')
 
 
 if __name__ == '__main__':
@@ -369,4 +302,4 @@ if __name__ == '__main__':
     scope_lock()
     quote_confirm()
     unpaid_cancel()
-    print('sb10 pin 58 -> 59;', pin_model(), '; cells 33; inventory 59 -> 61; migrations V020 V021; models passed')
+    print('sb10: operations and locks', pin_model(), 'and the models passed')

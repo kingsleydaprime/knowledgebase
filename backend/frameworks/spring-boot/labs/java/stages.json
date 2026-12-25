@@ -819,5 +819,23 @@
       "src/test/java/com/mamaput/mamaput/mcp/TestLogin.java",
       "tools/FakeLogin.java"
     ]
+  },
+  "061": {
+    "base": "060",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/mcp/AskPerson.java",
+      "src/main/java/com/mamaput/mamaput/mcp/InMemoryQuotes.java",
+      "src/main/java/com/mamaput/mamaput/mcp/PlacedForAi.java",
+      "src/main/java/com/mamaput/mamaput/mcp/Quote.java",
+      "src/main/java/com/mamaput/mamaput/mcp/QuoteForAi.java",
+      "src/main/java/com/mamaput/mamaput/mcp/Quotes.java",
+      "src/main/java/com/mamaput/mamaput/mcp/RedisQuotes.java",
+      "src/main/java/com/mamaput/mamaput/payments/CancelUnpaidJob.java",
+      "src/main/resources/db/migration/V021__cancelled_orders.sql",
+      "src/test/java/com/mamaput/mamaput/mcp/PlaceOrderTest.java",
+      "src/test/java/com/mamaput/mamaput/mcp/QuotesTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/CancelUnpaidTest.java"
+    ]
   }
 }
