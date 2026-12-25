@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" role="img">
+<title>One shape, two fillings</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="40.0" width="228.0" height="146.0" fill="#f1f5f9" stroke="#6b7280" stroke-width="2" fill-opacity="1"/>
+<text x="124.0" y="74.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">All A are B.</text>
+<text x="124.0" y="108.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">This is B.</text>
+<text x="124.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">So this is A.</text>
+<line x1="28.0" y1="126.0" x2="220.0" y2="126.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="246.0" y="40.0" width="228.0" height="146.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="74.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">All goats eat grass.</text>
+<text x="360.0" y="108.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">This eats grass.</text>
+<text x="360.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">So it is a goat.</text>
+<line x1="264.0" y1="126.0" x2="456.0" y2="126.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="482.0" y="40.0" width="228.0" height="146.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="596.0" y="74.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">All presidents are people.</text>
+<text x="596.0" y="108.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">My aunt is a person.</text>
+<text x="596.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">So my aunt is a president.</text>
+<line x1="500.0" y1="126.0" x2="692.0" y2="126.0" stroke="#1f2933" stroke-width="2"/>
+<text x="124.0" y="26.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the shape</text>
+<text x="360.0" y="26.0" font-size="15.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sounds good</text>
+<text x="596.0" y="26.0" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plainly wrong</text>
+</svg>

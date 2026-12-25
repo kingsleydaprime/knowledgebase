@@ -32,8 +32,12 @@ _M101 = "unilag-ccmas-systems-engineering/100l/mth-101-mock-exam-"
 _M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
 _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 _M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
+_M_G101 = "unilag-ccmas-systems-engineering/100l/get-101-mock-exam-"
 _M107 = "unilag-ccmas-systems-engineering/100l/phy-107-mock-exam-"
 PAPERS = {
+  "GET 101": [("Mock Exam 1: noodles that cure tiredness, weak cement and a generator in a corridor", _M_G101 + "1"),
+              ("Mock Exam 2: a stamp for rent, light for a clinic and a mango slicer", _M_G101 + "2"),
+              ("Mock Exam 3: the farmer's chicken, one borehole for two villages and a busy Friday", _M_G101 + "3")],
   "PHY 107": [("Mock Exam 1: a trolley on a slope, a dense glass, and an unknown liquid", _M107 + "1"),
               ("Mock Exam 2: a lamp far away, a block of unknown weight, and a careless pendulum", _M107 + "2"),
               ("Mock Exam 3: a dropped ball, two torch cells, and hot soup", _M107 + "3")],
@@ -94,7 +98,7 @@ COURSES = [
     ("The art of public speaking", ['english-writing/30-public-speaking']),
   ]),
   C(100, 1, "GET 101", "Engineer in Society", "1", "C", topics=[
-    ("History, evolution and philosophy of science, engineering and technology", ["engineers-in-society/01-the-philosophy-of-science"]),
+    ("History, evolution and philosophy of science, engineering and technology", ["engineers-in-society/01-the-philosophy-of-science", "engineers-in-society/17-a-short-history-of-science-engineering-and-technology"]),
     ("The engineering profession, the engineering family and professional bodies", ['engineers-in-society/03-the-engineering-profession']),
     ("Engineers' code of conduct and ethics", ["engineering-design-and-prototyping/35-professional-practice"]),
     ("Sustainable development, innovation, infrastructure and nation building", ["engineers-in-society/02-engineers-in-nation-building"]),
@@ -367,11 +371,11 @@ COURSES = [
   ]),
   # ---------------- 200 Level, second semester ----------------
   C(200, 2, "GST 212", "Philosophy, Logic and Human Existence", "2", "C", topics=[
-    ("The scope, branches and problems of philosophy", ["engineers-in-society/01-the-philosophy-of-science"]),
-    ("Logic as the tool of philosophy; symbolic logic and rules of inference", ["mathematics/02-discrete-math/02-logic"]),
+    ("The scope, branches and problems of philosophy", ["engineers-in-society/18-what-philosophy-is", "engineers-in-society/01-the-philosophy-of-science"]),
+    ("Logic as the tool of philosophy; symbolic logic and rules of inference", ["engineers-in-society/06-logic-and-arguments", "mathematics/02-discrete-math/02-logic"]),
     ("Syllogisms", ['engineers-in-society/07-syllogisms']),
     ("Informal fallacies, laws of thought and the nature of arguments", ['engineers-in-society/08-informal-fallacies', 'engineers-in-society/06-logic-and-arguments']),
-    ("Valid and invalid arguments: deduction, induction and inference", ["mathematics/02-discrete-math/03-proof-techniques"]),
+    ("Valid and invalid arguments: deduction, induction and inference", ["engineers-in-society/06-logic-and-arguments", "mathematics/02-discrete-math/03-proof-techniques"]),
     ("Creative and critical thinking", ['engineers-in-society/09-creative-and-critical-thinking']),
     ("Philosophy and human existence: politics, conduct, religion, values and character", ['engineers-in-society/10-philosophy-and-human-existence']),
   ]),
@@ -428,8 +432,8 @@ COURSES = [
   C(200, 2, "GET 299", "SIWES I: Student Work Experience Scheme", "3", "C", units_note="9 weeks, credited in the 400 Level second semester",
     note="Eight to ten weeks of practical work in the long vacation after 200 Level, in a workshop, an industrial production facility, a construction site or a suitable centre in the university. Students get hands-on work in workshop safety and ethics, maintaining tools and machines, welding, fabrication and foundry, making simple devices, and electrical wiring and installation."),
   C(200, 2, "LAG-GET 204", "Student Workshop Practice", "2", "C", topics=[
-    ("Safety systems in engineering practice and in each workshop", ["engineering-design-and-prototyping/32-safety-and-risk"]),
-    ("Measuring tools: rules, protractors, micrometers, vernier calipers and angle blocks", ['engineering-drawing-and-workshop-practice/08-measuring-tools']),
+    ("Safety systems in engineering practice and in each workshop", ["engineering-design-and-prototyping/32-safety-and-risk", "engineering-drawing-and-workshop-practice/07-workshop-safety"]),
+    ("Measuring tools: rules, protractors, micrometers, vernier calipers and angle blocks", ['engineering-drawing-and-workshop-practice/08-measuring-tools', 'engineering-drawing-and-workshop-practice/15-measuring-tools-2']),
     ("Hand tools in the fitting shop and the wood shop", ['engineering-drawing-and-workshop-practice/09-fitting-shop-hand-tools', 'engineering-drawing-and-workshop-practice/10-wood-shop-tools']),
     ("Oxy-acetylene welding", ['engineering-drawing-and-workshop-practice/11-oxy-acetylene-welding', 'engineering-drawing-and-workshop-practice/12-oxy-acetylene-welding-2']),
     ("Machine shop machines and power tools: sketching and labelling them", ['engineering-drawing-and-workshop-practice/13-machine-shop-machines-and-power-tools', 'engineering-drawing-and-workshop-practice/14-machine-shop-2']),

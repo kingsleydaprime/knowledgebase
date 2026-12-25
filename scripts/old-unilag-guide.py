@@ -1443,7 +1443,7 @@ EEG_335 = [
 OWN_TOPICS = {
     "MEG 111": [
         ("Workshop safety", [WS + "07-workshop-safety"]),
-        ("Measuring tools", [WS + "08-measuring-tools"]),
+        ("Measuring tools", [WS + "08-measuring-tools", WS + "15-measuring-tools-2"]),
         ("Fitting shop hand tools", [WS + "09-fitting-shop-hand-tools"]),
         ("Wood shop tools", [WS + "10-wood-shop-tools"]),
     ],

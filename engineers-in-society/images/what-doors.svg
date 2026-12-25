@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>Three doors for three kinds of question</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="14.0" width="188.0" height="160.0" fill="#dbeafe" stroke="#2563eb" stroke-width="3" fill-opacity="1"/>
+<circle cx="200.0" cy="98.0" r="6" fill="#2563eb" stroke="#1f2933"/>
+<text x="124.0" y="65.9" font-size="16.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Measure it</text>
+<text x="116.0" y="121.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">How far is Ibadan?</text>
+<rect x="256.0" y="14.0" width="188.0" height="160.0" fill="#ffedd5" stroke="#d97706" stroke-width="3" fill-opacity="1"/>
+<circle cx="426.0" cy="98.0" r="6" fill="#d97706" stroke="#1f2933"/>
+<text x="350.0" y="65.9" font-size="16.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Look up the rule</text>
+<text x="342.0" y="111.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">How many players</text>
+<text x="342.0" y="131.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">in a team?</text>
+<rect x="482.0" y="14.0" width="188.0" height="160.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="3" fill-opacity="1"/>
+<circle cx="652.0" cy="98.0" r="6" fill="#7c3aed" stroke="#1f2933"/>
+<text x="576.0" y="65.9" font-size="16.5" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Think it through</text>
+<text x="568.0" y="121.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">What is fairness?</text>
+<text x="576.0" y="204.0" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">this one is philosophy</text>
+</svg>

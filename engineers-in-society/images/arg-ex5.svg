@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img">
+<title>Three directions of reasoning</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="122.0" y="26.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Deduction</text>
+<rect x="32.0" y="42.0" width="180.0" height="54.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="122.0" y="74.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the rule</text>
+<line x1="122.0" y1="100.0" x2="122.0" y2="144.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="122.0" y1="144.0" x2="116.8" y2="135.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="122.0" y1="144.0" x2="127.2" y2="135.4" stroke="#1f2933" stroke-width="3"/>
+<rect x="32.0" y="148.0" width="180.0" height="54.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="122.0" y="180.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">this case</text>
+<text x="136.0" y="128.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">must be</text>
+<text x="360.0" y="26.0" font-size="17" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Best explanation</text>
+<rect x="270.0" y="42.0" width="180.0" height="54.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="360.0" y="74.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the signs</text>
+<line x1="360.0" y1="100.0" x2="360.0" y2="144.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="360.0" y1="144.0" x2="354.8" y2="135.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="360.0" y1="144.0" x2="365.2" y2="135.4" stroke="#1f2933" stroke-width="3"/>
+<rect x="270.0" y="148.0" width="180.0" height="54.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="360.0" y="180.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the cause</text>
+<text x="374.0" y="128.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">best fit</text>
+<text x="598.0" y="26.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Induction</text>
+<rect x="508.0" y="42.0" width="180.0" height="54.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="598.0" y="74.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">many cases</text>
+<line x1="598.0" y1="100.0" x2="598.0" y2="144.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="598.0" y1="144.0" x2="592.8" y2="135.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="598.0" y1="144.0" x2="603.2" y2="135.4" stroke="#1f2933" stroke-width="3"/>
+<rect x="508.0" y="148.0" width="180.0" height="54.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="598.0" y="180.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the next case</text>
+<text x="612.0" y="128.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">probably</text>
+</svg>

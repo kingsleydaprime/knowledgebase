@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 210" width="660" height="210" role="img">
+<title>Two ways to wet a pitch</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="110" cy="50" rx="66" ry="26" fill="#94a3b8" stroke="#1f2933"/>
+<line x1="66.0" y1="80.0" x2="58.0" y2="106.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="88.0" y1="80.0" x2="80.0" y2="106.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="110.0" y1="80.0" x2="102.0" y2="106.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="132.0" y1="80.0" x2="124.0" y2="106.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="154.0" y1="80.0" x2="146.0" y2="106.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 461.9 128 L 463.7 97.4 M 478.1 128 L 476.3 97.4" stroke="#1f2933" stroke-width="5.4" fill="none"/>
+<path d="M 454.7 101.0 L 457.4 72.19999999999999 Q 470 65.0 482.6 72.19999999999999 L 485.3 101.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="470.0" cy="56.9" r="10.8" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="466.4" cy="55.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="473.6" cy="55.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 465.5 60.5 Q 470 65.0 474.5 60.5" stroke="#ffffff" stroke-width="1.35" fill="none"/>
+<path d="M 484 82 Q 520 70 560 112" stroke="#059669" stroke-width="6" fill="none"/>
+<line x1="562.0" y1="114.0" x2="572.0" y2="128.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="570.0" y1="118.0" x2="582.0" y2="131.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="578.0" y1="122.0" x2="592.0" y2="134.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="586.0" y1="126.0" x2="602.0" y2="137.0" stroke="#2563eb" stroke-width="2.4"/>
+<rect x="180.0" y="134.0" width="270.0" height="50.0" fill="#4ade80" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="315.0" y="165.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a wet pitch</text>
+<line x1="120.0" y1="118.0" x2="174.0" y2="150.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="174.0" y1="150.0" x2="164.0" y2="150.1" stroke="#1f2933" stroke-width="3"/>
+<line x1="174.0" y1="150.0" x2="169.3" y2="141.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="140.0" x2="456.0" y2="156.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="456.0" y1="156.0" x2="463.1" y2="148.9" stroke="#1f2933" stroke-width="3"/>
+<line x1="456.0" y1="156.0" x2="465.6" y2="158.9" stroke="#1f2933" stroke-width="3"/>
+<text x="110.0" y="200.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rain</text>
+<text x="540.0" y="200.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">or a hose, with no rain</text>
+</svg>

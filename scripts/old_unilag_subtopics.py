@@ -1347,3 +1347,15 @@ PAPERS.update({
               ("Mock Exam 2: three flames, a threaded hole, and an oven tray", _M121 + "2"),
               ("Mock Exam 3: a closed room, a big iron disc, and a press that is too small", _M121 + "3")],
 })
+_M_G102 = "old-unilag-systems-engineering/100l/gst-102-mock-exam-"
+PAPERS.update({
+  "GST 102": [("Mock Exam 1: rain on a pitch, soldiers in uniform and a lost wallet", _M_G102 + "1"),
+              ("Mock Exam 2: justice at the motor park, a choir of nurses and an empty library", _M_G102 + "2"),
+              ("Mock Exam 3: two lamps, storks and babies, and the question of evil", _M_G102 + "3")],
+})
+_M111 = "old-unilag-systems-engineering/100l/meg-111-mock-exam-"
+PAPERS.update({
+  "MEG 111": [("Mock Exam 1: a shaft and its hole, five holes in a bar, and shelves from a board", _M111 + "1"),
+              ("Mock Exam 2: the dusty room, a tool that reads too small, and seven mistakes", _M111 + "2"),
+              ("Mock Exam 3: a saw with no guard, a bent bar, and sharpening a chisel", _M111 + "3")],
+})

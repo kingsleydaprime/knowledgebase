@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" role="img">
+<title>Three syllogisms against the five rules</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="230.0" y="14.0" width="330.0" height="34.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="263.0" y="37.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rule 1</text>
+<text x="329.0" y="37.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rule 2</text>
+<text x="395.0" y="37.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rule 3</text>
+<text x="461.0" y="37.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rule 4</text>
+<text x="527.0" y="37.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rule 5</text>
+<text x="220.0" y="92.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">(a) cats, dogs, birds</text>
+<rect x="230.0" y="60.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 254.0 88 L 261.0 96.0 L 274.0 79.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="296.0" y="60.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 320.0 88 L 327.0 96.0 L 340.0 79.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="362.0" y="60.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 387.0 80.0 L 403.0 96.0 M 403.0 80.0 L 387.0 96.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<rect x="428.0" y="60.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 452.0 88 L 459.0 96.0 L 472.0 79.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="494.0" y="60.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 518.0 88 L 525.0 96.0 L 538.0 79.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<text x="570.0" y="93.0" font-size="15.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">invalid</text>
+<text x="220.0" y="158.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">(b) lions, goats</text>
+<rect x="230.0" y="126.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 254.0 154 L 261.0 162.0 L 274.0 145.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="296.0" y="126.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 321.0 146.0 L 337.0 162.0 M 337.0 146.0 L 321.0 162.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<rect x="362.0" y="126.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 386.0 154 L 393.0 162.0 L 406.0 145.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="428.0" y="126.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 452.0 154 L 459.0 162.0 L 472.0 145.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="494.0" y="126.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 518.0 154 L 525.0 162.0 L 538.0 145.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<text x="570.0" y="159.0" font-size="15.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">invalid</text>
+<text x="220.0" y="224.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">(c) pilots, women</text>
+<rect x="230.0" y="192.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 254.0 220 L 261.0 228.0 L 274.0 211.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="296.0" y="192.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 320.0 220 L 327.0 228.0 L 340.0 211.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="362.0" y="192.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 386.0 220 L 393.0 228.0 L 406.0 211.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="428.0" y="192.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 452.0 220 L 459.0 228.0 L 472.0 211.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="494.0" y="192.0" width="66.0" height="56.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" fill-opacity="1"/>
+<path d="M 518.0 220 L 525.0 228.0 L 538.0 211.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<text x="570.0" y="225.0" font-size="15.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">valid</text>
+</svg>

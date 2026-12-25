@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 118" width="640" height="118" role="img">
+<title>What for?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="186.0" height="78.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="108.0" y="53.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Money</text>
+<text x="108.0" y="75.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">What for?</text>
+<line x1="204.0" y1="59.0" x2="224.0" y2="59.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="224.0" y1="59.0" x2="215.4" y2="64.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="224.0" y1="59.0" x2="215.4" y2="53.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="227.0" y="20.0" width="186.0" height="78.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="320.0" y="53.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A house</text>
+<text x="320.0" y="75.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">What for?</text>
+<line x1="416.0" y1="59.0" x2="436.0" y2="59.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="436.0" y1="59.0" x2="427.4" y2="64.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="436.0" y1="59.0" x2="427.4" y2="53.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="439.0" y="20.0" width="186.0" height="78.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="532.0" y="53.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">My family is safe</text>
+<text x="532.0" y="75.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the question stops here</text>
+</svg>

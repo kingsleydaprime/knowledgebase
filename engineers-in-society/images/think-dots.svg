@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" width="300" height="230" role="img">
+<title>Nine dots</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="80.0" cy="45.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="80.0" cy="115.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="80.0" cy="185.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="150.0" cy="45.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="150.0" cy="115.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="150.0" cy="185.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="220.0" cy="45.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="220.0" cy="115.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="220.0" cy="185.0" r="9" fill="#1f2933" stroke="none"/>
+</svg>

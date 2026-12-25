@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" role="img">
+<title>Two switches and two lamps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="8.0" y="8.0" width="160.0" height="192.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<rect x="41.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="45.0" y="26.0" width="18.0" height="16.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="54.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">p on</text>
+<rect x="109.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="113.0" y="26.0" width="18.0" height="16.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="122.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">q on</text>
+<circle cx="54.0" cy="122.0" r="18" fill="#fde047" stroke="#1f2933"/>
+<rect x="48.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="54.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both</text>
+<text x="54.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">on</text>
+<circle cx="122.0" cy="122.0" r="18" fill="#fde047" stroke="#1f2933"/>
+<rect x="116.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="122.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">either</text>
+<text x="122.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">on</text>
+<rect x="183.0" y="8.0" width="160.0" height="192.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<rect x="216.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="220.0" y="26.0" width="18.0" height="16.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="229.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">p on</text>
+<rect x="284.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="288.0" y="46.0" width="18.0" height="16.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="297.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">q off</text>
+<circle cx="229.0" cy="122.0" r="18" fill="#e5e7eb" stroke="#1f2933"/>
+<rect x="223.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="229.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both</text>
+<text x="229.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">off</text>
+<circle cx="297.0" cy="122.0" r="18" fill="#fde047" stroke="#1f2933"/>
+<rect x="291.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="297.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">either</text>
+<text x="297.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">on</text>
+<rect x="358.0" y="8.0" width="160.0" height="192.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<rect x="391.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="395.0" y="46.0" width="18.0" height="16.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="404.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">p off</text>
+<rect x="459.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="463.0" y="26.0" width="18.0" height="16.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="472.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">q on</text>
+<circle cx="404.0" cy="122.0" r="18" fill="#e5e7eb" stroke="#1f2933"/>
+<rect x="398.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="404.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both</text>
+<text x="404.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">off</text>
+<circle cx="472.0" cy="122.0" r="18" fill="#fde047" stroke="#1f2933"/>
+<rect x="466.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="472.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">either</text>
+<text x="472.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">on</text>
+<rect x="533.0" y="8.0" width="160.0" height="192.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<rect x="566.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="570.0" y="46.0" width="18.0" height="16.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="579.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">p off</text>
+<rect x="634.0" y="22.0" width="26.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="638.0" y="46.0" width="18.0" height="16.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="647.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">q off</text>
+<circle cx="579.0" cy="122.0" r="18" fill="#e5e7eb" stroke="#1f2933"/>
+<rect x="573.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="579.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both</text>
+<text x="579.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">off</text>
+<circle cx="647.0" cy="122.0" r="18" fill="#e5e7eb" stroke="#1f2933"/>
+<rect x="641.0" y="138.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="647.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">either</text>
+<text x="647.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">off</text>
+</svg>

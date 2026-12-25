@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 180" width="660" height="180" role="img">
+<title>Sade's light in standard form</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="10.0" width="440.0" height="40.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="230.0" y="35.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sade's light is on</text>
+<text x="466.0" y="36.0" font-size="15.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">premise</text>
+<rect x="10.0" y="58.0" width="440.0" height="40.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="230.0" y="83.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">When it is on, she is usually at home</text>
+<text x="466.0" y="84.0" font-size="15.5" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">hidden premise</text>
+<rect x="10.0" y="124.0" width="440.0" height="40.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="230.0" y="149.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sade is at home</text>
+<text x="466.0" y="150.0" font-size="15.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">conclusion</text>
+<line x1="10.0" y1="111.0" x2="450.0" y2="111.0" stroke="#1f2933" stroke-width="3"/>
+</svg>

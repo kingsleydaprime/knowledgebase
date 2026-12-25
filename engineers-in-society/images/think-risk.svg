@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>One extra case in ten thousand</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="18.0" y="10.0" width="310.0" height="310.0" fill="#f8fafc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<defs><pattern id="d2" width="3.1" height="3.1" patternUnits="userSpaceOnUse" x="18" y="10"><circle cx="1.55" cy="1.55" r=".95" fill="#94a3b8"/></pattern></defs>
+<rect x="18.0" y="10.0" width="310.0" height="310.0" fill="url(#d2)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="120.0" cy="120.0" r="6" fill="#d97706" stroke="#1f2933"/>
+<circle cx="230.0" cy="210.0" r="6" fill="#dc2626" stroke="#1f2933"/>
+<rect x="380.0" y="30.0" width="300.0" height="70.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="530.0" y="59.2" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 in 10 000</text>
+<text x="530.0" y="82.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ill without the drink</text>
+<rect x="380.0" y="120.0" width="300.0" height="70.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="530.0" y="149.2" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 more in 10 000</text>
+<text x="530.0" y="172.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the one extra case</text>
+<text x="530.0" y="241.8" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Every dot is a person. There are 10 000</text>
+<text x="530.0" y="261.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">of them.</text>
+</svg>

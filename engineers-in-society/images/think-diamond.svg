@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img">
+<title>Open, then close</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60 120 L 330 26 L 330 214 Z" stroke="#2563eb" stroke-width="2.4" fill="#dbeafe"/>
+<path d="M 390 26 L 660 120 L 390 214 Z" stroke="#d97706" stroke-width="2.4" fill="#ffedd5"/>
+<text x="236.0" y="104.4" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Creative</text>
+<text x="236.0" y="126.1" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">opens</text>
+<text x="236.0" y="147.9" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">divergent</text>
+<text x="484.0" y="104.4" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Critical</text>
+<text x="484.0" y="126.1" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">closes</text>
+<text x="484.0" y="147.9" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">convergent</text>
+<text x="40.0" y="171.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one</text>
+<text x="40.0" y="190.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">question</text>
+<text x="360.0" y="115.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">many</text>
+<text x="360.0" y="134.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ideas</text>
+<text x="676.0" y="171.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one</text>
+<text x="676.0" y="190.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">choice</text>
+</svg>

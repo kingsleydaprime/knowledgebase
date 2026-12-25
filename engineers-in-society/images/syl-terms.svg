@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" width="700" height="190" role="img">
+<title>The three terms of a syllogism</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="60.0" y="51.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">All</text>
+<rect x="100.0" y="30.0" width="130.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="165.0" y="51.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fruits</text>
+<rect x="262.0" y="30.0" width="140.0" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="332.0" y="51.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">have seeds</text>
+<text x="480.0" y="51.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">major premise</text>
+<text x="60.0" y="101.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">All</text>
+<rect x="100.0" y="80.0" width="130.0" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="165.0" y="101.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">mangoes</text>
+<rect x="262.0" y="80.0" width="140.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="332.0" y="101.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fruits</text>
+<text x="480.0" y="101.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">minor premise</text>
+<text x="60.0" y="163.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">So all</text>
+<rect x="100.0" y="142.0" width="130.0" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="165.0" y="163.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">mangoes</text>
+<rect x="262.0" y="142.0" width="140.0" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="332.0" y="163.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">have seeds</text>
+<text x="480.0" y="163.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">conclusion</text>
+<line x1="30.0" y1="127.0" x2="560.0" y2="127.0" stroke="#1f2933" stroke-width="2"/>
+<text x="632.0" y="45.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">S = mangoes</text>
+<text x="632.0" y="101.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P = have seeds</text>
+<text x="632.0" y="157.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">M = fruits</text>
+</svg>

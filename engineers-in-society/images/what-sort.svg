@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" width="720" height="264" role="img">
+<title>Five questions and their branches</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="10.0" width="330.0" height="40.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="175.0" y="35.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) Is a robot's feeling real?</text>
+<line x1="344.0" y1="30.0" x2="534.0" y2="30.0" stroke="#7c3aed" stroke-width="2.4"/>
+<line x1="534.0" y1="30.0" x2="525.4" y2="35.2" stroke="#7c3aed" stroke-width="2.4"/>
+<line x1="534.0" y1="30.0" x2="525.4" y2="24.8" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="440.0" y="23.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">real</text>
+<rect x="540.0" y="10.0" width="170.0" height="40.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="625.0" y="35.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Metaphysics</text>
+<rect x="10.0" y="60.0" width="330.0" height="40.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="175.0" y="85.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) May a doctor hide bad news?</text>
+<line x1="344.0" y1="80.0" x2="534.0" y2="80.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="534.0" y1="80.0" x2="525.4" y2="85.2" stroke="#059669" stroke-width="2.4"/>
+<line x1="534.0" y1="80.0" x2="525.4" y2="74.8" stroke="#059669" stroke-width="2.4"/>
+<text x="440.0" y="73.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">may, should</text>
+<rect x="540.0" y="60.0" width="170.0" height="40.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="625.0" y="85.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Ethics</text>
+<rect x="10.0" y="110.0" width="330.0" height="40.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="175.0" y="135.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) Can we trust what we remember?</text>
+<line x1="344.0" y1="130.0" x2="534.0" y2="130.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="534.0" y1="130.0" x2="525.4" y2="135.2" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="534.0" y1="130.0" x2="525.4" y2="124.8" stroke="#2563eb" stroke-width="2.4"/>
+<text x="440.0" y="123.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">trust, know</text>
+<rect x="540.0" y="110.0" width="170.0" height="40.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="625.0" y="135.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Epistemology</text>
+<rect x="10.0" y="160.0" width="330.0" height="40.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="175.0" y="185.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(d) "Eats grass, so it is a goat"?</text>
+<line x1="344.0" y1="180.0" x2="534.0" y2="180.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="534.0" y1="180.0" x2="525.4" y2="185.2" stroke="#d97706" stroke-width="2.4"/>
+<line x1="534.0" y1="180.0" x2="525.4" y2="174.8" stroke="#d97706" stroke-width="2.4"/>
+<text x="440.0" y="173.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">follows</text>
+<rect x="540.0" y="160.0" width="170.0" height="40.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="625.0" y="185.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Logic</text>
+<rect x="10.0" y="210.0" width="330.0" height="40.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="175.0" y="235.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(e) Is graffiti art?</text>
+<line x1="344.0" y1="230.0" x2="534.0" y2="230.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="534.0" y1="230.0" x2="525.4" y2="235.2" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="534.0" y1="230.0" x2="525.4" y2="224.8" stroke="#dc2626" stroke-width="2.4"/>
+<text x="440.0" y="223.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">art</text>
+<rect x="540.0" y="210.0" width="170.0" height="40.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="625.0" y="235.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Aesthetics</text>
+</svg>

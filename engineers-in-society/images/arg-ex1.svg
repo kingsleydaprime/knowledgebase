@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img">
+<title>Standard form</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="16.0" width="440.0" height="40.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="234.0" y="41.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The bridge is closed for repairs.</text>
+<text x="470.0" y="42.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">premise 1</text>
+<rect x="14.0" y="66.0" width="440.0" height="40.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="234.0" y="91.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The other road takes two hours.</text>
+<text x="470.0" y="92.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">premise 2</text>
+<rect x="14.0" y="116.0" width="440.0" height="40.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="234.0" y="141.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">We must arrive at about eight.</text>
+<text x="470.0" y="142.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">hidden premise</text>
+<rect x="14.0" y="184.0" width="440.0" height="40.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="234.0" y="209.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">We should leave at six.</text>
+<text x="470.0" y="210.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">conclusion</text>
+<line x1="14.0" y1="170.0" x2="454.0" y2="170.0" stroke="#1f2933" stroke-width="3"/>
+</svg>

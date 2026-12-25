@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 252" width="700" height="252" role="img">
+<title>Shape and facts of four arguments</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="470.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shape</text>
+<text x="580.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">facts</text>
+<rect x="10.0" y="42.0" width="680.0" height="45.0" fill="#dcfce7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="71.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">(a) copper conducts electricity</text>
+<path d="M 461.0 64 L 468.0 72.0 L 481.0 55.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 571.0 64 L 578.0 72.0 L 591.0 55.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<text x="646.0" y="70.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sound</text>
+<rect x="10.0" y="93.0" width="680.0" height="45.0" fill="#f8fafc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="122.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">(b) a penguin can fly</text>
+<path d="M 461.0 115 L 468.0 123.0 L 481.0 106.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 572.0 107.0 L 588.0 123.0 M 588.0 107.0 L 572.0 123.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<text x="646.0" y="121.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<rect x="10.0" y="144.0" width="680.0" height="45.0" fill="#f8fafc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="173.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">(c) all cats are dogs</text>
+<path d="M 462.0 158.0 L 478.0 174.0 M 478.0 158.0 L 462.0 174.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 571.0 166 L 578.0 174.0 L 591.0 157.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<text x="646.0" y="172.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<rect x="10.0" y="195.0" width="680.0" height="45.0" fill="#f8fafc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="224.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">(d) this animal is a goat</text>
+<path d="M 462.0 209.0 L 478.0 225.0 M 478.0 209.0 L 462.0 225.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 571.0 217 L 578.0 225.0 L 591.0 208.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<text x="646.0" y="223.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+</svg>

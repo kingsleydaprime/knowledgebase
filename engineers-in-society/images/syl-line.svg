@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img">
+<title>Two crosses that sit on lines</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="150" cy="115" r="68" fill="#2563eb" fill-opacity="0.12"/>
+<circle cx="230" cy="115" r="68" fill="#d97706" fill-opacity="0.12"/>
+<circle cx="190" cy="182" r="68" fill="#059669" fill-opacity="0.12"/>
+<circle cx="150" cy="115" r="68" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+<circle cx="230" cy="115" r="68" fill="none" stroke="#d97706" stroke-width="2.6"/>
+<circle cx="190" cy="182" r="68" fill="none" stroke="#059669" stroke-width="2.6"/>
+<text x="104.0" y="40.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">doctors</text>
+<text x="276.0" y="40.0" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rich</text>
+<text x="190.0" y="270.0" font-size="14.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">singers</text>
+<path d="M 170.3217312357363 151.0 L 184.3217312357363 165.0 M 184.3217312357363 151.0 L 170.3217312357363 165.0" stroke="#dc2626" stroke-width="3.6" fill="none"/>
+<path d="M 195.6782687642637 151.0 L 209.6782687642637 165.0 M 209.6782687642637 151.0 L 195.6782687642637 165.0" stroke="#dc2626" stroke-width="3.6" fill="none"/>
+<rect x="380.0" y="66.0" width="246.0" height="130.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="503.0" y="106.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Invalid</text>
+<text x="503.0" y="129.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Each cross may be on either</text>
+<text x="503.0" y="148.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">side of its line, so nothing is</text>
+<text x="503.0" y="167.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sure.</text>
+</svg>

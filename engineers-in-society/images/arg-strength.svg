@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" role="img">
+<title>From weak to strong</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="116.0" width="156.0" height="80.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="88.0" y="150.2" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Weak</text>
+<text x="88.0" y="173.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 cases, both alike</text>
+<rect x="178.0" y="82.0" width="156.0" height="114.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="256.0" y="133.2" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Better</text>
+<text x="256.0" y="156.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20 cases, all alike</text>
+<rect x="346.0" y="48.0" width="156.0" height="148.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="424.0" y="106.6" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Good</text>
+<text x="424.0" y="129.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20 cases, all</text>
+<text x="424.0" y="149.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">different</text>
+<rect x="514.0" y="14.0" width="156.0" height="182.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="592.0" y="89.6" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Strong</text>
+<text x="592.0" y="112.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">500 cases, all</text>
+<text x="592.0" y="132.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">kinds</text>
+</svg>

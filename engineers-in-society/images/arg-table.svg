@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img">
+<title>An argument is like a table</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="60.0" width="380.0" height="44.0" fill="#a16207" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="89.0" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Conclusion</text>
+<rect x="120.0" y="104.0" width="80.0" height="110.0" fill="#d6a75c" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="160.0" y="165.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">premise 1</text>
+<rect x="360.0" y="104.0" width="80.0" height="110.0" fill="#d6a75c" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="400.0" y="165.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">premise 2</text>
+<text x="280.0" y="38.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">what you want people to accept</text>
+<text x="280.0" y="240.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">the reasons that hold it up</text>
+</svg>

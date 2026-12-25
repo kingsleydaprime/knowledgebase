@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img">
+<title>Four uses for an old tyre</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="20.0" x2="160.0" y2="20.0" stroke="#a16207" stroke-width="8"/>
+<line x1="95.0" y1="20.0" x2="95.0" y2="76.0" stroke="#a16207" stroke-width="3"/>
+<circle cx="95" cy="116" r="34" fill="none" stroke="#1f2933" stroke-width="14"/>
+<circle cx="95" cy="116" r="34" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="215.0" y="134.0" width="110.0" height="36.0" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="223.0" y="128.0" width="94.0" height="10.0" fill="#78350f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="244.0" y1="128.0" x2="244.0" y2="92.0" stroke="#059669" stroke-width="4"/>
+<circle cx="244.0" cy="86.0" r="10" fill="#dc2626" stroke="#1f2933"/>
+<line x1="270.0" y1="128.0" x2="270.0" y2="92.0" stroke="#059669" stroke-width="4"/>
+<circle cx="270.0" cy="86.0" r="10" fill="#facc15" stroke="#1f2933"/>
+<line x1="296.0" y1="128.0" x2="296.0" y2="92.0" stroke="#059669" stroke-width="4"/>
+<circle cx="296.0" cy="86.0" r="10" fill="#7c3aed" stroke="#1f2933"/>
+<ellipse cx="410" cy="122" rx="22" ry="48" fill="#1f2933" stroke="#1f2933"/>
+<path d="M 390 104 L 410 84 L 430 104" stroke="#d97706" stroke-width="6" fill="none"/>
+<ellipse cx="470" cy="122" rx="22" ry="48" fill="#1f2933" stroke="#1f2933"/>
+<path d="M 450 104 L 470 84 L 490 104" stroke="#d97706" stroke-width="6" fill="none"/>
+<path d="M 700 60 L 700 172 L 640 172 L 640 60 Z" stroke="#1f2933" stroke-width="1" fill="#a16207"/>
+<rect x="570" y="146" width="70" height="26" rx="10" fill="#1f2933" stroke="#94a3b8"/>
+<rect x="580" y="118" width="70" height="26" rx="10" fill="#1f2933" stroke="#94a3b8"/>
+<rect x="590" y="90" width="70" height="26" rx="10" fill="#1f2933" stroke="#94a3b8"/>
+<rect x="600" y="62" width="70" height="26" rx="10" fill="#1f2933" stroke="#94a3b8"/>
+<text x="95.0" y="206.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a swing</text>
+<text x="270.0" y="206.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a flower pot</text>
+<text x="440.0" y="206.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sandals</text>
+<text x="630.0" y="206.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a wall for soil</text>
+</svg>

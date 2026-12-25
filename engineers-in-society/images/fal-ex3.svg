@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>Two roads offered, three left out</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="88.0" width="130.0" height="54.0" rx="9" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8"/>
+<text x="79.0" y="120.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">We lose money</text>
+<line x1="146.0" y1="115.0" x2="296.0" y2="27.0" stroke="#dc2626" stroke-width="3"/>
+<rect x="300.0" y="8.0" width="240.0" height="38.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="420.0" y="32.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fire half of the workers</text>
+<line x1="146.0" y1="115.0" x2="296.0" y2="71.0" stroke="#dc2626" stroke-width="3"/>
+<rect x="300.0" y="52.0" width="240.0" height="38.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="420.0" y="76.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the company dies</text>
+<line x1="146.0" y1="115.0" x2="296.0" y2="115.0" stroke="#059669" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="300.0" y="96.0" width="240.0" height="38.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="420.0" y="120.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fewer hours for some months</text>
+<line x1="146.0" y1="115.0" x2="296.0" y2="159.0" stroke="#059669" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="300.0" y="140.0" width="240.0" height="38.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="420.0" y="164.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sell the empty building</text>
+<line x1="146.0" y1="115.0" x2="296.0" y2="203.0" stroke="#059669" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="300.0" y="184.0" width="240.0" height="38.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="420.0" y="208.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">make a second product</text>
+<text x="622.0" y="45.8" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what the manager</text>
+<text x="622.0" y="65.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">said</text>
+<text x="622.0" y="165.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what was left out</text>
+</svg>

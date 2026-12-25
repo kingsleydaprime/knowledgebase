@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>A brainstorm</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="24.0" y="20.0" width="52.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="86.0" y="20.0" width="52.0" height="38.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="148.0" y="20.0" width="52.0" height="38.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="210.0" y="20.0" width="52.0" height="38.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="272.0" y="20.0" width="52.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="334.0" y="20.0" width="52.0" height="38.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="24.0" y="68.0" width="52.0" height="38.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="86.0" y="68.0" width="52.0" height="38.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="148.0" y="68.0" width="52.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="210.0" y="68.0" width="52.0" height="38.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="272.0" y="68.0" width="52.0" height="38.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="334.0" y="68.0" width="52.0" height="38.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 61.45 216 L 63.35 183.7 M 78.55 216 L 76.65 183.7" stroke="#1f2933" stroke-width="5.699999999999999" fill="none"/>
+<path d="M 53.85 187.5 L 56.7 157.1 Q 70 149.5 83.3 157.1 L 86.15 187.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="70.0" cy="140.9" r="11.4" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="66.2" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="73.8" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 65.25 144.75 Q 70 149.5 74.75 144.75" stroke="#ffffff" stroke-width="1.4249999999999998" fill="none"/>
+<path d="M 141.45 216 L 143.35 183.7 M 158.55 216 L 156.65 183.7" stroke="#1f2933" stroke-width="5.699999999999999" fill="none"/>
+<path d="M 133.85 187.5 L 136.7 157.1 Q 150 149.5 163.3 157.1 L 166.15 187.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="150.0" cy="140.9" r="11.4" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="146.2" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="153.8" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 145.25 144.75 Q 150 149.5 154.75 144.75" stroke="#ffffff" stroke-width="1.4249999999999998" fill="none"/>
+<path d="M 221.45 216 L 223.35 183.7 M 238.55 216 L 236.65 183.7" stroke="#1f2933" stroke-width="5.699999999999999" fill="none"/>
+<path d="M 213.85 187.5 L 216.7 157.1 Q 230 149.5 243.3 157.1 L 246.15 187.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="230.0" cy="140.9" r="11.4" fill="#a86b3c" stroke="#1f2933"/>
+<circle cx="226.2" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="233.8" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 225.25 144.75 Q 230 149.5 234.75 144.75" stroke="#ffffff" stroke-width="1.4249999999999998" fill="none"/>
+<path d="M 301.45 216 L 303.35 183.7 M 318.55 216 L 316.65 183.7" stroke="#1f2933" stroke-width="5.699999999999999" fill="none"/>
+<path d="M 293.85 187.5 L 296.7 157.1 Q 310 149.5 323.3 157.1 L 326.15 187.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#7c3aed"/>
+<circle cx="310.0" cy="140.9" r="11.4" fill="#7a4a26" stroke="#1f2933"/>
+<circle cx="306.2" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="313.8" cy="139.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 305.25 144.75 Q 310 149.5 314.75 144.75" stroke="#ffffff" stroke-width="1.4249999999999998" fill="none"/>
+<rect x="440.0" y="14.0" width="264.0" height="44.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="572.0" y="41.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1. No judging yet</text>
+<rect x="440.0" y="66.0" width="264.0" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="572.0" y="93.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2. Wild ideas are welcome</text>
+<rect x="440.0" y="118.0" width="264.0" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="572.0" y="145.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3. Go for many</text>
+<rect x="440.0" y="170.0" width="264.0" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="572.0" y="197.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4. Build: "Yes, and…"</text>
+</svg>

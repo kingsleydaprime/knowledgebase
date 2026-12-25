@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 220" width="740" height="220" role="img">
+<title>Four buckets</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60 80 L 124 80 L 116 140 L 68 140 Z" stroke="#1f2933" stroke-width="2" fill="#cbd5e1"/>
+<path d="M 60 80 Q 92 30 124 80" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<path d="M 46 84 q -6 12 0 16 q 6 -4 0 -16" stroke="#2563eb" stroke-width="1" fill="#60a5fa"/>
+<path d="M 138 90 q -6 12 0 16 q 6 -4 0 -16" stroke="#2563eb" stroke-width="1" fill="#60a5fa"/>
+<path d="M 36 116 q -6 12 0 16 q 6 -4 0 -16" stroke="#2563eb" stroke-width="1" fill="#60a5fa"/>
+<path d="M 148 118 q -6 12 0 16 q 6 -4 0 -16" stroke="#2563eb" stroke-width="1" fill="#60a5fa"/>
+<path d="M 245 80 L 309 80 L 301 140 L 253 140 Z" stroke="#1f2933" stroke-width="2" fill="#cbd5e1"/>
+<rect x="239.0" y="70.0" width="76.0" height="11.0" fill="#d97706" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 245 70 Q 277 26 309 70" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<path d="M 418 66 L 482 66 L 474 126 L 426 126 Z" stroke="#1f2933" stroke-width="2" fill="#cbd5e1"/>
+<line x1="412.0" y1="130.0" x2="548.0" y2="108.0" stroke="#a16207" stroke-width="6"/>
+<circle cx="420.0" cy="146.0" r="17" fill="#475569" stroke="#1f2933"/>
+<circle cx="420.0" cy="146.0" r="5" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="630.0" cy="116.0" r="42" fill="#2563eb" stroke="#1f2933"/>
+<circle cx="630.0" cy="116.0" r="9" fill="#ffffff" stroke="#1f2933"/>
+<path d="M 630 116 L 710 60" stroke="#1f2933" stroke-width="4" fill="none"/>
+<path d="M 590 72 A 58 58 0 0 1 640 58" stroke="#059669" stroke-width="3" fill="none"/>
+<line x1="632.0" y1="58.0" x2="644.0" y2="58.0" stroke="#059669" stroke-width="3"/>
+<line x1="644.0" y1="58.0" x2="635.4" y2="63.2" stroke="#059669" stroke-width="3"/>
+<line x1="644.0" y1="58.0" x2="635.4" y2="52.8" stroke="#059669" stroke-width="3"/>
+<text x="92.0" y="200.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">open: it spills</text>
+<text x="277.0" y="200.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Combine: a lid</text>
+<text x="470.0" y="200.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Adapt: a wheel</text>
+<text x="636.0" y="200.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Reverse: it rolls</text>
+</svg>

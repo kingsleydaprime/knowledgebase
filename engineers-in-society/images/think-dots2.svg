@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" width="420" height="310" role="img">
+<title>Nine dots joined with four lines</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="78.0" y="23.0" width="184.0" height="184.0" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="100.0" cy="45.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="100.0" cy="115.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="100.0" cy="185.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="170.0" cy="45.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="170.0" cy="115.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="170.0" cy="185.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="240.0" cy="45.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="240.0" cy="115.0" r="9" fill="#1f2933" stroke="none"/>
+<circle cx="240.0" cy="185.0" r="9" fill="#1f2933" stroke="none"/>
+<line x1="100.0" y1="45.0" x2="100.0" y2="255.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="100.0" y1="255.0" x2="94.8" y2="246.4" stroke="#2563eb" stroke-width="4"/>
+<line x1="100.0" y1="255.0" x2="105.2" y2="246.4" stroke="#2563eb" stroke-width="4"/>
+<line x1="100.0" y1="255.0" x2="310.0" y2="45.0" stroke="#059669" stroke-width="4"/>
+<line x1="310.0" y1="45.0" x2="307.6" y2="54.7" stroke="#059669" stroke-width="4"/>
+<line x1="310.0" y1="45.0" x2="300.3" y2="47.4" stroke="#059669" stroke-width="4"/>
+<line x1="310.0" y1="45.0" x2="100.0" y2="45.0" stroke="#d97706" stroke-width="4"/>
+<line x1="100.0" y1="45.0" x2="108.6" y2="39.8" stroke="#d97706" stroke-width="4"/>
+<line x1="100.0" y1="45.0" x2="108.6" y2="50.2" stroke="#d97706" stroke-width="4"/>
+<line x1="100.0" y1="45.0" x2="240.0" y2="185.0" stroke="#dc2626" stroke-width="4"/>
+<line x1="240.0" y1="185.0" x2="230.3" y2="182.6" stroke="#dc2626" stroke-width="4"/>
+<line x1="240.0" y1="185.0" x2="237.6" y2="175.3" stroke="#dc2626" stroke-width="4"/>
+<text x="80.0" y="236.0" font-size="19" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="282.0" y="112.0" font-size="19" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="276.0" y="34.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="196.0" y="116.0" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="300.0" y="230.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">the square is not a rule</text>
+</svg>

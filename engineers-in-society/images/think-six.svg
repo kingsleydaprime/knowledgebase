@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
+<title>Six questions</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="8.0" y="10.0" width="228.0" height="68.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="122.0" y="49.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1. What exactly?</text>
+<rect x="246.0" y="10.0" width="228.0" height="68.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="360.0" y="39.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2. Who says so, and what</text>
+<text x="360.0" y="60.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">do they gain?</text>
+<rect x="484.0" y="10.0" width="228.0" height="68.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="598.0" y="49.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3. How do they know?</text>
+<rect x="8.0" y="88.0" width="228.0" height="68.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="122.0" y="127.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4. Compared with what?</text>
+<rect x="246.0" y="88.0" width="228.0" height="68.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="360.0" y="127.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5. What else explains it?</text>
+<rect x="484.0" y="88.0" width="228.0" height="68.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="598.0" y="127.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6. What is missing?</text>
+</svg>

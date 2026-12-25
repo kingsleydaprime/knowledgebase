@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" role="img">
+<title>The straw man</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 79.65 190 L 81.95 150.9 M 100.35 190 L 98.05 150.9" stroke="#1f2933" stroke-width="6.8999999999999995" fill="none"/>
+<path d="M 70.45 155.5 L 73.9 118.7 Q 90 109.5 106.1 118.7 L 109.55 155.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="90.0" cy="99.2" r="13.8" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="85.4" cy="96.9" r="1.7" fill="#ffffff" stroke="none"/>
+<circle cx="94.6" cy="96.9" r="1.7" fill="#ffffff" stroke="none"/>
+<path d="M 84.25 103.75 Q 90 109.5 95.75 103.75" stroke="#ffffff" stroke-width="1.7249999999999999" fill="none"/>
+<text x="90.0" y="218.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the real Tunde</text>
+<rect x="130.0" y="24.0" width="160.0" height="56.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="210.0" y="47.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Fewer parties on</text>
+<text x="210.0" y="66.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">weekdays"</text>
+<line x1="400.0" y1="194.0" x2="400.0" y2="70.0" stroke="#a16207" stroke-width="6"/>
+<line x1="350.0" y1="112.0" x2="450.0" y2="112.0" stroke="#a16207" stroke-width="6"/>
+<path d="M 380 100 L 420 100 L 428 160 L 372 160 Z" stroke="#1f2933" stroke-width="1.4" fill="#2563eb"/>
+<circle cx="400.0" cy="78.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<line x1="350.0" y1="112.0" x2="344.0" y2="128.0" stroke="#eab308" stroke-width="2.4"/>
+<line x1="356.0" y1="112.0" x2="350.6" y2="128.0" stroke="#eab308" stroke-width="2.4"/>
+<line x1="444.0" y1="112.0" x2="447.4" y2="128.0" stroke="#eab308" stroke-width="2.4"/>
+<line x1="450.0" y1="112.0" x2="454.0" y2="128.0" stroke="#eab308" stroke-width="2.4"/>
+<path d="M 529.65 190 L 531.95 150.9 M 550.35 190 L 548.05 150.9" stroke="#1f2933" stroke-width="6.8999999999999995" fill="none"/>
+<path d="M 520.45 155.5 L 523.9 118.7 Q 540 109.5 556.1 118.7 L 559.55 155.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="540.0" cy="99.2" r="13.8" fill="#a86b3c" stroke="#1f2933"/>
+<circle cx="535.4" cy="96.9" r="1.7" fill="#ffffff" stroke="none"/>
+<circle cx="544.6" cy="96.9" r="1.7" fill="#ffffff" stroke="none"/>
+<path d="M 534.25 103.75 Q 540 103.75 545.75 103.75" stroke="#ffffff" stroke-width="1.7249999999999999" fill="none"/>
+<line x1="522.0" y1="118.0" x2="440.0" y2="118.0" stroke="#a86b3c" stroke-width="8"/>
+<text x="400.0" y="218.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a straw Tunde</text>
+<text x="556.0" y="218.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Femi</text>
+<rect x="440.0" y="14.0" width="200.0" height="50.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="540.0" y="44.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"He hates happiness!"</text>
+</svg>

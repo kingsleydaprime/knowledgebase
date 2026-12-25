@@ -16,6 +16,19 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[engineers-in-society/01-the-philosophy-of-science|The philosophy of science]]**
+   - [[engineers-in-society/01-the-philosophy-of-science#What the philosophy of science is|What the philosophy of science is]]
+   - [[engineers-in-society/01-the-philosophy-of-science#Everything starts with looking|Everything starts with looking]]
+   - [[engineers-in-society/01-the-philosophy-of-science#From a guess to a theory|From a guess to a theory]]
+   - [[engineers-in-society/01-the-philosophy-of-science#The scientific method|The scientific method]]
+   - [[engineers-in-society/01-the-philosophy-of-science#What makes a test fair?|What makes a test fair?]]
+   - [[engineers-in-society/01-the-philosophy-of-science#Worked example 1: the phone battery|Worked examples]] (2)
+   - [[engineers-in-society/01-the-philosophy-of-science#How many swans?|How many swans?]]
+   - [[engineers-in-society/01-the-philosophy-of-science#Falsification|Falsification]]
+   - [[engineers-in-society/01-the-philosophy-of-science#Worked example 3: can it be caught?|Worked examples]] (2)
+   - [[engineers-in-society/01-the-philosophy-of-science#Paradigms|Paradigms]]
+   - [[engineers-in-society/01-the-philosophy-of-science#Worked example 5: who goes round whom?|Worked example 5: who goes round whom?]]
+   - [[engineers-in-society/01-the-philosophy-of-science#Popper and Kuhn side by side|Popper and Kuhn side by side]]
+   - [[engineers-in-society/01-the-philosophy-of-science#What science can't answer|What science can't answer]]
 2. **[[emerging-concepts-and-technologies/01-the-history-of-technology|The history of engineering and technology]]**
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#What technology is|What technology is]]
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Three kinds of innovation|Three kinds of innovation]]
@@ -29,6 +42,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Worked example 1: the adoption loop|Worked examples]] (3)
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Your turn: a price war|Your turn: a price war]]
 3. **[[engineers-in-society/02-engineers-in-nation-building|The role of engineers in nation building]]**
+   - [[engineers-in-society/02-engineers-in-nation-building#What nation building is|What nation building is]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Infrastructure|Infrastructure]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Four Nigerian projects|Four Nigerian projects]]
+   - [[engineers-in-society/02-engineers-in-nation-building#One road is never only a road|One road is never only a road]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Worked example 1: what is a bridge worth?|Worked examples]] (2)
+   - [[engineers-in-society/02-engineers-in-nation-building#Invention and innovation|Invention and innovation]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Worked example 3: invention, innovation or neither?|Worked example 3: invention, innovation or neither?]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Sustainable development|Sustainable development]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Its three parts|Its three parts]]
+   - [[engineers-in-society/02-engineers-in-nation-building#The 17 goals|The 17 goals]]
+   - [[engineers-in-society/02-engineers-in-nation-building#Worked example 4: generator or solar?|Worked examples]] (2)
+   - [[engineers-in-society/02-engineers-in-nation-building#Why good projects die|Why good projects die]]
+   - [[engineers-in-society/02-engineers-in-nation-building#What a student can do now|What a student can do now]]
 4. **[[engineering-design-and-prototyping/32-safety-and-risk|Safety in engineering and an introduction to risk analysis]]**
    - [[engineering-design-and-prototyping/32-safety-and-risk#What safety and risk are|What safety and risk are]]
    - [[engineering-design-and-prototyping/32-safety-and-risk#Safety is not reliability|Safety is not reliability]]

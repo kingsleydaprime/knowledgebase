@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 210" width="660" height="210" role="img">
+<title>A large village explains both</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="220.0" y="8.0" width="220.0" height="52.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="330.0" y="40.1" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a large village</text>
+<rect x="40.0" y="86.0" width="200.0" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="140.0" y="113.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">more roofs</text>
+<rect x="420.0" y="86.0" width="200.0" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="520.0" y="113.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">more families</text>
+<rect x="40.0" y="156.0" width="200.0" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="140.0" y="183.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">more storks</text>
+<rect x="420.0" y="156.0" width="200.0" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="520.0" y="183.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">more babies</text>
+<line x1="270.0" y1="62.0" x2="180.0" y2="84.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="180.0" y1="84.0" x2="187.1" y2="77.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="180.0" y1="84.0" x2="189.5" y2="87.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="390.0" y1="62.0" x2="480.0" y2="84.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="480.0" y1="84.0" x2="470.5" y2="87.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="480.0" y1="84.0" x2="472.9" y2="77.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="140.0" y1="132.0" x2="140.0" y2="154.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="140.0" y1="154.0" x2="134.8" y2="145.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="140.0" y1="154.0" x2="145.2" y2="145.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="132.0" x2="520.0" y2="154.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="154.0" x2="514.8" y2="145.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="154.0" x2="525.2" y2="145.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="250.0" y1="178.0" x2="410.0" y2="178.0" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M 318.8 166.8 L 341.2 189.2 M 341.2 166.8 L 318.8 189.2" stroke="#dc2626" stroke-width="5.6" fill="none"/>
+</svg>
