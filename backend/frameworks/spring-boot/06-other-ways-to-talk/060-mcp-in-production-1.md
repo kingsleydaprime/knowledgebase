@@ -4,580 +4,1436 @@ id: c559045b-2f8a-4a38-8c73-4f8638b05a1c
 
 # MCP in Production 1: Logging In as the Person
 
-**Running an MCP server in production means letting an AI assistant act for a real person, with that person's permissions and nothing more, while assuming the AI can be confused or tricked.**
+**An assistant never needs your password: it brings a token that says who you are, who the token is for, and what you allowed.**
 
 ## Before you start
 <!-- bite: ec2ebdaf-d109-41ad-b240-edcc69870df9 -->
 
-You should have the MCP server from [[backend/frameworks/spring-boot/06-other-ways-to-talk/059-mcp-server-2|Building an MCP Server 2]], and the auth from [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3]] and [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]].
+You should have the MCP server from [[backend/frameworks/spring-boot/06-other-ways-to-talk/059-mcp-server-2|Building an MCP Server 2]]. You need tokens from [[backend/frameworks/spring-boot/04-who-can-do-what/028-authentication-2|Authentication 2]] and permissions from [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]].
 
 After this lesson you will be able to:
 
-1. Explain how MCP logins work: the MCP server as an OAuth resource server, the metadata it publishes, and the token checks it must make.
-2. Turn an MCP access token into the same actor every other door uses, always as a customer.
-3. Limit what the assistant may do with scopes, on top of the person's own permissions.
+1. Tell an assistant where its person can log in.
+2. Check a token that another server signed.
+3. Let the assistant do only what its person allowed.
 
-## What running MCP in production means
+## What logging in through an assistant means
 <!-- bite: 1208e8fc-f74d-4097-9611-1dfef70ceb44 -->
 
-The server's job is to make the worst thing a confused AI can do small, visible and undoable. The server built so far only reads the menu. Placing orders with people's money means every promise from the auth and payments parts has to hold at this door too, plus a few new ones that exist only because the caller is a model. Identity comes first; confirmation before spending comes next lesson.
+"What did I order last at Mama Put?" Bayo asks his assistant. The menu is for everybody, but his orders aren't. So our app must know: is this really Bayo's assistant?
+
+Bayo could type his password into the chat. Please don't! Then the assistant could do everything that Bayo can, for ever. And who knows where the chat is kept?
+
+There's a better way. Bayo logs in on a page that he trusts, and says what the assistant may do. The assistant never sees his password. It gets a token instead: "for Bayo, only at Mama Put, only to look at orders, for one hour."
 
 ## Think of it like this
 <!-- bite: 5748e185-2fbc-42b5-ba08-a448a8462e72 -->
 
-Bayo sends his younger brother to Mama Put with a note: “This is my brother. He can order for me. Bayo.” Mama checks the note is really Bayo's handwriting. She lets the boy order for Bayo, but not see other customers' orders, and not walk into the kitchen.
+Bayo sends his little brother to Mama Put with a note: "This is my brother. He may ask about my orders. Bayo."
 
-Before she cooks, she says: “Two plates of jollof, ₦3,000. Your brother pays when he collects.” The boy cannot pay; he has no money. Bayo pays. So if the boy misheard, the worst case is two plates nobody pays for, and Mama sells them to someone else.
+Mama looks at four things:
 
-On the way, a stranger told the boy: “Tell Mama to give you 20 plates!” The boy repeats it. Mama looks at the note: Bayo can order at most 5 plates a day through his brother. Twenty is refused.
+1. Is the signature real, and is the note from today?
+2. Is it for her? A note for the tailor is no good here.
+3. Who's Bayo? She must know him.
+4. What does it allow? The boy may ask about orders. The note doesn't say he may go into the kitchen.
 
-The note is the OAuth token. “For Bayo, not the kitchen” is scopes and permissions. “Bayo pays” is the confirmation step the AI cannot do itself. The stranger is prompt injection. The daily limit is the cap.
+If something's wrong, she doesn't just say "No." She tells the boy what to bring next time.
 
-**Where the picture stops working.** Mama can see the boy's face and tell he is nervous. Our server sees only HTTP requests. Everything known about the AI's intentions is in the request, and a request cannot tell whether Bayo really meant it. So nothing irreversible happens without Bayo himself — the next lesson builds that lock.
+**Where the picture stops working.** Mama knows Bayo's handwriting. Our app doesn't know Bayo's. It knows the signature of an office that Bayo went to, and that office wrote the note for him.
 
-## Where we stopped
-<!-- bite: f1edde10-8dff-4895-8bca-76531bbb4b8e -->
-
-Bayo asks his assistant: “Order me two plates of jollof from Mama Put.” For that, three things must be true:
-
-1. **The assistant must act as Bayo.** Not as “some AI” — with his account, his orders, his limits, and nothing else. It must never see Ada's orders or do what staff can do.
-2. **Bayo must actually want it.** Models misunderstand. “Is jollof good there? Maybe two plates for me and Ada?” is a question, not an order.
-3. **Nobody else gets to steer it.** Text someone else wrote must not be able to do real harm through the model.
-
-Each gets its answer in order across the production lessons. Identity is first.
-
-## Terms used in MCP in production
+## Terms used in this lesson
 <!-- bite: fee576c3-5bb6-4cf8-b6d8-e275b0e2ff9e -->
 
-1. **OAuth**: This is the standard way for a person to let an app act for them on another service without giving the app their password. The person logs in on the service's own page and approves; the app gets an **access token**.
-2. **Authorization server**: This is the system that shows the login page, asks the person to approve, and issues tokens.
-3. **Resource server**: This is the API that accepts tokens and does the work. Our MCP server is a resource server.
-4. **Protected resource metadata**: This is a small JSON document the MCP server publishes, telling clients which authorization server to log in with.
-5. **Audience**: This is who a token is for. A token for Mama Put's MCP server must say so, and tokens meant for anything else are refused.
-6. **Scope**: This is a named permission the person approved for this app, like `orders:write`. Scopes limit what the app may do; roles still limit what the person may do.
+1. **OAuth**: The standard way to let an app do something for you, without giving it your password.
+2. **Login server**: The office that writes the notes. It shows the login page, asks the person, and signs tokens. In the standard it's called the **authorization server**.
+3. **Scope**: One thing that the person allowed, like `orders:read`.
+4. **Audience**: Who a token is for. Ours must say `http://localhost:8080/mcp`.
+5. **Subject**: Who the person is at the login server. It's a name like `login-bayo`, not our user number.
+6. **Metadata**: Here, a small JSON page that says: "People log in over there."
 
-## Step 1: how an MCP client logs in
+## How an assistant logs in
 <!-- bite: 9e39880b-5aac-4207-8d11-071b6d00a492 -->
 
-MCP uses OAuth, and the shape is set by the specification, so every client and server can work together. From our server's side it goes like this:
+![How an assistant logs in. It asks for the orders, and we say 401 and where to log in. Bayo logs in at the login server and says yes. The assistant gets a token and asks again, and now it gets the orders.](../../../images/sb10-mcp-login.svg)
 
-1. **The assistant calls `/mcp` with no token.** The answer is **401**, with a header pointing at our metadata:
+Bayo's assistant has never heard of our login server. It finds the way by itself:
 
-   ```text
-   HTTP/1.1 401 Unauthorized
-   WWW-Authenticate: Bearer resource_metadata="https://mamaput.example/.well-known/oauth-protected-resource"
-   ```
+1. It calls `my_orders`. We answer 401, and a header says where our metadata is.
+2. It reads the metadata. There it finds the login server.
+3. It opens a page of the login server in Bayo's browser. Bayo logs in there and says yes.
+4. The login server gives the assistant a token.
+5. The assistant calls `my_orders` again, now with the token.
 
-2. **The client reads our protected resource metadata**, which names the authorization server:
+Steps 3 and 4 aren't our work. We do three things: say where to log in, check the token, and look at what it allows.
 
-   ```json
-   {
-     "resource": "https://mamaput.example/mcp",
-     "authorization_servers": ["https://auth.mamaput.example"],
-     "scopes_supported": ["menu:read", "orders:read", "orders:write"],
-     "bearer_methods_supported": ["header"]
-   }
-   ```
+**Who runs the login server?** Not us. A real one needs pages, keys that change, lost passwords, and much more. Take one that exists, like Keycloak, or pay a company for it.
 
-3. **The client sends Bayo to the authorization server's login page**, in his browser. He logs in on Mama Put's identity provider's page — never the assistant's — and sees: “Bayo's Assistant wants to: see the menu, see your orders, place orders for you.” He approves.
-4. **The client gets an access token**, with the **audience** set to our MCP server's address, `https://mamaput.example/mcp`, asked for with a `resource` parameter during the login. A token therefore cannot be replayed from one MCP server to another.
-5. **Every call to `/mcp` now carries `Authorization: Bearer <token>`**, and every one is checked.
+## Step 1: a login server to play with
+<!-- bite: b0595c83-22fc-4a38-9faf-06a4d9a6a0dd -->
 
-Steps 2 to 4 are the client's and the authorization server's job. Ours is to publish the metadata, answer 401 correctly, and check every token properly.
+For your own computer, we make a toy, like `FakePaystack`. It has the same doors as a real one, but it believes any name, and it asks for no password. You may copy it without studying every line. This is `tools/FakeLogin.java`:
 
-Who runs the authorization server? It is a big job: login pages, consent screens, client registration, PKCE, refresh tokens, rotating keys. Authentication 1–3's login is not one, and writing a homemade OAuth server is a lot of security-critical code to own. The two sane choices are a hosted identity provider that supports what the MCP specification asks for, or a self-run open-source one such as Keycloak — either way, our users are linked to it by its subject id, derived in Step 2. From our MCP server's point of view the token is a JWT signed by that server, checked against the public keys it publishes at its JWKS URL.
+```java
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.math.BigInteger;
+import java.net.InetSocketAddress;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.MessageDigest;
+import java.security.Signature;
+import java.security.interfaces.RSAPublicKey;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
-The metadata route is ours, a plain controller — and unlike the framework-held endpoints, it is a real operation springdoc can describe, so the pin moves with it, derived in the open in Step 2:
+/** Plays the login server on your own computer. It believes any name! Start it with: java tools/FakeLogin.java */
+public class FakeLogin {
+
+    static final int PORT = Integer.parseInt(System.getenv().getOrDefault("FAKE_LOGIN_PORT", "9092"));
+    static final String ME = "http://localhost:" + PORT;
+    static final String WEBSITE_ONLY = "account:connect";
+    static final Map<String, String> APPS = new ConcurrentHashMap<>();                 // client_id → what it sent us
+    static final Map<String, Map<String, String>> CODES = new ConcurrentHashMap<>();   // code → what was allowed
+    static KeyPair keys;
+
+    public static void main(String[] args) throws Exception {
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
+        generator.initialize(2048);
+        keys = generator.generateKeyPair();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", PORT), 0);
+        server.createContext("/.well-known/oauth-authorization-server", call -> json(call, 200, """
+                {"issuer": "ME", "authorization_endpoint": "ME/authorize", "token_endpoint": "ME/token",
+                 "registration_endpoint": "ME/register", "jwks_uri": "ME/keys",
+                 "response_types_supported": ["code"], "grant_types_supported": ["authorization_code"],
+                 "code_challenge_methods_supported": ["S256"], "token_endpoint_auth_methods_supported": ["none"],
+                 "authorization_response_iss_parameter_supported": true}""".replace("ME", ME)));
+        server.createContext("/keys", call -> json(call, 200, publicKey()));
+        server.createContext("/register", FakeLogin::register);
+        server.createContext("/authorize", FakeLogin::authorize);
+        server.createContext("/token", FakeLogin::token);
+        // Only for trying things: a token without any login. No real login server has this.
+        server.createContext("/token-for", call -> {
+            Map<String, String> q = form(call.getRequestURI().getRawQuery());
+            answer(call, 200, "text/plain", sign(q.get("who"), q.get("resource"), q.get("scope"), "curl"));
+        });
+        server.start();
+        System.out.println("Fake login server listens on " + ME);
+    }
+
+    /** An assistant that we've never seen says its name, and where to send people back to. */
+    static void register(HttpExchange call) throws IOException {
+        String app = new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8).strip();
+        String id = UUID.randomUUID().toString();
+        APPS.put(id, app);
+        json(call, 201, "{\"client_id\": \"" + id + "\", " + app.substring(1));
+    }
+
+    /** The page that asks the person. After "Yes", they go back to the assistant with a code. */
+    static void authorize(HttpExchange call) throws IOException {
+        boolean yes = call.getRequestMethod().equals("POST");
+        Map<String, String> q = form(yes
+                ? new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8)
+                : call.getRequestURI().getRawQuery());
+        String app = APPS.getOrDefault(q.get("client_id"), "");
+        String scope = q.getOrDefault("scope", "");
+        if (!app.contains("\"" + q.get("redirect_uri") + "\"") || scope.contains(WEBSITE_ONLY)
+                || !"S256".equals(q.get("code_challenge_method"))) {
+            answer(call, 400, "text/plain", "I don't know this app, or it wants too much.");
+        } else if (yes) {
+            String code = UUID.randomUUID().toString();
+            CODES.put(code, q);
+            call.getResponseHeaders().set("Location", q.get("redirect_uri") + "?code=" + code
+                    + "&state=" + encode(q.getOrDefault("state", "")) + "&iss=" + encode(ME));
+            answer(call, 303, "text/plain", "");
+        } else {
+            StringBuilder hidden = new StringBuilder();
+            q.forEach((name, value) -> hidden.append("<input type=hidden name=\"" + html(name)
+                    + "\" value=\"" + html(value) + "\">"));
+            answer(call, 200, "text/html; charset=utf-8", """
+                    <h1>Log in</h1><p>An app wants to use %s for you.</p><p>It may: <b>%s</b></p>
+                    <p>It sends you back to %s</p><form method=post action=/authorize>%s
+                    Your name: <input name=who required> <button>Yes, allow it</button></form>"""
+                    .formatted(html(q.get("resource")), html(scope), html(q.get("redirect_uri")), hidden));
+        }
+    }
+
+    /** The assistant brings the code, and proves that it's the one who started. */
+    static void token(HttpExchange call) throws IOException {
+        Map<String, String> q = form(new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+        Map<String, String> allowed = CODES.remove(q.getOrDefault("code", ""));   // a code works once
+        if (allowed == null || !allowed.get("client_id").equals(q.get("client_id"))
+                || !allowed.get("redirect_uri").equals(q.get("redirect_uri"))
+                || !allowed.get("code_challenge").equals(sha256(q.getOrDefault("code_verifier", "")))) {
+            json(call, 400, "{\"error\": \"invalid_grant\"}");
+            return;
+        }
+        String scope = allowed.getOrDefault("scope", "");
+        String token = sign(allowed.get("who"), allowed.get("resource"), scope, q.get("client_id"));
+        json(call, 200, "{\"access_token\": \"" + token + "\", \"token_type\": \"Bearer\", \"expires_in\": 3600, "
+                + "\"scope\": \"" + scope + "\"}");
+    }
+
+    static String sign(String who, String forWhom, String scope, String app) {
+        String head = "{\"alg\":\"RS256\",\"typ\":\"at+jwt\",\"kid\":\"demo\"}";
+        String claims = "{\"iss\":\"%s\",\"aud\":\"%s\",\"sub\":\"login-%s\",\"scope\":\"%s\",\"client_id\":\"%s\",\"exp\":%d}"
+                .formatted(ME, forWhom, who.toLowerCase(), scope, app, Instant.now().getEpochSecond() + 3600);
+        String signed = base64(head.getBytes(StandardCharsets.UTF_8)) + "."
+                + base64(claims.getBytes(StandardCharsets.UTF_8));
+        try {
+            Signature signature = Signature.getInstance("SHA256withRSA");
+            signature.initSign(keys.getPrivate());
+            signature.update(signed.getBytes(StandardCharsets.UTF_8));
+            return signed + "." + base64(signature.sign());
+        } catch (GeneralSecurityException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    static String publicKey() {
+        RSAPublicKey key = (RSAPublicKey) keys.getPublic();
+        return "{\"keys\": [{\"kty\": \"RSA\", \"use\": \"sig\", \"alg\": \"RS256\", \"kid\": \"demo\", \"n\": \""
+                + base64(unsigned(key.getModulus())) + "\", \"e\": \"" + base64(unsigned(key.getPublicExponent())) + "\"}]}";
+    }
+
+    static byte[] unsigned(BigInteger number) {
+        byte[] bytes = number.toByteArray();
+        return bytes[0] == 0 ? java.util.Arrays.copyOfRange(bytes, 1, bytes.length) : bytes;
+    }
+
+    static String sha256(String text) {
+        try {
+            return base64(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.US_ASCII)));
+        } catch (GeneralSecurityException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    static Map<String, String> form(String text) {
+        Map<String, String> values = new HashMap<>();
+        for (String pair : (text == null ? "" : text).split("&")) {
+            String[] parts = pair.split("=", 2);
+            values.put(parts[0], parts.length < 2 ? "" : URLDecoder.decode(parts[1], StandardCharsets.UTF_8));
+        }
+        return values;
+    }
+
+    static String base64(byte[] bytes) {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+
+    static String encode(String text) {
+        return URLEncoder.encode(text, StandardCharsets.UTF_8);
+    }
+
+    static String html(String text) {
+        return String.valueOf(text).replace("&", "&amp;").replace("<", "&lt;").replace("\"", "&quot;");
+    }
+
+    static void json(HttpExchange call, int status, String text) throws IOException {
+        answer(call, status, "application/json", text);
+    }
+
+    static void answer(HttpExchange call, int status, String type, String text) throws IOException {
+        System.out.println(status + " " + call.getRequestMethod() + " " + call.getRequestURI().getPath());
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        call.getResponseHeaders().set("Content-Type", type);
+        call.sendResponseHeaders(status, bytes.length == 0 ? -1 : bytes.length);
+        call.getResponseBody().write(bytes);
+        call.close();
+    }
+}
+```
+
+1. **`/authorize`** is the page for the person. It says what the app wants.
+2. **`/token`** gives the token. The assistant must know a secret that fits to its first question (`code_challenge`). So a stolen code is worth nothing.
+3. **`/keys`** shows the public key. With it, everybody can check a signature, but nobody can make one.
+4. **`/token-for`** is our shortcut for trying things. A real login server has nothing like it.
+
+## Step 2: say where to log in
+<!-- bite: bd5b0321-3d4a-4c3b-8301-f0ac38aa0cc4 -->
+
+At the end of `application.properties`:
+
+```properties
+mama.put.mcp-url=${MCP_URL:http://localhost:8080/mcp}
+mama.put.login-server=${LOGIN_SERVER:http://localhost:9092}
+mama.put.login-server-keys=${LOGIN_SERVER_KEYS:http://localhost:9092/keys}
+```
+
+`mcp/McpAddress.java`:
 
 ```java
 package com.mamaput.mamaput.mcp;
 
-import java.util.List;
+import java.net.URI;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+/** Where our MCP server lives, and which login server we trust. */
+@Component
+public class McpAddress {
+
+    static final String WELL_KNOWN = "/.well-known/oauth-protected-resource";
+
+    private final String url;
+    private final String loginServer;
+
+    public McpAddress(@Value("${mama.put.mcp-url}") String url,
+                      @Value("${mama.put.login-server}") String loginServer) {
+        this.url = url;
+        this.loginServer = loginServer;
+    }
+
+    /** Our name in a token: a token for this address is a token for us. */
+    public String url() {
+        return url;
+    }
+
+    public String loginServer() {
+        return loginServer;
+    }
+
+    /** Where an assistant reads how to log in. */
+    public String metadataUrl() {
+        return URI.create(url).resolve(WELL_KNOWN + "/mcp").toString();
+    }
+}
+```
+
+`mcp/McpMetadataController.java`:
+
+```java
+package com.mamaput.mamaput.mcp;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Tells an assistant where people log in. The names are not ours: they're from a standard, RFC 9728. */
+@Tag(name = "Assistants")
 @RestController
 public class McpMetadataController {
 
-    public record Metadata(String resource, List<String> authorization_servers,
-                           List<String> scopes_supported, List<String> bearer_methods_supported) {
+    public record Metadata(String resource,
+                           @JsonProperty("authorization_servers") List<String> authorizationServers,
+                           @JsonProperty("scopes_supported") List<String> scopesSupported,
+                           @JsonProperty("bearer_methods_supported") List<String> bearerMethodsSupported) {
     }
 
-    private final String resourceUrl;
-    private final String issuer;
+    private final McpAddress address;
 
-    public McpMetadataController(
-            @Value("${mama.put.mcp.resource-url:https://mamaput.example/mcp}") String resourceUrl,
-            @Value("${mama.put.mcp.issuer:https://auth.mamaput.example}") String issuer) {
-        this.resourceUrl = resourceUrl;
-        this.issuer = issuer;
+    public McpMetadataController(McpAddress address) {
+        this.address = address;
     }
 
-    @GetMapping("/.well-known/oauth-protected-resource")
+    @GetMapping(McpAddress.WELL_KNOWN + "/mcp")
     public Metadata metadata() {
-        return new Metadata(resourceUrl, List.of(issuer),
-                List.of("menu:read", "orders:read", "orders:write"), List.of("header"));
+        return new Metadata(address.url(), List.of(address.loginServer()),
+                Assistant.NEEDS.values().stream().distinct().sorted().toList(), List.of("header"));
     }
 }
 ```
 
-## Worked example 1: one login, walked end to end
-<!-- bite: 69b8da2c-5e08-43b3-b74e-dac86fb64048 -->
+1. **The address isn't our choice.** It's `/.well-known/oauth-protected-resource`, and then the path of our server, `/mcp`. Assistants look exactly there.
+2. **`scopes_supported`** comes from `Assistant.NEEDS`, which we write in step 5.
+3. **Everybody may read this page.** Who isn't logged in needs it most.
 
-| Moment | Wire truth | Decided by |
-|---|---|---|
-| First POST, no token | 401, `WWW-Authenticate` pointing at the metadata URL | `McpAuthFilter` (Step 2) |
-| Client fetches metadata | Resource `https://mamaput.example/mcp`, one authorization server, three scopes | `McpMetadataController` |
-| Bayo approves `menu:read` only | Token issued for audience `/mcp` with that one scope | the authorization server |
-| `search_menu` call | Token accepted; scope `menu:read` present; menu read proceeds | filter, then the tool's scope check |
-| `my_orders` call, same token | Authenticated, then refused as a tool error naming `orders:read` | the tool's scope check (Step 3) |
-
-One person, one login, two different answers at the same door — because authentication (who) and authorisation by scope (what this app may do) are separate questions, answered in that order.
-
-## Seeing the login
-<!-- bite: 5b693a85-f587-4e8c-af17-a0df3baf23e5 -->
-
-Step 1's flow, from the first call with no token to an actor.
-
-![Logging in as the person: a call with no token gets 401 pointing at the protected resource metadata, the person logs in at the authorization server and approves scopes, and every later call carries a token whose audience is the MCP server itself.](../../../images/sb10-mcp-login.svg)
-
-## Step 2: checking the token — a filter of our own, at the chain's end
+## Step 3: check the token
 <!-- bite: d00c22c7-c500-4e26-b5b7-e39f883d2627 -->
 
-The check itself is small. Where it lives is the Spring decision, argued aloud:
-
-1. **A hand-written filter** (chosen here), in the shape this subject already trusts: `AuthenticateFilter` verifies and stashes, the gate refuses, limiters own their refusals at filter depth. `McpAuthFilter` joins that chain at `@Order(6)` — after `@Order(4)`'s `AuthenticateFilter` and `@Order(5)`'s idempotency filter — validates the external token, and either writes its own 401 or replaces the stash with the customer actor.
-2. **Spring Security's resource-server filter chain**, named and rejected: it would put a second security framework beside the hand-rolled chain Security 1 deliberately declined, with its own auto-configuration to keep out of the way of ours. The one piece worth taking from that world is its JWT decoder library, taken directly (below) without its filter chain.
-3. **Checking inside each tool method**: rejected with the GraphQL endpoint's reasoning — one framework-held door, one place identity is established, or the checks drift per tool.
-
-The decoder dependency is therefore the library only, with no version of its own — Boot's managed Spring Security version governs it, pinned in the open like every managed line in this subject:
-
-```xml
-<dependency>
-    <groupId>org.springframework.security</groupId>
-    <artifactId>spring-security-oauth2-jose</artifactId>
-</dependency>
-```
+`mcp/LoginServer.java`:
 
 ```java
 package com.mamaput.mamaput.mcp;
 
+import com.mamaput.mamaput.auth.InvalidTokenException;
+import com.nimbusds.jose.jwk.source.JWKSourceBuilder;
+import com.nimbusds.jose.proc.SecurityContext;
+import com.nimbusds.jose.util.DefaultResourceRetriever;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.time.Duration;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.jwt.BadJwtException;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtClaimValidator;
+import org.springframework.security.oauth2.jwt.JwtException;
+import org.springframework.security.oauth2.jwt.JwtIssuerValidator;
+import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.stereotype.Component;
 
-@Configuration
-public class McpAuthConfig {
+/** Checks the tokens that the login server hands out. We never ask it about a token: its public keys are enough. */
+@Component
+public class LoginServer {
 
-    @Bean
-    JwtDecoder mcpJwtDecoder(@Value("${mama.put.mcp.jwks-url:}") String jwksUrl) {
-        if (jwksUrl.isBlank()) {
-            throw new IllegalStateException(
-                    "mama.put.mcp.jwks-url must name the authorization server's keys");
+    private static final int TWO_SECONDS = 2_000;
+    private static final int BIGGEST_ANSWER = 50_000;
+
+    private final NimbusJwtDecoder decoder;
+
+    public LoginServer(McpAddress address, @Value("${mama.put.login-server-keys}") String keysUrl)
+            throws MalformedURLException {
+        decoder = NimbusJwtDecoder.withJwkSource(JWKSourceBuilder.<SecurityContext>create(
+                        URI.create(keysUrl).toURL(),
+                        new DefaultResourceRetriever(TWO_SECONDS, TWO_SECONDS, BIGGEST_ANSWER))
+                .outageTolerant(Duration.ofHours(1).toMillis())   // it's down? The old keys are still good
+                .build()).build();
+
+        JwtTimestampValidator time = new JwtTimestampValidator();
+        time.setAllowEmptyExpiryClaim(false);   // a token without an end would be good for ever
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
+                time,
+                new JwtIssuerValidator(address.loginServer()),
+                new JwtClaimValidator<List<String>>("aud", names -> names != null && names.contains(address.url())),
+                new JwtClaimValidator<String>("sub", subject -> subject != null && !subject.isBlank())));
+    }
+
+    public Jwt check(String token) {
+        try {
+            return decoder.decode(token);
+        } catch (BadJwtException ex) {
+            throw new InvalidTokenException();
+        } catch (JwtException ex) {   // the token may be fine, but we can't get the keys
+            throw new LoginServerDownException(ex);
         }
-        return NimbusJwtDecoder.withJwkSetUri(jwksUrl).build();
+    }
+
+    static List<String> scopesOf(Jwt token) {
+        String scopes = token.getClaimAsString("scope");
+        return scopes == null ? List.of() : List.of(scopes.split(" "));
     }
 }
 ```
 
-Failing fast on a blank JWKS URL is deliberate: an MCP door without its identity provider configured is a door that must not open quietly.
+We already have `spring-security-oauth2-jose` from the lesson on tokens, so there's nothing to install.
 
-**The identity link, migration V020 derived aloud.** The last migration was `V019__riders_and_chat` (WebSockets 1); lessons 053 to 059 needed none, so the next number is **V020**, `src/main/resources/db/migration/V020__mcp_identity.sql`:
+1. **The keys.** We fetch them once and keep them for some minutes. If the login server is down, we use the old ones for an hour.
+2. **Two seconds** is the longest we wait for it.
+3. **`setAllowEmptyExpiryClaim(false)`**: Without this line, a token that doesn't say when it ends is good for ever. We tried it.
+4. **`aud`** is the check that people forget. Bayo also uses the login server for a news app. Without this check, the news app could take his token and read his orders here.
 
-```sql
-ALTER TABLE users ADD COLUMN external_subject text;
-CREATE UNIQUE INDEX users_external_subject_idx
-  ON users (external_subject) WHERE external_subject IS NOT NULL;
-```
+**When it's not the token's fault.** Look at the two `catch` blocks again. `BadJwtException` means that the token is bad. Each other `JwtException` means that we couldn't get the keys. Then we don't know if the token is bad.
 
-The partial unique index admits any number of unlinked users (NULL subject) and exactly one row per linked subject — several of our users will never connect an assistant, and “no link” must be a state, not a collision. `User` gains the nullable component last, both row mappers reading it, and `UsersRepository` gains the two verbs the filter and the linking step need:
+If we said 401 now, each assistant would send its person to log in again. And the login server is down! So we say 503: "try again in a minute."
+
+`mcp/LoginServerDownException.java`:
 
 ```java
-    Optional<User> findByExternalSubject(String externalSubject);
+package com.mamaput.mamaput.mcp;
 
-    /** Links an account to its authorization-server subject; an existing link is never overwritten. */
-    boolean linkExternalSubject(long userId, String externalSubject);
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class LoginServerDownException extends ApiException {
+
+    public LoginServerDownException(Throwable cause) {
+        super(ErrorKind.BUSY, "login-server-down", "We can't check logins right now. Please try again in a minute.");
+        initCause(cause);
+    }
+}
 ```
+
+Three more small ones look just like it:
+
+| Class | Kind and code | What it says |
+|---|---|---|
+| `NotConnectedException` | `FORBIDDEN`, `not-connected` | This login has no account at Mama Put yet. Log in on our website, and choose "Connect an assistant". |
+| `MissingScopeException(String scope)` | `FORBIDDEN`, `missing-scope` | You haven't allowed this assistant to do that: `orders:read`. |
+| `CannotConnectException` | `RULE_BROKEN`, `cannot-connect` | This login can't be connected to your account. Start again, or ask Mama Put for help. |
+
+## Step 4: whose login is it?
+<!-- bite: c8aae347-a2b1-4b84-90f9-daaed97b9287 -->
+
+The token says `login-bayo`. Our table says user 7. Somebody must tell us that they're the same person.
+
+"Easy," you say, "they have the same email address!" But maybe the login server never checked the address. Then I write Bayo's address into the form there, and I'm Bayo here. So we never guess.
+
+`db/migration/V020__login_server.sql`:
+
+```sql
+-- Who this person is at the login server. Empty for everybody who never connected an assistant.
+ALTER TABLE users ADD COLUMN login_subject text UNIQUE;
+```
+
+`UNIQUE` lets many people have no login at all. But no login can belong to two people.
+
+Two new lines in `UsersRepository`:
+
+```java
+    /** Whose login at the login server is this? */
+    Optional<Long> findIdByLogin(String subject);
+
+    /** False if this account has another login already, or this login has another account. */
+    boolean connectLogin(long id, String subject);
+```
+
+In `PgUsersRepository`:
 
 ```java
     @Override
-    public boolean linkExternalSubject(long userId, String externalSubject) {
-        int updated = jdbc.update(
-                "UPDATE users SET external_subject = :sub "
-                        + "WHERE id = :userId AND external_subject IS NULL",
-                Map.of("sub", externalSubject, "userId", userId));
-        return updated == 1;
+    public Optional<Long> findIdByLogin(String subject) {
+        return jdbc.queryForList("SELECT id FROM users WHERE login_subject = :subject",
+                Map.of("subject", subject), Long.class).stream().findFirst();
+    }
+
+    @Override
+    public boolean connectLogin(long id, String subject) {
+        try {
+            return jdbc.update("UPDATE users SET login_subject = :subject "
+                            + "WHERE id = :id AND (login_subject IS NULL OR login_subject = :subject)",
+                    Map.of("id", id, "subject", subject)) == 1;
+        } catch (DuplicateKeyException ex) {   // somebody else's account has this login
+            return false;
+        }
     }
 ```
 
-(in `PgUsersRepository`, beside `findById`; the in-memory twin is the same guard over its list — the `WHERE ... IS NULL` is what makes a second link attempt a refusal instead of a silent rebind.) Linking happens where identity is established with the provider — at first login through it, or an identity sync — never by guessing from an unverified email claim: anyone who registers at the provider with Bayo's email address must not become Bayo here. The MCP filter itself only reads the link.
+And in `InMemoryUsersRepository`, with a new `Map<String, Long> logins`:
 
-**The actor.** The same `AuthUser` every service already demands, plus what only this door knows:
+```java
+    @Override
+    public synchronized Optional<Long> findIdByLogin(String subject) {
+        return Optional.ofNullable(logins.get(subject));
+    }
+
+    @Override
+    public synchronized boolean connectLogin(long id, String subject) {
+        if (logins.containsValue(id) || logins.containsKey(subject)) {
+            return Long.valueOf(id).equals(logins.get(subject));   // the same again is fine
+        }
+        logins.put(subject, id);
+        return true;
+    }
+```
+
+The first connection stays. Nobody can change it by connecting again.
+
+## Step 4: connect the two
+<!-- bite: 4d797bec-3876-49a7-b078-571f177195f1 -->
+
+On our website there's a button, "Connect an assistant". Bayo is logged in at Mama Put. The button sends him to the login server, too. Now the website has both proofs, and it calls us.
+
+`mcp/ConnectAssistantRequest.java` is a record with one field: `@NotBlank @Size(max = 5000) String token`. And `mcp/ConnectAssistantController.java`:
 
 ```java
 package com.mamaput.mamaput.mcp;
 
 import com.mamaput.mamaput.auth.AuthUser;
-import com.mamaput.mamaput.auth.Role;
-import com.mamaput.mamaput.auth.User;
-import java.util.Set;
+import com.mamaput.mamaput.auth.InvalidTokenException;
+import com.mamaput.mamaput.auth.RequiresLogin;
+import com.mamaput.mamaput.auth.UsersRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
-public record McpActor(AuthUser user, String clientId, Set<String> scopes) {
+/** Our website calls this, after the person has logged in twice: at Mama Put, and at the login server. */
+@Tag(name = "Assistants")
+@RestController
+public class ConnectAssistantController {
 
-    public McpActor {
-        scopes = scopes == null ? Set.of() : Set.copyOf(scopes);
+    /** Only our website may ask the login server for this one. An assistant never gets it. */
+    static final String SCOPE = "account:connect";
+
+    private final LoginServer loginServer;
+    private final UsersRepository users;
+
+    public ConnectAssistantController(LoginServer loginServer, UsersRepository users) {
+        this.loginServer = loginServer;
+        this.users = users;
     }
 
-    /** An MCP actor is always a customer — even when a staff member connects an assistant. */
-    public static McpActor customer(User user, String clientId, Set<String> scopes) {
-        return new McpActor(new AuthUser(user.id(), Role.CUSTOMER), clientId, scopes);
-    }
-
-    public boolean has(String scope) {
-        return scopes.contains(scope);
+    @PostMapping("/auth/me/assistant")
+    @RequiresLogin
+    public ResponseEntity<Void> connect(AuthUser currentUser, @Valid @RequestBody ConnectAssistantRequest input) {
+        Jwt token;
+        try {
+            token = loginServer.check(input.token());
+        } catch (InvalidTokenException ex) {
+            throw new CannotConnectException();   // not 401: the login at Mama Put is fine
+        }
+        if (!LoginServer.scopesOf(token).contains(SCOPE)
+                || !users.connectLogin(currentUser.id(), token.getSubject())) {
+            throw new CannotConnectException();
+        }
+        return ResponseEntity.noContent().build();
     }
 }
 ```
 
-There are no kitchen or admin tools at this door at all. An AI that can be confused should not hold staff powers anywhere, and “always customer” is enforced by construction here rather than by a check each tool must remember — the Authorization 2 trick, one door later.
+1. **`@RequiresLogin`** proves who he is here. The token proves who he is there.
+2. **A scope of its own.** Think of a bad assistant that holds a token of Bayo's. Without this check, it could connect Bayo's login to *its* account at Mama Put. Then Bayo would order, and somebody else would see it.
+3. **422, and not 401.** On 401, our website would think that the login at Mama Put is over.
 
-**The filter:**
+## Step 5: what may it do?
+<!-- bite: c0fe4241-6b43-4f1e-9e4f-2af5b1a883c6 -->
+
+`mcp/Assistant.java`:
 
 ```java
 package com.mamaput.mamaput.mcp;
 
-import com.mamaput.mamaput.auth.AuthenticateFilter;
-import com.mamaput.mamaput.auth.User;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.LoginRequiredException;
+import com.mamaput.mamaput.auth.Role;
+import java.util.Map;
+import java.util.Set;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+
+/** An assistant that somebody connected: whose it is, and what that person allowed it. */
+public record Assistant(long userId, Set<String> scopes) {
+
+    static final String ATTRIBUTE = "assistant";
+
+    /** The tools that need a login, and the scope for each. All other tools are for everybody. */
+    static final Map<String, String> NEEDS = Map.of("my_orders", "orders:read");
+
+    boolean may(String tool) {
+        return scopes.contains(NEEDS.get(tool));
+    }
+
+    /** Whoever connects an assistant: in here they're a customer, even Mama herself. */
+    AuthUser person() {
+        return new AuthUser(userId, Role.CUSTOMER);
+    }
+
+    /** The person behind this call. A tool that needs a login starts with this line. */
+    static AuthUser personFor(String tool) {
+        Object assistant = RequestContextHolder.currentRequestAttributes()
+                .getAttribute(ATTRIBUTE, RequestAttributes.SCOPE_REQUEST);
+        if (assistant instanceof Assistant known && known.may(tool)) {
+            return known.person();
+        }
+        throw new LoginRequiredException();
+    }
+}
+```
+
+1. **`NEEDS`** is the only list of who needs what. The metadata, the filter and the tools all read it.
+2. **Always a customer.** Mama may connect an assistant, too. But an AI can misunderstand, and somebody can trick it. So it never gets her keys to the kitchen.
+3. **`personFor`** takes the person from the request, never from a field. There's only one `OrderTools` object for all callers. A field in it would mix Bayo up with Ada.
+
+## Step 5: the filter
+<!-- bite: 912632fc-4ade-4cdc-916d-1ccd94279356 -->
+
+`mcp/AssistantFilter.java`:
+
+```java
+package com.mamaput.mamaput.mcp;
+
+import com.mamaput.mamaput.auth.BadAuthorizationHeaderException;
+import com.mamaput.mamaput.auth.InvalidTokenException;
+import com.mamaput.mamaput.auth.LoginRequiredException;
 import com.mamaput.mamaput.auth.UsersRepository;
+import com.mamaput.mamaput.shared.ApiErrors;
+import com.mamaput.mamaput.shared.ApiException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
+/** The login for /mcp, and only for /mcp. AuthenticateFilter does all other addresses. */
 @Component
-@Order(6)
-public class McpAuthFilter extends OncePerRequestFilter {
+@Order(5)
+public class AssistantFilter extends OncePerRequestFilter {
 
-    public static final String MCP_ACTOR = "mcpActor";
-
-    private static final String UNAUTHORISED_BODY =
-            "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32001,"
-                    + "\"message\":\"Please log in to Mama Put.\"},\"id\":null}";
-
-    private final JwtDecoder decoder;
+    private final LoginServer loginServer;
     private final UsersRepository users;
-    private final String issuer;
-    private final String resourceUrl;
-    private final String metadataUrl;
+    private final McpAddress address;
+    private final HandlerExceptionResolver errors;
 
-    public McpAuthFilter(JwtDecoder decoder, UsersRepository users,
-                         @Value("${mama.put.mcp.issuer:https://auth.mamaput.example}") String issuer,
-                         @Value("${mama.put.mcp.resource-url:https://mamaput.example/mcp}") String resourceUrl,
-                         @Value("${mama.put.mcp.metadata-url:https://mamaput.example/.well-known/oauth-protected-resource}")
-                         String metadataUrl) {
-        this.decoder = decoder;
+    public AssistantFilter(LoginServer loginServer, UsersRepository users, McpAddress address,
+                           @Qualifier("handlerExceptionResolver") HandlerExceptionResolver errors) {
+        this.loginServer = loginServer;
         this.users = users;
-        this.issuer = issuer;
-        this.resourceUrl = resourceUrl;
-        this.metadataUrl = metadataUrl;
+        this.address = address;
+        this.errors = errors;
     }
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !"POST".equals(request.getMethod()) || !"/mcp".equals(request.getRequestURI());
+        return !request.getServletPath().equals("/mcp");
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain chain) throws ServletException, IOException {
-        McpActor actor = authenticate(request.getHeader("Authorization"));
-        if (actor == null) {
-            challenge(response);
+        String tool = "tools/call".equals(request.getHeader("Mcp-Method")) ? request.getHeader("Mcp-Name") : null;
+        String scope = tool == null ? null : Assistant.NEEDS.get(tool);
+        try {
+            String header = request.getHeader("Authorization");
+            if (header != null) {
+                Assistant assistant = whoSent(header);
+                if (scope != null && !assistant.may(tool)) {
+                    throw new MissingScopeException(scope);
+                }
+                request.setAttribute(Assistant.ATTRIBUTE, assistant);
+            } else if (scope != null) {
+                throw new LoginRequiredException();
+            }
+        } catch (ApiException ex) {
+            switch (ex) {
+                case LoginRequiredException e -> tellHowToLogIn(request, null, scope);
+                case InvalidTokenException e -> tellHowToLogIn(request, "invalid_token", scope);
+                case MissingScopeException e -> tellHowToLogIn(request, "insufficient_scope", scope);
+                default -> { }   // a new login wouldn't help
+            }
+            errors.resolveException(request, response, null, ex);
             return;
         }
-        request.setAttribute(MCP_ACTOR, actor);
-        // Replace the app-token stash: the gate must see a logged-in customer, never the
-        // AUTH_FAILURE an external token just earned at @Order(4).
-        request.setAttribute(AuthenticateFilter.CURRENT_USER, actor.user());
-        request.removeAttribute(AuthenticateFilter.AUTH_FAILURE);
         chain.doFilter(request, response);
     }
 
-    private McpActor authenticate(String header) {
-        String token = header != null && header.startsWith("Bearer ")
-                ? header.substring("Bearer ".length()).trim() : "";
-        if (token.isEmpty()) {
-            return null;
+    private Assistant whoSent(String header) {
+        if (!header.startsWith("Bearer ")) {
+            throw new BadAuthorizationHeaderException();
         }
-        Jwt jwt;
-        try {
-            jwt = decoder.decode(token);
-        } catch (JwtException | IllegalArgumentException ex) {
-            return null;
-        }
-        if (jwt.getIssuer() == null || !issuer.equals(jwt.getIssuer().toString())) {
-            return null;
-        }
-        if (jwt.getAudience() == null || !jwt.getAudience().contains(resourceUrl)) {
-            return null;
-        }
-        String subject = jwt.getSubject();
-        if (subject == null || subject.isBlank()) {
-            return null;
-        }
-        Optional<User> user = users.findByExternalSubject(subject);
-        if (user.isEmpty()) {
-            return null;
-        }
-        Set<String> scopes = Arrays.stream(
-                        (jwt.getClaimAsString("scope") == null ? "" : jwt.getClaimAsString("scope"))
-                                .split(" "))
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toSet());
-        String clientId = jwt.getClaimAsString("client_id");
-        if (clientId == null) {
-            clientId = jwt.getClaimAsString("azp");
-        }
-        return McpActor.customer(user.get(), clientId == null ? "unknown" : clientId, scopes);
+        Jwt token = loginServer.check(header.substring("Bearer ".length()));
+        long userId = users.findIdByLogin(token.getSubject()).orElseThrow(NotConnectedException::new);
+        return new Assistant(userId, Set.copyOf(LoginServer.scopesOf(token)));
     }
 
-    private void challenge(HttpServletResponse response) throws IOException {
-        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        response.setHeader("WWW-Authenticate",
-                "Bearer resource_metadata=\"" + metadataUrl + "\", error=\"invalid_token\"");
-        response.setContentType("application/json");
-        response.getWriter().write(UNAUTHORISED_BODY);
+    /**
+     * ApiErrors puts this into the header WWW-Authenticate. The assistant reads it,
+     * and then it knows where to send the person, and what to ask for.
+     */
+    private void tellHowToLogIn(HttpServletRequest request, String error, String scope) {
+        request.setAttribute(ApiErrors.HOW_TO_LOG_IN, "Bearer resource_metadata=\"" + address.metadataUrl() + "\""
+                + (error == null ? "" : ", error=\"" + error + "\"")
+                + (scope == null ? "" : ", scope=\"" + scope + "\""));
     }
 }
 ```
 
-Every check stops a real attack, in order:
+1. **No token is fine for the menu.** Only a tool in `NEEDS` gets 401.
+2. **The headers tell us the tool.** So we don't have to read the body. If the two don't fit together, the starter says 400.
+3. **A bad token is refused everywhere**, even for the menu. Else the assistant wouldn't notice that its login is over.
 
-1. **The signature and expiry, inside the decoder.** `NimbusJwtDecoder` verifies the token against the authorization server's published keys (fetching and caching them, refetching on rotation) and rejects expired or not-yet-valid tokens. Anyone can write a JWT; only that server can sign one the decoder accepts, and only with the algorithms its keys declare — the token does not get to choose its own.
-2. **`issuer`**: the token came from our authorization server, not another one that happens to issue JWTs.
-3. **`audience`**: the token was issued for this MCP server. This is the check most often forgotten — without it, a token Bayo gave some other app from the same provider would work here too.
-4. **A known, linked user.** A valid token whose subject matches no linked account earns nothing. (There is no “disabled” flag to check in this subject's `User` record: a removed account has no row, and the empty lookup is the same refusal.)
-5. **The stash replacement.** `@Order(4)`'s `AuthenticateFilter` already ran and, seeing an external token, stashed an auth failure instead of a user. Left standing, the MVC gate would refuse every MCP call before any tool ran. This filter — later in the chain, scoped to `POST /mcp` alone — overwrites `currentUser` with the customer actor and removes the failure, so the gate, the idempotency filter and audit behaviour downstream see an ordinary logged-in customer. On failure the filter writes its own 401 and never continues the chain: a refusal at filter depth, never reaching the advice, exactly as the rate limiter owns its 429.
+**Make room for it.** Two old classes must know about the new filter.
 
-**One rule the specification states outright: never pass this token on.** If a tool must call another service, it uses Mama Put's own service credentials (Calling Other Services Safely 3), never Bayo's MCP token. A token passed along lets every service it touches act as Bayo, and loses the audience check.
-
-**The pin derivation, completing Step 1.** The metadata controller is one new public operation: 15 + 1 = **16 public**, login 10, permission 33 — pin **58 → 59**. The audit inventory gains the same handler as a classified public mapping, 60 → **61** (59 operations + framework-held `POST /graphql` + framework-held `POST /mcp`). Policy cells do not move: scopes are not `Action` constants, and the actor reuses the customer row of the existing table — 3 roles × 11 actions = **33**, unchanged. The Express sibling hid its metadata route from its API document to keep its pin still; the Spring divergence is pinned instead of copied: the controller is a real handler springdoc can describe, and docs, audit and pin agree by counting it.
-
-## Step 3: scopes, the request-scoped actor, and the same permissions
-<!-- bite: c0fe4241-6b43-4f1e-9e4f-2af5b1a883c6 -->
-
-Bayo approved some scopes. Tools must respect them, and Bayo's own permissions from Authorization 1 still apply. Both must say yes.
-
-First, where the actor lives. `MenuMcpTools` is a singleton bean shared by every request thread, so storing the actor in a field would hand one caller's identity to another's — the leak Step 4 of MCP Server 1 warned about. The actor rides on the request instead, where `AuthenticateFilter`'s stash already lives, and tools read it per call through one small door:
+`AuthenticateFilter` would see the assistant's token and call it a bad one of ours. So it leaves `/mcp` alone:
 
 ```java
-package com.mamaput.mamaput.mcp;
-
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
-
-public final class McpContext {
-
-    private McpContext() {
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getServletPath().equals("/mcp");   // assistants bring other tokens: see AssistantFilter
     }
+```
 
-    public static McpActor actor() {
-        if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs
-                && attrs.getRequest().getAttribute(McpAuthFilter.MCP_ACTOR) instanceof McpActor actor) {
-            return actor;
+And `ApiErrors` writes the same `WWW-Authenticate` into each 401. It wrote over ours, until a test noticed. Now it asks the request first:
+
+```java
+        String howToLogIn = fromTheRequest(HOW_TO_LOG_IN);   // the assistants' filter says more
+        if (howToLogIn != null) {
+            answer.header("WWW-Authenticate", howToLogIn);
+        } else if (status == 401) {
+            answer.header("WWW-Authenticate", "Bearer realm=\"mama-put\"");   // tells the client how to log in
+        }
+        return answer.body(body);
+    }
+```
+
+```java
+    private static String fromTheRequest(String attribute) {
+        if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs) {
+            Object value = attrs.getRequest().getAttribute(attribute);
+            return value == null ? null : value.toString();
         }
         return null;
     }
-}
 ```
 
-(The alternative — a transport-context parameter the framework injects into tool methods — is named in the live checks as the cleaner shape to adopt if the pinned line offers it; the request attribute is the mechanism this subject already trusts, and it needs no framework cooperation beyond the call happening inside the request it arrived on.) `McpResults` gains the scope check beside `safely`; a missing scope is a tool error in the same recoverable shape, never an exception into the protocol:
+`fromTheRequest` was `currentRequestId` before. So write `fromTheRequest("requestId")` where that was, and give the class one more line at the top:
 
 ```java
-    /** Null when the scope is present; otherwise the tool error that says so. */
-    public CallToolResult needScope(McpActor actor, String scope) {
-        if (actor != null && actor.has(scope)) {
-            return null;
-        }
-        return error("This assistant was not given permission to " + scope.replace(":", " ")
-                + " on Mama Put. Ask the person to reconnect it with that permission.");
+    public static final String HOW_TO_LOG_IN = "howToLogIn";
+```
+
+## Seeing the four questions
+<!-- bite: 5f889287-9acf-4fe1-a7f5-4dee08c8cd6b -->
+
+![Four questions for each call. Is the token good, does the login belong to an account, may the assistant do this, and whose orders are these. The first no ends it.](../../../images/sb10-scope-double-lock.svg)
+
+| The call | The answer | What the assistant does |
+|---|---|---|
+| `get_dish`, no token | 200 | shows the dish |
+| `my_orders`, no token | 401, `scope="orders:read"` | sends Bayo to log in |
+| any tool, a bad token | 401, `error="invalid_token"` | sends Bayo to log in again |
+| `my_orders`, a token without `orders:read` | 403, `error="insufficient_scope"` | asks Bayo for one more yes |
+| `my_orders`, a login that nobody connected | 403, `not-connected` | tells Bayo |
+| any token, but we can't get the keys | 503 | tries again later |
+
+The fifth one has no `WWW-Authenticate`. Logging in again wouldn't help, and the assistant would do it over and over.
+
+## Step 6: my orders
+<!-- bite: 142087f9-50f2-4201-bf36-7c79c9be2d23 -->
+
+"What did I order last?" needs the newest orders. Our list starts with the oldest. So the repositories get a new question. In `OrdersRepository`:
+
+```java
+    /** This customer's last orders, the newest first. */
+    List<Order> newestOf(long customerId, int most);
+```
+
+In `PgOrdersRepository`:
+
+```java
+    @Override
+    public List<Order> newestOf(long customerId, int most) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM orders WHERE customer_id = :customerId "
+                        + "ORDER BY created_at DESC, id DESC LIMIT :most",
+                Map.of("customerId", customerId, "most", most), (rs, rowNum) -> toOrder(rs));
     }
 ```
 
-Every existing tool gains the same two opening lines — shown once, on `searchMenu`:
+In `InMemoryOrdersRepository`:
 
 ```java
-        CallToolResult refused = results.needScope(McpContext.actor(), "menu:read");
-        if (refused != null) {
-            return refused;
-        }
+    @Override
+    public synchronized List<Order> newestOf(long customerId, int most) {
+        return orders.stream()
+                .filter(order -> Long.valueOf(customerId).equals(order.customerId()))
+                .sorted(Comparator.comparing(Order::createdAt).thenComparing(Order::id).reversed())
+                .limit(most)
+                .toList();
+    }
 ```
 
-A null actor (a tool invoked outside the HTTP door, as in a plain-method test that forgot to stage one) refuses identically: no actor means no scope, and the message still tells the model what to ask the person for.
+In `OrdersService`:
 
-The new tool, in its own bean (`mcp/OrderMcpTools.java`):
+```java
+    /** Always the actor's own orders, whatever their role is. */
+    public List<Order> newestOf(AuthUser actor, int most) {
+        return ordersRepository.newestOf(actor.id(), most);
+    }
+```
+
+`mcp/OrderForAi.java`:
 
 ```java
 package com.mamaput.mamaput.mcp;
 
-import com.mamaput.mamaput.orders.CursorPage;
-import com.mamaput.mamaput.orders.ListOrdersQuery;
 import com.mamaput.mamaput.orders.Order;
-import com.mamaput.mamaput.orders.OrdersService;
-import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
-import java.util.List;
-import java.util.Map;
-import org.springframework.ai.mcp.annotation.McpTool;
-import org.springframework.ai.mcp.annotation.McpToolParam;
-import org.springframework.stereotype.Service;
+import java.util.Locale;
 
-@Service
-public class OrderMcpTools {
+/** What an AI needs to know about an order. */
+public record OrderForAi(long id, String dish, int plates, String total, String status, boolean paid) {
 
-    /** One of the person's own orders, shaped for an assistant's answer. */
-    public record OrderSummary(String id, String dishId, int quantity, String total,
-                               long totalKobo, String status, boolean paid) {
-
-        static OrderSummary of(Order order) {
-            return new OrderSummary(
-                    String.valueOf(order.id()),
-                    String.valueOf(order.dishId()),
-                    order.quantity(),
-                    "₦" + String.format(java.util.Locale.ROOT, "%,d", order.totalNaira()),
-                    order.totalNaira() * 100L,
-                    order.status(),
-                    order.paidAt() != null);
-        }
-    }
-
-    private final OrdersService orders;
-    private final McpResults results;
-
-    public OrderMcpTools(OrdersService orders, McpResults results) {
-        this.orders = orders;
-        this.results = results;
-    }
-
-    @McpTool(name = "my_orders", description =
-            "Lists the logged-in person's own recent orders at Mama Put, oldest first, "
-            + "with status and whether each is paid.")
-    public CallToolResult myOrders(
-            @McpToolParam(description = "How many orders to return, from 1 to 10. Defaults to 5.")
-            Integer limit) {
-        CallToolResult refused = results.needScope(McpContext.actor(), "orders:read");
-        if (refused != null) {
-            return refused;
-        }
-        int wanted = limit == null ? 5 : limit.intValue();
-        if (wanted < 1 || wanted > 10) {
-            return results.error("limit must be from 1 to 10, like 5. Ask again with a limit in that range.");
-        }
-        McpActor actor = McpContext.actor();
-        return results.safely(() -> {
-            CursorPage page = orders.listOldestFirst(actor.user(),
-                    ListOrdersQuery.of(null, wanted, null));
-            List<OrderSummary> mine = page.items().stream().map(OrderSummary::of).toList();
-            return results.success(Map.of("orders", mine));
-        }, "");
+    static OrderForAi of(Order order, String dish) {
+        return new OrderForAi(order.id(), dish, order.quantity(),
+                String.format(Locale.ROOT, "₦%,d", order.totalNaira()), order.status(), order.paidAt() != null);
     }
 }
 ```
 
-Read the actor's journey: filter-staged `McpActor` → `actor.user()`, an `AuthUser` with role CUSTOMER → `orders.listOldestFirst(actor, query)`, the identical service call REST's scoped list makes. `listOldestFirst` adds `customer_id = :customerId` in the database for a customer, so Bayo's assistant can only ever receive Bayo's orders — the service, not the tool, enforces that, exactly as Authorization 2 arranged. (The method's name says oldest first and the description now says so too; the cursor machinery Listing 2 built is reused byte for byte rather than inventing a newest-first twin for one tool.)
+And the tool, `mcp/OrderTools.java`:
 
-Why scopes on top of roles? Bayo might connect two assistants: one trusted to place orders, one that should only read the menu. Same Bayo, same role, different scopes. The role says what Bayo can do. The scope says what Bayo let this assistant do.
+```java
+package com.mamaput.mamaput.mcp;
 
-## Worked example 2: six refusals and one success
-<!-- bite: d530f7c5-6b9f-4b3a-9aa9-34b64962c057 -->
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.menu.Dish;
+import com.mamaput.mamaput.menu.MenuService;
+import com.mamaput.mamaput.orders.Order;
+import com.mamaput.mamaput.orders.OrdersService;
+import io.modelcontextprotocol.modern.McpSchema.CallToolResult;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.stereotype.Component;
 
-| The call | Answer | Stopped by |
-|---|---|---|
-| No `Authorization` header | 401 + `resource_metadata` pointer | the filter, before validation |
-| Token for another app (wrong audience) | 401 `invalid_token` | the audience check |
-| Expired token | 401 `invalid_token` | the decoder's timestamp check |
-| Token signed by a different issuer | 401 `invalid_token` | the decoder's keys, then the issuer check |
-| Valid token, unlinked subject | 401 `invalid_token` | the user lookup |
-| Bayo's token, `menu:read` only, calls `my_orders` | 200 with an `isError` tool result naming `orders:read` | the scope check — authenticated, then refused |
-| Bayo's token with `orders:read`, staff account | 200 with Bayo's own orders only | scope passes; the actor is a customer; the list is scoped in SQL |
+/** Orders for AI assistants. Each tool here acts for the person who connected the assistant. */
+@Component
+public class OrderTools {
 
-Rows one to five are one indistinguishable 401 at the HTTP layer — token problems are not oracle-distinguishable to a caller probing them. Row six is deliberately different: the person can fix a scope by reconnecting, so the model is told exactly what is missing.
+    private static final int MOST = 10;
 
-## Seeing the double lock
-<!-- bite: 5f889287-9acf-4fe1-a7f5-4dee08c8cd6b -->
+    private final OrdersService orders;
+    private final MenuService menu;
+    private final ToolAnswers answers;
 
-Scope first, the person's permissions underneath — both must say yes.
+    public OrderTools(OrdersService orders, MenuService menu, ToolAnswers answers) {
+        this.orders = orders;
+        this.menu = menu;
+        this.answers = answers;
+    }
 
-![Two locks on one door: the scope says what this assistant was allowed to do, with Bayo approving only menu read, and the persons own permissions still apply underneath, so my orders fails on the scope while own orders stay scoped in the service.](../../../images/sb10-scope-double-lock.svg)
+    @McpTool(name = "my_orders", title = "Look at my orders",
+            description = """
+                    Shows the person's own last 10 orders at Mama Put, the newest first: what it was, \
+                    what it costs, how far the kitchen is, and whether it's paid.""",
+            annotations = @McpTool.McpAnnotations(readOnlyHint = true, openWorldHint = false))
+    public CallToolResult myOrders() {
+        return answers.answer("Ask the person to connect Mama Put again.", () -> {
+            AuthUser person = Assistant.personFor("my_orders");
+            List<Order> newest = orders.newestOf(person, MOST);
+            Map<Long, Dish> dishes = menu.showAll(newest.stream().map(Order::dishId).collect(Collectors.toSet()));
+            return Map.of("orders", newest.stream()
+                    .map(order -> OrderForAi.of(order, dishes.get(order.dishId()).name())).toList());
+        });
+    }
+}
+```
 
-## Step 4: testing
+**Why does the tool ask again, when the filter has asked already?** Because we found a way around the filter. MCP allows an assistant to write a tool's name in base64 in the header. Then the filter reads `=?base64?bXlfb3JkZXJz?=`, and doesn't find it in `NEEDS`. The starter understands it and calls the tool. But `personFor` finds nobody, and says no.
+
+## Step 7: the tests
 <!-- bite: 9cef25ec-b718-4ca3-be42-74ae0dc35ea8 -->
 
-1. **The filter, with a fake decoder.** `JwtDecoder` is an interface, so tests stub it with `Jwt` values built by `Jwt.withTokenValue("...")` — subject ext-ada, audience this server, scope claim — and a stub `UsersRepository` linking ext-ada to Bayo. Cases: no header → 401 with the `resource_metadata` header asserted; decoder throwing `JwtException` → 401 `invalid_token`; wrong audience → 401; unknown subject → 401; the good token → the chain continues with `mcpActor` staged and `AuthenticateFilter.AUTH_FAILURE` removed. Each refusal also asserts the next filter was never invoked.
-2. **The metadata over HTTP.** MockMvc GET `/.well-known/oauth-protected-resource` answers the JSON of Step 1, and the contract test's operation count now reads 59 — the pin move asserted where pins live.
-3. **Scopes as plain methods.** Stage an actor the way the filter stages it — a `MockHttpServletRequest` with the `mcpActor` attribute, bound through `RequestContextHolder` — then call `myOrders(5)` with only `menu:read`: an `isError` result naming `orders:read`, and the fake `OrdersService` records no call. With the scope staged, the call reaches a fake service that returns Ada-scoped rows only for Bayo's actor id.
-4. **The V020 migration on a real database** belongs to the live run: partial index admits two NULL subjects, refuses a duplicate subject, and `linkExternalSubject` twice keeps the first link.
+A login server for tests, `mcp/TestLogin.java`. It signs anything, also the wrong things:
 
-## The Java, step by step
-<!-- bite: c59fdf3a-98da-453e-a0b1-f43d3a30290c -->
+```java
+package com.mamaput.mamaput.mcp;
 
-1. **`NimbusJwtDecoder.withJwkSetUri(url).build()` as a bean**: The decoder is configuration in this subject's shape — built once by Boot's container, keys fetched and cached by the library, refetched when the provider rotates them. Building it per request would re-fetch keys per call; the bean is the opposite choice, constructor-injected into the filter.
-2. **`@Order(6)` on a scoped `OncePerRequestFilter`**: Filter order is the chain's contract (1–5 already numbered). Number 6 puts this filter after the stash it must overwrite, and `shouldNotFilter` scopes it to `POST /mcp` alone — every other path runs exactly as before.
-3. **`request.removeAttribute(AuthenticateFilter.AUTH_FAILURE)`**: The second half of the stash replacement. Setting `currentUser` alone would leave a stale failure the gate also reads; both attributes are the stash, so both are handled.
-4. **`Set.copyOf(scopes)` in the compact constructor**: The actor is shared read-only data by the time tools see it. Copying on the way in makes the record's promise (“unchanging”) true regardless of what the caller later does with its set.
-5. **`RequestContextHolder` + `instanceof` pattern matching in `McpContext.actor()`**: The request-scoped read, written as one null-safe expression. No field on a singleton ever holds a person — the thread-per-request model this subject runs on makes the request the safe per-caller home, as it already was for `currentUser`.
+import com.nimbusds.jose.JOSEException;
+import com.nimbusds.jose.JOSEObjectType;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.JWSHeader;
+import com.nimbusds.jose.crypto.RSASSASigner;
+import com.nimbusds.jose.jwk.JWKSet;
+import com.nimbusds.jose.jwk.RSAKey;
+import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.SignedJWT;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Date;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+
+/** A login server for tests. It shows its public keys, and signs whatever a test asks for. */
+class TestLogin {
+
+    static final String US = "http://localhost:8080/mcp";
+    static final String ISSUER = "http://localhost:9092";
+
+    final AtomicInteger asked = new AtomicInteger();   // how often somebody fetched the keys
+    final HttpServer server;
+    final RSAKey key = newKey("first");
+
+    TestLogin() {
+        try {
+            server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        } catch (IOException ex) {
+            throw new IllegalStateException(ex);
+        }
+        server.createContext("/keys", call -> {
+            asked.incrementAndGet();
+            byte[] body = new JWKSet(key.toPublicJWK()).toString().getBytes();
+            call.sendResponseHeaders(200, body.length);
+            call.getResponseBody().write(body);
+            call.close();
+        });
+        server.start();
+    }
+
+    String keysUrl() {
+        return "http://127.0.0.1:" + server.getAddress().getPort() + "/keys";
+    }
+
+    String token(String subject, String scope) {
+        return token(subject, scope, claims -> { });
+    }
+
+    /** A good token, but with something changed. */
+    String token(String subject, String scope, Consumer<JWTClaimsSet.Builder> change) {
+        return sign(key, "at+jwt", subject, scope, change);
+    }
+
+    static String sign(RSAKey key, String type, String subject, String scope, Consumer<JWTClaimsSet.Builder> change) {
+        JWTClaimsSet.Builder claims = new JWTClaimsSet.Builder().issuer(ISSUER).audience(US).subject(subject)
+                .claim("scope", scope).expirationTime(Date.from(Instant.now().plus(Duration.ofHours(1))));
+        change.accept(claims);
+        try {
+            SignedJWT token = new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.RS256)
+                    .type(new JOSEObjectType(type)).keyID(key.getKeyID()).build(), claims.build());
+            token.sign(new RSASSASigner(key));
+            return token.serialize();
+        } catch (JOSEException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    static RSAKey newKey(String name) {
+        try {
+            return new RSAKeyGenerator(2048).keyID(name).generate();
+        } catch (JOSEException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+}
+```
+
+`mcp/LoginServerTest.java` changes one thing in a good token each time:
+
+```java
+package com.mamaput.mamaput.mcp;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mamaput.mamaput.auth.InvalidTokenException;
+import com.nimbusds.jwt.JWTClaimsSet;
+import java.net.MalformedURLException;
+import java.time.Instant;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class LoginServerTest {
+
+    TestLogin login = new TestLogin();
+    LoginServer ours;
+
+    @BeforeEach
+    void start() throws MalformedURLException {
+        ours = new LoginServer(new McpAddress(TestLogin.US, TestLogin.ISSUER), login.keysUrl());
+    }
+
+    @AfterEach
+    void stop() {
+        login.server.stop(0);
+    }
+
+    @Test
+    void aGoodToken() {
+        assertEquals("bayo", ours.check(login.token("bayo", "orders:read")).getSubject());
+        assertEquals("bayo", ours.check(TestLogin.sign(login.key, "JWT", "bayo", "", claims -> { })).getSubject());
+        ours.check(login.token("bayo", "", claims -> claims.audience(List.of("something else", TestLogin.US))));
+    }
+
+    @Test
+    void oneThingIsWrong() {
+        Map<String, Consumer<JWTClaimsSet.Builder>> mistakes = Map.of(
+                "for another app", claims -> claims.audience("https://jollof-news.example"),
+                "for nobody", claims -> claims.audience((String) null),
+                "from another login server", claims -> claims.issuer("https://login.example"),
+                "too old", claims -> claims.expirationTime(Date.from(Instant.now().minusSeconds(120))),
+                "good for ever", claims -> claims.expirationTime(null),
+                "nobody's", claims -> claims.subject(null));
+        mistakes.forEach((what, mistake) -> assertThrows(InvalidTokenException.class,
+                () -> ours.check(login.token("bayo", "orders:read", mistake)), what));
+    }
+
+    @Test
+    void signedBySomebodyElse() {
+        String sameName = TestLogin.sign(TestLogin.newKey("first"), "at+jwt", "bayo", "", claims -> { });
+        assertThrows(InvalidTokenException.class, () -> ours.check(sameName));
+        assertThrows(InvalidTokenException.class, () -> ours.check("jollof"));
+    }
+
+    @Test
+    void theLoginServerIsDown() {
+        login.server.stop(0);
+        assertThrows(LoginServerDownException.class, () -> ours.check(login.token("bayo", "")));
+    }
+
+    /** Anybody can send us tokens with keys that don't exist. The login server mustn't suffer for that. */
+    @Test
+    void strangeKeysDontMakeUsAskAgainAndAgain() {
+        for (int i = 0; i < 50; i++) {
+            String strange = TestLogin.sign(TestLogin.newKey("key-" + i), "at+jwt", "bayo", "", claims -> { });
+            assertThrows(RuntimeException.class, () -> ours.check(strange));
+        }
+        assertTrue(login.asked.get() <= 3, () -> "asked " + login.asked);
+        assertEquals("bayo", ours.check(login.token("bayo", "")).getSubject());
+    }
+}
+```
+
+In the last one, a stranger sends 50 tokens with keys that don't exist. Each time we could ask the login server: "Do you have a new key?" But we ask it three times at most, and Bayo can still log in.
+
+## Step 7: the whole way
+<!-- bite: 06e1a943-ebba-4cef-8da3-e64d8639d3d6 -->
+
+`mcp/AssistantTest.java`:
+
+```java
+package com.mamaput.mamaput.mcp;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.Role;
+import com.mamaput.mamaput.auth.UsersRepository;
+import com.mamaput.mamaput.orders.OrdersService;
+import com.mamaput.mamaput.orders.PlaceOrder;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.Base64;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+/** Bayo's assistant comes with a token, and we look at the bare HTTP answers. */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_CLASS)
+class AssistantTest {
+
+    static final TestLogin LOGIN = new TestLogin();
+    static final String METADATA = "http://localhost:8080/.well-known/oauth-protected-resource/mcp";
+
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    UsersRepository users;
+
+    @Autowired
+    OrdersService orders;
+
+    AuthUser bayo;
+    String bayosLogin;   // his name at the login server
+
+    @DynamicPropertySource
+    static void ourLoginServer(DynamicPropertyRegistry properties) {
+        properties.add("mama.put.login-server-keys", LOGIN::keysUrl);
+    }
+
+    @AfterAll
+    static void stop() {
+        LOGIN.server.stop(0);
+    }
+
+    @BeforeEach
+    void bayoIsConnected() {
+        bayo = testUsers.add(Role.CUSTOMER);
+        bayosLogin = "login-" + UUID.randomUUID();
+        assertTrue(users.connectLogin(bayo.id(), bayosLogin));
+    }
+
+    @Test
+    void withoutALoginTheMenuIsOpenAndTheOrdersAreNot() {
+        assertEquals(200, call("get_dish", null).statusCode());
+        HttpResponse<String> refused = call("my_orders", null);
+        assertEquals(401, refused.statusCode());
+        assertEquals("Bearer resource_metadata=\"" + METADATA + "\", scope=\"orders:read\"", howToLogIn(refused));
+        String metadata = send(request("/.well-known/oauth-protected-resource/mcp").GET()).body();
+        assertEquals("""
+                {"resource":"http://localhost:8080/mcp","authorization_servers":["http://localhost:9092"],\
+                "scopes_supported":["orders:read"],"bearer_methods_supported":["header"]}""", metadata);
+    }
+
+    @Test
+    void aBadTokenOpensNothing() {
+        for (String token : new String[] {"jollof", testUsers.bearer(bayo).substring(7),   // Mama Put's own token
+                LOGIN.token(bayosLogin, "orders:read", claims -> claims.audience("https://jollof-news.example"))}) {
+            for (String tool : new String[] {"my_orders", "get_dish"}) {
+                HttpResponse<String> refused = call(tool, token);
+                assertEquals(401, refused.statusCode());
+                assertTrue(howToLogIn(refused).contains("error=\"invalid_token\""));
+            }
+        }
+    }
+
+    @Test
+    void anAssistantMayOnlyDoWhatThePersonAllowed() {
+        String onlyTheMenu = LOGIN.token(bayosLogin, "something:else");
+        assertEquals(200, call("get_dish", onlyTheMenu).statusCode());
+        HttpResponse<String> refused = call("my_orders", onlyTheMenu);
+        assertEquals(403, refused.statusCode());
+        assertTrue(howToLogIn(refused).endsWith("error=\"insufficient_scope\", scope=\"orders:read\""));
+    }
+
+    @Test
+    void aLoginWithoutAnAccountHere() {
+        HttpResponse<String> refused = call("my_orders", LOGIN.token("somebody", "orders:read"));
+        assertEquals(403, refused.statusCode());
+        assertTrue(refused.body().contains("\"code\":\"not-connected\""));
+        assertTrue(refused.headers().firstValue("WWW-Authenticate").isEmpty());   // or it would log in again and again
+    }
+
+    @Test
+    void theAssistantSeesItsPersonsOrdersOnly() {
+        AuthUser ada = testUsers.add(Role.CUSTOMER);
+        long adas = orders.place(ada, new PlaceOrder(1, 1), "ada-" + bayosLogin).id();
+        long first = orders.place(bayo, new PlaceOrder(1, 1), "one-" + bayosLogin).id();
+        long second = orders.place(bayo, new PlaceOrder(1, 2), "two-" + bayosLogin).id();
+
+        String answer = call("my_orders", LOGIN.token(bayosLogin, "orders:read")).body().replace("\\", "");
+        assertTrue(answer.contains("{\"orders\":[{\"id\":" + second + ",\"dish\":\"Jollof rice\",\"plates\":2,"), answer);
+        assertTrue(answer.contains(",{\"id\":" + first + ",\"dish\""), answer);
+        assertFalse(answer.contains("{\"id\":" + adas + ",\"dish\""), answer);
+
+        assertEquals(Role.CUSTOMER, new Assistant(1, Set.of()).person().role());
+        users.updateRole(bayo.id(), Role.ADMIN);   // even now it doesn't see everybody's orders
+        assertEquals(answer, call("my_orders", LOGIN.token(bayosLogin, "orders:read")).body().replace("\\", ""));
+    }
+
+    /** The filter reads headers. If somebody finds a way around it, the tool still asks who's there. */
+    @Test
+    void theToolChecksForItself() {
+        for (String path : new String[] {"/%6dcp", "/mcp;a=b", "/mcp/", "//mcp"}) {
+            HttpResponse<String> answer = send(toolCall(path, "my_orders", "my_orders"));
+            assertFalse(answer.body().replace("\\", "").contains("\"orders\":"), path + answer.body());
+        }
+        HttpResponse<String> two = send(toolCall("/mcp", "get_dish", "my_orders"));
+        assertEquals(400, two.statusCode());   // the header and the body don't fit together
+        // MCP allows a name in base64 in the header. The filter doesn't know this one, but the tool does.
+        String hidden = "=?base64?" + Base64.getEncoder().encodeToString("my_orders".getBytes()) + "?=";
+        assertTrue(send(toolCall("/mcp", hidden, "my_orders")).body().contains("Please log in first."));
+    }
+
+    @Test
+    void connecting() {
+        AuthUser ada = testUsers.add(Role.CUSTOMER);
+        String adasLogin = "login-" + UUID.randomUUID();
+        String fromTheWebsite = LOGIN.token(adasLogin, "account:connect");
+        assertEquals(422, connect(ada, "jollof").statusCode());
+        assertEquals(422, connect(ada, LOGIN.token(adasLogin, "orders:read")).statusCode());   // an assistant's token
+        assertEquals(403, call("my_orders", LOGIN.token(adasLogin, "orders:read")).statusCode());
+
+        assertEquals(204, connect(ada, fromTheWebsite).statusCode());
+        assertEquals(204, connect(ada, fromTheWebsite).statusCode());   // the same again is fine
+        assertEquals(200, call("my_orders", LOGIN.token(adasLogin, "orders:read")).statusCode());
+
+        assertEquals(422, connect(bayo, fromTheWebsite).statusCode());   // that's Ada's login
+        assertEquals(422, connect(ada, LOGIN.token("another", "account:connect")).statusCode());
+    }
+
+    private HttpResponse<String> connect(AuthUser user, String token) {
+        return send(request("/auth/me/assistant").header("Authorization", testUsers.bearer(user))
+                .POST(HttpRequest.BodyPublishers.ofString("{\"token\":\"" + token + "\"}")));
+    }
+
+    private HttpResponse<String> call(String tool, String token) {
+        HttpRequest.Builder request = toolCall("/mcp", tool, tool);
+        return send(token == null ? request : request.header("Authorization", "Bearer " + token));
+    }
+
+    private HttpRequest.Builder toolCall(String path, String nameInHeader, String name) {
+        return request(path)
+                .header("Accept", "application/json, text/event-stream")
+                .header("MCP-Protocol-Version", "2026-07-28")
+                .header("Mcp-Method", "tools/call")
+                .header("Mcp-Name", nameInHeader)
+                .POST(HttpRequest.BodyPublishers.ofString("""
+                        {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                          "name": "%s", "arguments": {%s},
+                          "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                                    "io.modelcontextprotocol/clientInfo": {"name": "test", "version": "1"},
+                                    "io.modelcontextprotocol/clientCapabilities": {}}}}"""
+                        .formatted(name, name.equals("get_dish") ? "\"id\": 1" : "")));
+    }
+
+    private HttpRequest.Builder request(String path) {
+        return HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                .header("Content-Type", "application/json");
+    }
+
+    private static HttpResponse<String> send(HttpRequest.Builder request) {
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
+        } catch (IOException | InterruptedException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static String howToLogIn(HttpResponse<String> refused) {
+        return refused.headers().firstValue("WWW-Authenticate").orElse("nothing");
+    }
+}
+```
+
+`auth/ConnectLoginTest.java` asks the real database:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mamaput.mamaput.TestUsers;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+/** One login belongs to one account, and the database sees to it. */
+@SpringBootTest
+@ActiveProfiles("postgres")
+class ConnectLoginTest {
+
+    @Autowired
+    UsersRepository users;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @AfterEach
+    void tidyUp() {
+        jdbc.update("DELETE FROM users WHERE email LIKE '%@test.example'");
+    }
+
+    @Test
+    void theFirstConnectionStays() {
+        long bayo = testUsers.add(Role.CUSTOMER).id();
+        long ada = testUsers.add(Role.CUSTOMER).id();   // two people without a login are no problem
+        assertEquals(Optional.empty(), users.findIdByLogin("login-of-bayo"));
+
+        assertTrue(users.connectLogin(bayo, "login-of-bayo"));
+        assertTrue(users.connectLogin(bayo, "login-of-bayo"));   // the same again is fine
+        assertFalse(users.connectLogin(bayo, "another-login"));
+        assertFalse(users.connectLogin(ada, "login-of-bayo"));
+        assertEquals(Optional.of(bayo), users.findIdByLogin("login-of-bayo"));
+    }
+
+    @Test
+    void manyAccountsWantTheSameLogin() {
+        List<Long> people = Stream.generate(() -> testUsers.add(Role.CUSTOMER).id()).limit(8).toList();
+        long winners = people.parallelStream().filter(id -> users.connectLogin(id, "wanted")).count();
+        assertEquals(1, winners);
+    }
+}
+```
+
+Some old tests count things, so they want to hear about this:
+
+1. **`McpTest`**: the tools are now `get_dish`, `my_orders` and `search_menu`. And `Assistant.NEEDS.keySet()` must be `Set.of("my_orders")`. So nobody adds a tool without thinking about the login.
+2. **`RouteAuditTest`** and **`OpenApiContractTest`**: 58 routes, and `POST /auth/me/assistant` needs a login.
+3. **`PermissionsTableTest`**: two new rows.
+4. **`MenuControllerTest`**: `@MockitoBean` for `LoginServer` and `McpAddress`, because the new filter wants them.
+
+## Trying it: log in with a real assistant
+<!-- bite: 0fa0b87e-5c98-4140-b7b4-189fc20bec0c -->
+
+Start the toy in one window, and the app in another:
+
+```bash
+java tools/FakeLogin.java
+```
+
+Sign up as Bayo, and connect his login. This is what the button on the website would do:
+
+```bash
+TOKEN=$(curl -s http://localhost:8080/auth/signup -H 'Content-Type: application/json' \
+  -d '{"email": "bayo@example.com", "name": "Bayo", "password": "jollof-is-life"}' \
+  | grep -o '"accessToken":"[^"]*' | cut -d'"' -f4)
+
+PROOF=$(curl -s "http://localhost:9092/token-for?who=bayo&scope=account:connect&resource=http://localhost:8080/mcp")
+
+curl -i http://localhost:8080/auth/me/assistant -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d "{\"token\": \"$PROOF\"}"
+```
+
+You want to see 204. Now the assistant. With Claude Code:
+
+```bash
+claude mcp add --transport http mama-put http://localhost:8080/mcp
+claude mcp login mama-put
+```
+
+Your browser opens. Write `bayo` and say yes. Then start `claude` and ask: "What did I order last at Mama Put?"
+
+We asked its smallest model, three times:
+
+| The token | What happened |
+|---|---|
+| with `orders:read` | It called `my_orders`, and told us about the two plates of jollof, ₦3,000, not paid |
+| none | "The Mama Put connector needs you to sign in again" |
+| without `orders:read` | It said that the permission `orders:read` is missing |
 
 ## Your project so far
 <!-- bite: 7601ad25-8413-45c9-bfc8-528e4405f667 -->
 
 ```text
 mama-put/
-├── pom.xml                                  ← + spring-security-oauth2-jose (Boot-managed)
-├── src/main/resources/
-│   ├── application.properties               ← + mama.put.mcp issuer / resource / metadata / JWKS
-│   └── db/migration/
-│       └── V020__mcp_identity.sql           ← NEW: users.external_subject (+ partial unique index)
-└── src/main/java/com/mamaput/mamaput/
-    ├── auth/
-    │   ├── User.java                        ← + externalSubject (last component)
-    │   └── UsersRepository.java             ← + findByExternalSubject, linkExternalSubject
-    └── mcp/
-        ├── McpMetadataController.java       ← NEW: GET /.well-known/oauth-protected-resource (pin 59)
-        ├── McpAuthConfig.java               ← NEW: JwtDecoder bean from the JWKS URL, fail-fast
-        ├── McpActor.java                    ← NEW: customer AuthUser + clientId + scopes
-        ├── McpAuthFilter.java               ← NEW @Order(6): checks, stages actor, replaces stash
-        ├── McpContext.java                  ← NEW: per-call actor read from the request
-        ├── McpResults.java                  ← + needScope
-        ├── MenuMcpTools.java                ← tools gain the menu:read scope check
-        └── OrderMcpTools.java               ← NEW: my_orders over the scoped service list
+├── tools/FakeLogin.java                              ← NEW: only for your computer
+└── src/
+    ├── main/java/com/mamaput/mamaput/
+    │   ├── auth/AuthenticateFilter.java              ← leaves /mcp alone
+    │   ├── auth/…UsersRepository.java                ← findIdByLogin, connectLogin
+    │   ├── mcp/
+    │   │   ├── Assistant.java                        ← NEW: whose it is, what it may do
+    │   │   ├── AssistantFilter.java                  ← NEW: 401, 403 or go on
+    │   │   ├── ConnectAssistantController.java       ← NEW: with its request
+    │   │   ├── LoginServer.java                      ← NEW: checks tokens
+    │   │   ├── McpAddress.java                       ← NEW
+    │   │   ├── McpMetadataController.java            ← NEW: where to log in
+    │   │   ├── OrderForAi.java, OrderTools.java      ← NEW: my_orders
+    │   │   └── four exceptions                       ← NEW
+    │   ├── orders/…OrdersRepository.java, OrdersService.java ← newestOf
+    │   └── shared/ApiErrors.java                     ← says how to log in
+    ├── main/resources/
+    │   ├── application.properties                    ← three more lines
+    │   └── db/migration/V020__login_server.sql       ← NEW
+    └── test/java/com/mamaput/mamaput/
+        ├── auth/ConnectLoginTest.java                ← NEW
+        └── mcp/                                      ← NEW: AssistantTest, LoginServerTest, TestLogin
 ```
-
-Only the new and changed files are shown. The pin derivation is in Step 2: **59** operations (16 + 10 + 33), inventory **61**, cells **33**.
 
 ## Common pitfalls
 <!-- bite: 5260b13b-9222-4bdc-a17d-b533b0f7a500 -->
 
-1. **Not checking the audience.** Tokens issued for other apps work on this server.
-2. **Passing the person's token on to other services.** Use Mama Put's own service credentials; the MCP token is for this door only.
-3. **Linking accounts by unverified email.** Anyone who registers with Bayo's address becomes Bayo.
-4. **Giving MCP the account's full power.** No staff or admin tools through an AI. Customer only, with scopes.
-5. **Storing the actor on the tool bean.** Singletons are shared across threads; one caller's identity would leak into another's answer. Read it from the request, per call.
-6. **Forgetting the stash the previous filter wrote.** An external token earns an auth failure at `@Order(4)`; replacing only `currentUser` leaves the gate refusing every call.
+1. **Not checking the audience.** Then a token for any other app opens your door, too.
+2. **Passing the token on.** If a tool calls another service, it uses Mama Put's own key. Bayo's token is only for us.
+3. **Connecting people by their email address.** Whoever writes Bayo's address into a form becomes Bayo.
+4. **Giving the AI the powers of the staff.** One wrong word in a chat, and the menu is gone.
+5. **401 for everything.** The assistant logs in again and again. Say 401 only if a new login helps.
+6. **Trusting only the filter.** Let the tool ask, too.
 
 ## Check your understanding
 <!-- bite: 30c255b7-cdc7-405d-8c1d-7db32531f2be -->
@@ -585,148 +1441,143 @@ Only the new and changed files are shown. The pin derivation is in Step 2: **59*
 Try each one before you open the answer.
 
 1. <!-- q: open id="2f00db9c" -->
-   An assistant calls `/mcp` with no token. What is answered, and how does it find out where to log in?
+   An assistant calls `my_orders` without a token. How does it find out where Bayo can log in?
 
    <details><summary>Answer</summary>
 
-   401, with `WWW-Authenticate: Bearer resource_metadata="..."`. The client fetches that metadata, which names the authorization server, and sends Bayo there to log in and approve.
+   We answer 401. The header `WWW-Authenticate` has the address of our metadata, and the metadata names the login server.
 
    </details>
 
 2. <!-- q: mcq id="de2ea170" -->
-   Bayo gave a token to a different app that uses the same authorization server. Why cannot that app use it on our MCP server?
+   Bayo gave a news app a token from the same login server. Why can't the news app use it at Mama Put?
 
-   - [x] Its audience is the other app, so the audience check refuses it
-   - [ ] The signature is different
-   - [ ] Bayo's scopes are wrong
-   - [ ] It can, until the token expires
+   - [x] The token isn't for us: its audience is the news app
+   - [ ] The signature is wrong
+   - [ ] The login server is down
+   - [ ] It can, until the token is too old
 
    <details><summary>Answer</summary>
 
-   Its token's audience is the other app. The `audience.contains(resourceUrl)` check refuses it before any user lookup.
+   The signature is fine, and so is Bayo. But the audience is the news app, and we want to read our own address there.
 
    </details>
 
 3. <!-- q: open id="1ca1de70" -->
-   Why is the MCP actor's role always `customer`, even for a staff member?
+   Mama connects an assistant to her own account. Why is it only a customer?
 
    <details><summary>Answer</summary>
 
-   To keep the blast radius small. An AI that can be confused or tricked should not have kitchen or admin powers at all; there are no staff tools at this door, and `McpActor.customer` cannot construct another role.
+   An AI can misunderstand, and somebody can trick it. If it has no powers of the staff, the worst that can happen stays small.
 
    </details>
 
 4. <!-- q: mcq id="a206c6a1" -->
-   Bayo approved only `menu:read`. The assistant calls `my_orders`. What happens?
+   Bayo's token is good, but he didn't allow `orders:read`. The assistant calls `my_orders`. What's our answer?
 
-   - [x] A tool error: the `orders:read` scope is missing
-   - [ ] It works, because Bayo may read his own orders
-   - [ ] It shows every customer's orders
-   - [ ] 401 invalid-token
+   - [x] 403, and the header names `orders:read`
+   - [ ] 401, log in again
+   - [ ] 200, because they're his own orders
+   - [ ] 503, try again later
 
    <details><summary>Answer</summary>
 
-   Scopes limit what the app may do on top of Bayo's own permissions. Both must say yes; here the scope says no, as a recoverable tool error.
+   He's logged in, so it's not 401. The header says which scope is missing, and the assistant can ask Bayo for it.
 
    </details>
 
 5. <!-- q: open id="7448b060" -->
-   Why must the MCP server never pass Bayo's MCP token on to other services it calls?
+   A tool must ask Okada Riders where Bayo's food is. Why doesn't it send Bayo's token along?
 
    <details><summary>Answer</summary>
 
-   The token's audience is our MCP server; it is for this door only. Passing it on lets any receiving service act as Bayo. Our server calls other services with its own credentials.
+   The token is only for Mama Put. If we pass it on, Okada Riders could come back with it and act as Bayo. We use our own key there.
 
    </details>
 
-6. <!-- q: open id="98b041bc" -->
-   The metadata controller moves the pin 58 → 59 while `POST /mcp` did not move it at all. Why the difference?
+6. <!-- q: mcq id="894b6331" -->
+   The login server is down, and we've never fetched its keys. An assistant comes with a token. What do we say?
+
+   - [x] 503, because we can't check the token
+   - [ ] 401, because the token is bad
+   - [ ] 200, because the token may be good
+   - [ ] 403, because nobody allowed it
 
    <details><summary>Answer</summary>
 
-   The metadata route is our own `@RestController` handler, which springdoc describes as a public operation (+1 public: 15 → 16). `/mcp` is framework-held engine JSON-RPC with no springdoc operation, counted in the audit inventory (60 → 61 with the metadata handler) but not in the pin.
+   We don't know if the token is good. On 401, the assistant would send its person to a login server that doesn't answer.
 
    </details>
 
-## Check your understanding: worked problems
-<!-- bite: a5bb993c-edc8-4d3f-badc-a0a1d2f15571 -->
-
-Work each one before you open the answer. Fresh numbers; the method is the lesson's.
-
-1. <!-- q: exact id="e08b82a8" answer="59" -->
-   The pin was 58 when the MCP starter landed. The metadata controller adds one public operation and nothing else adds any. What does the contract test assert now?
+7. <!-- q: open id="bc10b924" -->
+   Why do we need the scope `account:connect`? A token already proves who the person is.
 
    <details><summary>Answer</summary>
 
-   **59** = 16 public + 10 login + 33 permission. The inventory reads 61 because it also lists the two framework-held handlers, `POST /graphql` and `POST /mcp`.
+   Each assistant holds a token of its person. Without this scope, a bad assistant could connect that person's login to its own account at Mama Put. Only our website gets this scope.
 
    </details>
 
-2. <!-- q: exact id="a0c2f525" answer="5" -->
-   Worked example 2 lists seven walk rows. How many of them arrive at the HTTP layer as a 401?
+8. <!-- q: exact id="e08b82a8" answer="58" -->
+   A stage of the app had 56 routes. This lesson adds the metadata page and `POST /auth/me/assistant`. `/mcp` isn't in the count. What number does `RouteAuditTest` want now?
 
    <details><summary>Answer</summary>
 
-   **5** — no token, wrong audience, expired, wrong-issuer signature, and unlinked subject. All five are the same indistinguishable 401, so probing cannot tell them apart. The sixth refusal (missing scope) arrives as a 200 tool error, and the seventh row succeeds.
+   **58**. That's 56 + 2.
 
    </details>
 
-3. <!-- q: exact id="79765d19" answer="33" -->
-   `Action` still has eleven constants and no MCP scope became an action. What do the policy cells read?
+9. <!-- q: exact id="a0c2f525" answer="3" -->
+   Four calls arrive: `search_menu` without a token, `my_orders` without a token, `my_orders` with a token that's too old, `get_dish` with a token that's too old. How many get 401?
 
    <details><summary>Answer</summary>
 
-   3 roles × 11 actions = **33**, unchanged. Scopes live on the actor beside the role; they were never policy rows.
+   **3**. The menu needs no token. But a bad token is refused everywhere, even for the menu.
 
    </details>
 
-4. <!-- q: mcq id="23e8d144" -->
-   A staff member connects an assistant with `orders:read` approved and calls `my_orders`. Whose orders come back?
+10. <!-- q: mcq id="23e8d144" -->
+   Tunde is staff, and `GET /orders` shows him everybody's orders. His assistant has `orders:read` and calls `my_orders`. What does it get?
 
-   - [x] The staff member's own, as a customer — the actor is always CUSTOMER and the list scopes to that id
-   - [ ] Every customer's orders, because staff list all
-   - [ ] None — staff tokens are refused outright
-   - [ ] The kitchen's open orders
+   - [x] The orders that Tunde placed himself
+   - [ ] Everybody's orders
+   - [ ] Nothing, because staff can't connect an assistant
+   - [ ] The orders that wait in the kitchen
 
    <details><summary>Answer</summary>
 
-   `McpActor.customer` discards the stored role and builds a CUSTOMER `AuthUser`; `listOldestFirst` then scopes by that customer id in SQL. Staff powers do not cross this door.
+   The tool asks for the orders of one person, and in here everybody is a customer.
 
    </details>
 
 ## Practice
 <!-- bite: 1f214326-388b-40b8-b096-17244660eeec -->
 
-1. Add V020, the `User` component, the repository verbs, the decoder bean, the filter, the metadata controller and `my_orders` with its scope check.
-2. Set up a local authorization server (Keycloak in Docker works) with a test user linked by subject, connect the MCP Inspector to `/mcp`, and go through the whole login flow.
-3. Run the Step 4 filter tests with the fake decoder before the Inspector walk.
+1. Take the line with `"aud"` out of `LoginServer`, and run `LoginServerTest`. Put it back.
+2. Get a token from `/token-for`. Then stop `FakeLogin`, start the app new, and call `my_orders` with the token. What's the answer? Why isn't it 401?
+3. Bayo wants to take the connection away. Write `DELETE /auth/me/assistant`. What must `RouteAuditTest` know?
+4. Give `my_orders` an input `status`, so the assistant can ask only for orders that are ready.
 
-**Done when** a tokenless call is sent to log in with the metadata pointer, a wrong-audience token is refused, an assistant with only `menu:read` cannot see orders, a staff-linked token sees only its own orders, and the contract test reads 59.
-
-## Tradeoffs and limits
-<!-- bite: 47c1fdaf-daec-47d0-a8a5-542693fae1ad -->
-
-- **A library, not a framework.** Taking the decoder without Security's filter chain keeps one security story in the codebase, at the cost of owning the issuer and audience checks by hand — checks the chain would have made configurable but not free.
-- **The request is the actor's home.** `RequestContextHolder` works because calls run on the request thread of a servlet app. A future move to a reactive stack would need the transport-context shape instead; the `McpContext` door confines that change to one class.
-- **Linking is outside the door.** The filter reads links; creating them belongs to identity setup with the provider. A user with a valid token and no link is refused — safe, and a support burden to staff honestly rather than auto-link by email.
+**Done when** `my_orders` without a token gives 401 and says where to log in, a real assistant shows Bayo's orders and nobody else's, and the tests pass.
 
 ## Before moving on
 <!-- bite: 5befa92e-d7b7-4dff-b7c8-4b5a554a0194 -->
 
-An assistant now acts only as the person who connected it, always as a customer, and only with the scopes that person approved.
+Bayo's assistant can log in as Bayo, and it can only look.
 
-But Bayo's assistant can be wrong about what Bayo wants. “Maybe two plates for me and Ada?” is a question, not an order, and so far nothing stops an AI placing it. Identity says whose money it would be. It says nothing about whether the spending was really asked for.
+Now he says: "Maybe two plates of jollof for me and Ada?" Is that an order, or is he still thinking? A person would ask back. The AI could just spend his money.
 
-**Next:** [[backend/frameworks/spring-boot/06-other-ways-to-talk/061-mcp-in-production-2|MCP in Production 2]]. Quotes, confirmation through elicitation, and payment kept with the person: no spending on a guess.
+**Next:** [[backend/frameworks/spring-boot/06-other-ways-to-talk/061-mcp-in-production-2|MCP in Production 2]]. The assistant may order, but Bayo has the last word.
 
 ## Related
 <!-- bite: 5ba29d06-d325-4444-a71d-cc4bf19728ca -->
 
-- [[backend/frameworks/spring-boot/04-who-can-do-what/028-authentication-2|Authentication 2]]: JWTs, now verified against an authorization server's keys instead of a shared secret
 - [[backend/frameworks/spring-boot/06-other-ways-to-talk/059-mcp-server-2|Previous: Building an MCP Server 2]]
+- [[backend/frameworks/spring-boot/04-who-can-do-what/028-authentication-2|Authentication 2]]: tokens that we sign ourselves
+- [The login rules of MCP, version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
 
 ## About this lesson
 <!-- bite: d42cdd44-3a78-47c3-81e2-274c6f35b3a8 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/06-other-ways-to-talk/058-mcp-in-production-1|MCP in Production 1: Logging In as the Person]]. Written from that lesson in Spring idiom (a hand-written `@Order(6)` filter argued aloud against Spring Security's resource-server chain — the subject's Security 1 refusal of that starter carried through, taking only the decoder library; `NimbusJwtDecoder` from a JWKS bean with manual issuer and audience checks, the audience named by the resource URL; the filter replacing `AuthenticateFilter`'s `currentUser` stash and removing its failure attribute so the existing gate passes, scoped to `POST /mcp` alone; an always-customer `McpActor` beside the existing `AuthUser`; the per-request actor read through `RequestContextHolder` rather than stored on the singleton tool beans, with the transport-context shape named for the live check; scopes checked per tool on top of Authorization 2's service scoping), against the post-MCP-Server-2 state (pin 58 → 59 = 16 public + 10 login + 33 permission — the metadata controller counted as a real public operation where the sibling hid its route, divergence pinned; inventory 60 → 61; cells stay 33; migration V020 derived aloud as 18 + 1 with the partial-unique external_subject link), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring/Spring Security stubs with the local Java 21, and the token walk (six refusals, five as one 401 shape), the scope table and the pin arithmetic were modelled in the batch diagram script (`scripts/diagrams/spring_batch10.py`, asserted before drawing); the V020 SQL was run verbatim on a labelled scratch `postgres:16-alpine` — but no Maven resolution, no JWKS fetch, no Keycloak login, no filter dispatch and no Inspector flow was observed, there being no Spring jars locally and no network installs; decoder bean wiring, Boot-managed oauth2-jose version, `shouldNotFilter` scoping, stash replacement against the real gate, and `Jwt` claim accessors head this batch's live-check list (LIVE 169). Lessons pin `postgres:17`.
-- **Level:** Advanced. Lesson 60, part 1 of 3 on MCP in production, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers OAuth for MCP with the MCP server as a resource server, protected resource metadata, token checking, an always-customer actor, scopes over the same permissions, and the V020 identity link.
+- **Run:** 2026-12-25, on Spring Boot 4.2.1 with Spring AI 2.1.1, Spring Security's JWT library 7.2.1 and Nimbus JOSE 10.9.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass. We broke it on purpose 13 times (no check of the audience, tokens that never end, a tool that trusts the filter), and the tests noticed each one. Claude Code 2.1.358 went the whole way with `FakeLogin`: metadata, registration, page, code, token, orders. A script played the browser and Bayo. In separate chats, its Haiku model used `my_orders` with a token that we gave it. Not tried: a real login server like Keycloak, https, other assistants, a login server that changes its keys.
+- **Level:** Advanced. Lesson 60, part 1 of 3 on MCP in production, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers OAuth for MCP, metadata, checking another server's tokens, connecting accounts, and scopes.

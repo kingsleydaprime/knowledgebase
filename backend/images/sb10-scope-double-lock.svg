@@ -1,30 +1,68 @@
-<svg role="img" width="745pt" height="73pt"
- viewBox="0.00 0.00 745.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Two locks on one door: the scope says what this assistant was allowed to do, with Bayo approving only menu read, and the persons own permissions still apply underneath, so my orders fails on the scope while own orders stay scoped in the service.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 726.55,-55.08 726.55,18 -18,18"/>
+<svg role="img" width="787pt" height="202pt"
+ viewBox="0.00 0.00 787.00 202.00" xmlns="http://www.w3.org/2000/svg">
+<title>Four questions for each call. Is the token good, does the login belong to an account, may the assistant do this, and whose orders are these. The first no ends it.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 183.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-183.54 768.9,-183.54 768.9,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M185.85,-37.08C185.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 185.85,0 185.85,0 191.85,0 197.85,-6 197.85,-12 197.85,-12 197.85,-25.08 197.85,-25.08 197.85,-31.08 191.85,-37.08 185.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="98.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">scope menu read only</text>
-<text xml:space="preserve" text-anchor="middle" x="98.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">my_orders needs orders read</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M119.1,-56.54C119.1,-56.54 12,-56.54 12,-56.54 6,-56.54 0,-50.54 0,-44.54 0,-44.54 0,-32.54 0,-32.54 0,-26.54 6,-20.54 12,-20.54 12,-20.54 119.1,-20.54 119.1,-20.54 125.1,-20.54 131.1,-26.54 131.1,-32.54 131.1,-32.54 131.1,-44.54 131.1,-44.54 131.1,-50.54 125.1,-56.54 119.1,-56.54"/>
+<text xml:space="preserve" text-anchor="middle" x="65.55" y="-32.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is the token good?</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M420.95,-37.08C420.95,-37.08 241.85,-37.08 241.85,-37.08 235.85,-37.08 229.85,-31.08 229.85,-25.08 229.85,-25.08 229.85,-12 229.85,-12 229.85,-6 235.85,0 241.85,0 241.85,0 420.95,0 420.95,0 426.95,0 432.95,-6 432.95,-12 432.95,-12 432.95,-25.08 432.95,-25.08 432.95,-31.08 426.95,-37.08 420.95,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="331.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">actor is always a customer</text>
-<text xml:space="preserve" text-anchor="middle" x="331.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">client id and scopes ride along</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M310.7,-98.54C310.7,-98.54 191.6,-98.54 191.6,-98.54 185.6,-98.54 179.6,-92.54 179.6,-86.54 179.6,-86.54 179.6,-74.54 179.6,-74.54 179.6,-68.54 185.6,-62.54 191.6,-62.54 191.6,-62.54 310.7,-62.54 310.7,-62.54 316.7,-62.54 322.7,-68.54 322.7,-74.54 322.7,-74.54 322.7,-86.54 322.7,-86.54 322.7,-92.54 316.7,-98.54 310.7,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="251.15" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">whose account is it?</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M198.34,-18.54C205.56,-18.54 212.88,-18.54 220.17,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="219.86,-21.34 227.86,-18.54 219.86,-15.74 219.86,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M131.54,-53.41C143.91,-56.24 156.99,-59.23 169.77,-62.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.11,-64.87 177.53,-63.93 170.36,-59.41 169.11,-64.87"/>
+<text xml:space="preserve" text-anchor="middle" x="155.35" y="-60.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M266.15,-37.08C266.15,-37.08 236.15,-37.08 236.15,-37.08 230.15,-37.08 224.15,-31.08 224.15,-25.08 224.15,-25.08 224.15,-12 224.15,-12 224.15,-6 230.15,0 236.15,0 236.15,0 266.15,0 266.15,0 272.15,0 278.15,-6 278.15,-12 278.15,-12 278.15,-25.08 278.15,-25.08 278.15,-31.08 272.15,-37.08 266.15,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="251.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401</text>
+<text xml:space="preserve" text-anchor="middle" x="251.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log in</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.58,-29.15C136.82,-28.49 142.05,-27.86 147.1,-27.29 169.49,-24.78 194.68,-22.63 214.56,-21.09"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.58,-23.89 222.34,-20.49 214.15,-18.31 214.58,-23.89"/>
+<text xml:space="preserve" text-anchor="middle" x="155.35" y="-28.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M696.55,-37.08C696.55,-37.08 476.95,-37.08 476.95,-37.08 470.95,-37.08 464.95,-31.08 464.95,-25.08 464.95,-25.08 464.95,-12 464.95,-12 464.95,-6 470.95,0 476.95,0 476.95,0 696.55,0 696.55,0 702.55,0 708.55,-6 708.55,-12 708.55,-12 708.55,-25.08 708.55,-25.08 708.55,-31.08 702.55,-37.08 696.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="586.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">listOldestFirst scopes in the database</text>
-<text xml:space="preserve" text-anchor="middle" x="586.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo sees Bayo orders only</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M523.3,-134.54C523.3,-134.54 409.45,-134.54 409.45,-134.54 403.45,-134.54 397.45,-128.54 397.45,-122.54 397.45,-122.54 397.45,-110.54 397.45,-110.54 397.45,-104.54 403.45,-98.54 409.45,-98.54 409.45,-98.54 523.3,-98.54 523.3,-98.54 529.3,-98.54 535.3,-104.54 535.3,-110.54 535.3,-110.54 535.3,-122.54 535.3,-122.54 535.3,-128.54 529.3,-134.54 523.3,-134.54"/>
+<text xml:space="preserve" text-anchor="middle" x="466.37" y="-110.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">did Bayo allow this?</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M433.26,-18.54C440.44,-18.54 447.73,-18.54 455.05,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="454.8,-21.34 462.8,-18.54 454.8,-15.74 454.8,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M323.15,-92.53C343.83,-96.02 366.54,-99.85 387.62,-103.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="387.01,-106.15 395.36,-104.72 387.94,-100.63 387.01,-106.15"/>
+<text xml:space="preserve" text-anchor="middle" x="360.07" y="-102.56" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Bayo&#39;s</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M506.8,-73.08C506.8,-73.08 425.95,-73.08 425.95,-73.08 419.95,-73.08 413.95,-67.08 413.95,-61.08 413.95,-61.08 413.95,-48 413.95,-48 413.95,-42 419.95,-36 425.95,-36 425.95,-36 506.8,-36 506.8,-36 512.8,-36 518.8,-42 518.8,-48 518.8,-48 518.8,-61.08 518.8,-61.08 518.8,-67.08 512.8,-73.08 506.8,-73.08"/>
+<text xml:space="preserve" text-anchor="middle" x="466.37" y="-55.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403</text>
+<text xml:space="preserve" text-anchor="middle" x="466.37" y="-42.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connect it first</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M323.35,-65.6C328.53,-64.74 333.69,-63.96 338.7,-63.29 359.92,-60.45 383.27,-58.51 404.09,-57.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="404.13,-59.99 411.94,-56.72 403.79,-54.4 404.13,-59.99"/>
+<text xml:space="preserve" text-anchor="middle" x="360.07" y="-64.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">nobody&#39;s</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M720.52,-165.54C720.52,-165.54 614.17,-165.54 614.17,-165.54 608.17,-165.54 602.17,-159.54 602.17,-153.54 602.17,-153.54 602.17,-141.54 602.17,-141.54 602.17,-135.54 608.17,-129.54 614.17,-129.54 614.17,-129.54 720.52,-129.54 720.52,-129.54 726.52,-129.54 732.52,-135.54 732.52,-141.54 732.52,-141.54 732.52,-153.54 732.52,-153.54 732.52,-159.54 726.52,-165.54 720.52,-165.54"/>
+<text xml:space="preserve" text-anchor="middle" x="667.35" y="-141.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only Bayo&#39;s orders</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M535.85,-127.21C554.12,-130.06 573.95,-133.14 592.49,-136.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="591.94,-138.78 600.27,-137.25 592.8,-133.25 591.94,-138.78"/>
+<text xml:space="preserve" text-anchor="middle" x="559.55" y="-132.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M738.9,-104.08C738.9,-104.08 595.8,-104.08 595.8,-104.08 589.8,-104.08 583.8,-98.08 583.8,-92.08 583.8,-92.08 583.8,-79 583.8,-79 583.8,-73 589.8,-67 595.8,-67 595.8,-67 738.9,-67 738.9,-67 744.9,-67 750.9,-73 750.9,-79 750.9,-79 750.9,-92.08 750.9,-92.08 750.9,-98.08 744.9,-104.08 738.9,-104.08"/>
+<text xml:space="preserve" text-anchor="middle" x="667.35" y="-86.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403</text>
+<text xml:space="preserve" text-anchor="middle" x="667.35" y="-73.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ask Bayo for orders:read</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M535.85,-105.87C548.15,-103.95 561.16,-101.93 574,-99.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="574.35,-102.71 581.82,-98.71 573.49,-97.17 574.35,-102.71"/>
+<text xml:space="preserve" text-anchor="middle" x="559.55" y="-103.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
 </g>
 </g>
 </svg>

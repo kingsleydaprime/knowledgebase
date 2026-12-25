@@ -1,39 +1,57 @@
-<svg role="img" width="1232pt" height="73pt"
- viewBox="0.00 0.00 1232.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Logging in as the person: a call with no token gets 401 pointing at the protected resource metadata, the person logs in at the authorization server and approves scopes, and every later call carries a token whose audience is the MCP server itself.</title>
+<svg role="img" width="938pt" height="73pt"
+ viewBox="0.00 0.00 938.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>How an assistant logs in. It asks for the orders, and we say 401 and where to log in. Bayo logs in at the login server and says yes. The assistant gets a token and asks again, and now it gets the orders.</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1214.4,-55.08 1214.4,18 -18,18"/>
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 919.6,-55.08 919.6,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M218.85,-37.08C218.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 218.85,0 218.85,0 224.85,0 230.85,-6 230.85,-12 230.85,-12 230.85,-25.08 230.85,-25.08 230.85,-31.08 224.85,-37.08 218.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="115.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST slash mcp, no token</text>
-<text xml:space="preserve" text-anchor="middle" x="115.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 with resource metadata pointer</text>
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M87.6,-37.08C87.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 87.6,0 87.6,0 93.6,0 99.6,-6 99.6,-12 99.6,-12 99.6,-25.08 99.6,-25.08 99.6,-31.08 93.6,-37.08 87.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="49.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. my_orders</text>
+<text xml:space="preserve" text-anchor="middle" x="49.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no token</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M513.2,-37.08C513.2,-37.08 274.85,-37.08 274.85,-37.08 268.85,-37.08 262.85,-31.08 262.85,-25.08 262.85,-25.08 262.85,-12 262.85,-12 262.85,-6 268.85,0 274.85,0 274.85,0 513.2,0 513.2,0 519.2,0 525.2,-6 525.2,-12 525.2,-12 525.2,-25.08 525.2,-25.08 525.2,-31.08 519.2,-37.08 513.2,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="394.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">metadata names the authorization server</text>
-<text xml:space="preserve" text-anchor="middle" x="394.02" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and the supported scopes</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M236.45,-37.08C236.45,-37.08 143.6,-37.08 143.6,-37.08 137.6,-37.08 131.6,-31.08 131.6,-25.08 131.6,-25.08 131.6,-12 131.6,-12 131.6,-6 137.6,0 143.6,0 143.6,0 236.45,0 236.45,0 242.45,0 248.45,-6 248.45,-12 248.45,-12 248.45,-25.08 248.45,-25.08 248.45,-31.08 242.45,-37.08 236.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="190.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. our app: 401</text>
+<text xml:space="preserve" text-anchor="middle" x="190.02" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log in over there</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M231.33,-18.54C238.53,-18.54 245.81,-18.54 253.11,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="252.83,-21.34 260.83,-18.54 252.83,-15.74 252.83,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M99.92,-18.54C107.02,-18.54 114.42,-18.54 121.79,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.57,-21.34 129.57,-18.54 121.57,-15.74 121.57,-21.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M840.55,-37.08C840.55,-37.08 569.2,-37.08 569.2,-37.08 563.2,-37.08 557.2,-31.08 557.2,-25.08 557.2,-25.08 557.2,-12 557.2,-12 557.2,-6 563.2,0 569.2,0 569.2,0 840.55,0 840.55,0 846.55,0 852.55,-6 852.55,-12 852.55,-12 852.55,-25.08 852.55,-25.08 852.55,-31.08 846.55,-37.08 840.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="704.87" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the person logs in there, never in the assistant</text>
-<text xml:space="preserve" text-anchor="middle" x="704.87" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">resulting token audience is this server</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M442.3,-37.08C442.3,-37.08 292.45,-37.08 292.45,-37.08 286.45,-37.08 280.45,-31.08 280.45,-25.08 280.45,-25.08 280.45,-12 280.45,-12 280.45,-6 286.45,0 292.45,0 292.45,0 442.3,0 442.3,0 448.3,0 454.3,-6 454.3,-12 454.3,-12 454.3,-25.08 454.3,-25.08 454.3,-31.08 448.3,-37.08 442.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="367.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. the login server</text>
+<text xml:space="preserve" text-anchor="middle" x="367.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo logs in and says yes</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M525.56,-18.54C532.85,-18.54 540.22,-18.54 547.59,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="547.41,-21.34 555.41,-18.54 547.41,-15.74 547.41,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M248.93,-18.54C255.94,-18.54 263.24,-18.54 270.62,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="270.48,-21.34 278.48,-18.54 270.48,-15.74 270.48,-21.34"/>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1184.4,-37.08C1184.4,-37.08 896.55,-37.08 896.55,-37.08 890.55,-37.08 884.55,-31.08 884.55,-25.08 884.55,-25.08 884.55,-12 884.55,-12 884.55,-6 890.55,0 896.55,0 896.55,0 1184.4,0 1184.4,0 1190.4,0 1196.4,-6 1196.4,-12 1196.4,-12 1196.4,-25.08 1196.4,-25.08 1196.4,-31.08 1190.4,-37.08 1184.4,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1040.47" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">signature issuer audience expiry and known user</text>
-<text xml:space="preserve" text-anchor="middle" x="1040.47" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all six failures answer the same 401</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M619.65,-37.08C619.65,-37.08 498.3,-37.08 498.3,-37.08 492.3,-37.08 486.3,-31.08 486.3,-25.08 486.3,-25.08 486.3,-12 486.3,-12 486.3,-6 492.3,0 498.3,0 498.3,0 619.65,0 619.65,0 625.65,0 631.65,-6 631.65,-12 631.65,-12 631.65,-25.08 631.65,-25.08 631.65,-31.08 625.65,-37.08 619.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="558.98" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. a token</text>
+<text xml:space="preserve" text-anchor="middle" x="558.98" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for /mcp, orders:read</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M853.17,-18.54C860.35,-18.54 867.58,-18.54 874.8,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="874.43,-21.34 882.43,-18.54 874.43,-15.74 874.43,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M454.85,-18.54C462.13,-18.54 469.48,-18.54 476.71,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="476.3,-21.34 484.3,-18.54 476.3,-15.74 476.3,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M755.75,-37.08C755.75,-37.08 675.65,-37.08 675.65,-37.08 669.65,-37.08 663.65,-31.08 663.65,-25.08 663.65,-25.08 663.65,-12 663.65,-12 663.65,-6 669.65,0 675.65,0 675.65,0 755.75,0 755.75,0 761.75,0 767.75,-6 767.75,-12 767.75,-12 767.75,-25.08 767.75,-25.08 767.75,-31.08 761.75,-37.08 755.75,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="715.7" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. my_orders</text>
+<text xml:space="preserve" text-anchor="middle" x="715.7" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with the token</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M631.9,-18.54C639.34,-18.54 646.84,-18.54 654.13,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="653.73,-21.34 661.73,-18.54 653.73,-15.74 653.73,-21.34"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M889.6,-37.08C889.6,-37.08 811.75,-37.08 811.75,-37.08 805.75,-37.08 799.75,-31.08 799.75,-25.08 799.75,-25.08 799.75,-12 799.75,-12 799.75,-6 805.75,0 811.75,0 811.75,0 889.6,0 889.6,0 895.6,0 901.6,-6 901.6,-12 901.6,-12 901.6,-25.08 901.6,-25.08 901.6,-31.08 895.6,-37.08 889.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="850.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6. our app:</text>
+<text xml:space="preserve" text-anchor="middle" x="850.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo&#39;s orders</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M768.11,-18.54C775.31,-18.54 782.75,-18.54 790.08,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="789.76,-21.34 797.76,-18.54 789.76,-15.74 789.76,-21.34"/>
 </g>
 </g>
 </svg>

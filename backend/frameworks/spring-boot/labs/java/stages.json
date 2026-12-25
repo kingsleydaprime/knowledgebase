@@ -798,5 +798,26 @@
       "src/main/java/com/mamaput/mamaput/mcp/MenuResource.java",
       "src/test/java/com/mamaput/mamaput/mcp/McpTest.java"
     ]
+  },
+  "060": {
+    "base": "059",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/mcp/Assistant.java",
+      "src/main/java/com/mamaput/mamaput/mcp/AssistantFilter.java",
+      "src/main/java/com/mamaput/mamaput/mcp/ConnectAssistantController.java",
+      "src/main/java/com/mamaput/mamaput/mcp/LoginServer.java",
+      "src/main/java/com/mamaput/mamaput/mcp/LoginServerDownException.java",
+      "src/main/java/com/mamaput/mamaput/mcp/McpAddress.java",
+      "src/main/java/com/mamaput/mamaput/mcp/McpMetadataController.java",
+      "src/main/java/com/mamaput/mamaput/mcp/OrderForAi.java",
+      "src/main/java/com/mamaput/mamaput/mcp/OrderTools.java",
+      "src/main/resources/db/migration/V020__login_server.sql",
+      "src/test/java/com/mamaput/mamaput/auth/ConnectLoginTest.java",
+      "src/test/java/com/mamaput/mamaput/mcp/AssistantTest.java",
+      "src/test/java/com/mamaput/mamaput/mcp/LoginServerTest.java",
+      "src/test/java/com/mamaput/mamaput/mcp/TestLogin.java",
+      "tools/FakeLogin.java"
+    ]
   }
 }

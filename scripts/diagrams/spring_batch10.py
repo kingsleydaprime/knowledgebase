@@ -6,8 +6,7 @@ Output: backend/images/sb10-*.svg. Where a picture makes a claim the lessons als
 operations pin staying 58 through gRPC and the MCP endpoint counting as framework-held, the
 metadata operation moving the pin to 59, policy cells staying 33, migrations V020 and V021,
 the proto wire size against the JSON fragment, the 100-id batch cap, the deadline arithmetic,
-the portions stream sequence, the naira formatting, the OAuth check table, the scope-plus-
-permission double lock, the quote arithmetic with its 5-minute life and one-use take, and the
+the portions stream sequence, the naira formatting, the quote arithmetic with its 5-minute life and one-use take, and the
 30-minute unpaid cancellation returning portions), the claim is worked out here by a tiny model
 and asserted before anything is drawn, so a picture cannot disagree with its lesson.
 
@@ -165,44 +164,6 @@ def naira_model():
 
 # ---------------------------------------------------------------- 060 OAuth checks and scopes
 
-def token_walk_model():
-    """One row per check layer; every failure path ends in the same 401 challenge."""
-    cases = {
-        'no token': False,
-        'bad signature': False,
-        'wrong issuer': False,
-        'wrong audience': False,
-        'expired': False,
-        'unknown user': False,
-        'good token': True,
-    }
-    refused = [name for name, allowed in cases.items() if not allowed]
-    assert len(refused) == 6 and cases['good token'] is True
-
-
-def actor_model():
-    stored_role = 'staff'
-    actor_role = 'customer'                                         # an MCP actor is always a customer
-    assert stored_role != actor_role
-
-
-def scope_walk_model():
-    def allowed(scopes, needed):
-        return needed in scopes and True                            # scope first, person permission second
-    assert allowed({'menu:read'}, 'menu:read') is True
-    assert allowed({'menu:read'}, 'orders:read') is False           # my_orders refused on scope alone
-    assert allowed({'menu:read', 'orders:read'}, 'orders:read') is True
-    assert allowed(set(), 'menu:read') is False
-
-
-def external_subject_model():
-    users = {1: ('ada@example.com', 'ext-ada'), 2: ('bayo@example.com', None), 3: (None, None)}
-    # The partial unique index admits any number of NULLs but no repeated subject.
-    subjects = [s for _, s in users.values() if s is not None]
-    assert len(subjects) == len(set(subjects)) == 1
-    assert users[1][1] == 'ext-ada'
-
-
 # ---------------------------------------------------------------- 061 quotes, confirmation, cancel
 
 def quote_arithmetic_model():
@@ -265,10 +226,6 @@ def all_models():
     stream_model()
     reserved_model()
     naira_model()
-    token_walk_model()
-    actor_model()
-    scope_walk_model()
-    external_subject_model()
     quote_arithmetic_model()
     quote_lifecycle_model()
     idempotency_model()
@@ -357,26 +314,22 @@ def resource_prompt():
 
 
 def mcp_login():
-    all_models()
-    graph('mcp-login', 'Logging in as the person: a call with no token gets 401 pointing at the '
-          'protected resource metadata, the person logs in at the authorization server and approves '
-          'scopes, and every later call carries a token whose audience is the MCP server itself', f'''
-      first [label="POST slash mcp, no token\\n401 with resource metadata pointer", fillcolor="#fee2e2"];
-      meta [label="metadata names the authorization server\\nand the supported scopes"];
-      login [label="the person logs in there, never in the assistant\\nresulting token audience is this server"];
-      check [label="signature issuer audience expiry and known user\\nall six failures answer the same 401", fillcolor="{FILL['ok']}"];
-      first -> meta -> login -> check;''')
+    graph('mcp-login', 'How an assistant logs in. It asks for the orders, and we say 401 and where to log in. Bayo logs in at the '
+          'login server and says yes. The assistant gets a token and asks again, and now it gets the orders', f'''
+      ask [label="1. my_orders\\nno token", fillcolor="#fef9c3"]; no [label="2. our app: 401\\nlog in over there", fillcolor="{RED}"];
+      page [label="3. the login server\\nBayo logs in and says yes"]; token [label="4. a token\\nfor /mcp, orders:read"];
+      again [label="5. my_orders\\nwith the token", fillcolor="#fef9c3"]; ok [label="6. our app:\\nBayo's orders", fillcolor="{FILL['ok']}"];
+      ask -> no -> page -> token -> again -> ok;''')
 
 
 def scope_lock():
-    all_models()
-    graph('scope-double-lock', 'Two locks on one door: the scope says what this assistant was '
-          'allowed to do, with Bayo approving only menu read, and the persons own permissions still '
-          'apply underneath, so my orders fails on the scope while own orders stay scoped in the service', f'''
-      scope [label="scope menu read only\\nmy_orders needs orders read", fillcolor="#fee2e2"];
-      actor [label="actor is always a customer\\nclient id and scopes ride along"];
-      svc [label="listOldestFirst scopes in the database\\nBayo sees Bayo orders only", fillcolor="{FILL['ok']}"];
-      scope -> actor -> svc;''')
+    graph('scope-double-lock', 'Four questions for each call. Is the token good, does the login belong to an account, may the '
+          'assistant do this, and whose orders are these. The first no ends it', f'''
+      token [label="is the token good?"]; who [label="whose account is it?"]; scope [label="did Bayo allow this?"];
+      own [label="only Bayo's orders", fillcolor="{FILL['ok']}"];
+      n1 [label="401\\nlog in", fillcolor="{RED}"]; n2 [label="403\\nconnect it first", fillcolor="{RED}"]; n3 [label="403\\nask Bayo for orders:read", fillcolor="{RED}"];
+      token -> who [label="yes"]; who -> scope [label="Bayo's"]; scope -> own [label="yes"];
+      token -> n1 [label="no"]; who -> n2 [label="nobody's"]; scope -> n3 [label="no"];''')
 
 
 def quote_confirm():
