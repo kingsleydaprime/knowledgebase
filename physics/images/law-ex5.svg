@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 300" width="448" height="300" role="img">
+<title>A rectangular loop</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-40.1 6.0)">
+<line x1="206.7" y1="30.0" x2="206.7" y2="240.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="206.7" y="256.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="396.7" y1="30.0" x2="396.7" y2="240.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="396.7" y="256.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="80.0" y1="187.5" x2="460.0" y2="187.5" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="74.0" y="191.5" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="80.0" y1="82.5" x2="460.0" y2="82.5" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="74.0" y="86.5" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="80.0" y1="240.0" x2="460.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="470.0" y="244.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">V</text>
+<text x="80.0" y="20.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">p</text>
+<rect x="206.7" y="82.5" width="190.0" height="105.0" fill="#bbf7d0" stroke="#2563eb" stroke-width="3" fill-opacity="1"/>
+<text x="301.7" y="140.2" font-size="18" fill="#059669" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">600 J</text>
+<line x1="282.7" y1="82.5" x2="320.7" y2="82.5" stroke="#2563eb" stroke-width="3"/>
+<line x1="320.7" y1="82.5" x2="312.1" y2="87.7" stroke="#2563eb" stroke-width="3"/>
+<line x1="320.7" y1="82.5" x2="312.1" y2="77.3" stroke="#2563eb" stroke-width="3"/>
+<line x1="320.7" y1="187.5" x2="282.7" y2="187.5" stroke="#2563eb" stroke-width="3"/>
+<line x1="282.7" y1="187.5" x2="291.2" y2="182.3" stroke="#2563eb" stroke-width="3"/>
+<line x1="282.7" y1="187.5" x2="291.2" y2="192.7" stroke="#2563eb" stroke-width="3"/>
+<text x="80.0" y="276.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">p in kPa, V in litres</text>
+</g>
+</svg>

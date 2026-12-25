@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 321 266" width="321" height="266" role="img">
+<title>A jumping lid</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-86.0 6.0)">
+<line x1="110.0" y1="90.0" x2="110.0" y2="190.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="110.0" y1="190.0" x2="290.0" y2="190.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="290.0" y1="190.0" x2="290.0" y2="90.0" stroke="#1f2933" stroke-width="5"/>
+<rect x="113.0" y="120.0" width="174.0" height="68.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 100.0 66.0 L 300.0 46.0 L 302.0 54.0 L 102.0 74.0 Z" fill="#cbd5e1" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="200.0" cy="48.0" r="9" fill="#64748b" stroke="#1f2933"/>
+<path d="M 148.0 246 Q 144.0 224.0 160 206.0 Q 176.0 224.0 172.0 246 Z" stroke="#f97316" stroke-width="1" fill="#f97316"/>
+<path d="M 153.4 246 Q 151.2 233.9 160 224.0 Q 168.8 233.9 166.6 246 Z" stroke="#fde047" stroke-width="1" fill="#fde047"/>
+<path d="M 188.0 246 Q 184.0 224.0 200 206.0 Q 216.0 224.0 212.0 246 Z" stroke="#f97316" stroke-width="1" fill="#f97316"/>
+<path d="M 193.4 246 Q 191.2 233.9 200 224.0 Q 208.8 233.9 206.6 246 Z" stroke="#fde047" stroke-width="1" fill="#fde047"/>
+<path d="M 228.0 246 Q 224.0 224.0 240 206.0 Q 256.0 224.0 252.0 246 Z" stroke="#f97316" stroke-width="1" fill="#f97316"/>
+<path d="M 233.4 246 Q 231.2 233.9 240 224.0 Q 248.8 233.9 246.6 246 Z" stroke="#fde047" stroke-width="1" fill="#fde047"/>
+<path d="M 140 116 Q 132 104 140 94 Q 148 86 140 78" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 170 116 Q 162 104 170 94 Q 178 86 170 78" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 230 116 Q 222 104 230 94 Q 238 86 230 78" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 260 116 Q 252 104 260 94 Q 268 86 260 78" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="200.0" y1="34.0" x2="200.0" y2="8.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 204.3 18.1 L 200.0 8.0 L 195.7 18.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="330.0" y="40.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">work out</text>
+<text x="330.0" y="226.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">heat in</text>
+</g>
+</svg>

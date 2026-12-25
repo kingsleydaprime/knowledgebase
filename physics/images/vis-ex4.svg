@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 256" width="408" height="256" role="img">
+<title>A drip</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -6.0)">
+<rect x="60.0" y="20.0" width="90.0" height="100.0" fill="#e0f2fe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<line x1="105.0" y1="120.0" x2="105.0" y2="200.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="105.0" y1="200.0" x2="170.0" y2="236.0" stroke="#94a3b8" stroke-width="3.4"/>
+<text x="180.0" y="70.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8000 Pa</text>
+<text x="190.0" y="216.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">needle: 4.0 cm long, 0.20 mm radius</text>
+<text x="190.0" y="244.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.126 cm³ each second</text>
+</g>
+</svg>

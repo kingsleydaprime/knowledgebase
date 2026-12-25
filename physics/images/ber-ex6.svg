@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 252" width="604" height="252" role="img">
+<title>A Venturi meter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -6.0)">
+<path d="M 30.0 125.0 L 164.4 125.0 L 231.6 147.0 L 298.8 147.0 L 366.0 125.0 L 606.0 125.0 L 606.0 215.0 L 366.0 215.0 L 298.8 193.0 L 231.6 193.0 L 164.4 215.0 L 30.0 215.0 Z" fill="#bae6fd" stroke="none" stroke-width="2" fill-opacity="1"/>
+<line x1="30.0" y1="125.0" x2="164.4" y2="125.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="164.4" y1="125.0" x2="231.6" y2="147.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="231.6" y1="147.0" x2="298.8" y2="147.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="298.8" y1="147.0" x2="366.0" y2="125.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="366.0" y1="125.0" x2="606.0" y2="125.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="30.0" y1="215.0" x2="164.4" y2="215.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="164.4" y1="215.0" x2="231.6" y2="193.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="231.6" y1="193.0" x2="298.8" y2="193.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="298.8" y1="193.0" x2="366.0" y2="215.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="366.0" y1="215.0" x2="606.0" y2="215.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="102.0" y="20.0" width="16.0" height="106.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="104.0" y="42.0" width="12.0" height="88.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="292.0" y="20.0" width="16.0" height="128.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="294.0" y="114.0" width="12.0" height="38.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="118.0" y1="42.0" x2="330.0" y2="42.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="308.0" y1="114.0" x2="330.0" y2="114.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="326.0" y1="42.0" x2="326.0" y2="114.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="331.0" y1="42.0" x2="321.0" y2="42.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="331.0" y1="114.0" x2="321.0" y2="114.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="336.0" y="83.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6000 Pa less</text>
+<line x1="60.0" y1="170.0" x2="100.0" y2="170.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 89.9 174.3 L 100.0 170.0 L 89.9 165.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="256.0" y1="170.0" x2="336.0" y2="170.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 325.9 174.3 L 336.0 170.0 L 325.9 165.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="110.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2.0 m/s</text>
+<text x="300.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4.0 m/s</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 248" width="538" height="248" role="img">
+<title>Contact angles</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="20.0" width="14.0" height="190.0" fill="#e0f2fe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 54 60 Q 66 100 150 100 L 240 100 L 240 210 L 54 210 Z" stroke="#1f2933" stroke-width="2" fill="#bae6fd"/>
+<line x1="54.0" y1="60.0" x2="73.2" y2="123.1" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="54.0" y1="60.0" x2="54.0" y2="120.0" stroke="#dc2626" stroke-width="2.2"/>
+<path d="M 54.0 90.0 L 54.2 90.0 L 54.4 90.0 L 54.7 90.0 L 54.9 90.0 L 55.1 90.0 L 55.3 90.0 L 55.6 90.0 L 55.8 89.9 L 56.0 89.9 L 56.2 89.9 L 56.4 89.9 L 56.7 89.9 L 56.9 89.9 L 57.1 89.8 L 57.3 89.8 L 57.5 89.8 L 57.8 89.8 L 58.0 89.7 L 58.2 89.7 L 58.4 89.7 L 58.6 89.6 L 58.9 89.6 L 59.1 89.6 L 59.3 89.5 L 59.5 89.5 L 59.7 89.4 L 59.9 89.4 L 60.2 89.4 L 60.4 89.3 L 60.6 89.3 L 60.8 89.2 L 61.0 89.2 L 61.2 89.1 L 61.5 89.1 L 61.7 89.0 L 61.9 88.9 L 62.1 88.9 L 62.3 88.8 L 62.5 88.8 L 62.7 88.7" stroke="#dc2626" stroke-width="1.8" fill="none"/>
+<text x="84.0" y="114.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<text x="150.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water: adhesion wins</text>
+<rect x="350.0" y="20.0" width="14.0" height="190.0" fill="#e0f2fe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 364 130 Q 384 92 460 90 L 550 90 L 550 210 L 364 210 Z" stroke="#1f2933" stroke-width="2" fill="#9ca3af"/>
+<line x1="364.0" y1="130.0" x2="395.2" y2="71.8" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="364.0" y1="130.0" x2="364.0" y2="190.0" stroke="#dc2626" stroke-width="2.2"/>
+<path d="M 364.0 160.0 L 366.0 159.9 L 368.0 159.7 L 369.9 159.4 L 371.9 159.0 L 373.8 158.4 L 375.6 157.7 L 377.4 156.8 L 379.2 155.9 L 380.8 154.8 L 382.5 153.7 L 384.0 152.4 L 385.4 151.0 L 386.8 149.5 L 388.0 148.0 L 389.1 146.4 L 390.2 144.7 L 391.1 142.9 L 391.9 141.1 L 392.6 139.2 L 393.1 137.3 L 393.5 135.4 L 393.8 133.4 L 394.0 131.4 L 394.0 129.4 L 393.9 127.4 L 393.7 125.5 L 393.3 123.5 L 392.8 121.6 L 392.2 119.7 L 391.4 117.9 L 390.6 116.1 L 389.6 114.3 L 388.5 112.7 L 387.3 111.1 L 386.0 109.6 L 384.6 108.2 L 383.1 106.9 L 381.5 105.7 L 379.9 104.6 L 378.2 103.6" stroke="#dc2626" stroke-width="1.8" fill="none"/>
+<text x="410.0" y="156.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<text x="460.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mercury: cohesion wins</text>
+</g>
+</svg>

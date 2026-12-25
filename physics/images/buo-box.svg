@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 258" width="439" height="258" role="img">
+<title>Pressure on a box</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="43.0" width="300.0" height="207.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="43.0" x2="340.0" y2="43.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="40.0" y1="20.0" x2="40.0" y2="250.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="40.0" y1="250.0" x2="340.0" y2="250.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="340.0" y1="250.0" x2="340.0" y2="20.0" stroke="#1f2933" stroke-width="3.4"/>
+<rect x="140.0" y="90.0" width="100.0" height="90.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="262.0" y1="90.0" x2="262.0" y2="180.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="267.0" y1="90.0" x2="257.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="267.0" y1="180.0" x2="257.0" y2="180.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="270.0" y="140.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">h</text>
+<line x1="156.0" y1="64.0" x2="156.0" y2="87.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="156.0" y1="87.0" x2="150.8" y2="78.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="156.0" y1="87.0" x2="161.2" y2="78.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="156.0" y1="238.0" x2="156.0" y2="183.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="156.0" y1="183.0" x2="161.2" y2="191.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="156.0" y1="183.0" x2="150.8" y2="191.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="190.0" y1="64.0" x2="190.0" y2="87.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="190.0" y1="87.0" x2="184.8" y2="78.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="190.0" y1="87.0" x2="195.2" y2="78.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="190.0" y1="238.0" x2="190.0" y2="183.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="190.0" y1="183.0" x2="195.2" y2="191.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="190.0" y1="183.0" x2="184.8" y2="191.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="224.0" y1="64.0" x2="224.0" y2="87.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="224.0" y1="87.0" x2="218.8" y2="78.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="224.0" y1="87.0" x2="229.2" y2="78.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="224.0" y1="238.0" x2="224.0" y2="183.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="224.0" y1="183.0" x2="229.2" y2="191.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="224.0" y1="183.0" x2="218.8" y2="191.6" stroke="#dc2626" stroke-width="3"/>
+<text x="190.0" y="58.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">small push down</text>
+<text x="190.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V = A h</text>
+<text x="358.0" y="226.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">bigger push up</text>
+</g>
+</svg>

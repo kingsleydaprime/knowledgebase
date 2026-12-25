@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 603 248" width="603" height="248" role="img">
+<title>Work and the area under the graph</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-5.1 -4.0)">
+<rect x="40.0" y="132.0" width="110.0" height="98.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="90.0" x2="40.0" y2="230.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="40.0" y1="230.0" x2="150.0" y2="230.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="150.0" y1="230.0" x2="150.0" y2="90.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="41.5" y="120.0" width="107.0" height="12.0" fill="#64748b" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="91.0" y="66.0" width="8.0" height="54.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<circle cx="106.6" cy="200.8" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="122.7" cy="217.3" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="117.6" cy="215.6" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="50.7" cy="178.2" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="136.7" cy="193.2" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="132.7" cy="149.3" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="92.1" cy="160.2" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="99.1" cy="187.1" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="49.2" cy="157.8" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="74.3" cy="215.1" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="120.0" cy="153.1" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="122.9" cy="151.4" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="106.0" cy="150.4" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="48.2" cy="211.5" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="67.7" cy="157.7" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="140.3" cy="211.5" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="75.2" cy="218.8" r="3.4" fill="#2563eb" stroke="none"/>
+<circle cx="98.7" cy="195.6" r="3.4" fill="#2563eb" stroke="none"/>
+<line x1="40.0" y1="168.0" x2="150.0" y2="168.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="170.0" y1="132.0" x2="170.0" y2="168.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="175.0" y1="132.0" x2="165.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="175.0" y1="168.0" x2="165.0" y2="168.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="180.0" y="155.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<line x1="95.0" y1="200.0" x2="95.0" y2="152.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 99.3 162.1 L 95.0 152.0 L 90.7 162.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="28.0" y="188.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pA</text>
+<line x1="38.0" y1="188.0" x2="90.0" y2="188.0" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="320.0" y1="230.0" x2="580.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="320.0" y1="40.0" x2="320.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="590.0" y="234.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">V</text>
+<path d="M 406.7 230.0 L 406.7 116.0 L 407.3 116.0 L 408.0 116.0 L 408.6 116.0 L 409.3 116.0 L 409.9 116.0 L 410.6 116.0 L 411.2 116.0 L 411.9 116.0 L 412.5 116.0 L 413.2 116.0 L 413.8 116.0 L 414.5 116.0 L 415.1 116.0 L 415.8 116.0 L 416.4 116.0 L 417.1 116.0 L 417.7 116.0 L 418.4 116.0 L 419.0 116.0 L 419.7 116.0 L 420.3 116.0 L 421.0 116.0 L 421.6 116.0 L 422.3 116.0 L 422.9 116.0 L 423.6 116.0 L 424.2 116.0 L 424.9 116.0 L 425.5 116.0 L 426.2 116.0 L 426.8 116.0 L 427.5 116.0 L 428.1 116.0 L 428.8 116.0 L 429.4 116.0 L 430.1 116.0 L 430.7 116.0 L 431.4 116.0 L 432.0 116.0 L 432.7 116.0 L 433.3 116.0 L 434.0 116.0 L 434.6 116.0 L 435.3 116.0 L 435.9 116.0 L 436.6 116.0 L 437.2 116.0 L 437.9 116.0 L 438.5 116.0 L 439.2 116.0 L 439.8 116.0 L 440.5 116.0 L 441.1 116.0 L 441.8 116.0 L 442.4 116.0 L 443.1 116.0 L 443.7 116.0 L 444.4 116.0 L 445.0 116.0 L 445.7 116.0 L 446.3 116.0 L 447.0 116.0 L 447.6 116.0 L 448.3 116.0 L 448.9 116.0 L 449.6 116.0 L 450.2 116.0 L 450.9 116.0 L 451.5 116.0 L 452.2 116.0 L 452.8 116.0 L 453.5 116.0 L 454.1 116.0 L 454.8 116.0 L 455.4 116.0 L 456.1 116.0 L 456.7 116.0 L 457.4 116.0 L 458.0 116.0 L 458.7 116.0 L 459.3 116.0 L 460.0 116.0 L 460.6 116.0 L 461.3 116.0 L 461.9 116.0 L 462.6 116.0 L 463.2 116.0 L 463.9 116.0 L 464.5 116.0 L 465.2 116.0 L 465.8 116.0 L 466.5 116.0 L 467.1 116.0 L 467.8 116.0 L 468.4 116.0 L 469.1 116.0 L 469.7 116.0 L 470.4 116.0 L 471.0 116.0 L 471.7 116.0 L 472.3 116.0 L 473.0 116.0 L 473.6 116.0 L 474.3 116.0 L 474.9 116.0 L 475.6 116.0 L 476.2 116.0 L 476.9 116.0 L 477.5 116.0 L 478.2 116.0 L 478.8 116.0 L 479.5 116.0 L 480.1 116.0 L 480.8 116.0 L 481.4 116.0 L 482.1 116.0 L 482.7 116.0 L 483.4 116.0 L 484.0 116.0 L 484.7 116.0 L 485.3 116.0 L 486.0 116.0 L 486.6 116.0 L 487.3 116.0 L 487.9 116.0 L 488.6 116.0 L 489.2 116.0 L 489.9 116.0 L 490.5 116.0 L 491.2 116.0 L 491.8 116.0 L 492.5 116.0 L 493.1 116.0 L 493.8 116.0 L 494.4 116.0 L 495.1 116.0 L 495.7 116.0 L 496.4 116.0 L 497.0 116.0 L 497.7 116.0 L 498.3 116.0 L 499.0 116.0 L 499.6 116.0 L 500.3 116.0 L 500.9 116.0 L 501.6 116.0 L 502.2 116.0 L 502.9 116.0 L 503.5 116.0 L 504.2 116.0 L 504.8 116.0 L 505.5 116.0 L 506.1 116.0 L 506.8 116.0 L 507.4 116.0 L 508.1 116.0 L 508.7 116.0 L 509.4 116.0 L 510.0 116.0 L 510.7 116.0 L 511.3 116.0 L 512.0 116.0 L 512.6 116.0 L 513.3 116.0 L 513.9 116.0 L 514.6 116.0 L 515.2 116.0 L 515.9 116.0 L 516.5 116.0 L 517.2 116.0 L 517.8 116.0 L 518.5 116.0 L 519.1 116.0 L 519.8 116.0 L 520.4 116.0 L 521.1 116.0 L 521.7 116.0 L 522.4 116.0 L 523.0 116.0 L 523.7 116.0 L 524.3 116.0 L 525.0 116.0 L 525.6 116.0 L 526.3 116.0 L 526.9 116.0 L 527.6 116.0 L 528.2 116.0 L 528.9 116.0 L 529.5 116.0 L 530.2 116.0 L 530.8 116.0 L 531.5 116.0 L 532.1 116.0 L 532.8 116.0 L 533.4 116.0 L 534.1 116.0 L 534.7 116.0 L 535.4 116.0 L 536.0 116.0 L 536.7 116.0 L 536.7 230.0 Z" fill="#059669" fill-opacity="0.3"/>
+<line x1="406.7" y1="116.0" x2="536.7" y2="116.0" stroke="#2563eb" stroke-width="3.2"/>
+<line x1="406.7" y1="230.0" x2="406.7" y2="116.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="7 5"/>
+<line x1="536.7" y1="230.0" x2="536.7" y2="116.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="471.7" y="180.6" font-size="15" fill="#059669" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">W = p ΔV</text>
+<text x="320.0" y="30.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">p</text>
+</g>
+</svg>

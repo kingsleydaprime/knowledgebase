@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 241" width="416" height="241" role="img">
+<title>Body temperature on three scales</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-66.0 -2.0)">
+<line x1="80.0" y1="153.4" x2="420.0" y2="153.4" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="90.0" y1="40.0" x2="90.0" y2="220.0" stroke="#2563eb" stroke-width="3"/>
+<rect x="102.0" y="211.0" width="13.0" height="18.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="83.0" y1="220.0" x2="97.0" y2="220.0" stroke="#2563eb" stroke-width="2.4"/>
+<text x="104.0" y="225.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0</text>
+<rect x="102.0" y="31.0" width="31.0" height="18.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="83.0" y1="40.0" x2="97.0" y2="40.0" stroke="#2563eb" stroke-width="2.4"/>
+<text x="104.0" y="45.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">100</text>
+<text x="90.0" y="28.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">°C</text>
+<rect x="102.0" y="142.0" width="46.0" height="22.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="104.0" y="158.4" font-size="17" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">37</text>
+<line x1="250.0" y1="40.0" x2="250.0" y2="220.0" stroke="#059669" stroke-width="3"/>
+<rect x="262.0" y="211.0" width="31.0" height="18.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="243.0" y1="220.0" x2="257.0" y2="220.0" stroke="#059669" stroke-width="2.4"/>
+<text x="264.0" y="225.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">273</text>
+<rect x="262.0" y="31.0" width="31.0" height="18.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="243.0" y1="40.0" x2="257.0" y2="40.0" stroke="#059669" stroke-width="2.4"/>
+<text x="264.0" y="45.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">373</text>
+<text x="250.0" y="28.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">K</text>
+<rect x="262.0" y="142.0" width="46.0" height="22.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="264.0" y="158.4" font-size="17" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">310</text>
+<line x1="410.0" y1="40.0" x2="410.0" y2="220.0" stroke="#d97706" stroke-width="3"/>
+<rect x="422.0" y="211.0" width="22.0" height="18.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="403.0" y1="220.0" x2="417.0" y2="220.0" stroke="#d97706" stroke-width="2.4"/>
+<text x="424.0" y="225.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">32</text>
+<rect x="422.0" y="31.0" width="31.0" height="18.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="403.0" y1="40.0" x2="417.0" y2="40.0" stroke="#d97706" stroke-width="2.4"/>
+<text x="424.0" y="45.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">212</text>
+<text x="410.0" y="28.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">°F</text>
+<rect x="422.0" y="142.0" width="46.0" height="22.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="424.0" y="158.4" font-size="17" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">98.6</text>
+</g>
+</svg>

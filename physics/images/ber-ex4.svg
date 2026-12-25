@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200" role="img">
+<title>Where the pressure goes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="200.0" y="16.0" width="380.0" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">at the ground</text>
+<text x="588.0" y="36.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">200,000 Pa</text>
+<rect x="200.0" y="60.0" width="11.4" height="30.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">lost to more speed</text>
+<text x="219.4" y="80.0" font-size="14.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6,000 Pa</text>
+<rect x="200.0" y="104.0" width="93.1" height="30.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">lost to height</text>
+<text x="301.1" y="124.0" font-size="14.5" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">49,000 Pa</text>
+<rect x="200.0" y="148.0" width="275.5" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">left upstairs</text>
+<text x="483.5" y="168.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">145,000 Pa</text>
+</svg>

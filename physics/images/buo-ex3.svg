@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 208" width="328" height="208" role="img">
+<title>A cube of wood</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="92.0" width="300.0" height="108.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="92.0" x2="340.0" y2="92.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="40.0" y1="20.0" x2="40.0" y2="200.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="40.0" y1="200.0" x2="340.0" y2="200.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="340.0" y1="200.0" x2="340.0" y2="20.0" stroke="#1f2933" stroke-width="3.4"/>
+<rect x="130.0" y="44.0" width="120.0" height="120.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="130.0" y1="92.0" x2="250.0" y2="92.0" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="266.0" y1="92.0" x2="266.0" y2="164.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="271.0" y1="92.0" x2="261.0" y2="92.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="271.0" y1="164.0" x2="261.0" y2="164.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="274.0" y="133.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">12 cm</text>
+<line x1="266.0" y1="44.0" x2="266.0" y2="92.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="271.0" y1="44.0" x2="261.0" y2="44.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="271.0" y1="92.0" x2="261.0" y2="92.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="274.0" y="73.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8 cm</text>
+</g>
+</svg>

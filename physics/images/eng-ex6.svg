@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 152" width="488" height="152" role="img">
+<title>Heat runs downhill</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -16.0)">
+<rect x="20.0" y="30.0" width="140.0" height="90.0" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="340.0" y="30.0" width="140.0" height="90.0" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="80.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">400 K</text>
+<text x="410.0" y="80.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">300 K</text>
+<line x1="170.0" y1="75.0" x2="330.0" y2="75.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 319.9 79.3 L 330.0 75.0 L 319.9 70.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="250.0" y="60.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1200 J</text>
+<text x="90.0" y="150.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−3 J/K</text>
+<text x="410.0" y="150.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+4 J/K</text>
+<text x="250.0" y="150.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">total: +1 J/K</text>
+</g>
+</svg>

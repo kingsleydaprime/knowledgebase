@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 186" width="590" height="186" role="img">
+<title>Tea cools by itself</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<path d="M 40 60 L 50 110 Q 80 120 110 110 L 120 60 Z" stroke="#1f2933" stroke-width="2" fill="#b45309"/>
+<path d="M 118 70 Q 142 74 136 90 Q 128 102 112 98" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<path d="M 66 54 Q 59 44 66 36 Q 73 28 66 20" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 86 54 Q 79 44 86 36 Q 93 28 86 20" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 190 60 L 200 110 Q 230 120 260 110 L 270 60 Z" stroke="#1f2933" stroke-width="2" fill="#d6b48a"/>
+<path d="M 268 70 Q 292 74 286 90 Q 278 102 262 98" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="134.0" y1="90.0" x2="178.0" y2="90.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 167.9 94.3 L 178.0 90.0 L 167.9 85.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="155.0" y="146.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">always</text>
+<path d="M 350 60 L 360 110 Q 390 120 420 110 L 430 60 Z" stroke="#1f2933" stroke-width="2" fill="#d6b48a"/>
+<path d="M 428 70 Q 452 74 446 90 Q 438 102 422 98" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<path d="M 500 60 L 510 110 Q 540 120 570 110 L 580 60 Z" stroke="#1f2933" stroke-width="2" fill="#b45309"/>
+<path d="M 578 70 Q 602 74 596 90 Q 588 102 572 98" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<path d="M 526 54 Q 519 44 526 36 Q 533 28 526 20" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 546 54 Q 539 44 546 36 Q 553 28 546 20" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="446.0" y1="90.0" x2="486.0" y2="90.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 475.9 94.3 L 486.0 90.0 L 475.9 85.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="465.0" y="146.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">never</text>
+<path d="M 147.8 172 L 153.4 178.4 L 163.8 164.8" stroke="#059669" stroke-width="3.2" fill="none"/>
+<path d="M 458.6 165.6 L 471.4 178.4 M 471.4 165.6 L 458.6 178.4" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+</g>
+</svg>

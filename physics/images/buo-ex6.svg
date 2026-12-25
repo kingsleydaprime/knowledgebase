@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 114" width="580" height="114" role="img">
+<title>What the air can carry</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -0.0)">
+<rect x="20.0" y="60.0" width="82.8" height="40.0" fill="#a5b4fc" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="61.4" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">helium 0.72</text>
+<rect x="102.8" y="60.0" width="103.5" height="40.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="154.6" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">skin 0.90</text>
+<rect x="206.3" y="60.0" width="365.7" height="40.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="389.2" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">load 3.18 kg</text>
+<rect x="20.0" y="14.0" width="552.0" height="36.0" fill="#bae6fd" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="296.0" y="37.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4.80 kg of air pushed aside</text>
+</g>
+</svg>

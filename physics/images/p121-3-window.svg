@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 218" width="310" height="218" role="img">
+<title>A double window</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-56.0 -6.0)">
+<rect x="170.0" y="20.0" width="24.0" height="150.0" fill="#bae6fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="262.0" y="20.0" width="24.0" height="150.0" fill="#bae6fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="194.0" y="20.0" width="68.0" height="150.0" fill="#f8fafc" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="228.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">air</text>
+<line x1="70.0" y1="60.0" x2="160.0" y2="60.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 149.9 64.3 L 160.0 60.0 L 149.9 55.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<line x1="292.0" y1="60.0" x2="352.0" y2="60.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 341.9 64.3 L 352.0 60.0 L 341.9 55.7" stroke="#dc2626" stroke-width="3" fill="none"/>
+<line x1="194.0" y1="186.0" x2="262.0" y2="186.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="194.0" y1="181.0" x2="194.0" y2="191.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="262.0" y1="181.0" x2="262.0" y2="191.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="228.0" y="206.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12 mm</text>
+<line x1="170.0" y1="186.0" x2="194.0" y2="186.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="170.0" y1="181.0" x2="170.0" y2="191.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="194.0" y1="181.0" x2="194.0" y2="191.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="182.0" y="206.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="150.0" y="192.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">4.0 mm</text>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 246" width="418" height="246" role="img">
+<title>A gate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -6.0)">
+<rect x="40.0" y="40.0" width="200.0" height="170.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="40.0" x2="240.0" y2="40.0" stroke="#2563eb" stroke-width="2"/>
+<rect x="240.0" y="20.0" width="18.0" height="190.0" fill="#94a3b8" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="30.0" y1="210.0" x2="420.0" y2="210.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="240.0" y1="40.0" x2="130.0" y2="210.0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="222.5" y1="67.0" x2="238.0" y2="67.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="67.0" x2="229.4" y2="72.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="67.0" x2="229.4" y2="61.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="205.1" y1="94.0" x2="238.0" y2="94.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="94.0" x2="229.4" y2="99.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="94.0" x2="229.4" y2="88.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="187.6" y1="121.0" x2="238.0" y2="121.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="121.0" x2="229.4" y2="126.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="121.0" x2="229.4" y2="115.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="170.2" y1="147.9" x2="238.0" y2="147.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="147.9" x2="229.4" y2="153.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="147.9" x2="229.4" y2="142.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="152.7" y1="174.9" x2="238.0" y2="174.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="174.9" x2="229.4" y2="180.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="174.9" x2="229.4" y2="169.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="135.2" y1="201.9" x2="238.0" y2="201.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="201.9" x2="229.4" y2="207.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="238.0" y1="201.9" x2="229.4" y2="196.7" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="276.0" y1="40.0" x2="276.0" y2="210.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="281.0" y1="40.0" x2="271.0" y2="40.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="281.0" y1="210.0" x2="271.0" y2="210.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="286.0" y="130.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3.0 m</text>
+<text x="180.0" y="234.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">29,400 Pa at the bottom</text>
+<line x1="350.0" y1="150.0" x2="410.0" y2="150.0" stroke="#dc2626" stroke-width="6"/>
+<path d="M 399.9 154.3 L 410.0 150.0 L 399.9 145.7" stroke="#dc2626" stroke-width="6" fill="none"/>
+<text x="384.0" y="136.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">176,000 N</text>
+</g>
+</svg>

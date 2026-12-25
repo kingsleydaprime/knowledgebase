@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 218" width="482" height="218" role="img">
+<title>A tank of water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="39.0" width="200.0" height="171.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="39.0" x2="240.0" y2="39.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="40.0" y1="20.0" x2="40.0" y2="210.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="40.0" y1="210.0" x2="240.0" y2="210.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="240.0" y1="210.0" x2="240.0" y2="20.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="258.0" y1="39.0" x2="258.0" y2="210.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="263.0" y1="39.0" x2="253.0" y2="39.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="263.0" y1="210.0" x2="253.0" y2="210.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="268.0" y="129.5" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5.0 m</text>
+<circle cx="140.0" cy="200.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="340.0" y="170.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">gauge: 49,000 Pa</text>
+<text x="340.0" y="198.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">absolute: 150,000 Pa</text>
+</g>
+</svg>

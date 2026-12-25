@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 84" width="648" height="84" role="img">
+<title>From Fahrenheit to Celsius</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(4.0 -6.0)">
+<rect x="10.0" y="20.0" width="120.0" height="56.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="70.0" y="54.1" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100.4 °F</text>
+<rect x="260.0" y="20.0" width="120.0" height="56.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="320.0" y="54.1" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">68.4</text>
+<rect x="510.0" y="20.0" width="120.0" height="56.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="570.0" y="54.1" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">38 °C</text>
+<line x1="138.0" y1="48.0" x2="250.0" y2="48.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 239.9 52.3 L 250.0 48.0 L 239.9 43.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="194.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">− 32</text>
+<line x1="388.0" y1="48.0" x2="500.0" y2="48.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 489.9 52.3 L 500.0 48.0 L 489.9 43.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="444.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">× 5/9</text>
+</g>
+</svg>

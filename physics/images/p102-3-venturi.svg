@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 167" width="604" height="167" role="img">
+<title>A Venturi meter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -31.0)">
+<path d="M 30.0 45.0 L 164.4 45.0 L 231.6 72.0 L 298.8 72.0 L 366.0 45.0 L 606.0 45.0 L 606.0 155.0 L 366.0 155.0 L 298.8 128.0 L 231.6 128.0 L 164.4 155.0 L 30.0 155.0 Z" fill="#bae6fd" stroke="none" stroke-width="2" fill-opacity="1"/>
+<line x1="30.0" y1="45.0" x2="164.4" y2="45.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="164.4" y1="45.0" x2="231.6" y2="72.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="231.6" y1="72.0" x2="298.8" y2="72.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="298.8" y1="72.0" x2="366.0" y2="45.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="366.0" y1="45.0" x2="606.0" y2="45.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="30.0" y1="155.0" x2="164.4" y2="155.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="164.4" y1="155.0" x2="231.6" y2="128.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="231.6" y1="128.0" x2="298.8" y2="128.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="298.8" y1="128.0" x2="366.0" y2="155.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="366.0" y1="155.0" x2="606.0" y2="155.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="60.0" y1="100.0" x2="100.0" y2="100.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 89.9 104.3 L 100.0 100.0 L 89.9 95.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="256.0" y1="100.0" x2="346.0" y2="100.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 335.9 104.3 L 346.0 100.0 L 335.9 95.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="110.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">80 cm²</text>
+<text x="300.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20 cm²</text>
+</g>
+</svg>

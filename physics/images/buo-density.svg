@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 114" width="700" height="114" role="img">
+<title>Density from two weighings</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="148.0" height="74.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="89.0" y="51.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. in the air</text>
+<text x="89.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">W</text>
+<line x1="166.0" y1="57.0" x2="186.0" y2="57.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="186.0" y1="57.0" x2="177.4" y2="62.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="186.0" y1="57.0" x2="177.4" y2="51.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="189.0" y="20.0" width="148.0" height="74.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="263.0" y="51.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. in water</text>
+<text x="263.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">W − U</text>
+<line x1="340.0" y1="57.0" x2="360.0" y2="57.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="360.0" y1="57.0" x2="351.4" y2="62.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="360.0" y1="57.0" x2="351.4" y2="51.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="363.0" y="20.0" width="148.0" height="74.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="437.0" y="51.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. subtract</text>
+<text x="437.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">U</text>
+<line x1="514.0" y1="57.0" x2="534.0" y2="57.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="534.0" y1="57.0" x2="525.4" y2="62.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="534.0" y1="57.0" x2="525.4" y2="51.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="537.0" y="20.0" width="148.0" height="74.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="611.0" y="51.4" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. divide</text>
+<text x="611.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">W ÷ U, times 1000</text>
+</svg>

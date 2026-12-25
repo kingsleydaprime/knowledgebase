@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458 237" width="458" height="237" role="img">
+<title>The zeroth law</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 13.2)">
+<rect x="30.0" y="130.0" width="130.0" height="80.0" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="330.0" y="130.0" width="130.0" height="80.0" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="95.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">soup (A)</text>
+<text x="395.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tea (B)</text>
+<rect x="239.0" y="20.0" width="12.0" height="80.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="242.0" y="44.0" width="6.0" height="62.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="245.0" cy="108.0" r="10.2" fill="#dc2626" stroke="#1f2933"/>
+<text x="245.0" y="12.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="226.0" y1="100.0" x2="150.0" y2="126.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="150.0" y1="126.0" x2="156.4" y2="118.3" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="150.0" y1="126.0" x2="159.8" y2="128.1" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="264.0" y1="100.0" x2="340.0" y2="126.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="340.0" y1="126.0" x2="330.2" y2="128.1" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="340.0" y1="126.0" x2="333.6" y2="118.3" stroke="#2563eb" stroke-width="2.4"/>
+<text x="168.0" y="96.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">same</text>
+<text x="322.0" y="96.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">same</text>
+<line x1="164.0" y1="170.0" x2="326.0" y2="170.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="245.0" y="160.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">so: same</text>
+</g>
+</svg>

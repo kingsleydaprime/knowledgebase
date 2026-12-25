@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 168" width="652" height="168" role="img">
+<title>A generator</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -16.0)">
+<path d="M 20.0 40.0 L 210.0 40.0 L 210.0 160.0 L 20.0 160.0 Z" fill="#fee2e2" stroke="none" stroke-width="2" fill-opacity="1"/>
+<text x="110.0" y="96.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">petrol</text>
+<text x="110.0" y="118.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 kW</text>
+<rect x="210.0" y="30.0" width="130.0" height="140.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<text x="275.0" y="104.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">25%</text>
+<path d="M 340.0 40.0 L 430.0 40.0 L 430.0 70.0 L 340.0 70.0 Z" fill="#059669" stroke="none" stroke-width="2" fill-opacity="0.35"/>
+<path d="M 430.0 31.0 L 452.0 55.0 L 430.0 79.0 Z" fill="#059669" stroke="none" stroke-width="2" fill-opacity="0.6"/>
+<text x="462.0" y="60.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">electricity: 2.5 kW</text>
+<path d="M 340.0 70.0 L 430.0 70.0 L 430.0 160.0 L 340.0 160.0 Z" fill="#dc2626" stroke="none" stroke-width="2" fill-opacity="0.35"/>
+<path d="M 430.0 61.0 L 452.0 115.0 L 430.0 169.0 Z" fill="#dc2626" stroke="none" stroke-width="2" fill-opacity="0.6"/>
+<text x="462.0" y="120.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">noise and hot air: 7.5 kW</text>
+</g>
+</svg>

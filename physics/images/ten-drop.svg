@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 206" width="284" height="206" role="img">
+<title>Half a drop</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-72.7 -58.0)">
+<path d="M 90 130 A 90 90 0 0 0 270 130 Z" stroke="#2563eb" stroke-width="2" fill="#bae6fd"/>
+<ellipse cx="180" cy="130" rx="90" ry="20" fill="#e0f2fe" stroke="#dc2626" stroke-width="3"/>
+<line x1="91.0" y1="128.0" x2="91.0" y2="72.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 95.3 82.1 L 91.0 72.0 L 86.7 82.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="269.0" y1="128.0" x2="269.0" y2="72.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 273.3 82.1 L 269.0 72.0 L 264.7 82.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="140.0" y1="96.0" x2="140.0" y2="132.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 135.7 121.9 L 140.0 132.0 L 144.3 121.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="180.0" y1="96.0" x2="180.0" y2="132.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 175.7 121.9 L 180.0 132.0 L 184.3 121.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="220.0" y1="96.0" x2="220.0" y2="132.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 215.7 121.9 L 220.0 132.0 L 224.3 121.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="180.0" y="88.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Δp on πr²</text>
+<text x="284.0" y="92.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">γ on 2πr</text>
+<text x="180.0" y="246.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">half a drop</text>
+</g>
+</svg>

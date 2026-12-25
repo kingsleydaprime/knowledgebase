@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 198" width="325" height="198" role="img">
+<title>Gauge and absolute pressure</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(11.9 -36.0)">
+<rect x="80.0" y="130.0" width="90.0" height="90.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="80.0" y="50.0" width="90.0" height="80.0" fill="#60a5fa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="125.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">air: p₀</text>
+<text x="125.0" y="95.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ρgh</text>
+<line x1="190.0" y1="50.0" x2="190.0" y2="130.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="195.0" y1="50.0" x2="185.0" y2="50.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="195.0" y1="130.0" x2="185.0" y2="130.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="200.0" y="95.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">gauge pressure</text>
+<line x1="66.0" y1="50.0" x2="66.0" y2="220.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="71.0" y1="50.0" x2="61.0" y2="50.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="71.0" y1="220.0" x2="61.0" y2="220.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="58.0" y="140.0" font-size="13.5" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">absolute</text>
+</g>
+</svg>

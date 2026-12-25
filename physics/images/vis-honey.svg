@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458 288" width="458" height="288" role="img">
+<title>Water and honey</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-36.0 4.0)">
+<path d="M 50.0 40.0 L 130.0 10.0 L 146.0 52.0 L 66.0 82.0 Z" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 138.0 17.0 L 170.0 14.0 L 176.0 32.0 L 146.0 45.0 Z" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="130.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<path d="M 280.0 40.0 L 360.0 10.0 L 376.0 52.0 L 296.0 82.0 Z" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 368.0 17.0 L 400.0 14.0 L 406.0 32.0 L 376.0 45.0 Z" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">honey</text>
+<path d="M 172 26 Q 196 40 198 220" stroke="#60a5fa" stroke-width="14" fill="none"/>
+<ellipse cx="190" cy="228" rx="74" ry="10" fill="#60a5fa"/>
+<path d="M 402 26 Q 416 36 416 90" stroke="#f59e0b" stroke-width="9" fill="none"/>
+<circle cx="416.0" cy="96.0" r="10" fill="#f59e0b" stroke="none"/>
+<line x1="60.0" y1="238.0" x2="480.0" y2="238.0" stroke="#1f2933" stroke-width="2.2"/>
+</g>
+</svg>

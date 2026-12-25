@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598 152" width="598" height="152" role="img">
+<title>Reynolds number</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -16.0)">
+<rect x="20.0" y="30.0" width="260.0" height="90.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="20.0" y1="30.0" x2="280.0" y2="30.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="20.0" y1="120.0" x2="280.0" y2="120.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="330.0" y="30.0" width="260.0" height="90.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="330.0" y1="30.0" x2="590.0" y2="30.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="330.0" y1="120.0" x2="590.0" y2="120.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="30.0" y1="45.0" x2="268.0" y2="45.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="45.0" x2="259.4" y2="50.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="45.0" x2="259.4" y2="39.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="30.0" y1="60.0" x2="268.0" y2="60.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="60.0" x2="259.4" y2="65.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="60.0" x2="259.4" y2="54.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="30.0" y1="75.0" x2="268.0" y2="75.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="75.0" x2="259.4" y2="80.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="75.0" x2="259.4" y2="69.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="30.0" y1="90.0" x2="268.0" y2="90.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="90.0" x2="259.4" y2="95.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="90.0" x2="259.4" y2="84.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="30.0" y1="105.0" x2="268.0" y2="105.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="105.0" x2="259.4" y2="110.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="268.0" y1="105.0" x2="259.4" y2="99.8" stroke="#2563eb" stroke-width="2"/>
+<path d="M 385.0 55.0 L 384.1 51.5 L 382.5 48.4 L 380.2 45.8 L 377.4 44.0 L 374.4 43.0 L 371.3 42.7 L 368.3 43.2 L 365.7 44.4 L 363.5 46.1 L 361.9 48.2 L 360.9 50.6 L 360.5 53.0 L 360.7 55.3 L 361.5 57.4 L 362.7 59.2 L 364.3 60.5 L 366.0 61.4 L 367.8 61.7 L 369.5 61.6 L 371.1 61.1 L 372.3 60.2 L 373.3 59.2 L 373.8 58.0 L 374.0 56.8 L 373.9 55.7 L 373.5 54.8 L 372.9 54.0" stroke="#2563eb" stroke-width="2" fill="none"/>
+<line x1="373.9" y1="55.7" x2="372.9" y2="54.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="372.9" y1="54.0" x2="381.7" y2="58.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="372.9" y1="54.0" x2="372.9" y2="64.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 444.0 92.0 L 442.9 96.5 L 440.8 100.4 L 437.9 103.6 L 434.4 105.9 L 430.5 107.2 L 426.6 107.6 L 422.9 106.9 L 419.6 105.5 L 416.8 103.3 L 414.7 100.6 L 413.4 97.6 L 413.0 94.6 L 413.3 91.6 L 414.3 88.9 L 415.8 86.7 L 417.8 85.0 L 420.0 83.9 L 422.2 83.5 L 424.4 83.6 L 426.4 84.3 L 428.0 85.4 L 429.1 86.7 L 429.8 88.2 L 430.1 89.7 L 430.0 91.1 L 429.5 92.3 L 428.7 93.2" stroke="#2563eb" stroke-width="2" fill="none"/>
+<line x1="430.0" y1="91.1" x2="428.7" y2="93.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="428.7" y1="93.2" x2="428.6" y2="83.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="428.7" y1="93.2" x2="437.5" y2="88.5" stroke="#2563eb" stroke-width="2"/>
+<path d="M 503.0 58.0 L 502.0 53.8 L 500.0 50.0 L 497.2 47.0 L 493.9 44.8 L 490.3 43.6 L 486.5 43.3 L 483.0 43.8 L 479.8 45.2 L 477.2 47.3 L 475.3 49.8 L 474.1 52.7 L 473.6 55.6 L 473.9 58.4 L 474.8 60.9 L 476.3 63.0 L 478.1 64.6 L 480.2 65.6 L 482.4 66.1 L 484.4 65.9 L 486.3 65.3 L 487.8 64.3 L 488.9 63.0 L 489.6 61.6 L 489.8 60.2 L 489.7 58.8 L 489.2 57.7 L 488.5 56.9" stroke="#2563eb" stroke-width="2" fill="none"/>
+<line x1="489.7" y1="58.8" x2="488.5" y2="56.9" stroke="#2563eb" stroke-width="2"/>
+<line x1="488.5" y1="56.9" x2="497.3" y2="61.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="488.5" y1="56.9" x2="488.5" y2="66.9" stroke="#2563eb" stroke-width="2"/>
+<path d="M 563.0 90.0 L 562.0 94.2 L 560.0 98.0 L 557.2 101.0 L 553.9 103.2 L 550.3 104.4 L 546.5 104.7 L 543.0 104.2 L 539.8 102.8 L 537.2 100.7 L 535.3 98.2 L 534.1 95.3 L 533.6 92.4 L 533.9 89.6 L 534.8 87.1 L 536.3 85.0 L 538.1 83.4 L 540.2 82.4 L 542.4 81.9 L 544.4 82.1 L 546.3 82.7 L 547.8 83.7 L 548.9 85.0 L 549.6 86.4 L 549.8 87.8 L 549.7 89.2 L 549.2 90.3 L 548.5 91.1" stroke="#2563eb" stroke-width="2" fill="none"/>
+<line x1="549.7" y1="89.2" x2="548.5" y2="91.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="548.5" y1="91.1" x2="548.5" y2="81.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="548.5" y1="91.1" x2="557.3" y2="86.4" stroke="#2563eb" stroke-width="2"/>
+<text x="150.0" y="150.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Re below 2000: streamline</text>
+<text x="460.0" y="150.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Re above 4000: turbulent</text>
+</g>
+</svg>

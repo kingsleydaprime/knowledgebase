@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 199" width="420" height="199" role="img">
+<title>A nitrogen molecule</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -16.0)">
+<rect x="60.0" y="30.0" width="260.0" height="130.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<circle cx="110.0" cy="92.0" r="9" fill="#2563eb" stroke="none"/>
+<circle cx="122.0" cy="92.0" r="9" fill="#2563eb" stroke="none"/>
+<line x1="136.0" y1="92.0" x2="230.0" y2="92.0" stroke="#2563eb" stroke-width="2.8"/>
+<line x1="230.0" y1="92.0" x2="221.4" y2="97.2" stroke="#2563eb" stroke-width="2.8"/>
+<line x1="230.0" y1="92.0" x2="221.4" y2="86.8" stroke="#2563eb" stroke-width="2.8"/>
+<text x="186.0" y="78.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">500 m/s</text>
+<line x1="322.0" y1="92.0" x2="362.0" y2="92.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 351.9 96.3 L 362.0 92.0 L 351.9 87.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="350.0" y="74.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5.81 × 10⁻²⁰ N</text>
+<line x1="60.0" y1="178.0" x2="320.0" y2="178.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="60.0" y1="173.0" x2="60.0" y2="183.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="320.0" y1="173.0" x2="320.0" y2="183.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="190.0" y="197.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.20 m</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 250" width="398" height="250" role="img">
+<title>The base of a pot</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-66.0 -6.0)">
+<rect x="80.0" y="20.0" width="260.0" height="110.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="80.0" y1="20.0" x2="80.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="340.0" y1="20.0" x2="340.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="80.0" y="130.0" width="260.0" height="26.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 118.0 214 Q 114.0 192.0 130 174.0 Q 146.0 192.0 142.0 214 Z" stroke="#f97316" stroke-width="1" fill="#f97316"/>
+<path d="M 123.4 214 Q 121.2 201.9 130 192.0 Q 138.8 201.9 136.6 214 Z" stroke="#fde047" stroke-width="1" fill="#fde047"/>
+<path d="M 198.0 214 Q 194.0 192.0 210 174.0 Q 226.0 192.0 222.0 214 Z" stroke="#f97316" stroke-width="1" fill="#f97316"/>
+<path d="M 203.4 214 Q 201.2 201.9 210 192.0 Q 218.8 201.9 216.6 214 Z" stroke="#fde047" stroke-width="1" fill="#fde047"/>
+<path d="M 278.0 214 Q 274.0 192.0 290 174.0 Q 306.0 192.0 302.0 214 Z" stroke="#f97316" stroke-width="1" fill="#f97316"/>
+<path d="M 283.4 214 Q 281.2 201.9 290 192.0 Q 298.8 201.9 296.6 214 Z" stroke="#fde047" stroke-width="1" fill="#fde047"/>
+<text x="210.0" y="80.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water at 100 °C</text>
+<line x1="356.0" y1="130.0" x2="356.0" y2="156.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="361.0" y1="130.0" x2="351.0" y2="130.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="361.0" y1="156.0" x2="351.0" y2="156.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="366.0" y="148.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3.0 mm</text>
+<line x1="130.0" y1="166.0" x2="130.0" y2="120.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 134.3 130.1 L 130.0 120.0 L 125.7 130.1" stroke="#dc2626" stroke-width="4" fill="none"/>
+<line x1="210.0" y1="166.0" x2="210.0" y2="120.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 214.3 130.1 L 210.0 120.0 L 205.7 130.1" stroke="#dc2626" stroke-width="4" fill="none"/>
+<line x1="290.0" y1="166.0" x2="290.0" y2="120.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 294.3 130.1 L 290.0 120.0 L 285.7 130.1" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="420.0" y="200.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1130 W</text>
+<text x="210.0" y="238.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the outside is only 0.565 °C hotter</text>
+</g>
+</svg>

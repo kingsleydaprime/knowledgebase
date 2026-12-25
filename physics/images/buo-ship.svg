@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 238" width="478" height="238" role="img">
+<title>A lump and a bowl of steel</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -16.0)">
+<rect x="30.0" y="80.4" width="450.0" height="129.6" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="30.0" y1="80.4" x2="480.0" y2="80.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="30.0" y1="30.0" x2="30.0" y2="210.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="30.0" y1="210.0" x2="480.0" y2="210.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="480.0" y1="210.0" x2="480.0" y2="30.0" stroke="#1f2933" stroke-width="3.4"/>
+<rect x="100.0" y="170.0" width="60.0" height="38.0" fill="#94a3b8" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 270 54.400000000000006 Q 280 120.4 350 120.4 Q 420 120.4 430 54.400000000000006 L 421 54.400000000000006 Q 412 111.4 350 111.4 Q 288 111.4 279 54.400000000000006 Z" stroke="#1f2933" stroke-width="1.8" fill="#94a3b8"/>
+<path d="M 279 56.400000000000006 Q 288 111.4 350 111.4 Q 412 111.4 421 56.400000000000006 Z" stroke="#ffffff" stroke-width="0.5" fill="#ffffff"/>
+<text x="350.0" y="92.4" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">air</text>
+<text x="130.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a lump sinks</text>
+<text x="350.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the same steel floats</text>
+</g>
+</svg>

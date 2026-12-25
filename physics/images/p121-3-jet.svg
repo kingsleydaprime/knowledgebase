@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 327" width="545" height="327" role="img">
+<title>A jet from a tank</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(50.6 4.0)">
+<rect x="40.0" y="25.0" width="120.0" height="245.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="10.0" x2="40.0" y2="270.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="40.0" y1="270.0" x2="160.0" y2="270.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="160.0" y1="270.0" x2="160.0" y2="10.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="20.0" y1="270.0" x2="480.0" y2="270.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="156.0" y="142.0" width="10.0" height="10.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 162.0 147.5 L 174.2 147.8 L 186.5 148.7 L 198.8 150.3 L 211.0 152.4 L 223.2 155.2 L 235.5 158.5 L 247.8 162.5 L 260.0 167.1 L 272.2 172.3 L 284.5 178.1 L 296.8 184.6 L 309.0 191.6 L 321.2 199.3 L 333.5 207.5 L 345.8 216.4 L 358.0 225.9 L 370.2 236.0 L 382.5 246.7 L 394.8 258.1 L 407.0 270.0" stroke="#60a5fa" stroke-width="6" fill="none"/>
+<line x1="26.0" y1="25.0" x2="26.0" y2="147.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="31.0" y1="25.0" x2="21.0" y2="25.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="31.0" y1="147.0" x2="21.0" y2="147.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="16.0" y="91.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">1.225 m</text>
+<line x1="26.0" y1="147.0" x2="26.0" y2="270.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="31.0" y1="147.0" x2="21.0" y2="147.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="31.0" y1="270.0" x2="21.0" y2="270.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="16.0" y="213.5" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">1.225 m</text>
+<line x1="162.0" y1="286.0" x2="407.0" y2="286.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="162.0" y1="281.0" x2="162.0" y2="291.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="407.0" y1="281.0" x2="407.0" y2="291.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="284.5" y="305.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+<line x1="170.0" y1="130.0" x2="230.0" y2="130.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 219.9 134.3 L 230.0 130.0 L 219.9 125.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="239.0" y="135.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">v</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 175" width="545" height="175" role="img">
+<title>A wing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 12.0)">
+<path d="M 130 100 Q 170 40 280 62 Q 370 80 430 112 Q 280 118 170 116 Q 134 116 130 100 Z" stroke="#1f2933" stroke-width="2.4" fill="#cbd5e1"/>
+<path d="M 40 74 Q 120 66 170 36 Q 230 8 330 40 Q 420 68 490 80" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="470.0" y1="77.0" x2="492.0" y2="80.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="492.0" y1="80.0" x2="482.8" y2="83.9" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="492.0" y1="80.0" x2="484.2" y2="73.7" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="40.0" y1="140.0" x2="480.0" y2="140.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="470.0" y1="140.0" x2="492.0" y2="140.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="492.0" y1="140.0" x2="483.4" y2="145.2" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="492.0" y1="140.0" x2="483.4" y2="134.8" stroke="#2563eb" stroke-width="2.4"/>
+<text x="504.0" y="85.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">70 m/s</text>
+<text x="504.0" y="145.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">60 m/s</text>
+<line x1="280.0" y1="60.0" x2="280.0" y2="6.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 284.3 16.1 L 280.0 6.0 L 275.7 16.1" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="294.0" y="14.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lift</text>
+</g>
+</svg>

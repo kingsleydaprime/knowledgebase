@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 321 218" width="321" height="218" role="img">
+<title>A window</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-71.1 -6.0)">
+<rect x="200.0" y="20.0" width="26.0" height="150.0" fill="#bae6fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="110.0" y="60.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">outside</text>
+<text x="110.0" y="90.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30 °C</text>
+<text x="320.0" y="60.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">inside</text>
+<text x="320.0" y="90.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">22 °C</text>
+<line x1="130.0" y1="130.0" x2="290.0" y2="130.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 279.9 134.3 L 290.0 130.0 L 279.9 125.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="350.0" y="135.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2400 W</text>
+<line x1="200.0" y1="186.0" x2="226.0" y2="186.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="200.0" y1="181.0" x2="200.0" y2="191.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="226.0" y1="181.0" x2="226.0" y2="191.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="213.0" y="206.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 mm</text>
+</g>
+</svg>

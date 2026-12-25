@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 130" width="544" height="130" role="img">
+<title>Two bars</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-3.8 -0.0)">
+<rect x="80.0" y="14.0" width="400.0" height="74.0" fill="#fef3c7" stroke="#6b7280" stroke-width="1.6" fill-opacity="1"/>
+<rect x="80.0" y="32.0" width="200.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="280.0" y="32.0" width="200.0" height="38.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="180.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">aluminium</text>
+<text x="380.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">steel</text>
+<text x="68.0" y="56.0" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">120 °C</text>
+<text x="492.0" y="56.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">20 °C</text>
+<text x="280.0" y="112.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">joint: θ = ?</text>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 142" width="534" height="142" role="img">
+<title>A hose</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -16.0)">
+<path d="M 30.0 30.0 L 204.8 30.0 L 315.2 50.0 L 490.0 50.0 L 490.0 90.0 L 315.2 90.0 L 204.8 110.0 L 30.0 110.0 Z" fill="#bae6fd" stroke="none" stroke-width="2" fill-opacity="1"/>
+<line x1="30.0" y1="30.0" x2="204.8" y2="30.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="204.8" y1="30.0" x2="315.2" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="315.2" y1="50.0" x2="490.0" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="30.0" y1="110.0" x2="204.8" y2="110.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="204.8" y1="110.0" x2="315.2" y2="90.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="315.2" y1="90.0" x2="490.0" y2="90.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="90.0" y1="70.0" x2="124.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 113.9 74.3 L 124.0 70.0 L 113.9 65.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="400.0" y1="70.0" x2="536.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 525.9 74.3 L 536.0 70.0 L 525.9 65.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="110.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2.0 cm wide: 1.5 m/s</text>
+<text x="440.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.0 cm wide: 6.0 m/s</text>
+</g>
+</svg>

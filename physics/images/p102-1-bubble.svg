@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 479 258" width="479" height="258" role="img">
+<title>A bubble rises</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="38.4" width="260.0" height="211.6" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="38.4" x2="300.0" y2="38.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="40.0" y1="20.0" x2="40.0" y2="250.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="40.0" y1="250.0" x2="300.0" y2="250.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="300.0" y1="250.0" x2="300.0" y2="20.0" stroke="#1f2933" stroke-width="3.4"/>
+<circle cx="170.0" cy="222.0" r="11" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="170.0" cy="64.0" r="16.235026838751526" fill="#ffffff" stroke="#2563eb"/>
+<line x1="170.0" y1="200.0" x2="170.0" y2="100.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 174.3 110.1 L 170.0 100.0 L 165.7 110.1" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="320.0" y="70.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">27 °C, 100 kPa: V = ?</text>
+<text x="320.0" y="228.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">7 °C, 300 kPa: 2.0 cm³</text>
+</g>
+</svg>

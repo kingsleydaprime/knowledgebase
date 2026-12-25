@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 284" width="328" height="284" role="img">
+<title>The rise in a tube</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -14.0)">
+<rect x="40.0" y="200.0" width="300.0" height="70.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="200.0" x2="340.0" y2="200.0" stroke="#2563eb" stroke-width="2"/>
+<rect x="160.0" y="30.0" width="60.0" height="220.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<path d="M 162 70 Q 190 104 218 70 L 218 249 L 162 249 Z" stroke="#2563eb" stroke-width="1.6" fill="#7dd3fc"/>
+<line x1="161.0" y1="72.0" x2="161.0" y2="28.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 165.3 38.1 L 161.0 28.0 L 156.7 38.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="219.0" y1="72.0" x2="219.0" y2="28.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 223.3 38.1 L 219.0 28.0 L 214.7 38.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="234.0" y="46.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">pull: γ × 2πr</text>
+<line x1="190.0" y1="130.0" x2="190.0" y2="184.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 185.7 173.9 L 190.0 184.0 L 194.3 173.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="190.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">weight</text>
+<line x1="140.0" y1="84.0" x2="140.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="145.0" y1="84.0" x2="135.0" y2="84.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="145.0" y1="200.0" x2="135.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="132.0" y="147.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">h</text>
+<line x1="190.0" y1="262.0" x2="220.0" y2="262.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="190.0" y1="257.0" x2="190.0" y2="267.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="220.0" y1="257.0" x2="220.0" y2="267.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="205.0" y="280.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r</text>
+</g>
+</svg>

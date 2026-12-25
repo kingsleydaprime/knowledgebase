@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 324" width="318" height="324" role="img">
+<title>A fridge</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-86.0 4.0)">
+<rect x="100.0" y="10.0" width="220.0" height="46.0" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="100.0" y="260.0" width="220.0" height="46.0" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="210.0" cy="158.0" r="44" fill="#f8fafc" stroke="#1f2933"/>
+<text x="210.0" y="163.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fridge</text>
+<text x="210.0" y="39.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">warm kitchen</text>
+<text x="210.0" y="289.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cold food</text>
+<line x1="210.0" y1="256.0" x2="210.0" y2="206.0" stroke="#2563eb" stroke-width="9"/>
+<path d="M 214.3 216.1 L 210.0 206.0 L 205.7 216.1" stroke="#2563eb" stroke-width="9" fill="none"/>
+<line x1="210.0" y1="112.0" x2="210.0" y2="62.0" stroke="#dc2626" stroke-width="12"/>
+<path d="M 214.3 72.1 L 210.0 62.0 L 205.7 72.1" stroke="#dc2626" stroke-width="12" fill="none"/>
+<line x1="346.0" y1="158.0" x2="262.0" y2="158.0" stroke="#059669" stroke-width="5"/>
+<path d="M 272.1 153.7 L 262.0 158.0 L 272.1 162.3" stroke="#059669" stroke-width="5" fill="none"/>
+<text x="354.0" y="163.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">work</text>
+<text x="230.0" y="92.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">heat out</text>
+<text x="230.0" y="236.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">heat taken</text>
+</g>
+</svg>

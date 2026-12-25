@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 296" width="388" height="296" role="img">
+<title>Apparent weight</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-55.6 -6.0)">
+<line x1="74.0" y1="20.0" x2="126.0" y2="20.0" stroke="#1f2933" stroke-width="4"/>
+<rect x="85.0" y="32.0" width="30.0" height="62.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="100.0" y1="20.0" x2="100.0" y2="32.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="100.0" y1="94.0" x2="100.0" y2="124.0" stroke="#1f2933" stroke-width="2"/>
+<text x="124.0" y="68.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">W</text>
+<path d="M 70.0 152.0 L 80.0 130.0 L 104.0 124.0 L 126.0 134.0 L 132.0 156.0 L 114.0 172.0 L 86.0 170.0 Z" fill="#a8a29e" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="260.0" y="132.5" width="170.0" height="127.5" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="260.0" y1="132.5" x2="430.0" y2="132.5" stroke="#2563eb" stroke-width="2"/>
+<line x1="260.0" y1="110.0" x2="260.0" y2="260.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="260.0" y1="260.0" x2="430.0" y2="260.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="430.0" y1="260.0" x2="430.0" y2="110.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="314.0" y1="20.0" x2="366.0" y2="20.0" stroke="#1f2933" stroke-width="4"/>
+<rect x="325.0" y="32.0" width="30.0" height="62.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="340.0" y1="20.0" x2="340.0" y2="32.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="340.0" y1="94.0" x2="340.0" y2="184.0" stroke="#1f2933" stroke-width="2"/>
+<text x="364.0" y="68.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">W − U</text>
+<path d="M 310.0 212.0 L 320.0 190.0 L 344.0 184.0 L 366.0 194.0 L 372.0 216.0 L 354.0 232.0 L 326.0 230.0 Z" fill="#a8a29e" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="100.0" y="276.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">in the air</text>
+<text x="340.0" y="284.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">in water</text>
+</g>
+</svg>

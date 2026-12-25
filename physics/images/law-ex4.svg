@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 551 188" width="551" height="188" role="img">
+<title>Adiabatic and isothermal</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-66.0 -16.0)">
+<rect x="90.0" y="40.0" width="110.0" height="90.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<text x="145.0" y="90.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ΔU = −120 J</text>
+<line x1="218.0" y1="85.0" x2="262.0" y2="85.0" stroke="#059669" stroke-width="5"/>
+<path d="M 251.9 89.3 L 262.0 85.0 L 251.9 80.7" stroke="#059669" stroke-width="5" fill="none"/>
+<text x="254.0" y="66.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">W = 120 J</text>
+<text x="145.0" y="160.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no heat: it cools</text>
+<rect x="80.0" y="30.0" width="130.0" height="110.0" fill="none" stroke="#d97706" stroke-width="5" fill-opacity="1"/>
+<rect x="410.0" y="40.0" width="110.0" height="90.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<text x="465.0" y="90.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ΔU = 0</text>
+<line x1="538.0" y1="85.0" x2="582.0" y2="85.0" stroke="#059669" stroke-width="5"/>
+<path d="M 571.9 89.3 L 582.0 85.0 L 571.9 80.7" stroke="#059669" stroke-width="5" fill="none"/>
+<text x="574.0" y="66.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">W = 80 J</text>
+<text x="465.0" y="160.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">same temperature</text>
+<line x1="358.0" y1="85.0" x2="404.0" y2="85.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 393.9 89.3 L 404.0 85.0 L 393.9 80.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="374.0" y="66.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Q = 80 J</text>
+<text x="145.0" y="186.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wrapped</text>
+</g>
+</svg>

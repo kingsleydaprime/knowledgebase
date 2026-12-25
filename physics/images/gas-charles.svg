@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 238" width="526" height="238" role="img">
+<title>Charles's law</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<line x1="65.9" y1="20.0" x2="65.9" y2="210.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="65.9" y="226.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−273</text>
+<line x1="232.0" y1="20.0" x2="232.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="232.0" y="226.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−100</text>
+<line x1="328.0" y1="20.0" x2="328.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="328.0" y="226.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="424.0" y1="20.0" x2="424.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="424.0" y="226.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="520.0" y1="20.0" x2="520.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="520.0" y="226.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="40.0" y1="210.0" x2="520.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="328.0" y1="20.0" x2="328.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="530.0" y="214.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">°C</text>
+<line x1="65.9" y1="210.0" x2="328.0" y2="106.3" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="7 5"/>
+<line x1="328.0" y1="106.3" x2="520.0" y2="30.3" stroke="#2563eb" stroke-width="3"/>
+<circle cx="65.9" cy="210.0" r="5" fill="#dc2626" stroke="#ffffff"/>
+<text x="61.9" y="146.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">absolute zero</text>
+<text x="303.0" y="35.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">V</text>
+</g>
+</svg>

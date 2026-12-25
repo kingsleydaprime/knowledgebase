@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 238" width="410" height="238" role="img">
+<title>Oil on water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="36.8" width="200.0" height="193.2" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="36.8" x2="240.0" y2="36.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="40.0" y1="20.0" x2="40.0" y2="230.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="40.0" y1="230.0" x2="240.0" y2="230.0" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="240.0" y1="230.0" x2="240.0" y2="20.0" stroke="#1f2933" stroke-width="3.4"/>
+<rect x="42.0" y="37.0" width="196.0" height="77.0" fill="#fde68a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="42.0" y1="114.0" x2="238.0" y2="114.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="140.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">oil</text>
+<text x="140.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<line x1="258.0" y1="37.0" x2="258.0" y2="114.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="263.0" y1="37.0" x2="253.0" y2="37.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="263.0" y1="114.0" x2="253.0" y2="114.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="268.0" y="80.5" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2.0 m</text>
+<line x1="258.0" y1="114.0" x2="258.0" y2="230.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="263.0" y1="114.0" x2="253.0" y2="114.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="263.0" y1="230.0" x2="253.0" y2="230.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="268.0" y="177.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3.0 m</text>
+<text x="330.0" y="80.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">15,680 Pa</text>
+<text x="330.0" y="176.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">+ 29,400 Pa</text>
+<text x="330.0" y="226.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">= 45,080 Pa</text>
+</g>
+</svg>
