@@ -216,7 +216,7 @@ A receipt for order 42, while the API is down for six minutes.
 
 `notifications.events.dead` is a queue nobody consumes automatically. Each message in it carries its last error and attempt count in its headers (`x-attempt`, `x-last-error`), so a person can see why it died. Two admin actions, on notifications' internal admin routes from part 4:
 
-1. **Look**: `GET /admin/dead-letters` reads a page of messages without removing them (peek via `basic_get`, then put back / nack without requeue).
+1. **Look**: `GET /admin/dead-letters` reads a page of messages without removing them (read them with `basic_get`, then `nack` each one with `requeue=True` to put it back; without requeue, RabbitMQ would delete it).
 2. **Replay**: `POST /admin/dead-letters/replay` moves them back to `notifications.events` with `x-attempt` reset to 1, once the cause is fixed.
 
 Count it as an alert, too: a dead-letter queue that's growing means something is broken that retries can't fix. Observability 2 graphs it.
