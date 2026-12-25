@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img">
+<title>A 14 V battery, 2 Ω in series, then 4 Ω beside 8 Ω</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="50.0" x2="60.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="60.0" y1="145.0" x2="60.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="60.0" y1="50.0" x2="150.0" y2="50.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="50.0" x2="480.0" y2="50.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="60.0" y1="230.0" x2="480.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="340.0" y1="50.0" x2="340.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="340.0" y1="180.0" x2="340.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="480.0" y1="50.0" x2="480.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="480.0" y1="180.0" x2="480.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="38.0" y1="125.0" x2="82.0" y2="125.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="48.0" y1="145.0" x2="72.0" y2="145.0" stroke="#1f2933" stroke-width="3"/>
+<text x="28.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">14 V</text>
+<rect x="150.0" y="36.0" width="80.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="190.0" y="55.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">2 Ω</text>
+<rect x="324.0" y="100.0" width="32.0" height="80.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="340.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">4 Ω</text>
+<circle cx="340.0" cy="50.0" r="3.5" fill="#1f2933" stroke="none"/>
+<rect x="464.0" y="100.0" width="32.0" height="80.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="480.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">8 Ω</text>
+<circle cx="340.0" cy="230.0" r="3.5" fill="#1f2933" stroke="none"/>
+<path d="M 292 50 L 279 43 L 279 57 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="285.0" y="34.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I₁</text>
+<path d="M 340 91 L 333 78 L 347 78 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="362.0" y="89.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I₂</text>
+<path d="M 480 91 L 473 78 L 487 78 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="502.0" y="89.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I₃</text>
+</svg>

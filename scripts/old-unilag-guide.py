@@ -108,7 +108,7 @@ COURSES = [
     ("Complex numbers: representation and algebra", ["mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers"]),
     ("Roots of unity", ["mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity"]),
     ("De Moivre's theorem and its applications", ["mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity"]),
-    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities"]),
+    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown", "mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities"]),
     ("Mathematical induction", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
     ("Matrices and determinants", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
     ("Basic matrix theory and algebra", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
@@ -160,7 +160,7 @@ COURSES = [
     ("Rectilinear motion", ["rigid-body-dynamics/01-kinematics-of-a-particle"]),
   ]),
   dict(level=100, sem=2, service=True, code="SSG 141", title="Engineering Mathematics for Non-Engineers II", units="2", status="Service course", topics=[
-    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities"]),
+    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown", "mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities"]),
     ("Mathematical induction", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
     ("Matrices and determinants", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
     ("Systems of linear equations: row reduction and echelon form", ["mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination"]),

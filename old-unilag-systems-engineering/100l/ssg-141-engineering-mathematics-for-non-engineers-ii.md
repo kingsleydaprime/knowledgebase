@@ -15,7 +15,20 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]**
+1. **[[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown|Systems of inequalities]]**
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#What an inequality is|What an inequality is]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#The four signs|The four signs]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#Drawing the answer on a number line|Drawing the answer on a number line]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#The rules for solving|The rules for solving]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#Why a negative number turns the sign round|Why a negative number turns the sign round]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#Worked example 1: the plain case|Worked examples]] (6)
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#Inequalities with a square|Inequalities with a square]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown#Worked example 7: a quadratic inequality|Worked examples]] (2)
+   - [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities#What a system in two unknowns is|What a system in two unknowns is]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities#How to draw one inequality|How to draw one inequality]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities#Worked example 1: a solid line|Worked examples]] (2)
+   - [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities#How to solve a system|How to solve a system]]
+   - [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities#Worked example 3: a region with three corners|Worked examples]] (4)
 2. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
    - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]

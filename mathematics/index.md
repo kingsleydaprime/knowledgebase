@@ -45,7 +45,8 @@ The order matters more here than anywhere else in the vault: each subject depend
 - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's Theorem and Roots of Unity]]: powers and roots of complex numbers.
 - [[mathematics/01-core/02-algebra/02-linear-equations/01-linear-equations|Linear Equations]]: solving equations, including two at once.
 - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations|The Theory of Quadratic Equations]]: solving quadratics, the nature of the roots, and sums and products of roots. *Coming soon.*
-- [[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of Inequalities]]: coming soon — solving inequalities in one and two variables and shading their regions.
+- [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown|Inequalities 1: One Unknown]]: the four signs, number lines, when the sign turns round, modulus and quadratic inequalities.
+- [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities|Inequalities 2: Systems with Two Unknowns]]: shading regions on a graph, finding their corners, and word problems.
 - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem|The Binomial Theorem]]: coming soon — expanding a bracket raised to a power, Pascal's triangle and the general term.
 
 ### 3. Discrete mathematics
@@ -223,7 +224,7 @@ Read in order; each lesson names what it needs.
 ## About this course
 
 - **What's written:** foundations, number bases, discrete maths, geometry and trigonometry, linear algebra, probability and statistics, Calculus 1–3 and numerical methods are written in full, with worked examples and problems.
-- **Not written yet:** most of school algebra (variation, quadratics, inequalities, sequences, the binomial theorem), modular arithmetic at school level (the university version is in discrete maths), surds, abstract algebra, the SS3 calculus introduction, differential equations, vector calculus, real analysis, Fourier series and transforms, and the WAEC/NECO and JAMB practice papers. The empty folders are kept so the full shape stays visible.
+- **Not written yet:** most of school algebra (variation, quadratics, sequences, the binomial theorem), modular arithmetic at school level (the university version is in discrete maths), surds, abstract algebra, the SS3 calculus introduction, differential equations, vector calculus, real analysis, Fourier series and transforms, and the WAEC/NECO and JAMB practice papers. The empty folders are kept so the full shape stays visible.
 - **The two curricula:** [[mathematics/ss1-ss3-course-outline|Senior Secondary (SS1–SS3)]], the Nigerian NERDC syllabus, and [[mathematics/uni-math-course-outline|University Mathematics]], a combined pure and applied degree.
 
 ## The full topic map

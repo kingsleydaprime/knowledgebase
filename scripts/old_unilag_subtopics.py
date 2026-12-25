@@ -1305,3 +1305,11 @@ PAPERS.update({
               ("Mock Exam 3: Bode and Nyquist plots, state space, analogue computers, lag design and LQR", _M435 + "3"),
               ("The SSG 435 question bank: the 2024/25 paper and what we hold of 2023/24 and 2021/22, with final figures", "control-theory/ssg-435-question-bank")],
 })
+
+
+_M126 = "old-unilag-systems-engineering/100l/geg-126-mock-exam-"
+PAPERS.update({
+  "GEG 126": [("Mock Exam 1: the whole course, with the standard methods", _M126 + "1"),
+              ("Mock Exam 2: the whole course, with more proofs", _M126 + "2"),
+              ("Mock Exam 3: the whole course, with more real-life questions", _M126 + "3")],
+})
