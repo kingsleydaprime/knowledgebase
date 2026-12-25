@@ -1,0 +1,67 @@
+<svg role="img" width="435pt" height="252pt"
+ viewBox="0.00 0.00 435.00 252.00" xmlns="http://www.w3.org/2000/svg">
+<title>The status of a message. It waits, then it is sent, and then the company says that it was delivered. If the company says that it failed, a message that the customer waits for goes back to waiting, for another channel. A message can also be refused or stopped while it waits.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 234)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-234 416.8,-234 416.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M50.85,-123C50.85,-123 12,-123 12,-123 6,-123 0,-117 0,-111 0,-111 0,-99 0,-99 0,-93 6,-87 12,-87 12,-87 50.85,-87 50.85,-87 56.85,-87 62.85,-93 62.85,-99 62.85,-99 62.85,-111 62.85,-111 62.85,-117 56.85,-123 50.85,-123"/>
+<text xml:space="preserve" text-anchor="middle" x="31.43" y="-99.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">waiting</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M230.15,-186C230.15,-186 200.15,-186 200.15,-186 194.15,-186 188.15,-180 188.15,-174 188.15,-174 188.15,-162 188.15,-162 188.15,-156 194.15,-150 200.15,-150 200.15,-150 230.15,-150 230.15,-150 236.15,-150 242.15,-156 242.15,-162 242.15,-162 242.15,-174 242.15,-174 242.15,-180 236.15,-186 230.15,-186"/>
+<text xml:space="preserve" text-anchor="middle" x="215.15" y="-162.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sent</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M40.45,-123.41C48,-138.18 60.85,-157.91 78.85,-167 109.74,-182.6 149.9,-180.58 178.41,-176.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="178.72,-178.83 186.12,-174.7 177.76,-173.32 178.72,-178.83"/>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-202.61" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">a company</text>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-191.36" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">took it</text>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-180.11" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M236.08,-97C236.08,-97 194.23,-97 194.23,-97 188.23,-97 182.23,-91 182.23,-85 182.23,-85 182.23,-73 182.23,-73 182.23,-67 188.23,-61 194.23,-61 194.23,-61 236.08,-61 236.08,-61 242.08,-61 248.08,-67 248.08,-73 248.08,-73 248.08,-85 248.08,-85 248.08,-91 242.08,-97 236.08,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="215.15" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refused</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M59.39,-86.53C65.53,-83.22 72.21,-80.26 78.85,-78.5 109.52,-70.36 145.49,-70.95 172.63,-73.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.1,-76.09 180.33,-74.08 172.64,-70.51 172.1,-76.09"/>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-90.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">too many adverts,</text>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-79.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">or no way to him</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M237.95,-36C237.95,-36 192.35,-36 192.35,-36 186.35,-36 180.35,-30 180.35,-24 180.35,-24 180.35,-12 180.35,-12 180.35,-6 186.35,0 192.35,0 192.35,0 237.95,0 237.95,0 243.95,0 249.95,-6 249.95,-12 249.95,-12 249.95,-24 249.95,-24 249.95,-30 243.95,-36 237.95,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="215.15" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stopped</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M41.58,-86.4C49.49,-72.35 62.25,-53.8 78.85,-43.5 106.32,-26.46 142.51,-20.31 170.56,-18.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="170.39,-21.11 178.22,-17.85 170.07,-15.52 170.39,-21.11"/>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-55.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">not true</text>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-44.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">any more</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.34,-149.58C187.48,-141.48 176.15,-132.61 164.35,-127.25 135.31,-114.06 99.47,-108.62 72.48,-106.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="73.01,-103.64 64.83,-105.86 72.61,-109.22 73.01,-103.64"/>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-150.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">it didn&#39;t, but</text>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-139.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Bayo waits for it:</text>
+<text xml:space="preserve" text-anchor="middle" x="121.6" y="-128.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">another channel</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M386.8,-216C386.8,-216 335.2,-216 335.2,-216 329.2,-216 323.2,-210 323.2,-204 323.2,-204 323.2,-192 323.2,-192 323.2,-186 329.2,-180 335.2,-180 335.2,-180 386.8,-180 386.8,-180 392.8,-180 398.8,-186 398.8,-192 398.8,-192 398.8,-204 398.8,-204 398.8,-210 392.8,-216 386.8,-216"/>
+<text xml:space="preserve" text-anchor="middle" x="361" y="-192.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delivered</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M242.53,-173.5C262.37,-177.64 290.05,-183.41 313.56,-188.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="312.79,-191.02 321.2,-189.91 313.94,-185.53 312.79,-191.02"/>
+<text xml:space="preserve" text-anchor="middle" x="286.58" y="-187.37" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">it arrived</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M376,-155C376,-155 346,-155 346,-155 340,-155 334,-149 334,-143 334,-143 334,-131 334,-131 334,-125 340,-119 346,-119 346,-119 376,-119 376,-119 382,-119 388,-125 388,-131 388,-131 388,-143 388,-143 388,-149 382,-155 376,-155"/>
+<text xml:space="preserve" text-anchor="middle" x="361" y="-131.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">failed</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M242.53,-162.31C265.55,-157.35 299.13,-150.12 324.5,-144.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="325.07,-147.39 332.3,-142.97 323.89,-141.92 325.07,-147.39"/>
+<text xml:space="preserve" text-anchor="middle" x="286.58" y="-157.89" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">it didn&#39;t</text>
+</g>
+</g>
+</svg>

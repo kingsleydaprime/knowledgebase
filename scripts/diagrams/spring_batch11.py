@@ -1,4 +1,4 @@
-"""Diagrams for Spring Boot 063 to 065: more than one service.
+"""Diagrams for Spring Boot 063 to 066: more than one service.
 
 Run: python3 scripts/diagrams/spring_batch11.py  -> backend/images/sb11-*.svg
 """
@@ -83,6 +83,32 @@ def way_of_a_receipt():
       note -> mail [label="5. your receipt"];''')
 
 
+def way_of_a_message():
+    graph('way-of-a-message', 'The way of a message. An event comes, and we write down what we want to tell. The sender takes it and asks four questions. '
+          'Is it night? Has this person had enough adverts? Which channel do they like? Which words are in use? '
+          'Then it gives the message to a company', f'''
+      e [label="order 42\\nis ready"]; m [label="messages\\ntell Bayo", shape=cylinder, style=filled, fillcolor="{YELLOW}"];
+      s [label="the sender asks:\\l1. Is it night?\\l2. Enough adverts?\\l3. Which channel?\\l4. Which words?\\l", fillcolor="{FILL['ok']}"];
+      c [label="a company\\nmail, SMS\\nor WhatsApp"]; b [label="Bayo's phone"];
+      e -> m -> s -> c -> b;''')
+
+
+def status_of_a_message():
+    graph('status-of-a-message', 'The status of a message. It waits, then it is sent, and then the company says that it was delivered. '
+          'If the company says that it failed, a message that the customer waits for goes back to waiting, for another channel. '
+          'A message can also be refused or stopped while it waits', f'''
+      w [label="waiting", fillcolor="{YELLOW}"]; s [label="sent"]; d [label="delivered", fillcolor="{FILL['ok']}"]; f [label="failed", fillcolor="{RED}"]; r [label="refused", fillcolor="{RED}"]; x [label="stopped"];
+      w -> s [label="a company\\ntook it\\n "]; s -> d [label="it arrived"]; s -> f [label="it didn't"]; s -> w [label="it didn't, but\\nBayo waits for it:\\nanother channel"];
+      w -> r [label="too many adverts,\\nor no way to him"]; w -> x [label="not true\\nany more"];''')
+
+
+def bayos_week():
+    graph('bayos-week', 'The adverts that Bayo gets. Monday 7, Wednesday 9 and Thursday 10 December: sent. Friday 11: refused, because there were three in seven days. '
+          'Tuesday 15: sent, because Monday 7 is more than seven days ago', f'''
+      a [label="Mon 7\\nsent", fillcolor="{FILL['ok']}"]; b [label="Wed 9\\nsent", fillcolor="{FILL['ok']}"]; c [label="Thu 10\\nsent", fillcolor="{FILL['ok']}"]; d [label="Fri 11\\nrefused", fillcolor="{RED}"]; e [label="Tue 15\\nsent", fillcolor="{FILL['ok']}"];
+      a -> b -> c; c -> d [label="three in\\n7 days\\n "]; d -> e [label="Monday is\\ntoo long ago\\n "];''')
+
+
 if __name__ == '__main__':
     where_to_cut()
     who_owns_what()
@@ -91,3 +117,6 @@ if __name__ == '__main__':
     one_group()
     life_of_a_message()
     way_of_a_receipt()
+    way_of_a_message()
+    status_of_a_message()
+    bayos_week()

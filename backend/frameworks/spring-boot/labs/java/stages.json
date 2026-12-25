@@ -901,5 +901,30 @@
       "notifications/src/test/resources/config/application.properties",
       "src/main/java/com/mamaput/mamaput/grpc/CustomersGrpc.java"
     ]
+  },
+  "066": {
+    "base": "065",
+    "remove": [
+      "notifications/src/main/java/com/mamaput/notifications/messages/ConsoleMailer.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Mailer.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Reviews.java"
+    ],
+    "embedded": [
+      "notifications/src/main/java/com/mamaput/notifications/messages/AdvertLimit.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Channel.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Company.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/ConsoleCompanies.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/DeliveryReceipts.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Kind.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Messages.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Preferences.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/QuietHours.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Texts.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Words.java",
+      "notifications/src/main/java/com/mamaput/notifications/office/OfficeController.java",
+      "notifications/src/main/java/com/mamaput/notifications/office/ReceiptsController.java",
+      "src/main/java/com/mamaput/mamaput/auth/ChangeMe.java",
+      "src/main/resources/db/migration/V024__phone_numbers.sql"
+    ]
   }
 }

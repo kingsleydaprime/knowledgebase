@@ -11,6 +11,7 @@ From this folder:
 
 From 063 on, a stage holds two apps: the old one at its root, and notifications/ with its own pom.xml and its own database.
 contracts/ holds what both agreed on. start("notifications") runs the second one. From 065 on it reads the stream, and start("notifications-2") runs another copy.
+start("notifications-night") has its quiet hours right now; all others have none, so the checks can run at any time.
 
 stages/<lesson>/ holds the full new version of each file that lesson creates or changes. stages.json says which
 stage each one builds on (`base`), what it deletes (`remove`), and which files its lesson prints in full (`embedded`).
@@ -121,6 +122,9 @@ def drift() -> list[str]:
 
 # ---- running a stage
 
+RECEIPTS_SECRET = "only-for-these-checks"
+
+
 def free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -211,12 +215,25 @@ def sign_up(ok, email: str, **more) -> dict:
     return json.loads(ok("POST", "/auth/signup", 201, '"expiresIn":900', b=body))["data"]
 
 
+def phone_requests(ok, sql, ada) -> None:
+    """She gives us her number, and takes it away again."""
+    ok("PATCH", "/auth/me", 200, '"phone":"+2348031234567"', b={"phone": "08031234567"}, h=ada)
+    ok("GET", "/auth/me", 200, '"phone":"+2348031234567"', h=ada)
+    for bad in ({"phone": "call me"}, {"phone": "0803 123 4567"}, {"phone": None}, {}):
+        ok("PATCH", "/auth/me", 400, "invalid-request", b=bad, h=ada, ct=PROBLEM)
+    ok("PATCH", "/auth/me", 401, "login-required", b={"phone": ""})
+    sql("SELECT count(*) FROM users WHERE phone IS NOT NULL", "1")
+    ok("PATCH", "/auth/me", 200, '"phone":null', b={"phone": ""}, h=ada)
+
+
 def account_requests(stage, ok, sql, together, same) -> None:
     refused = {"WWW-Authenticate": 'Bearer realm="mama-put"'}
     pair = sign_up(ok, " Ada@Example.com ", role="admin")
     ada = bearer(pair["accessToken"])
     same("my account", json.loads(ok("GET", "/auth/me", 200, h=ada))["data"],
-         {"id": 1, "email": "ada@example.com", "name": "Ada", "role": "customer"})
+         {"id": 1, "email": "ada@example.com", "name": "Ada", "role": "customer"} | ({"phone": None} if stage >= "066" else {}))
+    if stage >= "066":
+        phone_requests(ok, sql, ada)
     sql("SELECT left(password_hash, 39) FROM users WHERE id = 1", "{argon2}$argon2id$v=19$m=65536,t=3,p=4$")
     again = {"email": "ADA@example.com", "name": "Ada", "password": "jollof-is-life"}
     ok("POST", "/auth/signup", 409, "email-taken", b=again)
@@ -772,7 +789,7 @@ def stream_requests(ok, sql, same, port, start, pay_for) -> None:
     late = Stream(port, path, staff)
     same("who comes later sees it", wait_for(lambda: [o["id"] for _, o in late.messages()[:1] for o in o] == [order], 5), True)
     ok("PATCH", f"/orders/{order}/status", 200, b={"status": "ready"}, h=staff)
-    same("both hear that it's ready", wait_for(lambda: all(s.messages()[-1][1]["status"] == "ready" for s in (screen, late)), 2), True)
+    same("both hear that it's ready", wait_for(lambda: all('"status":"ready"' in s.text() for s in (screen, late)), 2), True)
     same("a ping when it's quiet", wait_for(lambda: "event:ping" in screen.text(), 5), True)
     same("the end after its life", (wait_for(lambda: screen.ended, 15), 9 < (screen.ended or 0) < 13), (True, True))
     copy, output = start("copy")
@@ -1300,7 +1317,7 @@ def outbox_requests(ok, sql, same, start, limits_port) -> None:
     worker.wait(timeout=40)
 
 
-def consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> None:
+def consumer_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for) -> None:
     """Notifications reads the stream: one copy, no copy, two copies, and a copy that can't reach the app."""
     ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
     tunde = bearer(make_token(sub="100"))
@@ -1328,7 +1345,7 @@ def consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
         order = pay_for()
         same("a receipt from the other program", wait_for(lambda: receipts(order) == 1), True)
         same("with the right words", "Thank you, " in log.read_text() and "! We got ₦3,000." in log.read_text(), True)
-        same("written down", ours("SELECT count(*), max(kind) FROM sent_messages"), "1|receipt")
+        same("written down", ours("SELECT count(*), max(kind) FROM sent_messages" if stage == "065" else "SELECT count(*), lower(max(kind)) FROM deliveries JOIN messages ON id = message_id"), "1|receipt")
 
         event = next(line for line in redis_cli(limits_port, "xrange", "orders", "-", "+").splitlines() if '"order.paid"' in line)
         redis_cli(limits_port, "xadd", "orders", "*", "event", event)
@@ -1338,8 +1355,9 @@ def consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
 
         for status in ("ready", "collected"):
             ok("PATCH", f"/orders/{order}/status", 200, b={"status": status}, h=tunde)
-        same("a question for later", wait_for(lambda: ours(f"SELECT ask_at - now() > interval '59 minutes' FROM reviews WHERE order_id = {order} AND asked_at IS NULL") == "t"), True)
-        ours("UPDATE reviews SET ask_at = now()")
+        same("a question for later", wait_for(lambda: ours(f"SELECT ask_at - now() > interval '59 minutes' FROM reviews WHERE order_id = {order} AND asked_at IS NULL" if stage == "065"
+                                                                   else f"SELECT send_after - now() > interval '59 minutes' FROM messages WHERE kind = 'REVIEW' AND about = '{order}' AND status = 'waiting'") == "t"), True)
+        ours("UPDATE reviews SET ask_at = now()" if stage == "065" else "UPDATE messages SET send_after = now() WHERE kind = 'REVIEW'")
         same("she's asked", wait_for(lambda: f"tell Mama how order {order} was" in log.read_text()), True)
 
         said[order] = 1
@@ -1361,8 +1379,11 @@ def consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
         logs.clear()
         lost, lost_log = begin("notifications-lost")   # it looks for the app where nobody is
         late = pay_for()
-        same("it can't ask the app", wait_for(lambda: "isn't done, we try again" in lost_log.read_text()), True)
-        same("the message is still in hand", redis_cli(limits_port, "xpending", "orders", "notifications").split()[0], "1")
+        same("it can't ask the app", wait_for(lambda: ("isn't done, we try again" if stage == "065" else "isn't out, try 1: io.grpc") in lost_log.read_text()), True)
+        if stage == "065":
+            same("the message is still in hand", redis_cli(limits_port, "xpending", "orders", "notifications").split()[0], "1")
+        else:
+            same("the message waits in the table", ours(f"SELECT status, why FROM messages WHERE kind = 'RECEIPT' AND about = '{late}'"), "waiting|StatusRuntimeException")
         stop(lost, signal.SIGKILL)
         first, log = begin()
         same("another copy finishes the work", wait_for(lambda: receipts(late) == 1), True)
@@ -1372,6 +1393,92 @@ def consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
         sql("SELECT count(*) FROM jobs WHERE kind IN ('send-receipt', 'ask-for-review')", "0")
         stop(first)
         stop(worker)
+
+
+def platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> None:
+    """Texts, channels, quiet hours, adverts and delivery receipts, with the program that customers would have."""
+    ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
+    ada, tunde = bearer(make_token(sub="1")), bearer(make_token(sub="100"))
+    ok("PATCH", "/auth/me", 200, b={"phone": "08031234567"}, h=ada)
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+
+    with redis(limits_port, *KEEP_ALL):
+        worker, _ = start("worker")
+        program, log = start("notifications")
+        same("it has made its group", wait_for(lambda: "notifications" in redis_cli(limits_port, "xinfo", "groups", "orders")), True)   # what comes before that isn't for it
+        there = start.port("notifications")
+
+        def office(method, path, status, body=None, h=None) -> str:
+            got, text, _ = send(there, method, path, body, h)
+            same(f"{method} {path} {str(body)[:60]}", (got, text if got != status else ""), (status, ""))
+            return text
+
+        def arrives(channel, given, status, wanted=200, secret=RECEIPTS_SECRET) -> None:
+            body = json.dumps({"id": given, "status": status}).encode()
+            office("POST", f"/receipts/{channel}", wanted, body,
+                   {"X-Signature": hmac.new(secret.encode(), body, "sha256").hexdigest(), "Content-Type": "application/json"})
+
+        said = lambda text: wait_for(lambda: text in log.read_text())
+        ready = lambda order: ok("PATCH", f"/orders/{order}/status", 200, b={"status": "ready"}, h=tunde)
+        rows = lambda: json.loads(office("GET", "/messages?customerId=1", 200))
+        company = lambda order, channel: next(r["company_id"] for r in rows() if (r["kind"], r["about"], r["channel"]) == ("READY", str(order), channel))
+
+        order = pay_for()
+        same("the receipt is an email", said(f"EMAIL to ada@example.com | Your receipt for order {order} | Thank you, Ada!"), True)
+        ready(order)
+        same("and this is a text", said(f"SMS to +2348031234567 | Hello Ada, order {order} is ready."), True)
+
+        office("PUT", "/customers/1/preferences", 204, {"channels": ["WHATSAPP", "SMS"], "adverts": True})
+        new = json.loads(office("POST", "/texts/READY/WHATSAPP", 201, {"body": "Oya {{name}}, order {{order}}!"}))
+        same("the next version", new, {"version": 2})
+        office("POST", "/texts/READY/WHATSAPP", 400, {"body": "Oya {{nmae}}!"})
+        office("POST", "/texts/READY/PIGEON", 400, {"body": "Oya!"})
+        office("POST", "/texts/READY/WHATSAPP/2/use", 204)
+        office("POST", "/texts/READY/WHATSAPP/3/use", 400)
+        order = pay_for()
+        ready(order)
+        same("new words, and the program never stopped", said(f"WHATSAPP to +2348031234567 | Oya Ada, order {order}!"), True)
+
+        wait_for(lambda: any(r["about"] == str(order) and r["kind"] == "READY" and r["company_id"] for r in rows()))
+        given = company(order, "WHATSAPP")
+        arrives("WHATSAPP", given, "failed", 401, "a wrong secret")
+        arrives("WHATSAPP", "never-heard-of-it", "failed", 404)
+        arrives("WHATSAPP", given, "failed")
+        same("another way", said(f"SMS to +2348031234567 | Hello Ada, order {order} is ready."), True)
+        arrives("WHATSAPP", given, "failed")
+        wait_for(lambda: any(r["about"] == str(order) and r["channel"] == "SMS" and r["company_id"] for r in rows()))
+        arrives("SMS", company(order, "SMS"), "delivered")
+        arrives("SMS", company(order, "SMS"), "failed")
+        time.sleep(1.2)
+        same("one text", log.read_text().count(f"order {order} is ready"), 1)
+        same("its whole story", ours(f"SELECT m.status, string_agg(channel || ' ' || d.status || ' ' || text_version, ', ' ORDER BY sent_at) FROM messages m JOIN deliveries d ON id = message_id WHERE about = '{order}' AND kind = 'READY' GROUP BY 1"),
+             "delivered|WHATSAPP failed 2, SMS delivered 1")
+
+        suya = {"id": "suya", "dish": "Suya", "priceNaira": 2000}
+        same("to one person", json.loads(office("POST", "/specials", 200, suya)), {"customers": 1})
+        same("the same again", json.loads(office("POST", "/specials", 200, suya)), {"customers": 0})
+        same("an advert", said("| Today at Mama Put: Suya for ₦2,000!"), True)
+        office("POST", "/specials", 200, suya | {"id": "asun", "dish": "Asun"})
+        same("one a day", wait_for(lambda: ours("SELECT status, why FROM messages WHERE about = 'asun'") == "refused|advert-limit"), True)
+        program.send_signal(signal.SIGTERM)
+        program.wait(timeout=40)
+
+        program, log = start("notifications-night")
+        order = pay_for()
+        for status in ("ready", "collected"):
+            ok("PATCH", f"/orders/{order}/status", 200, b={"status": status}, h=tunde)
+            wait_for(lambda: status == "collected" or f"Oya Ada, order {order}!" in log.read_text())
+        same("food goes out at night", f"Oya Ada, order {order}!" in log.read_text(), True)
+        ours("INSERT INTO preferences VALUES (1, '{EMAIL}', true) ON CONFLICT (customer_id) DO UPDATE SET channels = '{EMAIL}'")
+        wait_for(lambda: ours(f"SELECT count(*) FROM messages WHERE kind = 'REVIEW' AND about = '{order}'") == "1")
+        ours(f"UPDATE messages SET send_after = now() WHERE kind = 'REVIEW' AND about = '{order}'")
+        same("a question waits", wait_for(lambda: ours(f"SELECT status, why, send_after > now() FROM messages WHERE kind = 'REVIEW' AND about = '{order}'") == "waiting|quiet-hours|t"), True)
+        same("and isn't out", f"tell Mama how order {order}" in log.read_text(), False)
+        program.send_signal(signal.SIGTERM)
+        program.wait(timeout=40)
+        worker.send_signal(signal.SIGTERM)
+        worker.wait(timeout=40)
+    ok("PATCH", "/auth/me", 200, b={"phone": ""}, h=ada)
 
 
 def security_requests(stage, ok, together, same, port) -> None:
@@ -1673,7 +1780,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1726,7 +1833,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1740,7 +1847,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1787,7 +1894,9 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
         if stage >= "064":
             outbox_requests(ok, sql, same, start, limits_port)
         if stage >= "065":
-            consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for)
+            consumer_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for)
+        if stage >= "066":
+            platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
@@ -1882,7 +1991,11 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if name.startswith("notifications"):
             command, ready = ["java", "-Xmx128m", "-jar", next((project / "notifications/target").glob("*-SNAPSHOT.jar"))], "Started NotificationsApplication"
             extra = {"SERVER_PORT": env["NOTIFICATIONS_PORT"] if name == "notifications" else str(free_port()),   # or it would take the port of the first app
-                     "APP_GRPC": f"static://127.0.0.1:{free_port() if name.endswith('lost') else env['GRPC_PORT']}"}
+                     "APP_GRPC": f"static://127.0.0.1:{free_port() if name.endswith('lost') else env['GRPC_PORT']}",
+                     "RECEIPTS_SECRET": RECEIPTS_SECRET, "RETRY_PAUSE": "2s", "QUIET_FROM": "00:00", "QUIET_UNTIL": "00:00"}   # these checks also run at night
+            if name.endswith("night"):   # quiet from an hour ago until in two hours, whatever the time is
+                lagos = lambda hours: time.strftime("%H:%M", time.gmtime(time.time() + 3600 * (1 + hours)))
+                extra |= {"QUIET_FROM": lagos(-1), "QUIET_UNTIL": lagos(2)}
         if name == "copy":
             command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
         output = BUILD / f"{stage}-{name}.txt"
@@ -1893,6 +2006,8 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if program.poll() is not None:
             raise RuntimeError(f"{name} did not start, see {output}")
         return program, output
+
+    start.port = lambda name: int(env["NOTIFICATIONS_PORT"])
 
     def sql(query, want):
         nonlocal count

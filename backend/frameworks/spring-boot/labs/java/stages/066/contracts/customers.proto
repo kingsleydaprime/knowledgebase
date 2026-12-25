@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package mamaput.customers.v1;
+
+option java_package = "com.mamaput.contracts.customers.v1";
+option java_multiple_files = true;
+
+// The customers, for Mama's own programs.
+service CustomerLookup {
+  // How to write to one customer, as it is now. NOT_FOUND if there's no such customer.
+  rpc GetContact(GetContactRequest) returns (ContactMessage);
+}
+
+message GetContactRequest {
+  int64 id = 1;
+}
+
+// Not more than a message needs. No password, no role, no orders.
+message ContactMessage {
+  string name = 1;
+  string email = 2;
+  string phone = 3;   // like +2348031234567, or empty if we don't know it
+}
