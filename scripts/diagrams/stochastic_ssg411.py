@@ -363,6 +363,12 @@ def check_nstep():
     # mice: Tuesday
     mice = F([[0.3, 0.7], [0.2, 0.8]])
     assert vecmul([Fr('0.5'), Fr('0.5')], mice) == [Fr('0.25'), Fr('0.75')]
+    # item quality picture: P(defective) at items 1 to 4 from a defective start, and where it settles
+    v = [Fr(0), Fr(1)]
+    for _ in range(3):
+        v = vecmul(v, ITEM)
+    assert v == [Fr('0.315228'), Fr('0.684772')]
+    assert steady(ITEM) == [Fr(12, 13), Fr(1, 13)]
 
 
 def draw_nstep():
@@ -416,6 +422,21 @@ def draw_nstep():
     s.text(543, 252, 'No arrow from C to B: entry 0.', size=12, color=GREY)
     s.save('ssg411-three-state.svg', OUT)
 
+    s = Svg(680, 300, 'Item quality: the transition diagram and the chance an item is defective, from a defective first item')
+    diagram(s, [(110, 150), (290, 150)], ITEM, ['0', '1'], [math.pi, 0], bend=40)
+    s.text(200, 40, '0 = good, 1 = defective', size=12, weight='bold')
+    s.text(200, 268, 'Each row of P adds to 1: 0.99 + 0.01, 0.12 + 0.88', size=11, color=GREY)
+    p = Plot(s, 440, 50, 200, 180, -0.5, 7.5, 0, 1)
+    p.axes(range(8), [0, 0.25, 0.5, 0.75, 1], 'item k', 'P(defective)', yfmt=fmt(2))
+    v = [Fr(0), Fr(1)]
+    for k in range(8):
+        bar(p, k - 0.3, k + 0.3, float(v[1]), ORANGE if k == 3 else BLUE)
+        v = vecmul(v, ITEM)
+    s.text(*p.P(3.9, 0.72), '0.6848', size=11, color=ORANGE, weight='bold')
+    p.curve([(0, 1 / 13), (7, 1 / 13)], GREY, width=1.4, dash='5 4')
+    s.text(540, 290, 'Settles at 1/13 = 0.077', size=11, color=GREY)
+    s.save('ssg411-defective.svg', OUT)
+
 
 # ================================================================ 04: steady state and regular chains
 
@@ -462,6 +483,8 @@ def check_steady():
     assert steady(Q2C) == [Fr(32, 81), Fr(31, 81), Fr(18, 81)]
     # long-run cost per step (2025/26 Q1b)
     close(0.2 * 4 + 0.5 * 1 + 0.3 * 6, 3.1)
+    assert Fr(1, 5) * 4 + Fr(1, 2) * 1 + Fr(3, 10) * 6 == Fr(31, 10)
+    assert Fr(7, 9) * Fr('0.10') == Fr(2, 9) * Fr('0.35')  # Dell/Gateway: flow across the cut balances
     # ON/OFF switch: P = [[1-a, a], [b, 1-b]] -> (b, a)/(a+b); example a = 0.2, b = 0.3
     a, b = Fr('0.2'), Fr('0.3')
     assert steady([[1 - a, a], [b, 1 - b]]) == [Fr(3, 5), Fr(2, 5)]
@@ -508,6 +531,38 @@ def draw_steady():
     s.text(340, 340, 'Every arrow is present, so each state reaches every other (irreducible); self-loops make it aperiodic.',
            size=12, color=GREY)
     s.save('ssg411-regular.svg', OUT)
+
+    s = Svg(680, 300, 'Dell and Gateway in the long run: the diagram and the steady shares 7/9 and 2/9')
+    diagram(s, [(110, 150), (290, 150)], DELL, ['D', 'G'], [math.pi, 0], bend=40)
+    s.text(200, 40, 'D = Dell, G = Gateway', size=12, weight='bold')
+    s.text(200, 268, 'Each row of P adds to 1: 0.90 + 0.10, 0.35 + 0.65', size=11, color=GREY)
+    p = Plot(s, 440, 50, 200, 180, -0.6, 1.6, 0, 0.85)
+    p.axes(range(2), [0, 0.25, 0.5, 0.75], 'state', 'long-run share', xfmt=lambda v: 'DG'[v], yfmt=fmt(2))
+    pi = steady(DELL)
+    for j in range(2):
+        bar(p, j - 0.3, j + 0.3, float(pi[j]), GREEN if j == 0 else BLUE)
+        s.text(*p.P(j, float(pi[j]) + 0.03), ['7/9', '2/9'][j], size=12, weight='bold')
+    s.text(540, 290, 'π = (7/9, 2/9) = (0.778, 0.222)', size=11, color=GREY)
+    s.save('ssg411-dell-steady.svg', OUT)
+
+    s = Svg(680, 320, 'Long-run cost per step: the steady shares times the costs add to 3.1 units')
+    shares = [Fr(1, 5), Fr(1, 2), Fr(3, 10)]
+    costs = [4, 1, 6]
+    p = Plot(s, 60, 50, 240, 190, -0.6, 2.6, 0, 0.6)
+    p.axes(range(3), [0, 0.25, 0.5], 'state', 'long-run share', xfmt=lambda v: f'{v + 1}', yfmt=fmt(2))
+    for j in range(3):
+        bar(p, j - 0.3, j + 0.3, float(shares[j]), BLUE)
+        s.text(*p.P(j, float(shares[j]) + 0.025), ['0.2', '0.5', '0.3'][j], size=12, weight='bold')
+    s.text(180, 32, 'Long-run shares π', size=12, weight='bold')
+    p = Plot(s, 400, 50, 240, 190, -0.6, 2.6, 0, 2)
+    p.axes(range(3), [0, 0.5, 1, 1.5, 2], 'state', 'share × cost per step', xfmt=lambda v: f'{v + 1}', yfmt=fmt(1))
+    for j in range(3):
+        c = shares[j] * costs[j]
+        bar(p, j - 0.3, j + 0.3, float(c), ORANGE if j == 2 else GREEN)
+        s.text(*p.P(j, float(c) + 0.07), ['0.8', '0.5', '1.8'][j], size=12, weight='bold')
+    s.text(520, 32, 'Each share times its cost', size=12, weight='bold')
+    s.text(340, 302, '0.2(4) + 0.5(1) + 0.3(6) = 0.8 + 0.5 + 1.8 = 3.1 units per step', size=12, color=GREY)
+    s.save('ssg411-longrun-cost.svg', OUT)
 
 
 # ================================================================ 05: absorbing chains

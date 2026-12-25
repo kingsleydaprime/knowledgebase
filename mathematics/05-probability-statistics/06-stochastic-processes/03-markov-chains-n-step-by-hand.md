@@ -170,6 +170,11 @@ $$
 - Row 1 of $P^2$ (from defective): $[0.12(0.99) + 0.88(0.12),\ 0.12(0.01) + 0.88(0.88)] = [0.2244,\ 0.7756]$.
 - One more step, landing on defective: $0.2244(0.01) + 0.7756(0.88) = 0.002244 + 0.682528 = \mathbf{0.6848}$.
 
+## Seeing worked example 4
+<!-- bite: 213651d1-635d-40ba-9be5-6c314fb14c10 -->
+
+![Left, the two-state item diagram: good (0) loops to itself with 0.99 and goes to defective (1) with 0.01; defective goes to good with 0.12 and loops with 0.88. Right, bars of the probability that an item is defective, starting from a defective first item: 1, 0.88, 0.7756, then 0.6848 at the fourth item, falling toward 1/13 = 0.077.](../../images/ssg411-defective.svg)
+
 ## Your turn: a new grocery store
 <!-- bite: c5faaebe-271e-488c-ad2f-cafab1e3cbaf -->
 

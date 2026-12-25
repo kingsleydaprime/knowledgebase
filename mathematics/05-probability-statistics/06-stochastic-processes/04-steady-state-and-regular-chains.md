@@ -92,6 +92,11 @@ A classic case is an **ON/OFF switch**: if it goes from 0 to 1 with probability 
 
 **Put in the values.** $\pi_{\text{Dell}} = 0.35/0.45 = \mathbf{7/9 = 0.778}$ and $\pi_{\text{Gateway}} = 0.10/0.45 = \mathbf{2/9 = 0.222}$. In the long run about 78% own a Dell, which is where both curves of the 5-year picture were heading.
 
+## Seeing worked example 1
+<!-- bite: 096469c9-559a-44e7-8aca-cdef1fe3a4cd -->
+
+![Left, the Dell and Gateway diagram: Dell stays with 0.90 and switches to Gateway with 0.10; Gateway switches to Dell with 0.35 and stays with 0.65. Right, bars of the long-run shares: Dell 7/9 and Gateway 2/9. The flow across balances, because 7/9 times 0.10 equals 2/9 times 0.35.](../../images/ssg411-dell-steady.svg)
+
 ## Three states: the method
 <!-- bite: db531cd1-5c29-46a3-b69f-9d32f22f7d56 -->
 
@@ -166,6 +171,11 @@ $$
 **What we want:** the long-run expected cost per step.
 
 **Put in the values.** $0.2(4) + 0.5(1) + 0.3(6) = 0.8 + 0.5 + 1.8 = \mathbf{3.1}$ units per step. This is why the steady state matters: it turns a random process into an average you can budget for.
+
+## Seeing worked example 4
+<!-- bite: 18274702-8b33-4459-8e27-ac820a18c578 -->
+
+![Bars of the long-run shares 0.2, 0.5 and 0.3 for states 1, 2 and 3. Beside them, bars of each share times its cost: 0.8, 0.5 and 1.8 units. The three contributions add to 3.1 units per step.](../../images/ssg411-longrun-cost.svg)
 
 ## Your turn: three car makers (2024/25)
 <!-- bite: 0471e304-ae9c-4bad-b100-93302910978d -->
