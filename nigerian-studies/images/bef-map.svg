@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img">
+<title>Early places in what is now Nigeria</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<polygon points="39.2,340.5 40.5,276.2 39.2,230.0 55.2,225.8 76.2,188.0 76.2,120.8 97.2,83.0 97.2,41.0 147.6,26.3 193.8,36.8 219.0,62.0 252.6,49.4 298.8,68.3 328.2,70.4 349.2,51.5 408.0,47.3 441.6,57.8 475.2,38.9 496.2,32.6 521.4,72.5 538.2,95.6 538.2,120.8 521.4,135.5 496.2,154.4 481.5,183.8 479.4,206.9 460.5,242.6 437.4,255.2 420.6,297.2 401.7,328.7 366.0,311.9 349.2,314.0 332.4,335.0 311.4,337.1 294.6,364.4 282.0,406.4 240.0,423.2 206.4,425.3 181.2,428.2 156.0,398.0 137.1,364.4 109.8,341.3 76.2,339.2" fill="#fef9e7" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 76.2 120.8 L 109.8 158.6 L 118.2 192.2 L 126.6 230.0 L 168.6 244.7 L 208.5 280.4 L 208.5 330.8 L 198.0 377.0 L 181.2 427.4" stroke="#38bdf8" stroke-width="4" fill="none"/>
+<path d="M 475.2 213.2 L 447.9 221.6 L 387.0 251.0 L 336.6 272.0 L 282.0 282.5 L 208.5 280.4" stroke="#38bdf8" stroke-width="4" fill="none"/>
+<circle cx="261.0" cy="209.0" r="5.5" fill="#d97706" stroke="#1f2933"/>
+<text x="270.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Nok</text>
+<circle cx="219.0" cy="356.0" r="5.5" fill="#dc2626" stroke="#1f2933"/>
+<text x="219.0" y="378.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Igbo-Ukwu</text>
+<circle cx="116.1" cy="293.8" r="5.5" fill="#dc2626" stroke="#1f2933"/>
+<text x="125.1" y="298.8" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Ife</text>
+<circle cx="161.0" cy="341.7" r="5.5" fill="#dc2626" stroke="#1f2933"/>
+<text x="161.0" y="330.7" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Benin</text>
+<circle cx="105.6" cy="230.0" r="5.5" fill="#2563eb" stroke="#1f2933"/>
+<text x="105.6" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Old Oyo</text>
+<circle cx="282.8" cy="104.0" r="5.5" fill="#2563eb" stroke="#1f2933"/>
+<text x="291.8" y="109.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Kano</text>
+<circle cx="244.2" cy="62.0" r="5.5" fill="#2563eb" stroke="#1f2933"/>
+<text x="244.2" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Katsina</text>
+<circle cx="248.4" cy="143.1" r="5.5" fill="#2563eb" stroke="#1f2933"/>
+<text x="257.4" y="148.1" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Zaria</text>
+<circle cx="441.6" cy="78.8" r="5.5" fill="#2563eb" stroke="#1f2933"/>
+<text x="441.6" y="100.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Bornu</text>
+<text x="177.0" y="232.1" font-size="13" fill="#0284c7" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Niger</text>
+<text x="370.2" y="240.5" font-size="13" fill="#0284c7" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Benue</text>
+</svg>

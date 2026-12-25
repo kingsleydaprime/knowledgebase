@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img">
+<title>Weighing colonial rule</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="110.0" y1="30.0" x2="610.0" y2="30.0" stroke="#1f2933" stroke-width="5"/>
+<polygon points="360.0,30.0 346.0,56.0 374.0,56.0" fill="#6b7280" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="185.0" y1="30.0" x2="185.0" y2="44.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="20.0" y="44.0" width="330.0" height="30.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="185.0" y="64.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gained</text>
+<rect x="20.0" y="80.0" width="330.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="185.0" y="100.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">railways, ports and roads</text>
+<rect x="20.0" y="116.0" width="330.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="185.0" y="136.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">schools and hospitals</text>
+<rect x="20.0" y="152.0" width="330.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="185.0" y="172.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one border, one official language</text>
+<line x1="535.0" y1="30.0" x2="535.0" y2="44.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="370.0" y="44.0" width="330.0" height="30.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="535.0" y="64.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lost</text>
+<rect x="370.0" y="80.0" width="330.0" height="32.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="535.0" y="100.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">self-rule</text>
+<rect x="370.0" y="116.0" width="330.0" height="32.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="535.0" y="136.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">wealth sent abroad</text>
+<rect x="370.0" y="152.0" width="330.0" height="32.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="535.0" y="172.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">respect for own culture</text>
+<rect x="370.0" y="188.0" width="330.0" height="32.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="535.0" y="208.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">uneven North and South</text>
+</svg>

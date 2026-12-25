@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 144" width="760" height="144" role="img">
+<title>Five checks</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="125.2" height="76.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="77.6" y="52.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. who?</text>
+<text x="77.6" y="74.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no name</text>
+<line x1="143.2" y1="58.0" x2="163.2" y2="58.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="163.2" y1="58.0" x2="154.6" y2="63.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="163.2" y1="58.0" x2="154.6" y2="52.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="166.2" y="20.0" width="125.2" height="76.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="228.8" y="52.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. where?</text>
+<text x="228.8" y="74.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no link</text>
+<line x1="294.4" y1="58.0" x2="314.4" y2="58.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="314.4" y1="58.0" x2="305.8" y2="63.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="314.4" y1="58.0" x2="305.8" y2="52.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="317.4" y="20.0" width="125.2" height="76.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="380.0" y="52.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. when?</text>
+<text x="380.0" y="74.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"tomorrow"</text>
+<line x1="445.6" y1="58.0" x2="465.6" y2="58.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="465.6" y1="58.0" x2="457.0" y2="63.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="465.6" y1="58.0" x2="457.0" y2="52.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="468.6" y="20.0" width="125.2" height="76.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="531.2" y="52.4" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. who else?</text>
+<text x="531.2" y="74.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">nobody</text>
+<line x1="596.8" y1="58.0" x2="616.8" y2="58.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="616.8" y1="58.0" x2="608.2" y2="63.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="616.8" y1="58.0" x2="608.2" y2="52.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="619.8" y="20.0" width="125.2" height="76.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="682.4" y="52.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. why?</text>
+<text x="682.4" y="74.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">to scare you</text>
+<text x="380.0" y="129.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Verdict: don't share.</text>
+</svg>

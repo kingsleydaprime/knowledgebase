@@ -12,15 +12,15 @@ It covers the general studies courses every UNILAG student takes.
 
 ### Part 1: Nigerian peoples and culture
 
-- [[nigerian-studies/01-nigeria-before-1800|01 — Nigeria Before 1800]]: Nigerian history, culture and art up to 1800. *Coming soon.*
-- [[nigerian-studies/02-nigeria-under-colonial-rule|02 — Nigeria under Colonial Rule]]: how Britain ruled, and what it changed. *Coming soon.*
-- [[nigerian-studies/03-nigeria-becomes-one-country|03 — Nigeria Becomes One Country]]: the evolution of Nigeria as a political unit. *Coming soon.*
-- [[nigerian-studies/04-nation-building|04 — Nation Building]]: the challenges of building one nation. *Coming soon.*
-- [[nigerian-studies/05-trade-and-self-reliance|05 — Trade and Self-Reliance]]: trade and the economics of self-reliance. *Coming soon.*
-- [[nigerian-studies/06-social-justice-and-national-development|06 — Social Justice and National Development]]: social justice and its link to development. *Coming soon.*
-- [[nigerian-studies/07-individuals-norms-and-values|07 — Individuals, Norms and Values]]: the individual, society's norms and values. *Coming soon.*
-- [[nigerian-studies/08-re-orientation-and-national-values|08 — Re-orientation and National Values]]: re-orientation and moral and national values. *Coming soon.*
-- [[nigerian-studies/09-nigeria-today|09 — Nigeria Today]]: current socio-political and cultural developments. *Coming soon.*
+- [[nigerian-studies/01-nigeria-before-1800|01 — Nigeria Before 1800]]: how we know the past, the art of Nok, Igbo-Ukwu, Ife and Benin, the early states and how they shared power, and trade.
+- [[nigerian-studies/02-nigeria-under-colonial-rule|02 — Nigeria under Colonial Rule]]: why and how Britain came, indirect rule, resistance and the Women's War, the colonial economy, and what was gained and lost.
+- [[nigerian-studies/03-nigeria-becomes-one-country|03 — Nigeria Becomes One Country]]: the amalgamation, the constitutions, the road to independence, the civil war, and from 3 regions to 36 states.
+- [[nigerian-studies/04-nation-building|04 — Nation Building]]: state and nation, what pulls Nigerians apart, the three Rs, and tools such as the NYSC and federal character.
+- [[nigerian-studies/05-trade-and-self-reliance|05 — Trade and Self-Reliance]]: kinds of trade, the balance of trade, dependence on oil, value added, and policies for self-reliance.
+- [[nigerian-studies/06-social-justice-and-national-development|06 — Social Justice and National Development]]: the parts of social justice, equality and equity, growth and development, and how justice feeds development.
+- [[nigerian-studies/07-individuals-norms-and-values|07 — Individuals, Norms and Values]]: culture, values, norms and sanctions, status and role, socialisation, and how to judge a custom.
+- [[nigerian-studies/08-re-orientation-and-national-values|08 — Re-orientation and National Values]]: the seven national ethics, the duties of citizens, the campaigns since 1981, and what makes a change last.
+- [[nigerian-studies/09-nigeria-today|09 — Nigeria Today]]: politics, the economy, security and culture now, how to check a news story, and how to answer a current affairs question.
 
 ### Part 2: peace and conflict
 
@@ -41,4 +41,4 @@ It covers the general studies courses every UNILAG student takes.
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from GST 112 and GST 312 that nothing in the vault taught yet. Every lesson is still a stub.
+Planned on 2026-12-17 to cover topics from GST 112 and GST 312 that nothing in the vault taught yet. Lessons 01 to 09 were written on 2026-12-25; the others are still stubs. Facts in lesson 09 change often, so check its date.

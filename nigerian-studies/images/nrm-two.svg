@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 190" width="660" height="190" role="img">
+<title>Individual and society</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90.1 140 L 92.3 102.6 M 109.9 140 L 107.7 102.6" stroke="#1f2933" stroke-width="6.6000000000000005" fill="none"/>
+<path d="M 81.3 107.0 L 84.6 71.8 Q 100 63.0 115.4 71.8 L 118.7 107.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="100.0" cy="53.1" r="13.2" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="95.6" cy="50.9" r="1.7" fill="#ffffff" stroke="none"/>
+<circle cx="104.4" cy="50.9" r="1.7" fill="#ffffff" stroke="none"/>
+<path d="M 94.5 57.5 Q 100 63.0 105.5 57.5" stroke="#ffffff" stroke-width="1.6500000000000001" fill="none"/>
+<path d="M 471.9 140 L 473.7 109.4 M 488.1 140 L 486.3 109.4" stroke="#1f2933" stroke-width="5.4" fill="none"/>
+<path d="M 464.7 113.0 L 467.4 84.19999999999999 Q 480 77.0 492.6 84.19999999999999 L 495.3 113.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="480.0" cy="68.9" r="10.8" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="476.4" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="483.6" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 475.5 72.5 Q 480 77.0 484.5 72.5" stroke="#ffffff" stroke-width="1.35" fill="none"/>
+<path d="M 516.9 140 L 518.7 109.4 M 533.1 140 L 531.3 109.4" stroke="#1f2933" stroke-width="5.4" fill="none"/>
+<path d="M 509.7 113.0 L 512.4 84.19999999999999 Q 525 77.0 537.6 84.19999999999999 L 540.3 113.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="525.0" cy="68.9" r="10.8" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="521.4" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="528.6" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 520.5 72.5 Q 525 77.0 529.5 72.5" stroke="#ffffff" stroke-width="1.35" fill="none"/>
+<path d="M 561.9 140 L 563.7 109.4 M 578.1 140 L 576.3 109.4" stroke="#1f2933" stroke-width="5.4" fill="none"/>
+<path d="M 554.7 113.0 L 557.4 84.19999999999999 Q 570 77.0 582.6 84.19999999999999 L 585.3 113.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#7c3aed"/>
+<circle cx="570.0" cy="68.9" r="10.8" fill="#a86b3c" stroke="#1f2933"/>
+<circle cx="566.4" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="573.6" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 565.5 72.5 Q 570 77.0 574.5 72.5" stroke="#ffffff" stroke-width="1.35" fill="none"/>
+<path d="M 606.9 140 L 608.7 109.4 M 623.1 140 L 621.3 109.4" stroke="#1f2933" stroke-width="5.4" fill="none"/>
+<path d="M 599.7 113.0 L 602.4 84.19999999999999 Q 615 77.0 627.6 84.19999999999999 L 630.3 113.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#dc2626"/>
+<circle cx="615.0" cy="68.9" r="10.8" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="611.4" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="618.6" cy="67.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 610.5 72.5 Q 615 77.0 619.5 72.5" stroke="#ffffff" stroke-width="1.35" fill="none"/>
+<line x1="420.0" y1="60.0" x2="170.0" y2="60.0" stroke="#059669" stroke-width="3.4"/>
+<line x1="170.0" y1="60.0" x2="178.6" y2="54.8" stroke="#059669" stroke-width="3.4"/>
+<line x1="170.0" y1="60.0" x2="178.6" y2="65.2" stroke="#059669" stroke-width="3.4"/>
+<line x1="170.0" y1="118.0" x2="420.0" y2="118.0" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="420.0" y1="118.0" x2="411.4" y2="123.2" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="420.0" y1="118.0" x2="411.4" y2="112.8" stroke="#2563eb" stroke-width="3.4"/>
+<text x="295.0" y="45.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">language, rules, care</text>
+<text x="295.0" y="147.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">work, ideas, example</text>
+<text x="100.0" y="173.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the individual</text>
+<text x="548.0" y="173.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the society</text>
+</svg>

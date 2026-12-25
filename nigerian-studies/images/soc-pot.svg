@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>Growth and development</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="130" cy="96" rx="44" ry="27" fill="#d97706" stroke="#1f2933" stroke-width="2.4"/>
+<text x="130.0" y="101.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">soup</text>
+<ellipse cx="50" cy="180" rx="32" ry="9" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="50.0" cy="176.0" r="7.5" fill="#d97706" stroke="none"/>
+<ellipse cx="130" cy="180" rx="32" ry="9" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="130.0" cy="176.0" r="7.5" fill="#d97706" stroke="none"/>
+<ellipse cx="210" cy="180" rx="32" ry="9" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="210.0" cy="176.0" r="7.5" fill="#d97706" stroke="none"/>
+<text x="130.0" y="219.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<ellipse cx="480" cy="96" rx="74" ry="46" fill="#d97706" stroke="#1f2933" stroke-width="2.4"/>
+<text x="480.0" y="101.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">soup</text>
+<ellipse cx="400" cy="180" rx="32" ry="9" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="400.0" cy="171.3" r="16.25" fill="#d97706" stroke="none"/>
+<ellipse cx="480" cy="180" rx="32" ry="9" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="480.0" cy="177.7" r="4.375" fill="#d97706" stroke="none"/>
+<ellipse cx="560" cy="180" rx="32" ry="9" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="560.0" cy="177.7" r="4.375" fill="#d97706" stroke="none"/>
+<text x="480.0" y="219.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">growth without development</text>
+<line x1="230.0" y1="96.0" x2="370.0" y2="96.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="370.0" y1="96.0" x2="361.4" y2="101.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="370.0" y1="96.0" x2="361.4" y2="90.8" stroke="#1f2933" stroke-width="3"/>
+<text x="300.0" y="79.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a bigger pot</text>
+</svg>

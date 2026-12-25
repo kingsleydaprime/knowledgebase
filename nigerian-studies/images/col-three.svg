@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" width="760" height="224" role="img">
+<title>Indirect rule in three places</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="146.0" height="34.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="83.0" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<rect x="160.0" y="14.0" width="192.7" height="34.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="256.3" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">North</text>
+<rect x="356.7" y="14.0" width="192.7" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="453.0" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">West</text>
+<rect x="553.3" y="14.0" width="192.7" height="34.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="649.7" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">East</text>
+<rect x="10.0" y="54.0" width="146.0" height="48.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="83.0" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">who ruled before</text>
+<rect x="160.0" y="54.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="256.3" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">emirs over large areas</text>
+<rect x="356.7" y="54.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="453.0" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">obas, checked by chiefs</text>
+<rect x="553.3" y="54.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="649.7" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">village assemblies</text>
+<rect x="10.0" y="106.0" width="146.0" height="48.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="83.0" y="135.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what Britain did</text>
+<rect x="160.0" y="106.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="256.3" y="135.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">used the emirs</text>
+<rect x="356.7" y="106.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="453.0" y="135.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gave obas more power</text>
+<rect x="553.3" y="106.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="649.7" y="135.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">made warrant chiefs</text>
+<rect x="10.0" y="158.0" width="146.0" height="48.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="83.0" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">result</text>
+<rect x="160.0" y="158.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="256.3" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">it worked</text>
+<rect x="356.7" y="158.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="453.0" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">it worked in part</text>
+<rect x="553.3" y="158.0" width="192.7" height="48.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="649.7" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">it failed</text>
+</svg>

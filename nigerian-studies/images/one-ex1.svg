@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 128" width="760" height="128" role="img">
+<title>Which constitution?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="174.5" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="97.2" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Clifford 1922</text>
+<rect x="10.0" y="62.0" width="174.5" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="97.2" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) first elections</text>
+<rect x="198.5" y="14.0" width="174.5" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="285.8" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Richards 1946</text>
+<rect x="198.5" y="62.0" width="174.5" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="285.8" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) three regions</text>
+<rect x="387.0" y="14.0" width="174.5" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="474.2" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Lyttelton 1954</text>
+<rect x="387.0" y="62.0" width="174.5" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="474.2" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) a federation</text>
+<rect x="575.5" y="14.0" width="174.5" height="40.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="662.8" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1963</text>
+<rect x="575.5" y="62.0" width="174.5" height="44.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="662.8" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(d) no more crown</text>
+</svg>

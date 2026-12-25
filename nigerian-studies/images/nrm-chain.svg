@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 206" width="760" height="206" role="img">
+<title>From value to sanction</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="116.0" height="34.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="68.0" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<rect x="130.0" y="14.0" width="202.7" height="34.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="231.3" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">value</text>
+<rect x="336.7" y="14.0" width="202.7" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="438.0" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">norm</text>
+<rect x="543.3" y="14.0" width="202.7" height="34.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="644.7" y="36.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sanction</text>
+<rect x="10.0" y="54.0" width="116.0" height="42.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="68.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at home</text>
+<rect x="130.0" y="54.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="231.3" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">respect</text>
+<rect x="336.7" y="54.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="438.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">greet elders first</text>
+<rect x="543.3" y="54.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="644.7" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Who raised you?"</text>
+<rect x="10.0" y="100.0" width="116.0" height="42.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="68.0" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at school</text>
+<rect x="130.0" y="100.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="231.3" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">honesty</text>
+<rect x="336.7" y="100.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="438.0" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">don't copy</text>
+<rect x="543.3" y="100.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="644.7" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">you fail</text>
+<rect x="10.0" y="146.0" width="116.0" height="42.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="68.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">in the state</text>
+<rect x="130.0" y="146.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="231.3" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">life</text>
+<rect x="336.7" y="146.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="438.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">don't kill</text>
+<rect x="543.3" y="146.0" width="202.7" height="42.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="644.7" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">prison</text>
+</svg>

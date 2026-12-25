@@ -1390,3 +1390,17 @@ PAPERS.update({
               ("Mock Exam 2: a windmill, a boat across a river, and a jump onto a roundabout", _M115 + "2"),
               ("Mock Exam 3: a disc on a nail, a stone off a cliff, and a firework", _M115 + "3")],
 })
+
+_M121P = "old-unilag-systems-engineering/100l/phs-121-mock-exam-"
+PAPERS.update({
+ "PHS 121": [("Mock Exam 1: a balloon under water, oil in a U-tube, and a ferry", _M121P + "1"),
+             ("Mock Exam 2: a sealed pot, the wing of a plane, and a cycle with three corners", _M121P + "2"),
+             ("Mock Exam 3: the air in a classroom, a submarine's hatch, and a double window", _M121P + "3")],
+})
+
+_M103N = "old-unilag-systems-engineering/100l/gst-103-mock-exam-"
+PAPERS.update({
+ "GST 103": [("Mock Exam 1: a gari factory, three people at a fence, and soldiers in the queue", _M103N + "1"),
+             ("Mock Exam 2: what 1914 made, a mono-product country, and a custom to judge", _M103N + "2"),
+             ("Mock Exam 3: weighing colonial rule, a chocolate question, and the student and the clerk", _M103N + "3")],
+})

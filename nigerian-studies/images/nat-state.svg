@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" width="620" height="270" role="img">
+<title>State and nation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="230" cy="135" r="120" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><circle cx="390" cy="135" r="120" fill="#dcfce7" fill-opacity=".6" stroke="#059669" stroke-width="3"/>
+<text x="178.0" y="66.5" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">state</text>
+<text x="170.0" y="126.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">land</text>
+<text x="170.0" y="145.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">government</text>
+<text x="170.0" y="164.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">laws, army</text>
+<text x="442.0" y="66.5" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nation</text>
+<text x="452.0" y="126.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">belonging</text>
+<text x="452.0" y="145.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">history</text>
+<text x="452.0" y="164.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hope</text>
+<text x="310.0" y="140.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">both</text>
+</svg>

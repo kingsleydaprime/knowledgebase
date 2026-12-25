@@ -34,13 +34,25 @@ _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 _M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
 _M_G101 = "unilag-ccmas-systems-engineering/100l/get-101-mock-exam-"
 _M111 = "unilag-ccmas-systems-engineering/100l/gst-111-mock-exam-"
+_M_G112 = "unilag-ccmas-systems-engineering/100l/gst-112-mock-exam-"
 _M107 = "unilag-ccmas-systems-engineering/100l/phy-107-mock-exam-"
 _M103 = "unilag-ccmas-systems-engineering/100l/lag-get-103-mock-exam-"
+_M_G102 = "unilag-ccmas-systems-engineering/100l/get-102-mock-exam-"
+_M_P102 = "unilag-ccmas-systems-engineering/100l/phy-102-mock-exam-"
 _M_P101 = "unilag-ccmas-systems-engineering/100l/phy-101-mock-exam-"
 PAPERS = {
+  "GET 102": [("Mock Exam 1: a market stool, a hood with its chimney, and steel against aluminium", _M_G102 + "1"),
+              ("Mock Exam 2: a block with two steps, a slanted pipe, and lost hostel keys", _M_G102 + "2"),
+              ("Mock Exam 3: an object from its three views, a toy bucket, and a crash helmet", _M_G102 + "3")],
+  "PHY 102": [("Mock Exam 1: a bubble in a lake, a wall with plaster, and a press for palm fruit", _M_P102 + "1"),
+              ("Mock Exam 2: an electric kettle, oxygen for one night, and a raft of drums", _M_P102 + "2"),
+              ("Mock Exam 3: a box of ice, a tyre in the heat, and a hot-air balloon", _M_P102 + "3")],
   "PHY 101": [("Mock Exam 1: rain on a walker, a bullet in a block, and a wheel that won't fall", _M_P101 + "1"),
               ("Mock Exam 2: a satellite, the spread of a blast, and a parachute", _M_P101 + "2"),
               ("Mock Exam 3: a scale in a lift, a walk in a canoe, and a comet", _M_P101 + "3")],
+  "GST 112": [("Mock Exam 1: fire, wax and metal, a country called Zamu, and state police", _M_G112 + "1"),
+              ("Mock Exam 2: a basket of prices, a railway to the sea, and a message at midnight", _M_G112 + "2"),
+              ("Mock Exam 3: the Women's War, a wage and a ramp, and ten signatures", _M_G112 + "3")],
   "GST 111": [("Mock Exam 1: a drum maker, a borrowed logo and snakes without feathers", _M111 + "1"),
               ("Mock Exam 2: two sisters at a well, old pilots and a missing umbrella", _M111 + "2"),
               ("Mock Exam 3: a clock that lied, goats and eggs, and three stoves", _M111 + "3")],
@@ -212,13 +224,13 @@ COURSES = [
   ]),
   C(100, 2, "GET 102", "Introduction to Graphics and Solid Modelling I", "2", "C", topics=[
     ("Design thinking", ["engineering-design-and-prototyping/40-design-thinking"]),
-    ("Engineering drawings: first and third angle orthographic projection", ["engineering-design-and-prototyping/23-engineering-drawings-and-dfma"]),
-    ("Isometric projection, sectioning, conic sections and development", ['engineering-drawing-and-workshop-practice/02-isometric-projection', 'engineering-drawing-and-workshop-practice/03-sectional-views', 'engineering-drawing-and-workshop-practice/04-conic-sections-in-drawing', 'engineering-drawing-and-workshop-practice/05-development-of-surfaces']),
     ("Freehand and guided sketching", ['engineering-drawing-and-workshop-practice/01-freehand-and-guided-sketching']),
+    ("Engineering drawings: first and third angle orthographic projection", ['engineering-drawing-and-workshop-practice/16-orthographic-projection', "engineering-design-and-prototyping/23-engineering-drawings-and-dfma"]),
+    ("Isometric projection, sectioning, conic sections and development", ['engineering-drawing-and-workshop-practice/02-isometric-projection', 'engineering-drawing-and-workshop-practice/03-sectional-views', 'engineering-drawing-and-workshop-practice/04-conic-sections-in-drawing', 'engineering-drawing-and-workshop-practice/05-development-of-surfaces']),
     ("Solid modelling in design, prototyping and product-making", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("Professional design tools: Fusion 360, SolidWorks, Solid Edge", ["engineering-design-and-prototyping/21-cad-packages"]),
     ("Sheet metal and surface modelling", ['engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling']),
-    ("Material selection and rendering", ["engineering-materials-and-the-environment/08-materials-selection-1"]),
+    ("Material selection and rendering", ["engineering-materials-and-the-environment/08-materials-selection-1", "engineering-design-and-prototyping/45-rendering"]),
   ]),
   C(100, 2, "CHM 102", "General Chemistry II", "2", "C", topics=[
     ("Organic chemistry: its history and importance; fullerenes and nanochemistry", ['chemistry/17-what-organic-chemistry-is']),
@@ -248,14 +260,14 @@ COURSES = [
   C(100, 2, "PHY 102", "General Physics II", "3", "C", topics=[
     ("Heat, temperature and temperature scales", ['physics/04-heat-and-temperature']),
     ("The gas laws and the general gas equation", ['physics/05-the-gas-laws']),
-    ("Thermal conductivity", ['physics/07-thermal-conductivity']),
-    ("The zeroth, first and second laws of thermodynamics; heat engines and entropy", ['physics/08-the-laws-of-thermodynamics-a-first-look']),
     ("The kinetic theory of gases", ['physics/06-the-kinetic-theory-of-gases']),
-    ("Elasticity: Hooke's law, Young's, shear and bulk moduli", ["continuum-mechanics/14-linear-elasticity"]),
+    ("Thermal conductivity", ['physics/07-thermal-conductivity']),
+    ("The zeroth, first and second laws of thermodynamics; heat engines and entropy", ['physics/08-the-laws-of-thermodynamics-a-first-look', 'physics/28-heat-engines-and-entropy']),
+    ("Elasticity: Hooke's law, Young's, shear and bulk moduli", ['physics/29-elasticity']),
     ("Hydrostatics: pressure, buoyancy and Archimedes' principle", ['physics/09-pressure-and-hydrostatics', 'physics/10-buoyancy-and-archimedes-principle']),
     ("Bernoulli's equation and incompressible flow", ['physics/11-bernoulli-s-equation']),
     ("Surface tension, adhesion, cohesion and capillarity", ['physics/12-surface-tension-and-capillarity']),
-    ("Viscosity", ["continuum-mechanics/17-viscous-fluids-and-navier-stokes"]),
+    ("Viscosity", ['physics/30-viscosity']),
   ]),
   C(100, 2, "PHY 108", "General Physics Practical II", "1", "C",
     note="A continuation of PHY 107: the practical side of the second-semester physics courses, with the same weight on quantitative measurement, treating measurement errors and graphical analysis."),

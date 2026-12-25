@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+<title>Equal boxes and fair boxes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="52.0" y="220.0" width="56.0" height="30.0" fill="#d9a066" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 66.5 220 L 69.5 169.0 M 93.5 220 L 90.5 169.0" stroke="#1f2933" stroke-width="9.0" fill="none"/>
+<path d="M 54.5 175.0 L 59.0 127.0 Q 80 115.0 101.0 127.0 L 105.5 175.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="80.0" cy="101.5" r="18.0" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="74.0" cy="98.5" r="2.2" fill="#ffffff" stroke="none"/>
+<circle cx="86.0" cy="98.5" r="2.2" fill="#ffffff" stroke="none"/>
+<path d="M 72.5 107.5 Q 80 115.0 87.5 107.5" stroke="#ffffff" stroke-width="2.25" fill="none"/>
+<path d="M 71.0 36 L 78.0 44.0 L 91.0 27.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="152.0" y="220.0" width="56.0" height="30.0" fill="#d9a066" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 169.47 220 L 171.81 180.22 M 190.53 220 L 188.19 180.22" stroke="#1f2933" stroke-width="7.02" fill="none"/>
+<path d="M 160.11 184.9 L 163.62 147.46 Q 180 138.10000000000002 196.38 147.46 L 199.89 184.9 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="180.0" cy="127.6" r="14.0" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="175.3" cy="125.2" r="1.8" fill="#ffffff" stroke="none"/>
+<circle cx="184.7" cy="125.2" r="1.8" fill="#ffffff" stroke="none"/>
+<path d="M 174.15 132.25 Q 180 138.10000000000002 185.85 132.25" stroke="#ffffff" stroke-width="1.755" fill="none"/>
+<path d="M 171.0 36 L 178.0 44.0 L 191.0 27.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="252.0" y="220.0" width="56.0" height="30.0" fill="#d9a066" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 272.44 220 L 274.12 191.44 M 287.56 220 L 285.88 191.44" stroke="#1f2933" stroke-width="5.04" fill="none"/>
+<path d="M 265.72 194.8 L 268.24 167.92000000000002 Q 280 161.2 291.76 167.92000000000002 L 294.28 194.8 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="280.0" cy="153.6" r="10.1" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="276.6" cy="152.0" r="1.3" fill="#ffffff" stroke="none"/>
+<circle cx="283.4" cy="152.0" r="1.3" fill="#ffffff" stroke="none"/>
+<path d="M 275.8 157.0 Q 280 161.2 284.2 157.0" stroke="#ffffff" stroke-width="1.26" fill="none"/>
+<path d="M 272.0 28.0 L 288.0 44.0 M 288.0 28.0 L 272.0 44.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<line x1="30.0" y1="124.0" x2="30.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="50.0" y1="124.0" x2="50.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="70.0" y1="124.0" x2="70.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="90.0" y1="124.0" x2="90.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="110.0" y1="124.0" x2="110.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="130.0" y1="124.0" x2="130.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="150.0" y1="124.0" x2="150.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="170.0" y1="124.0" x2="170.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="190.0" y1="124.0" x2="190.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="210.0" y1="124.0" x2="210.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="230.0" y1="124.0" x2="230.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="250.0" y1="124.0" x2="250.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="270.0" y1="124.0" x2="270.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="290.0" y1="124.0" x2="290.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="310.0" y1="124.0" x2="310.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="330.0" y1="124.0" x2="330.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="350.0" y1="124.0" x2="350.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="20.0" y1="130.0" x2="356.0" y2="130.0" stroke="#64748b" stroke-width="6"/>
+<line x1="20.0" y1="250.0" x2="356.0" y2="250.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="188.0" y="281.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">equality: one box each</text>
+<path d="M 426.5 250 L 429.5 199.0 M 453.5 250 L 450.5 199.0" stroke="#1f2933" stroke-width="9.0" fill="none"/>
+<path d="M 414.5 205.0 L 419.0 157.0 Q 440 145.0 461.0 157.0 L 465.5 205.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="440.0" cy="131.5" r="18.0" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="434.0" cy="128.5" r="2.2" fill="#ffffff" stroke="none"/>
+<circle cx="446.0" cy="128.5" r="2.2" fill="#ffffff" stroke="none"/>
+<path d="M 432.5 137.5 Q 440 145.0 447.5 137.5" stroke="#ffffff" stroke-width="2.25" fill="none"/>
+<path d="M 431.0 36 L 438.0 44.0 L 451.0 27.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="512.0" y="220.0" width="56.0" height="30.0" fill="#d9a066" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 529.47 220 L 531.81 180.22 M 550.53 220 L 548.19 180.22" stroke="#1f2933" stroke-width="7.02" fill="none"/>
+<path d="M 520.11 184.9 L 523.62 147.46 Q 540 138.10000000000002 556.38 147.46 L 559.89 184.9 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="540.0" cy="127.6" r="14.0" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="535.3" cy="125.2" r="1.8" fill="#ffffff" stroke="none"/>
+<circle cx="544.7" cy="125.2" r="1.8" fill="#ffffff" stroke="none"/>
+<path d="M 534.15 132.25 Q 540 138.10000000000002 545.85 132.25" stroke="#ffffff" stroke-width="1.755" fill="none"/>
+<path d="M 531.0 36 L 538.0 44.0 L 551.0 27.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="612.0" y="220.0" width="56.0" height="30.0" fill="#d9a066" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="612.0" y="190.0" width="56.0" height="30.0" fill="#d9a066" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 632.44 190 L 634.12 161.44 M 647.56 190 L 645.88 161.44" stroke="#1f2933" stroke-width="5.04" fill="none"/>
+<path d="M 625.72 164.8 L 628.24 137.92000000000002 Q 640 131.2 651.76 137.92000000000002 L 654.28 164.8 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="640.0" cy="123.6" r="10.1" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="636.6" cy="122.0" r="1.3" fill="#ffffff" stroke="none"/>
+<circle cx="643.4" cy="122.0" r="1.3" fill="#ffffff" stroke="none"/>
+<path d="M 635.8 127.0 Q 640 131.2 644.2 127.0" stroke="#ffffff" stroke-width="1.26" fill="none"/>
+<path d="M 631.0 36 L 638.0 44.0 L 651.0 27.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<line x1="390.0" y1="124.0" x2="390.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="410.0" y1="124.0" x2="410.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="430.0" y1="124.0" x2="430.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="450.0" y1="124.0" x2="450.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="470.0" y1="124.0" x2="470.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="490.0" y1="124.0" x2="490.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="510.0" y1="124.0" x2="510.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="530.0" y1="124.0" x2="530.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="550.0" y1="124.0" x2="550.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="570.0" y1="124.0" x2="570.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="590.0" y1="124.0" x2="590.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="610.0" y1="124.0" x2="610.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="630.0" y1="124.0" x2="630.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="650.0" y1="124.0" x2="650.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="670.0" y1="124.0" x2="670.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="690.0" y1="124.0" x2="690.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="710.0" y1="124.0" x2="710.0" y2="250.0" stroke="#94a3b8" stroke-width="4"/>
+<line x1="380.0" y1="130.0" x2="716.0" y2="130.0" stroke="#64748b" stroke-width="6"/>
+<line x1="380.0" y1="250.0" x2="716.0" y2="250.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="548.0" y="281.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">equity: boxes by need</text>
+</svg>

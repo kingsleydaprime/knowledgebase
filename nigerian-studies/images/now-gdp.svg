@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="720" height="130" role="img">
+<title>The economy in 2024</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="44.0" width="377.4" height="44.0" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="208.7" y="71.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">55.5%</text>
+<text x="208.7" y="110.9" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">services</text>
+<rect x="397.4" y="44.0" width="189.0" height="44.0" fill="#059669" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="491.9" y="71.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">27.8%</text>
+<text x="491.9" y="28.9" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">agriculture</text>
+<rect x="586.4" y="44.0" width="113.6" height="44.0" fill="#d97706" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="643.2" y="71.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">16.7%</text>
+<text x="643.2" y="110.9" font-size="13.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">industry</text>
+</svg>
