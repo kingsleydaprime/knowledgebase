@@ -1,4 +1,4 @@
-"""Diagrams for Spring Boot 063 to 066: more than one service.
+"""Diagrams for Spring Boot 063 to 067: more than one service.
 
 Run: python3 scripts/diagrams/spring_batch11.py  -> backend/images/sb11-*.svg
 """
@@ -109,6 +109,22 @@ def bayos_week():
       a -> b -> c; c -> d [label="three in\\n7 days\\n "]; d -> e [label="Monday is\\ntoo long ago\\n "];''')
 
 
+def rabbit_queues():
+    graph('rabbit-queues', 'Our queues in RabbitMQ. The app gives each event to the exchange mama-put. It puts a copy into each queue that wants it. '
+          'What fails goes to a waiting room, and after its pause it comes back to our queue, and to no other. What can not be read is put aside', f'''
+      app [label="the app"]; x [label="the exchange\\nmama-put", shape=ellipse, style=filled, fillcolor="{YELLOW}"];
+      q [label="our queue\\nnotifications", fillcolor="{FILL['ok']}"]; o [label="another queue\\n(maybe one day)", style="rounded,dashed"];
+      w [label="waiting rooms\\n10 s, 1 min, 10 min", fillcolor="{YELLOW}"]; d [label="put aside,\\nfor a person", fillcolor="{RED}"];
+      app -> x; x -> q [label="order.*"]; x -> o [style=dashed]; q -> w [label="it failed"]; w -> q [label="the pause\\nis over"]; q -> d [label="can't be read, or\\nfailed for a day"];''')
+
+
+def tries_in_a_queue():
+    graph('tries-in-a-queue', 'The tries of one event while our database is away. Try 1 fails at once, try 2 after 10 seconds, try 3 after 1 minute and 10 seconds, '
+          'and try 4 comes 10 minutes later and works', f'''
+      a [label="try 1\\n12:00:00", fillcolor="{RED}"]; b [label="try 2\\n12:00:10", fillcolor="{RED}"]; c [label="try 3\\n12:01:10", fillcolor="{RED}"]; d [label="try 4\\n12:11:10", fillcolor="{FILL['ok']}"];
+      a -> b [label="10 s\\n "]; b -> c [label="1 min\\n "]; c -> d [label="10 min\\n "];''')
+
+
 if __name__ == '__main__':
     where_to_cut()
     who_owns_what()
@@ -120,3 +136,5 @@ if __name__ == '__main__':
     way_of_a_message()
     status_of_a_message()
     bayos_week()
+    rabbit_queues()
+    tries_in_a_queue()

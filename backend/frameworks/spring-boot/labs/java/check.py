@@ -11,6 +11,7 @@ From this folder:
 
 From 063 on, a stage holds two apps: the old one at its root, and notifications/ with its own pom.xml and its own database.
 contracts/ holds what both agreed on. start("notifications") runs the second one. From 065 on it reads the stream, and start("notifications-2") runs another copy.
+From 067 on, the same events can also go through RabbitMQ: start(name, EVENT_BUS="rabbitmq", RABBIT_URL=…). rabbit() is a throwaway one.
 start("notifications-night") has its quiet hours right now; all others have none, so the checks can run at any time.
 
 stages/<lesson>/ holds the full new version of each file that lesson creates or changes. stages.json says which
@@ -18,7 +19,7 @@ stage each one builds on (`base`), what it deletes (`remove`), and which files i
 Stages with a word after the number (004-nospecials) are experiments from inside a lesson, not lesson ends.
 Requests for a new stage go in requests_for(). Projects are built in target/, which git ignores.
 
-Needs Java 21, PostgreSQL's initdb and pg_ctl, and ImageMagick from 042 on. The Maven wrapper downloads Maven and the libraries once.
+Needs Java 21, PostgreSQL's initdb and pg_ctl, ImageMagick from 042 on, and RabbitMQ from 067 on. The Maven wrapper downloads Maven and the libraries once.
 """
 import base64
 import concurrent.futures as cf
@@ -160,6 +161,69 @@ def redis(port: int | None = None, *options: str):
         program.send_signal(signal.SIGCONT)   # a check may have frozen it
         program.terminate()
         program.wait(timeout=20)
+
+
+RABBIT_PROGRAMS = pathlib.Path(os.environ.get("RABBITMQ_PROGRAMS", "/usr/lib/rabbitmq/bin"))   # Fedora's rabbitmqctl in /usr/bin wants to be root
+
+
+class Rabbit:
+    """A throwaway RabbitMQ on 127.0.0.1. Each test and each stage gets a virtual host of its own."""
+
+    def __init__(self, port: int, env: dict):
+        self.port, self.env = port, env
+
+    def ctl(self, *command: str) -> str:
+        done = subprocess.run([RABBIT_PROGRAMS / "rabbitmqctl", "-q", *command], env=self.env, capture_output=True, text=True, timeout=60)
+        if done.returncode:
+            raise RuntimeError(f"rabbitmqctl {command}: {done.stdout[-500:]} {done.stderr[-500:]}")
+        return done.stdout.strip()
+
+    def url(self, host: str) -> str:
+        """The address of this virtual host, which is made if it isn't there."""
+        if host not in self.ctl("list_vhosts", "name", "--no-table-headers").split():
+            self.ctl("add_vhost", host)
+            self.ctl("set_permissions", "-p", host, "guest", ".*", ".*", ".*")
+        return f"amqp://guest:guest@127.0.0.1:{self.port}/{host}"
+
+    def queues(self, host: str) -> dict[str, int]:
+        """How many messages are in each queue, with those that somebody has in hand."""
+        rows = [line.split("\t") for line in self.ctl("list_queues", "-p", host, "name", "messages", "--no-table-headers").splitlines()]
+        return {row[0]: int(row[1]) for row in rows if len(row) == 2}
+
+
+@contextlib.contextmanager
+def rabbit(port: int | None = None, folder: pathlib.Path | None = None):
+    """It must not meet a RabbitMQ that runs here already: other ports, another name, another cookie, and its own epmd (the program that knows the ports).
+    With a folder it keeps its data there, so a second start finds them again."""
+    home, port, inside = folder or pathlib.Path(tempfile.mkdtemp(prefix="mama-put-mq-")), port or free_port(), free_port()
+    (home / "rabbitmq.conf").write_text("cluster_name = only-for-checks\n")
+    (home / "enabled_plugins").write_text("[].\n")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RABBITMQ_")} | {
+        "HOME": str(home), "ERL_CRASH_DUMP": str(home / "crash.dump"), "ERL_EPMD_PORT": str(free_port()), "ERL_EPMD_ADDRESS": "127.0.0.1", "RABBITMQ_NODENAME": f"checks-{port}@localhost", "RABBITMQ_NODE_PORT": str(port), "RABBITMQ_NODE_IP_ADDRESS": "127.0.0.1",
+        "RABBITMQ_DIST_PORT": str(inside), "RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS": "-kernel inet_dist_use_interface {127,0,0,1} -rabbit dead_letter_worker_publisher_confirm_timeout 2000",
+        "RABBITMQ_CONFIG_FILE": str(home / "rabbitmq.conf"), "RABBITMQ_ENABLED_PLUGINS_FILE": str(home / "enabled_plugins"),
+        "RABBITMQ_MNESIA_BASE": str(home / "data"), "RABBITMQ_LOG_BASE": str(home / "log"), "RABBITMQ_PID_FILE": str(home / "pid"), "RABBITMQ_CONF_ENV_FILE": str(home / "none")}
+    log = home / "printed.txt"
+    with log.open("a") as out:
+        begin = log.stat().st_size
+        program = subprocess.Popen([RABBIT_PROGRAMS / "rabbitmq-server"], env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+    (home / "group").write_text(str(program.pid))
+    try:
+        wait_for(lambda: "completed with" in log.read_text()[begin:] or program.poll() is not None, 60)
+        if program.poll() is not None or "completed with" not in log.read_text()[begin:]:
+            raise RuntimeError(f"RabbitMQ did not start: {log.read_text()[-1500:]}")
+        yield Rabbit(port, env)
+    finally:
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(program.pid, signal.SIGTERM)
+        try:
+            program.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            os.killpg(program.pid, signal.SIGKILL)
+            program.wait()
+        wait_for(lambda: subprocess.run(["epmd", "-kill"], env=env, capture_output=True, text=True).returncode == 0, 5)   # it would stay for ever
+        if not folder:
+            shutil.rmtree(home, ignore_errors=True)
 
 
 def redis_cli(port: int, *command: str) -> str:
@@ -1481,6 +1545,87 @@ def platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
     ok("PATCH", "/auth/me", 200, b={"phone": ""}, h=ada)
 
 
+def rabbit_requests(ok, sql, same, pg, name, start, pay_for) -> None:
+    """The same events through RabbitMQ, with no Redis at all: it's away, it dies, our database is away, and an event that can't be read."""
+    db = f"run_{name}_notifications"
+    ours = lambda query: psql(pg, db, "-c", query)
+    tunde = bearer(make_token(sub="100"))
+    waiting = lambda: int(sql.look("SELECT count(*) FROM outbox WHERE passed_on_at IS NULL"))
+    receipt = lambda order: ours(f"SELECT count(*) FROM messages WHERE kind = 'RECEIPT' AND about = '{order}' AND status = 'sent'") == "1"
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql("UPDATE outbox SET passed_on_at = now() WHERE passed_on_at IS NULL", "")
+    port, folder = free_port(), pathlib.Path(tempfile.mkdtemp(prefix="mama-put-mq-"))
+    there = {"EVENT_BUS": "rabbitmq", "RABBIT_URL": f"amqp://guest:guest@127.0.0.1:{port}", "PAUSES": "1s,2s"}
+
+    def end(program, how=signal.SIGTERM) -> None:
+        program.send_signal(how)
+        program.wait(timeout=40)
+
+    def begin(which="notifications-queue", **more):
+        inside = free_port()
+        program, log = start(which, **there, SERVER_PORT=str(inside), **more)
+        return program, log, inside
+
+    try:
+        one, one_log, door = begin()   # RabbitMQ is away
+        same("it's well without RabbitMQ", json.loads(send(door, "GET", "/health")[1]), {"status": "ok"})
+        with rabbit(port, folder) as broker:
+            in_queues = lambda: broker.queues("/")
+            wait_for(lambda: "notifications" in in_queues())
+            same("our queues", in_queues(), {"notifications": 0, "notifications-dead": 0, "notifications-wait-1s": 0, "notifications-wait-2s": 0})
+            worker, worker_log = start("worker-queue", **there)
+            order = pay_for()
+            same("a receipt through RabbitMQ", wait_for(lambda: receipt(order)), True)
+            for status in ("ready", "collected"):
+                ok("PATCH", f"/orders/{order}/status", 200, b={"status": status}, h=tunde)
+            same("and all the rest", wait_for(lambda: ours(f"SELECT count(*) FROM messages WHERE about = '{order}'") == "3"), True)
+            sql(f"UPDATE outbox SET passed_on_at = NULL WHERE event::jsonb->'data'->>'orderId' = '{order}' AND event::jsonb->>'type' = 'order.paid'", "")
+            wait_for(lambda: waiting() == 0)
+            time.sleep(1)
+            same("the same event again changes nothing", one_log.read_text().count(f"receipt for order {order} "), 1)
+
+            sql("""INSERT INTO outbox (event) VALUES ('{"type": "order.paid", "version": 1, "data": {}}')""", "")
+            looks = lambda: json.loads(send(door, "GET", "/dead-letters")[1])
+            same("it can't be read", wait_for(lambda: len(looks()) == 1), True)
+            same("and we see why", "we can't read it" in looks()[0]["why"], True)
+            same("looking changes nothing", [len(looks()) for _ in range(25)], [1] * 25)
+
+            psql(pg, "postgres", "-c", f"ALTER DATABASE {db} ALLOW_CONNECTIONS false", "-c", f"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '{db}'")
+            order = pay_for()
+            same("our database is away, so it waits", wait_for(lambda: in_queues()["notifications-wait-1s"] + in_queues()["notifications-wait-2s"] == 1), True)
+            psql(pg, "postgres", "-c", f"ALTER DATABASE {db} ALLOW_CONNECTIONS true")
+            same("and then it's heard", wait_for(lambda: receipt(order)), True)
+            same("we said so", "try 1 didn't work, the next one is in 1 s" in one_log.read_text(), True)
+
+            same("send it again", json.loads(send(door, "POST", "/dead-letters/send-again")[1]), {"sent": 1})
+            same("it still can't be read", wait_for(lambda: len(looks()) == 1), True)
+
+            two, two_log, _ = begin("notifications-queue-2")
+            shared = [pay_for() for _ in range(6)]
+            same("two copies", wait_for(lambda: all(receipt(o) for o in shared)), True)
+            both = one_log.read_text() + two_log.read_text()
+            same("one receipt for each", [both.count(f"receipt for order {o} ") for o in shared], [1] * 6)
+            end(two)
+            end(one, signal.SIGKILL)
+            missed = [pay_for() for _ in range(3)]
+            same("they wait for us", wait_for(lambda: in_queues()["notifications"] == 3), True)
+            os.killpg(int((folder / "group").read_text()), signal.SIGKILL)   # RabbitMQ dies, too, without a goodbye
+            late = pay_for()
+            time.sleep(1.5)
+            same("without RabbitMQ, the event waits in the outbox", waiting(), 1)
+        with rabbit(port, folder) as broker:
+            same("nothing is lost", wait_for(lambda: broker.queues("/").get("notifications") == 4), True)
+            same("and the outbox is empty", waiting(), 0)
+            one, one_log, door = begin()
+            same("all receipts are out", wait_for(lambda: all(receipt(o) for o in [*missed, late])), True)
+            same("the broken one is still there", len(looks()), 1)
+            same("nothing in hand", wait_for(lambda: sum(broker.queues("/").values()) == 1), True)
+            end(one)
+            end(worker)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
@@ -1780,7 +1925,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066", "067"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1833,7 +1978,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61, "067": 61}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1847,7 +1992,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35, "067": 35}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1897,13 +2042,15 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             consumer_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for)
         if stage >= "066":
             platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for)
+        if stage >= "067":
+            rabbit_requests(ok, sql, same, pg, name, start, pay_for)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
 
-def check(stage: str, pg: int) -> tuple[int, list[str]]:
+def check(stage: str, pg: int, broker: Rabbit | None = None) -> tuple[int, list[str]]:
     count, problems, database = 0, [], stage[:3] >= "012"
     project, name = BUILD / stage, stage.replace("-", "_")
     assemble(stage, project)
@@ -1913,6 +2060,8 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
     if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
         env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"
+    if stage >= "067":   # all stages may use it at once, so each gets its own virtual host
+        env |= {"TEST_RABBIT_URL": broker.url(f"test-{stage}"), "TEST_RABBIT_ASKS_SOON": "yes"}   # rabbit() sets that
     if "TEST_LIMITS_REDIS_URL" in env:   # each stage gets its own shelf, because some tests empty the stream
         env["TEST_LIMITS_REDIS_URL"] += f"/{int(stage[:3]) % 16}"
     if database:
@@ -1983,9 +2132,9 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             problems.append(f"{stage}: {method} {path} gave {status} {kind} {text[:200]} (wanted {want} {missing})")
         return text
 
-    def start(name):
+    def start(name, **more):
         command, extra, ready = ["java", project / "tools" / f"{name}.java"], {}, "listens on"
-        if name == "worker":   # its clock is in New York, but its days must be days in Lagos
+        if name.startswith("worker"):   # its clock is in New York, but its days must be days in Lagos
             command, ready = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication"
             extra = {"SPRING_PROFILES_ACTIVE": "postgres,worker", "SERVER_PORT": env["WORKER_PORT"], "TZ": "America/New_York"}
         if name.startswith("notifications"):
@@ -2000,7 +2149,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
         output = BUILD / f"{stage}-{name}.txt"
         with output.open("w") as out:
-            program = subprocess.Popen(command, env=env | extra, stdout=out, stderr=subprocess.STDOUT)
+            program = subprocess.Popen(command, env=env | extra | more, stdout=out, stderr=subprocess.STDOUT)
         others.append(program)
         wait_for(lambda: ready in output.read_text() or program.poll() is not None, 60)
         if program.poll() is not None:
@@ -2083,12 +2232,13 @@ def main(args: list[str]) -> int:
     if "--drift-only" not in args:
         wanted = args or list(spec())
         BUILD.mkdir(exist_ok=True)
-        with postgres() as pg, redis() as cache, redis(None, *KEEP_ALL) as limits, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
+        broker = rabbit() if max(wanted) >= "067" else contextlib.nullcontext()
+        with postgres() as pg, redis() as cache, redis(None, *KEEP_ALL) as limits, broker as mq, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
             os.environ["TEST_REDIS_URL"] = f"redis://127.0.0.1:{cache}"   # for the tests of a stage
             os.environ["TEST_LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{limits}"
             if max(wanted) >= "063":
                 psql(pg, "postgres", "-c", "CREATE ROLE notifications LOGIN PASSWORD 'only-on-your-computer'")
-            for stage, (count, found) in zip(wanted, pool.map(lambda s: check(s, pg), wanted)):
+            for stage, (count, found) in zip(wanted, pool.map(lambda s: check(s, pg, mq), wanted)):
                 total += count
                 problems += found
     print("\n".join(problems) or f"ok: {total} checks, and the lessons match the files")

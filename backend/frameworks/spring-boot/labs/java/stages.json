@@ -926,5 +926,17 @@
       "src/main/java/com/mamaput/mamaput/auth/ChangeMe.java",
       "src/main/resources/db/migration/V024__phone_numbers.sql"
     ]
+  },
+  "067": {
+    "base": "066",
+    "remove": [],
+    "embedded": [
+      "notifications/src/main/java/com/mamaput/notifications/events/EventBus.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/Post.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/QueueListener.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/Queues.java",
+      "src/main/java/com/mamaput/mamaput/events/Bus.java",
+      "src/main/java/com/mamaput/mamaput/events/RabbitBus.java"
+    ]
   }
 }
