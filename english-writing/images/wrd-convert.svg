@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img">
+<title>Water as a noun and a verb</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90 40 L 104 136 L 166 136 L 180 40" stroke="#1f2933" stroke-width="3.5" fill="none"/>
+<path d="M 95 74 L 104 134 L 166 134 L 175 74 Z" stroke="#2563eb" stroke-width="1" fill="#93c5fd"/>
+<path d="M 380 70 L 380 130 L 460 130 L 460 70 Z" stroke="#1f2933" stroke-width="3" fill="#86efac"/>
+<path d="M 380 116 L 336 74" stroke="#1f2933" stroke-width="9" fill="none"/>
+<path d="M 460 80 Q 500 100 460 122" stroke="#1f2933" stroke-width="6" fill="none"/>
+<line x1="330.0" y1="82.0" x2="322.0" y2="112.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="321.0" y1="86.0" x2="313.0" y2="116.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="312.0" y1="90.0" x2="304.0" y2="120.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 306 150 L 306 128 M 306 138 Q 290 130 288 120 M 306 138 Q 320 130 324 124" stroke="#059669" stroke-width="4" fill="none"/>
+<text x="135.0" y="176.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">noun: a glass of water</text>
+<text x="410.0" y="176.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">verb: water the plants</text>
+</svg>

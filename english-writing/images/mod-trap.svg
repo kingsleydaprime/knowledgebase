@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 116" width="700" height="116" role="img">
+<title>Forbidden or not necessary</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="332.0" height="92.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="178.0" y="52.2" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">You must not swim here.</text>
+<text x="178.0" y="75.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Forbidden. There are crocodiles.</text>
+<rect x="356.0" y="12.0" width="332.0" height="92.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="522.0" y="42.6" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">You don't have to swim here.</text>
+<text x="522.0" y="65.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Not necessary, but you may. There is a</text>
+<text x="522.0" y="85.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bridge.</text>
+</svg>

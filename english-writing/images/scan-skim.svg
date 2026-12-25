@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img">
+<title>Skimming and scanning</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="12.0" width="270.0" height="150.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="36.0" y1="32.0" x2="270.0" y2="32.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="46.0" x2="252.0" y2="46.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="60.0" x2="234.0" y2="60.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="74.0" x2="270.0" y2="74.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="88.0" x2="252.0" y2="88.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="102.0" x2="234.0" y2="102.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="116.0" x2="270.0" y2="116.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="130.0" x2="252.0" y2="130.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="36.0" y1="144.0" x2="234.0" y2="144.0" stroke="#cbd5e1" stroke-width="5"/>
+<text x="155.0" y="186.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Skim: what is it about?</text>
+<rect x="350.0" y="12.0" width="270.0" height="150.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="366.0" y1="32.0" x2="600.0" y2="32.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="46.0" x2="582.0" y2="46.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="60.0" x2="564.0" y2="60.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="74.0" x2="600.0" y2="74.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="88.0" x2="582.0" y2="88.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="102.0" x2="564.0" y2="102.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="116.0" x2="600.0" y2="116.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="130.0" x2="582.0" y2="130.0" stroke="#cbd5e1" stroke-width="5"/>
+<line x1="366.0" y1="144.0" x2="564.0" y2="144.0" stroke="#cbd5e1" stroke-width="5"/>
+<text x="485.0" y="186.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Scan: what time is the exam?</text>
+<line x1="36.0" y1="32.0" x2="260.0" y2="32.0" stroke="#2563eb" stroke-width="6"/>
+<line x1="36.0" y1="144.0" x2="260.0" y2="144.0" stroke="#2563eb" stroke-width="6"/>
+<path d="M 60 44 Q 290 74 90 100 Q 40 118 200 136" stroke="#2563eb" stroke-width="2.6" fill="none" stroke-dasharray="7 5"/>
+<rect x="470.0" y="78.0" width="74.0" height="22.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="507.0" y="94.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9:30 am</text>
+<circle cx="507" cy="89" r="44" fill="none" stroke="#d97706" stroke-width="4"/>
+<path d="M 538 120 L 566 150" stroke="#d97706" stroke-width="8" fill="none"/>
+</svg>

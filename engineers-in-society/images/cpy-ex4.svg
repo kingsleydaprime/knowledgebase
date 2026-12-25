@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>Which wrong is it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="400.0" y="24.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plagiarism</text>
+<text x="555.0" y="24.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">infringement</text>
+<rect x="10.0" y="38.0" width="290.0" height="42.0" rx="9" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8"/>
+<text x="155.0" y="64.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) old essay, your name</text>
+<rect x="340.0" y="38.0" width="120.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="400.0" y="64.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yes</text>
+<rect x="495.0" y="38.0" width="120.0" height="42.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="555.0" y="64.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no</text>
+<rect x="10.0" y="88.0" width="290.0" height="42.0" rx="9" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8"/>
+<text x="155.0" y="114.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) new film, full credits</text>
+<rect x="340.0" y="88.0" width="120.0" height="42.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="400.0" y="114.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no</text>
+<rect x="495.0" y="88.0" width="120.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="555.0" y="114.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yes</text>
+<rect x="10.0" y="138.0" width="290.0" height="42.0" rx="9" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8"/>
+<text x="155.0" y="164.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) living poet, your name</text>
+<rect x="340.0" y="138.0" width="120.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="400.0" y="164.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yes</text>
+<rect x="495.0" y="138.0" width="120.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="555.0" y="164.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yes</text>
+</svg>

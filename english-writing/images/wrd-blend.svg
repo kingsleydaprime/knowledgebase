@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 94" width="678" height="94" role="img">
+<title>Three blends</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="210.0" height="70.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="117.0" y="40.9" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">SMoke + fOG</text>
+<text x="117.0" y="65.4" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">smog</text>
+<rect x="234.0" y="12.0" width="210.0" height="70.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="339.0" y="40.9" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">BReakfast + lUNCH</text>
+<text x="339.0" y="65.4" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">brunch</text>
+<rect x="456.0" y="12.0" width="210.0" height="70.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="561.0" y="40.9" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">MOtor + hoTEL</text>
+<text x="561.0" y="65.4" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">motel</text>
+</svg>

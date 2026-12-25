@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 232" width="700" height="232" role="img">
+<title>Four kinds of sentence by structure</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="10.0" y="38.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Simple</text>
+<rect x="122.0" y="10.0" width="168.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="206.0" y="35.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The tap is broken</text>
+<text x="10.0" y="93.0" font-size="16" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Compound</text>
+<rect x="122.0" y="65.0" width="168.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="206.0" y="90.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The tap is broken</text>
+<text x="329.0" y="91.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">so</text>
+<rect x="368.0" y="65.0" width="168.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="452.0" y="90.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">we carry buckets</text>
+<text x="10.0" y="148.0" font-size="16" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Complex</text>
+<text x="153.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Because</text>
+<rect x="192.0" y="120.0" width="168.0" height="42.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="276.0" y="145.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the tap is broken</text>
+<rect x="368.0" y="120.0" width="168.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="452.0" y="145.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">we carry buckets</text>
+<text x="10.0" y="203.0" font-size="16" fill="#7c3aed" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Mixed</text>
+<text x="153.0" y="201.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Because</text>
+<rect x="192.0" y="175.0" width="138.0" height="42.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="261.0" y="200.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the tap is broken</text>
+<rect x="338.0" y="175.0" width="138.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="407.0" y="200.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">we carry buckets</text>
+<text x="515.0" y="201.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<rect x="554.0" y="175.0" width="138.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="623.0" y="200.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">we are tired</text>
+</svg>

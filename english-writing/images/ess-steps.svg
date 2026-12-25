@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 128" width="780" height="128" role="img">
+<title>Five steps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="129.2" height="88.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="79.6" y="58.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ask</text>
+<text x="79.6" y="80.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">what do I need?</text>
+<line x1="147.2" y1="64.0" x2="167.2" y2="64.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="167.2" y1="64.0" x2="158.6" y2="69.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="167.2" y1="64.0" x2="158.6" y2="58.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="170.2" y="20.0" width="129.2" height="88.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="234.8" y="49.5" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Skim</text>
+<text x="234.8" y="71.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">headings, first,</text>
+<text x="234.8" y="89.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">last</text>
+<line x1="302.4" y1="64.0" x2="322.4" y2="64.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="322.4" y1="64.0" x2="313.8" y2="69.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="322.4" y1="64.0" x2="313.8" y2="58.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="325.4" y="20.0" width="129.2" height="88.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="390.0" y="58.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Read</text>
+<text x="390.0" y="80.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one section</text>
+<line x1="457.6" y1="64.0" x2="477.6" y2="64.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="477.6" y1="64.0" x2="469.0" y2="69.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="477.6" y1="64.0" x2="469.0" y2="58.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="480.6" y="20.0" width="129.2" height="88.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="545.2" y="58.4" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Close and write</text>
+<text x="545.2" y="80.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">your own words</text>
+<line x1="612.8" y1="64.0" x2="632.8" y2="64.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="632.8" y1="64.0" x2="624.2" y2="69.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="632.8" y1="64.0" x2="624.2" y2="58.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="635.8" y="20.0" width="129.2" height="88.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="700.4" y="58.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Check</text>
+<text x="700.4" y="80.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">add the source</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" width="680" height="170" role="img">
+<title>The pattern of a modal</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="12.0" width="168.0" height="64.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="144.0" y="37.6" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">subject</text>
+<text x="144.0" y="63.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">she</text>
+<rect x="256.0" y="12.0" width="168.0" height="64.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="340.0" y="37.6" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">modal</text>
+<text x="340.0" y="63.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">can</text>
+<text x="242.0" y="51.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<rect x="452.0" y="12.0" width="168.0" height="64.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="536.0" y="37.6" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plain verb</text>
+<text x="536.0" y="63.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">swim</text>
+<text x="438.0" y="51.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<path d="M 32.0 120.0 L 48.0 136.0 M 48.0 120.0 L 32.0 136.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<text x="60.0" y="134.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">she can swims</text>
+<path d="M 250.0 120.0 L 266.0 136.0 M 266.0 120.0 L 250.0 136.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<text x="278.0" y="134.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">she can to swim</text>
+<path d="M 468.0 120.0 L 484.0 136.0 M 484.0 120.0 L 468.0 136.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<text x="496.0" y="134.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">she cans swim</text>
+</svg>

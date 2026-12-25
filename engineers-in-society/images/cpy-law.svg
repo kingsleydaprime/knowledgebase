@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" role="img">
+<title>Law and ethics overlap</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="235" cy="150" r="118" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-width="2.4"/>
+<text x="155.0" y="28.0" font-size="19" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Law</text>
+<circle cx="405" cy="150" r="118" fill="#059669" fill-opacity=".16" stroke="#059669" stroke-width="2.4"/>
+<text x="485.0" y="28.0" font-size="19" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ethics</text>
+<text x="176.0" y="137.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a form filled in</text>
+<text x="176.0" y="155.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">with the wrong</text>
+<text x="176.0" y="173.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ink</text>
+<text x="320.0" y="155.8" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stealing</text>
+<text x="464.0" y="137.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">breaking a</text>
+<text x="464.0" y="155.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">promise to a</text>
+<text x="464.0" y="173.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">friend</text>
+</svg>

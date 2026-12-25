@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 112" width="660" height="112" role="img">
+<title>Four minimal pairs</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="150.0" height="88.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="87.0" y="39.9" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pin</text>
+<text x="87.0" y="60.4" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bin</text>
+<text x="87.0" y="83.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/p/ or /b/</text>
+<rect x="174.0" y="12.0" width="150.0" height="88.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="249.0" y="39.9" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ship</text>
+<text x="249.0" y="60.4" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sheep</text>
+<text x="249.0" y="83.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/ɪ/ or /iː/</text>
+<rect x="336.0" y="12.0" width="150.0" height="88.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="411.0" y="39.9" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fan</text>
+<text x="411.0" y="60.4" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">van</text>
+<text x="411.0" y="83.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/f/ or /v/</text>
+<rect x="498.0" y="12.0" width="150.0" height="88.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="573.0" y="39.9" font-size="16" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bat</text>
+<text x="573.0" y="60.4" font-size="16" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bet</text>
+<text x="573.0" y="83.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/æ/ or /e/</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 206" width="680" height="206" role="img">
+<title>The empty pot</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40 110 L 52 170 L 138 170 L 150 110 Z" stroke="#1f2933" stroke-width="3" fill="#94a3b8"/>
+<line x1="28.0" y1="110.0" x2="162.0" y2="110.0" stroke="#1f2933" stroke-width="5"/>
+<text x="95.0" y="194.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">empty</text>
+<path d="M 218.75 176 L 221.25 133.5 M 241.25 176 L 238.75 133.5" stroke="#1f2933" stroke-width="7.5" fill="none"/>
+<path d="M 208.75 138.5 L 212.5 98.5 Q 230 88.5 247.5 98.5 L 251.25 138.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="230.0" cy="77.2" r="15.0" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="225.0" cy="74.8" r="1.9" fill="#ffffff" stroke="none"/>
+<circle cx="235.0" cy="74.8" r="1.9" fill="#ffffff" stroke="none"/>
+<path d="M 223.75 82.25 Q 230 88.5 236.25 82.25" stroke="#ffffff" stroke-width="1.875" fill="none"/>
+<circle cx="222.0" cy="91.0" r="2.6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="230.0" cy="94.0" r="2.6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="238.0" cy="91.0" r="2.6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="244.0" cy="104.0" r="2.6" fill="#ffffff" stroke="#1f2933"/>
+<rect x="310.0" y="20.0" width="340.0" height="46.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="480.0" y="48.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">He must have eaten it.</text>
+<rect x="310.0" y="78.0" width="340.0" height="46.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="480.0" y="106.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">She can't have eaten it.</text>
+<rect x="310.0" y="136.0" width="340.0" height="46.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="480.0" y="164.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I should have hidden it.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 232" width="680" height="232" role="img">
+<title>Three honest ways</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="210.7" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="115.3" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Quote</text>
+<rect x="10.0" y="62.0" width="210.7" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="115.3" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">their exact words</text>
+<rect x="10.0" y="114.0" width="210.7" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="115.3" y="141.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">in quotation marks</text>
+<rect x="10.0" y="166.0" width="210.7" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="115.3" y="193.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cite</text>
+<rect x="234.7" y="14.0" width="210.7" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="340.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Paraphrase</text>
+<rect x="234.7" y="62.0" width="210.7" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="340.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the same idea</text>
+<rect x="234.7" y="114.0" width="210.7" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="340.0" y="141.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">your words, your shape</text>
+<rect x="234.7" y="166.0" width="210.7" height="44.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="340.0" y="193.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cite</text>
+<rect x="459.3" y="14.0" width="210.7" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="564.7" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Summarise</text>
+<rect x="459.3" y="62.0" width="210.7" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="564.7" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the main point only</text>
+<rect x="459.3" y="114.0" width="210.7" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="564.7" y="141.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">your words, much shorter</text>
+<rect x="459.3" y="166.0" width="210.7" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="564.7" y="193.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cite</text>
+</svg>

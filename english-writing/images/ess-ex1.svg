@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>A passage and its notes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="14.0" width="260.0" height="200.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="142.0" y="58.4" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Plastic waste blocks many drains in</text>
+<text x="142.0" y="75.7" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">our cities. When heavy rain comes,</text>
+<text x="142.0" y="92.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the water has nowhere to go, so</text>
+<text x="142.0" y="110.2" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">streets flood. Floods damage homes</text>
+<text x="142.0" y="127.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">and spread diseases such as</text>
+<text x="142.0" y="144.8" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cholera. Regular clearing of drains</text>
+<text x="142.0" y="162.1" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">helps, but the best cure is to throw</text>
+<text x="142.0" y="179.3" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">away less plastic.</text>
+<line x1="280.0" y1="114.0" x2="326.0" y2="114.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="326.0" y1="114.0" x2="317.4" y2="119.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="326.0" y1="114.0" x2="317.4" y2="108.8" stroke="#1f2933" stroke-width="3"/>
+<rect x="336.0" y="14.0" width="180.0" height="42.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="426.0" y="40.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plastic</text>
+<line x1="520.0" y1="35.0" x2="552.0" y2="35.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="552.0" y1="35.0" x2="543.4" y2="40.2" stroke="#d97706" stroke-width="2.4"/>
+<line x1="552.0" y1="35.0" x2="543.4" y2="29.8" stroke="#d97706" stroke-width="2.4"/>
+<rect x="556.0" y="14.0" width="150.0" height="42.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="631.0" y="40.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">blocked drains</text>
+<rect x="336.0" y="65.0" width="180.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="426.0" y="91.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">rain + blocked drains</text>
+<line x1="520.0" y1="86.0" x2="552.0" y2="86.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="552.0" y1="86.0" x2="543.4" y2="91.2" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="552.0" y1="86.0" x2="543.4" y2="80.8" stroke="#2563eb" stroke-width="2.4"/>
+<rect x="556.0" y="65.0" width="150.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="631.0" y="91.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">floods</text>
+<rect x="336.0" y="116.0" width="180.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="426.0" y="142.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">floods</text>
+<line x1="520.0" y1="137.0" x2="552.0" y2="137.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="552.0" y1="137.0" x2="543.4" y2="142.2" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="552.0" y1="137.0" x2="543.4" y2="131.8" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="556.0" y="116.0" width="150.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="631.0" y="142.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">damage, disease</text>
+<rect x="336.0" y="167.0" width="180.0" height="42.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="426.0" y="193.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">best cure</text>
+<line x1="520.0" y1="188.0" x2="552.0" y2="188.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="552.0" y1="188.0" x2="543.4" y2="193.2" stroke="#059669" stroke-width="2.4"/>
+<line x1="552.0" y1="188.0" x2="543.4" y2="182.8" stroke="#059669" stroke-width="2.4"/>
+<rect x="556.0" y="167.0" width="150.0" height="42.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="631.0" y="193.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">less plastic</text>
+</svg>

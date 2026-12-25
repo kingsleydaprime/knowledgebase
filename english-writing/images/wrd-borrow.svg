@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 232" width="620" height="232" role="img">
+<title>First letters and borrowed words</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="293.0" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="156.5" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">First letters</text>
+<rect x="10.0" y="62.0" width="293.0" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="156.5" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">UNESCO: said as a word</text>
+<rect x="10.0" y="114.0" width="293.0" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="156.5" y="141.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">NAFDAC: said as a word</text>
+<rect x="10.0" y="166.0" width="293.0" height="44.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="156.5" y="193.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ATM: said letter by letter</text>
+<rect x="317.0" y="14.0" width="293.0" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="463.5" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Borrowed</text>
+<rect x="317.0" y="62.0" width="293.0" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="463.5" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">algebra: Arabic</text>
+<rect x="317.0" y="114.0" width="293.0" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="463.5" y="141.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">piano: Italian</text>
+<rect x="317.0" y="166.0" width="293.0" height="44.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="463.5" y="193.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">safari: Swahili</text>
+</svg>

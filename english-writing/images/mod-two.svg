@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" width="640" height="170" role="img">
+<title>Two meanings of must</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="250.0" y="14.0" width="140.0" height="48.0" rx="9" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8"/>
+<text x="320.0" y="45.2" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">must</text>
+<line x1="270.0" y1="66.0" x2="180.0" y2="96.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="180.0" y1="96.0" x2="186.5" y2="88.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="180.0" y1="96.0" x2="189.8" y2="98.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="370.0" y1="66.0" x2="460.0" y2="96.0" stroke="#d97706" stroke-width="2"/>
+<line x1="460.0" y1="96.0" x2="450.2" y2="98.2" stroke="#d97706" stroke-width="2"/>
+<line x1="460.0" y1="96.0" x2="453.5" y2="88.4" stroke="#d97706" stroke-width="2"/>
+<rect x="20.0" y="100.0" width="285.0" height="60.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="162.5" y="124.2" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A rule: deontic</text>
+<text x="162.5" y="147.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">You must be home by nine.</text>
+<rect x="335.0" y="100.0" width="285.0" height="60.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="477.5" y="124.2" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A guess: epistemic</text>
+<text x="477.5" y="147.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">You must be tired.</text>
+</svg>

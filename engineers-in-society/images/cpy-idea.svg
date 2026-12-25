@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" height="220" role="img">
+<title>One idea, two books</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="220.0" y="12.0" width="240.0" height="56.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="340.0" y="34.4" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">The idea: free to all</text>
+<text x="340.0" y="56.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a tortoise tricks the birds</text>
+<line x1="280.0" y1="72.0" x2="180.0" y2="108.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="180.0" y1="108.0" x2="186.3" y2="100.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="180.0" y1="108.0" x2="189.8" y2="109.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="400.0" y1="72.0" x2="500.0" y2="108.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="500.0" y1="108.0" x2="490.2" y2="109.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="500.0" y1="108.0" x2="493.7" y2="100.2" stroke="#1f2933" stroke-width="2"/>
+<rect x="40.0" y="112.0" width="270.0" height="92.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="175.0" y="143.5" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Book A: protected</text>
+<text x="175.0" y="165.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Tortoise sewed on one feather from</text>
+<text x="175.0" y="183.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each bird and grinned."</text>
+<rect x="370.0" y="112.0" width="270.0" height="92.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="505.0" y="143.5" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Book B: protected</text>
+<text x="505.0" y="165.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Nobody saw him fly. They only heard</text>
+<text x="505.0" y="183.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">him land."</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 204" width="678" height="204" role="img">
+<title>Six kinds of work</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="210.0" height="84.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="117.0" y="39.5" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Literary</text>
+<text x="117.0" y="61.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">novels, essays, letters,</text>
+<text x="117.0" y="79.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">computer programs</text>
+<rect x="234.0" y="12.0" width="210.0" height="84.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="339.0" y="48.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Musical</text>
+<text x="339.0" y="70.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the tune and its notes</text>
+<rect x="456.0" y="12.0" width="210.0" height="84.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="561.0" y="48.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Artistic</text>
+<text x="561.0" y="70.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">paintings, photographs, plans</text>
+<rect x="12.0" y="108.0" width="210.0" height="84.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="117.0" y="144.4" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Audiovisual</text>
+<text x="117.0" y="166.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">films, videos</text>
+<rect x="234.0" y="108.0" width="210.0" height="84.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="339.0" y="144.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sound recording</text>
+<text x="339.0" y="166.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the recorded track</text>
+<rect x="456.0" y="108.0" width="210.0" height="84.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="561.0" y="144.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Broadcast</text>
+<text x="561.0" y="166.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a radio or TV programme</text>
+</svg>

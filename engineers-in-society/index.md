@@ -21,7 +21,7 @@ Is this claim true? Is this bridge a good idea? Who answers for it if it falls? 
 8. [[engineers-in-society/08-informal-fallacies|08 — Informal Fallacies]]: the common ways arguments go wrong.
 9. [[engineers-in-society/09-creative-and-critical-thinking|09 — Creative and Critical Thinking]]: thinking up ideas and testing them.
 10. [[engineers-in-society/10-philosophy-and-human-existence|10 — Philosophy and Human Existence]]: philosophy applied to politics, conduct, religion, values and character.
-11. [[engineers-in-society/11-ethics-copyright-and-infringement|11 — Ethics, Copyright and Infringement]]: using other people's work honestly, copyright and infringement. *Coming soon.*
+11. [[engineers-in-society/11-ethics-copyright-and-infringement|11 — Ethics, Copyright and Infringement]]: using other people's work honestly, copyright and infringement.
 12. [[engineers-in-society/12-ethics-in-technology|12 — Ethics in Technology]]: ethics and its application in technology, past and present. *Coming soon.*
 13. [[engineers-in-society/13-ethical-theories|13 — Ethical Theories]]: utilitarianism, deontology and virtue ethics. *Coming soon.*
 14. [[engineers-in-society/14-ethical-decisions-in-ai-and-robotics|14 — Ethical Decisions in AI and Robotics]]: frameworks for making ethical decisions about AI and robots. *Coming soon.*
@@ -30,4 +30,4 @@ Is this claim true? Is this bridge a good idea? Who answers for it if it falls? 
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the GEG 228 (Engineers in Society) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01 to 04 and 17 were written on 2026-12-25 for GET 101, and 06 to 10 and 18 on the same day for GST 102.
+- **Status:** planned on 2026-12-05 from the GEG 228 (Engineers in Society) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01 to 04 and 17 were written on 2026-12-25 for GET 101, 06 to 10 and 18 on the same day for GST 102, and 11 for GST 105 and GST 111.

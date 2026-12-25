@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 132" width="780" height="132" role="img">
+<title>Is it all right to use?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="129.2" height="92.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="79.6" y="60.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Did I make it?</text>
+<text x="79.6" y="82.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes: use it</text>
+<line x1="147.2" y1="66.0" x2="167.2" y2="66.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="167.2" y1="66.0" x2="158.6" y2="71.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="167.2" y1="66.0" x2="158.6" y2="60.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="170.2" y="20.0" width="129.2" height="92.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="234.8" y="51.5" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Is it free?</text>
+<text x="234.8" y="73.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">public domain or</text>
+<text x="234.8" y="91.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">open licence</text>
+<line x1="302.4" y1="66.0" x2="322.4" y2="66.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="322.4" y1="66.0" x2="313.8" y2="71.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="322.4" y1="66.0" x2="313.8" y2="60.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="325.4" y="20.0" width="129.2" height="92.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="390.0" y="51.5" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fair dealing?</text>
+<text x="390.0" y="73.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the four</text>
+<text x="390.0" y="91.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">questions</text>
+<line x1="457.6" y1="66.0" x2="477.6" y2="66.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="477.6" y1="66.0" x2="469.0" y2="71.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="477.6" y1="66.0" x2="469.0" y2="60.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="480.6" y="20.0" width="129.2" height="92.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="545.2" y="60.4" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Permission?</text>
+<text x="545.2" y="82.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ask, in writing</text>
+<line x1="612.8" y1="66.0" x2="632.8" y2="66.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="632.8" y1="66.0" x2="624.2" y2="71.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="632.8" y1="66.0" x2="624.2" y2="60.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="635.8" y="20.0" width="129.2" height="92.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="700.4" y="60.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Name the author</text>
+<text x="700.4" y="82.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">every time</text>
+</svg>

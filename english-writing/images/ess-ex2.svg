@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>The plan of an essay</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="130.0" y="10.0" width="460.0" height="54.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="360.0" y="31.2" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Thesis</text>
+<text x="360.0" y="54.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Every student should learn basic coding</text>
+<line x1="360.0" y1="66.0" x2="93.0" y2="98.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="93.0" y1="98.0" x2="100.9" y2="91.9" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="93.0" y1="98.0" x2="102.1" y2="102.1" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="10.0" y="102.0" width="166.0" height="84.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="93.0" y="138.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Body 1</text>
+<text x="93.0" y="160.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">clear thinking</text>
+<line x1="360.0" y1="66.0" x2="271.0" y2="98.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="271.0" y1="98.0" x2="277.3" y2="90.2" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="271.0" y1="98.0" x2="280.8" y2="100.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="188.0" y="102.0" width="166.0" height="84.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="271.0" y="138.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Body 2</text>
+<text x="271.0" y="160.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">saves time</text>
+<line x1="360.0" y1="66.0" x2="449.0" y2="98.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="449.0" y1="98.0" x2="439.2" y2="100.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="449.0" y1="98.0" x2="442.7" y2="90.2" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="366.0" y="102.0" width="166.0" height="84.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="449.0" y="138.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Body 3</text>
+<text x="449.0" y="160.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">opens jobs</text>
+<line x1="360.0" y1="66.0" x2="627.0" y2="98.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="627.0" y1="98.0" x2="617.9" y2="102.1" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="627.0" y1="98.0" x2="619.1" y2="91.9" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="544.0" y="102.0" width="166.0" height="84.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="627.0" y="129.5" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Other side</text>
+<text x="627.0" y="151.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"not everyone will</text>
+<text x="627.0" y="169.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">code", and the answer</text>
+<rect x="130.0" y="206.0" width="460.0" height="44.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="360.0" y="233.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">back to the thesis, and one next step</text>
+</svg>

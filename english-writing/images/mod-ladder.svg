@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>The ladder of certainty</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="14.0" x2="60.0" y2="250.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="170.0" y1="14.0" x2="170.0" y2="250.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="60.0" y1="46.0" x2="170.0" y2="46.0" stroke="#1f2933" stroke-width="4"/>
+<text x="115.0" y="38.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">must</text>
+<text x="196.0" y="42.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">I'm almost sure it's true</text>
+<line x1="60.0" y1="85.0" x2="170.0" y2="85.0" stroke="#1f2933" stroke-width="4"/>
+<text x="115.0" y="77.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">will</text>
+<text x="196.0" y="81.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">I say it will happen</text>
+<line x1="60.0" y1="124.0" x2="170.0" y2="124.0" stroke="#1f2933" stroke-width="4"/>
+<text x="115.0" y="116.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">should</text>
+<text x="196.0" y="120.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">I expect it</text>
+<line x1="60.0" y1="163.0" x2="170.0" y2="163.0" stroke="#1f2933" stroke-width="4"/>
+<text x="115.0" y="155.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">may</text>
+<text x="196.0" y="159.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">perhaps</text>
+<line x1="60.0" y1="202.0" x2="170.0" y2="202.0" stroke="#1f2933" stroke-width="4"/>
+<text x="115.0" y="194.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">might, could</text>
+<text x="196.0" y="198.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">perhaps, less sure</text>
+<line x1="60.0" y1="241.0" x2="170.0" y2="241.0" stroke="#1f2933" stroke-width="4"/>
+<text x="115.0" y="233.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">can't</text>
+<text x="196.0" y="237.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">I'm almost sure it's false</text>
+</svg>

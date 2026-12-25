@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 168" width="620" height="168" role="img">
+<title>Eight diphthongs</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="140.0" height="66.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="82.0" y="38.6" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">e → ɪ</text>
+<text x="82.0" y="64.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">day</text>
+<rect x="164.0" y="12.0" width="140.0" height="66.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="234.0" y="38.6" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a → ɪ</text>
+<text x="234.0" y="64.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">my</text>
+<rect x="316.0" y="12.0" width="140.0" height="66.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="386.0" y="38.6" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ɔ → ɪ</text>
+<text x="386.0" y="64.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">boy</text>
+<rect x="468.0" y="12.0" width="140.0" height="66.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="538.0" y="38.6" font-size="18" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a → ʊ</text>
+<text x="538.0" y="64.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">now</text>
+<rect x="12.0" y="90.0" width="140.0" height="66.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="82.0" y="116.6" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ə → ʊ</text>
+<text x="82.0" y="142.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">go</text>
+<rect x="164.0" y="90.0" width="140.0" height="66.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="234.0" y="116.6" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ɪ → ə</text>
+<text x="234.0" y="142.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">near</text>
+<rect x="316.0" y="90.0" width="140.0" height="66.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="386.0" y="116.6" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">e → ə</text>
+<text x="386.0" y="142.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hair</text>
+<rect x="468.0" y="90.0" width="140.0" height="66.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="538.0" y="116.6" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ʊ → ə</text>
+<text x="538.0" y="142.4" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pure</text>
+</svg>

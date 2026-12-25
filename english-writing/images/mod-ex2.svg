@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 214" width="660" height="214" role="img">
+<title>From an order to a request</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="10.0" width="430.0" height="42.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="225.0" y="36.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Send me my result.</text>
+<rect x="50.0" y="60.0" width="430.0" height="42.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="265.0" y="86.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Can you send me my result?</text>
+<rect x="90.0" y="110.0" width="430.0" height="42.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="305.0" y="136.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Could you please send me my result?</text>
+<rect x="130.0" y="160.0" width="430.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="345.0" y="186.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Would you be able to send me my result?</text>
+<text x="462.0" y="36.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">an order</text>
+<text x="536.0" y="136.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">good for email</text>
+</svg>

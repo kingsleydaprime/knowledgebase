@@ -73,6 +73,38 @@ A **run-on** is two or more complete sentences joined with no punctuation, or wi
 
 **Three ways to join:** a full stop ("…broken. We carry…"), a comma with a joining word like *and, but, so* ("…broken, so we carry…"), or making one part depend on the other ("Because the tap is broken, we carry…").
 
+## Four kinds of sentence, by purpose
+<!-- bite: 3bff9cd8-a671-4c41-a5f0-dfb739f332ab -->
+
+What is the sentence **for**?
+
+> **By purpose, a sentence is a statement, a question, a command or an exclamation.**
+
+![Four cards: a statement, a question, a command and an exclamation, each about a tap.](images/sty-purpose.svg)
+
+1. A **statement** (or **declarative** sentence) tells you something: *The tap is broken.*
+2. A **question** (**interrogative**) asks: *Is the tap broken?*
+3. A **command** (**imperative**) tells somebody to act: *Fix the tap.* Its subject is a hidden *you*.
+4. An **exclamation** (**exclamatory**) shows strong feeling: *What a noisy tap it is!*
+
+## Four kinds of sentence, by structure
+<!-- bite: c9768c6d-d235-4e03-8217-bb9a506474fb -->
+
+How is the sentence **built**? A subject with its verb is a **clause**. A **main clause** can stand alone. A **dependent clause** can't: *because the tap is broken…*
+
+> **By structure, a sentence is simple, compound, complex or compound-complex, depending on its clauses.**
+
+![Four sentences built from blocks. Blue blocks are main clauses, and orange blocks are dependent clauses.](images/sty-structure.svg)
+
+| Kind | Clauses | Example |
+| :--- | :--- | :--- |
+| **Simple** | one main | *The tap is broken.* |
+| **Compound** | two or more main | *The tap is broken, so we carry buckets.* |
+| **Complex** | one main + dependent | *Because the tap is broken, we carry buckets.* |
+| **Compound-complex** | two or more main + dependent | *Because the tap is broken, we carry buckets, and we are tired.* |
+
+"Simple" doesn't mean short: *The old tap behind the hostel is broken again* has one clause, so it is simple.
+
 ## Long isn't the same as run-on
 <!-- bite: baeec9a1-5d6f-4543-a4c5-141a5f84a132 -->
 
@@ -221,6 +253,29 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    For example: "The power went off. The fan stopped." / "The power went off, so the fan stopped." / "When the power went off, the fan stopped." Any two correct joins.
+
+   </details>
+
+6. <!-- q: mcq id="7be1c0d4" -->
+   What kind of sentence, by structure, is "When the bell rang, the students ran out"?
+
+   - [ ] simple
+   - [ ] compound
+   - [x] complex
+   - [ ] compound-complex
+
+   <details><summary>Answer</summary>
+
+   One main clause (*the students ran out*) and one dependent clause (*when the bell rang*).
+
+   </details>
+
+7. <!-- q: open id="a93f52e8" -->
+   Name the purpose of each sentence: "Close the gate." "Who closed the gate?" "The gate is closed." "What a heavy gate!"
+
+   <details><summary>Answer</summary>
+
+   A command, a question, a statement, an exclamation.
 
    </details>
 

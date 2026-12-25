@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 208" width="620" height="208" role="img">
+<title>The four layers of a paragraph</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="10.0" width="150.0" height="42.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="87.0" y="37.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Point</text>
+<rect x="168.0" y="10.0" width="436.0" height="42.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="386.0" y="36.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Bus lanes save time.</text>
+<rect x="12.0" y="58.0" width="150.0" height="42.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="87.0" y="85.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Evidence</text>
+<rect x="168.0" y="58.0" width="436.0" height="42.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="386.0" y="84.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A 60-minute trip takes 35.</text>
+<rect x="12.0" y="106.0" width="150.0" height="42.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="87.0" y="133.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Explanation</text>
+<rect x="168.0" y="106.0" width="436.0" height="42.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="386.0" y="132.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The bus doesn't wait behind cars.</text>
+<rect x="12.0" y="154.0" width="150.0" height="42.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="87.0" y="181.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Link</text>
+<rect x="168.0" y="154.0" width="436.0" height="42.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="386.0" y="180.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Time is not the only thing it saves.</text>
+</svg>

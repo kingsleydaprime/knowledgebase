@@ -72,17 +72,17 @@ Start at lesson 01 and read in order: each lesson uses only what came before. Pa
 
 ### Language, thinking and speaking
 
-22. [[english-writing/22-sounds-of-english|22 — Sounds of English]]: vowels and consonants, phonetics and phonology. *Coming soon.*
-23. [[english-writing/23-word-formation|23 — Word Formation]]: how English builds words from roots, prefixes and suffixes. *Coming soon.*
-24. [[english-writing/24-modality|24 — Modality]]: can, may, must and the other modal verbs, and what they signal. *Coming soon.*
+22. [[english-writing/22-sounds-of-english|22 — Sounds of English]]: vowels and consonants, phonetics and phonology.
+23. [[english-writing/23-word-formation|23 — Word Formation]]: how English builds words from roots, prefixes and suffixes.
+24. [[english-writing/24-modality|24 — Modality]]: can, may, must and the other modal verbs, and what they signal.
 25. [[english-writing/25-figures-of-speech|25 — Figures of Speech]]: metaphor, simile, irony and the other figures, and when to use them. *Coming soon.*
 26. [[english-writing/26-pre-writing|26 — Pre-Writing and the Writing Process]]: purpose, reader and key message, brainstorming, outlining, and the five steps from planning to proofreading.
-27. [[english-writing/27-essays-and-note-making|27 — Essays and Note-Making]]: structuring an essay, and making notes from what you read and hear. *Coming soon.*
+27. [[english-writing/27-essays-and-note-making|27 — Essays and Note-Making]]: structuring an essay, and making notes from what you read and hear.
 28. [[english-writing/28-types-and-goals-of-communication|28 — Types and Goals of Communication]]: the six components of the communication process, the kinds and purposes of communication, and choosing a channel.
 29. [[english-writing/29-interpersonal-communication|29 — Interpersonal Communication]]: talking well one-to-one and in small groups. *Coming soon.*
 30. [[english-writing/30-public-speaking|30 — Public Speaking]]: preparing for the audience, structure, slides, delivery and body language, and handling questions.
 31. [[english-writing/31-crisis-and-public-communication|31 — Crisis and Public Communication]]: principles, stakeholders, misinformation, press releases, recalls and rewriting a weak public post (GEG 411).
-32. [[english-writing/32-ict-in-language-learning|32 — ICT in Language Learning]]: digital tools for learning and improving a language. *Coming soon.*
+32. [[english-writing/32-ict-in-language-learning|32 — ICT in Language Learning]]: digital tools for learning and improving a language.
 
 
 ## Related

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 128" width="700" height="128" role="img">
+<title>Two ways to ask</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="332.0" height="104.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="178.0" y="48.6" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">It works, you watch</text>
+<text x="178.0" y="71.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Write my essay." The tool gets the</text>
+<text x="178.0" y="91.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">practice.</text>
+<path d="M 312.0 24.0 L 328.0 40.0 M 328.0 24.0 L 312.0 40.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<rect x="356.0" y="12.0" width="332.0" height="104.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="522.0" y="48.6" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">You work, it coaches</text>
+<text x="522.0" y="71.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Name my three commonest mistakes." You</text>
+<text x="522.0" y="91.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">get the practice.</text>
+<path d="M 655.0 32 L 662.0 40.0 L 675.0 23.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+</svg>

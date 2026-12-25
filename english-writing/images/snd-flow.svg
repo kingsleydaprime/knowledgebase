@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" role="img">
+<title>A vowel and a consonant</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60 62 Q 150 40 206 66 M 60 128 Q 150 150 206 124" stroke="#1f2933" stroke-width="5" fill="none"/>
+<line x1="60.0" y1="95.0" x2="262.0" y2="95.0" stroke="#059669" stroke-width="5"/>
+<line x1="262.0" y1="95.0" x2="253.4" y2="100.2" stroke="#059669" stroke-width="5"/>
+<line x1="262.0" y1="95.0" x2="253.4" y2="89.8" stroke="#059669" stroke-width="5"/>
+<text x="150.0" y="178.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">vowel: aaah</text>
+<text x="150.0" y="200.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the air flows out</text>
+<path d="M 390 62 Q 480 40 536 66 M 390 128 Q 480 150 536 124" stroke="#1f2933" stroke-width="5" fill="none"/>
+<line x1="390.0" y1="95.0" x2="514.0" y2="95.0" stroke="#dc2626" stroke-width="5"/>
+<line x1="514.0" y1="95.0" x2="505.4" y2="100.2" stroke="#dc2626" stroke-width="5"/>
+<line x1="514.0" y1="95.0" x2="505.4" y2="89.8" stroke="#dc2626" stroke-width="5"/>
+<path d="M 536 66 Q 554 82 536 95 M 536 124 Q 554 108 536 95" stroke="#dc2626" stroke-width="9" fill="none"/>
+<text x="480.0" y="178.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">consonant: b</text>
+<text x="480.0" y="200.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the lips stop it</text>
+</svg>

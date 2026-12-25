@@ -51,6 +51,20 @@ Reading for meaning is good listening, on paper.
 4. **Read between the lines**: what does the writer imply, and what's their tone?
 5. **Check**: can you say the passage back in your own words?
 
+## Four speeds of reading
+<!-- bite: 22e66818-2212-4e60-87be-46227fe49483 -->
+
+You don't read a novel and a bus timetable in the same way.
+
+![Skimming runs over the first and last lines of a page; scanning hunts for one time.](images/scan-skim.svg)
+
+1. **Skimming**: fast, for the general idea.
+2. **Scanning**: fast, hunting for **one** thing, such as a name, a date or a price. Ignore the rest.
+3. **Intensive reading**: slow and careful, for full understanding. Use it for exam passages.
+4. **Extensive reading**: long and easy, for pleasure. It quietly grows your vocabulary.
+
+When you meet a **strange word**, don't run to the dictionary. Look at the words round it (the **context**) and at its pieces, make a guess, and check later.
+
 ## The passage
 <!-- bite: 9a6082be-2ab2-4978-b671-d7d8bf28aba3 -->
 
@@ -251,6 +265,15 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    It implies the authorities haven't kept their word and may not be trusted to, without saying so directly. The tone is critical, perhaps frustrated: "despite three promises" and "remains" carry it.
+
+   </details>
+
+6. <!-- q: open id="c1d75e02" -->
+   Which speed of reading suits each: (a) finding your name on an admission list, (b) deciding whether a book is worth borrowing, (c) studying the terms of a contract?
+
+   <details><summary>Answer</summary>
+
+   (a) Scanning: you want one thing. (b) Skimming: you want the general idea. (c) Intensive reading: every word counts.
 
    </details>
 

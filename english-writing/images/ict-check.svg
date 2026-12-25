@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="560" height="130" role="img">
+<title>What the checker lets through</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="16.0" y="16.0" width="98.0" height="46.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="65.0" y="45.5" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I</text>
+<rect x="122.0" y="16.0" width="98.0" height="46.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="171.0" y="45.5" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">will</text>
+<rect x="228.0" y="16.0" width="98.0" height="46.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="277.0" y="45.5" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">meat</text>
+<text x="277.0" y="86.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">meet</text>
+<rect x="334.0" y="16.0" width="98.0" height="46.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="383.0" y="45.5" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you</text>
+<rect x="440.0" y="16.0" width="98.0" height="46.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="489.0" y="45.5" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">their.</text>
+<text x="489.0" y="86.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">there</text>
+<text x="280.0" y="116.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Every word exists, so the simple checker is happy.</text>
+</svg>

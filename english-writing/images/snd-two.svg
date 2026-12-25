@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 140" width="700" height="140" role="img">
+<title>Phonetics and phonology</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="12.0" width="332.0" height="116.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="178.0" y="54.6" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Phonetics</text>
+<text x="178.0" y="77.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">How is /p/ made? The lips close, the air</text>
+<text x="178.0" y="97.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bursts out, and the ear hears it.</text>
+<rect x="356.0" y="12.0" width="332.0" height="116.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="522.0" y="54.6" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Phonology</text>
+<text x="522.0" y="77.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">What does /p/ do in English? Change it to</text>
+<text x="522.0" y="97.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/b/, and pin becomes bin.</text>
+</svg>

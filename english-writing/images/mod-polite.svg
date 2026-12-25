@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img">
+<title>Three steps of politeness</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="134.0" width="180.0" height="56.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="120.0" y="160.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Can I…?</text>
+<text x="120.0" y="182.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">friendly</text>
+<rect x="220.0" y="88.0" width="180.0" height="102.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="310.0" y="114.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Could I…?</text>
+<text x="310.0" y="136.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">more polite</text>
+<rect x="410.0" y="42.0" width="180.0" height="148.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="68.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">May I…?</text>
+<text x="500.0" y="90.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">formal</text>
+</svg>
