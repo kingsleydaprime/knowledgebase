@@ -41,7 +41,7 @@ So a question the course has dodged: **how many inputs can one output drive?**
 
 The answer is "as many as you like, but it gets slower with every one" — and past a point, unusably slow. **The fix is a component that computes nothing at all**, which sounds absurd until you see the numbers.
 
-**This module also covers the three faults that kill real hardware** — floating inputs, bus contention and supply droop. Every one of them was named in the [[build-your-own-shit/17-your-own-cpu/04-breadboard|breadboard build track]] without explanation. Here is the explanation.
+**This module also covers the three faults that kill real hardware** — floating inputs, bus contention and supply droop. Every one of them was named in the [[builds/your-own-cpu/04-breadboard|breadboard build track]] without explanation. Here is the explanation.
 
 ---
 
@@ -519,7 +519,7 @@ The optimum balances the two, and lands near a branching factor of <strong>3 to 
 - [[how-computers-work/index|How Computers Work — course index]]
 - [[how-computers-work/01-electricity/05-the-digital-abstraction|Module 5]] — the noise margin droop threatens
 - [[how-computers-work/05-combinational/01-multiplexers-and-decoders|Module 20]] — decoders as contention-proof enables
-- [[build-your-own-shit/17-your-own-cpu/04-breadboard|PRIME-1 breadboard track]] — where these three faults actually bite
+- [[builds/your-own-cpu/04-breadboard|PRIME-1 breadboard track]] — where these three faults actually bite
 - [[hardware/index|hardware/]] — practical electronics and components
 
 ## About this lesson

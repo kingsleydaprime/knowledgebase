@@ -85,7 +85,7 @@ So each section below gives you:
 
 **What to watch for:** the datapath diagram will look familiar, because you built every box in it. **The new idea is the control unit** — the block turning an opcode into the signals steering everything else.
 
-You have already met it concretely: the control table in [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|the PRIME-1 build guide]] is exactly this, for a real ISA. **Read the datapath note with that table beside you** and the abstraction will not be abstract.
+You have already met it concretely: the control table in [[builds/your-own-cpu/01-digital-simulator|the PRIME-1 build guide]] is exactly this, for a real ISA. **Read the datapath note with that table beside you** and the abstraction will not be abstract.
 
 ---
 
@@ -257,7 +257,7 @@ That is four notes. **Everything else can follow while you build**, and building
 - [[os/index|os/]]
 - [[compilers/index|compilers/]]
 - [[programming-language-theory/index|programming-language-theory/]]
-- [[build-your-own-shit/17-your-own-cpu/index|Build Your Own CPU — the four build tracks]]
+- [[build-your-own-shit/17-your-own-cpu|Build Your Own CPU — the four build tracks]]
 
 ## About this lesson
 <!-- bite: d9107d2d-74d3-410b-8027-12c79f502a80 -->

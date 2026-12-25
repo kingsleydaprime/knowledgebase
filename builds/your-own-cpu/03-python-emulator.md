@@ -456,9 +456,9 @@ The natural next step is not more features — it is **building the same machine
 ## Related
 <!-- bite: 0b36223b-949d-48ff-ab4d-7e694cec47b3 -->
 
-- [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
-- [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|Track 1 — Digital simulator]] — build it as a circuit
-- [[build-your-own-shit/17-your-own-cpu/02-verilog|Track 2 — Verilog]]
-- [[build-your-own-shit/17-your-own-cpu/04-breadboard|Track 4 — Breadboard]]
+- [[build-your-own-shit/17-your-own-cpu|PRIME-1 index and ISA spec]]
+- [[builds/your-own-cpu/01-digital-simulator|Track 1 — Digital simulator]] — build it as a circuit
+- [[builds/your-own-cpu/02-verilog|Track 2 — Verilog]]
+- [[builds/your-own-cpu/04-breadboard|Track 4 — Breadboard]]
 - [[how-computers-work/06-memory/02-registers-and-counters|module 25]] — the register file and PC this emulates
 - [[build-your-own-shit/04-your-own-language|Your Own Language]] — the compiler that will target this ISA

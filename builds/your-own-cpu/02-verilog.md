@@ -14,7 +14,7 @@ How is real hardware built? Not by drawing gates: by writing text that a tool tu
 > [!WARNING]
 > **The Verilog on this page has not been simulated.** Unlike tracks 1 and 3, whose Python was executed and whose output is the real output, this environment had no `iverilog` or `verilator` available.
 >
-> The design **structurally mirrors `datapath.py` from [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|track 1]]**, which *is* verified against the track-3 emulator — same control table, same signal names, same datapath order. But mirroring a verified model is not the same as running.
+> The design **structurally mirrors `datapath.py` from [[builds/your-own-cpu/01-digital-simulator|track 1]]**, which *is* verified against the track-3 emulator — same control table, same signal names, same datapath order. But mirroring a verified model is not the same as running.
 >
 > **Treat it as a careful draft to verify, not a known-good answer.** Section 6 gives you the exact commands. If it fails, that is a genuine bug in this page and worth telling me about.
 
@@ -374,8 +374,8 @@ The most likely culprits, in order:
 ## Related
 <!-- bite: 7a896d5a-da1b-4389-aaaf-68e2a8d55966 -->
 
-- [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
-- [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|Track 1]] — the verified `datapath.py` this mirrors
-- [[build-your-own-shit/17-your-own-cpu/03-python-emulator|Track 3]] — the oracle to diff against
-- [[build-your-own-shit/17-your-own-cpu/04-breadboard|Track 4 — Breadboard]]
+- [[build-your-own-shit/17-your-own-cpu|PRIME-1 index and ISA spec]]
+- [[builds/your-own-cpu/01-digital-simulator|Track 1]] — the verified `datapath.py` this mirrors
+- [[builds/your-own-cpu/03-python-emulator|Track 3]] — the oracle to diff against
+- [[builds/your-own-cpu/04-breadboard|Track 4 — Breadboard]]
 - [[how-computers-work/06-memory/01-latches-and-flip-flops|module 24]] — what `always @(posedge clk)` actually builds

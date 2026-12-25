@@ -53,7 +53,7 @@ Each guide works in any programming language, and follows the same plan:
 14. [[build-your-own-shit/14-your-own-blockchain|Blockchain]]: blocks, mining, wallets and a network of nodes. Watch two of your nodes disagree, then agree on their own.
 15. [[build-your-own-shit/15-your-own-smart-contract-vm|Smart Contract VM]]: a machine that runs smart contracts and charges for each step, like Ethereum's.
 16. [[build-your-own-shit/16-your-own-token-and-wallet|Token and Wallet]]: a cryptocurrency token on a real test network, and a wallet whose addresses match MetaMask's.
-17. [[build-your-own-shit/17-your-own-cpu/index|CPU (PRIME-1)]]: design a simple processor and build it four ways: in a logic simulator, in Verilog, in Python, and on a breadboard. The final project of [[how-computers-work/index|How Computers Work]].
+17. [[build-your-own-shit/17-your-own-cpu|CPU (PRIME-1)]]: design a simple processor and build it four ways: in a logic simulator, in Verilog, in Python, and on a breadboard. The final project of [[how-computers-work/index|How Computers Work]].
 18. [[build-your-own-shit/18-your-own-compiler|Compiler]]: the sequel to guide 4: turn your language into real machine code that runs on your computer.
 19. [[build-your-own-shit/19-your-own-tcp-ip-stack|TCP/IP Stack]]: your own internet networking, from raw packets up. `ping` answers, and guide 1's web server runs on top of it.
 20. [[build-your-own-shit/20-your-own-raft-kv-store|Raft Key-Value Store]]: a database spread across several machines that keeps every saved value even when the leader machine dies.

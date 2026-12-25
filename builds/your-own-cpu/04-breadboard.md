@@ -257,7 +257,7 @@ These are hardware problems, and none of them look like logic bugs — which is 
 
 **Stop at milestone 8** if you want the full thing. R1 = 55 on a row of LEDs, on a machine you wired by hand, is the end of this course.
 
-**Do not** try to widen it to 16 bits, add pipelining, or attach real peripherals. Build the small one, understand it, and do the ambitious version on an FPGA in [[build-your-own-shit/17-your-own-cpu/02-verilog|track 2]] where wires are free.
+**Do not** try to widen it to 16 bits, add pipelining, or attach real peripherals. Build the small one, understand it, and do the ambitious version on an FPGA in [[builds/your-own-cpu/02-verilog|track 2]] where wires are free.
 
 ## If you'd rather follow a proven design
 <!-- bite: ea73f502-09b1-4d88-b764-d1ca014f46bf -->
@@ -269,8 +269,8 @@ These are hardware problems, and none of them look like logic bugs — which is 
 ## Related
 <!-- bite: 55e6fad5-522f-415c-b011-b6d94a93663f -->
 
-- [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
-- [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|Track 1]] — the control table this ROM is generated from
-- [[build-your-own-shit/17-your-own-cpu/03-python-emulator|Track 3]] — the oracle to step against
+- [[build-your-own-shit/17-your-own-cpu|PRIME-1 index and ISA spec]]
+- [[builds/your-own-cpu/01-digital-simulator|Track 1]] — the control table this ROM is generated from
+- [[builds/your-own-cpu/03-python-emulator|Track 3]] — the oracle to step against
 - [[how-computers-work/03-transistors/04-making-a-chip|module 14]] — what you are doing by hand, done photographically
 - [[hardware/index|hardware/]] — practical electronics, breadboarding and components

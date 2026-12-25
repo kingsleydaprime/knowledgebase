@@ -89,7 +89,7 @@ The course has three stages. **Go in order through Stage 1**: each module depend
 
 ### Stage 3: Build your own computer (the final project)
 
-Design a simple computer called **PRIME-1**, then write its software. This is where the bottom-up and top-down halves meet: a program in a language you made, compiled by a compiler you wrote, running on a processor you designed. The design is here; the hands-on building is in [[build-your-own-shit/17-your-own-cpu/index|Build Your Own CPU]], in a simulator, in Verilog, in Python or on a breadboard.
+Design a simple computer called **PRIME-1**, then write its software. This is where the bottom-up and top-down halves meet: a program in a language you made, compiled by a compiler you wrote, running on a processor you designed. The design is here; the hands-on building is in [[build-your-own-shit/17-your-own-cpu|Build Your Own CPU]], in a simulator, in Verilog, in Python or on a breadboard.
 
 28. [[how-computers-work/08-capstone/01-design-the-cpu|Design the PRIME-1 CPU]]: deciding how big numbers are, how many registers, and how memory works.
 29. [[how-computers-work/08-capstone/02-the-isa|The PRIME-1 ISA]]: the set of instructions the processor understands, and how each is written in binary.

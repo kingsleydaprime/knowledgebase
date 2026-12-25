@@ -464,7 +464,7 @@ This is exactly what a compiler's <strong>register allocator</strong> computes (
 <!-- bite: dd68be3b-ed66-42ae-8110-0d1c69008b92 -->
 
 - [[how-computers-work/index|How Computers Work — course index]]
-- [[build-your-own-shit/17-your-own-cpu/index|Build Your Own CPU]] — the four build tracks implementing this design
+- [[build-your-own-shit/17-your-own-cpu|Build Your Own CPU]] — the four build tracks implementing this design
 - [[computer-architecture/03-instruction-sets|computer-architecture/instruction sets]] — RISC vs CISC in depth
 - [[how-computers-work/06-memory/02-registers-and-counters|module 25]] — the register file whose cost drives decision 2
 

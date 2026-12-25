@@ -542,7 +542,7 @@ For each layer, answer three questions — the ones [[how-computers-work/index|t
 
 - [[how-computers-work/index|How Computers Work — course index]]
 - [[how-computers-work/08-capstone/06-build-the-language|Module 33]] — the compiler this traces
-- [[build-your-own-shit/17-your-own-cpu/index|Build Your Own CPU]] — the four hardware builds
+- [[build-your-own-shit/17-your-own-cpu|Build Your Own CPU]] — the four hardware builds
 - [[how-computers-work/07-the-bridge|Module 27 — The Bridge]] — the upper stack in depth
 
 ## About this lesson

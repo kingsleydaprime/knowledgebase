@@ -1,3 +1,7 @@
+---
+id: 001cc230-887d-4b9c-9bd4-348958f4d4b5
+---
+
 # Build Your Own CPU — PRIME-1
 
 **Build Your Own CPU is a guide where you design an instruction set, build the processor that runs it four different ways, then write the assembler, emulator and compiler that target it.**
@@ -9,6 +13,7 @@ Every other guide in this folder builds something *on top of* a computer. This o
 > **Why four tracks?** A CPU is the one artefact where the medium changes what you learn. Wiring gates in a simulator teaches you what a datapath *is*; writing Verilog teaches you how hardware is actually described; a Python emulator teaches you what an ISA *means*; a breadboard teaches you that all of it is physical. **They are not alternatives. They are four passes over the same design**, each cheap once you have done the previous one.
 
 ## What you're building
+<!-- bite: 2af53565-d484-4623-8a6d-49e20f0aa282 -->
 
 **PRIME-1** — a 16-bit processor with 8 registers, 16 instructions, and 64 KB of addressable memory. Small enough to fit on one page, big enough to run real programs.
 
@@ -24,6 +29,7 @@ By the end you will have:
 **What you're deliberately not building:** pipelining, caches, interrupts, virtual memory, or an operating system. Those are [[computer-architecture/index|computer-architecture/]] and [[build-your-own-shit/05-your-own-os|your own OS]]. PRIME-1 is a *correct* processor, not a fast one — and getting a correct one running is the lesson.
 
 ## What you need first
+<!-- bite: 62f5c823-ca20-4cff-a2e1-633854ea34ef -->
 
 **Required — from [[how-computers-work/index|How Computers Work]]:**
 
@@ -43,13 +49,14 @@ By the end you will have:
 **Verilog:** Track 2 teaches enough Verilog to build PRIME-1 as it goes, but it is not a Verilog course. It is a CPU guide that happens to use Verilog, and there is no separate hardware-description course to lean on yet.
 
 ## The four tracks
+<!-- bite: 1fbc9ea8-4952-4a7a-907a-c4dc0edf7166 -->
 
 | Track | You produce | Time | What it teaches that others don't |
 | :--- | :--- | :--- | :--- |
-| **[[build-your-own-shit/17-your-own-cpu/01-digital-simulator\|1 — Digital simulator]]** | A clickable circuit | A weekend | **What a datapath physically is.** You see the buses light up and can single-step the clock |
-| **[[build-your-own-shit/17-your-own-cpu/02-verilog\|2 — Verilog]]** | Synthesisable HDL | 2–3 evenings | How hardware is really described and verified. Runs on an FPGA if you have one |
-| **[[build-your-own-shit/17-your-own-cpu/03-python-emulator\|3 — Python emulator]]** | An emulator + debugger | One evening | **What an ISA means** as a contract, independent of any implementation |
-| **[[build-your-own-shit/17-your-own-cpu/04-breadboard\|4 — Breadboard]]** | A physical machine | Weeks | That all of it is voltages on wires. Unforgettable, and slow |
+| **[[builds/your-own-cpu/01-digital-simulator\|1 — Digital simulator]]** | A clickable circuit | A weekend | **What a datapath physically is.** You see the buses light up and can single-step the clock |
+| **[[builds/your-own-cpu/02-verilog\|2 — Verilog]]** | Synthesisable HDL | 2–3 evenings | How hardware is really described and verified. Runs on an FPGA if you have one |
+| **[[builds/your-own-cpu/03-python-emulator\|3 — Python emulator]]** | An emulator + debugger | One evening | **What an ISA means** as a contract, independent of any implementation |
+| **[[builds/your-own-cpu/04-breadboard\|4 — Breadboard]]** | A physical machine | Weeks | That all of it is voltages on wires. Unforgettable, and slow |
 
 **Suggested order: 3 → 1 → 2 → 4.**
 
@@ -59,14 +66,17 @@ Then build the circuit to see it, then Verilog to describe it properly, then bre
 
 **The tracks in that order:**
 
-1. [[build-your-own-shit/17-your-own-cpu/03-python-emulator|03 — Python emulator]]
-2. [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|01 — Digital simulator]]
-3. [[build-your-own-shit/17-your-own-cpu/02-verilog|02 — Verilog]]
-4. [[build-your-own-shit/17-your-own-cpu/04-breadboard|04 — Breadboard]]
+1. [[builds/your-own-cpu/03-python-emulator|03 — Python emulator]]
+2. [[builds/your-own-cpu/01-digital-simulator|01 — Digital simulator]]
+3. [[builds/your-own-cpu/02-verilog|02 — Verilog]]
+4. [[builds/your-own-cpu/04-breadboard|04 — Breadboard]]
+
+**Want PRIME-1 built with you, four ways?** [[builds/your-own-cpu/index|Your Own CPU]] is the build: the same four tracks as lessons, in the order above, with the emulator's code printed in full.
 
 ---
 
 ## The PRIME-1 specification
+<!-- bite: e4d07018-7ab0-4d79-b119-06f73aa6ab56 -->
 
 **All four tracks implement exactly this.** Keep this page open while you build.
 
@@ -161,6 +171,7 @@ halt:   JMP  halt           ; spin forever
 ---
 
 ## The build order
+<!-- bite: 95aae441-d647-4a1a-b4b0-0fca555ba06b -->
 
 Whichever track you take, build in this sequence. **Each milestone runs.**
 
@@ -176,6 +187,7 @@ Whichever track you take, build in this sequence. **Each milestone runs.**
 **Do not skip step 1 to "save time".** A machine that fetches and does nothing else is 20 minutes of work and eliminates half the possible bugs in every later step.
 
 ## The parts that will bite you
+<!-- bite: 8f100d44-1df0-4669-aa44-44e92c5ac198 -->
 
 - **Off-by-one on the PC.** Branch offsets are relative to PC-after-increment. Decide once, write it in your spec, and make the emulator authoritative.
 - **Sign extension.** A 6-bit immediate of `111111` is $-1$, not 63. Forgetting this makes backward branches jump forward into nothing.
@@ -185,6 +197,7 @@ Whichever track you take, build in this sequence. **Each milestone runs.**
 - **Word vs byte addressing.** PRIME-1 is word-addressed: `mem[5]` is the sixth 16-bit word, not byte 5. Mixing this up corrupts every load.
 
 ## How to know it works
+<!-- bite: af57da5d-80f1-448e-a739-b8341c44ad36 -->
 
 **The emulator is your oracle.** Write it first, test it hard, then diff every other track against it:
 
@@ -194,6 +207,7 @@ Whichever track you take, build in this sequence. **Each milestone runs.**
 4. **Edge cases.** Overflow, negative immediates, branch to self, write to R0, load from address 0.
 
 ## Where to stop
+<!-- bite: cb65d5da-2e3b-462d-8f78-36cbc10e9524 -->
 
 **Stop when the reference program prints 55 on at least two tracks.** That is a complete, working computer of your own design.
 
@@ -202,13 +216,16 @@ Whichever track you take, build in this sequence. **Each milestone runs.**
 **Not worth it here:** pipelining, caches or superscalar execution. They are the subject of [[computer-architecture/index|computer-architecture/]], and bolting them onto a first CPU teaches less than reading about them and building a second one later.
 
 ## About this guide
+<!-- bite: 77db5dd4-6493-421c-978d-f4656337c49c -->
 
 - **Level:** advanced.
 
 ## Related
+<!-- bite: fac1dba1-523d-4e84-a89a-d621991dfe25 -->
 
 - [[how-computers-work/index|How Computers Work]] — the course this is the capstone of
 - [[build-your-own-shit/04-your-own-language|Your Own Language]] — the compiler that will target PRIME-1
 - [[build-your-own-shit/05-your-own-os|Your Own OS]] — what runs on a *real* CPU
 - [[computer-architecture/index|computer-architecture/]] — pipelining, caches, and everything PRIME-1 leaves out
+- [[builds/your-own-cpu/index|Your Own CPU]] — PRIME-1 built four ways, step by step
 - [[build-your-own-shit/index|Build Your Own Shit index]]

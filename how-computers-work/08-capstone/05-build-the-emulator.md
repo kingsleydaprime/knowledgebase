@@ -37,7 +37,7 @@ The emulator is the easiest track to build — one evening — and the most valu
 
 Without a reference, you stare at a schematic and guess. With one, you run the same program on both, compare state cycle by cycle, and find the exact cycle where they diverge. **That cycle contains your bug.**
 
-**An emulator turns debugging from an art into a search.** That is why [[build-your-own-shit/17-your-own-cpu/index|the build guide]] insists you write it first, before wiring anything.
+**An emulator turns debugging from an art into a search.** That is why [[build-your-own-shit/17-your-own-cpu|the build guide]] insists you write it first, before wiring anything.
 
 ---
 
@@ -426,7 +426,7 @@ Flip <code>RegWrite</code> to 0 for <code>ADD</code>, or <code>ALUSrc</code> to 
 <!-- bite: 921f5cbd-2975-47e4-9637-4762c1e25c64 -->
 
 - [[how-computers-work/index|How Computers Work — course index]]
-- [[build-your-own-shit/17-your-own-cpu/03-python-emulator|Track 3]] — the emulator implementation
+- [[builds/your-own-cpu/03-python-emulator|Track 3]] — the emulator implementation
 - [[how-computers-work/08-capstone/03-build-the-hardware|Module 30]] — the datapath model this is diffed against
 - [[how-computers-work/08-capstone/02-the-isa|Module 29]] — the disassembler the debugger uses
 

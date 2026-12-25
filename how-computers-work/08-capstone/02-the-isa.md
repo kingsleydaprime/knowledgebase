@@ -176,7 +176,7 @@ The lab runs this over **6,267 encodings** — every register combination for ev
 
 <details><summary>Check your answer</summary>
 
-**You cannot, cleanly.** This is the gap [[build-your-own-shit/17-your-own-cpu/index|the build guide]] flags and [[how-computers-work/08-capstone/01-design-the-cpu|module 28]] told you to fix.
+**You cannot, cleanly.** This is the gap [[build-your-own-shit/17-your-own-cpu|the build guide]] flags and [[how-computers-work/08-capstone/01-design-the-cpu|module 28]] told you to fix.
 
 **The ugly workaround:** store R7 into memory, then use self-modifying code — write a `JMP` instruction with the right address into the instruction stream and jump to it. This works, it is genuinely how some early machines did it, and it is horrible: it breaks with caches, it breaks with read-only code, and it is unanalysable.
 
@@ -493,7 +493,7 @@ The fix: at the top of any function that calls another, <strong>push R7 onto a s
 
 - [[how-computers-work/index|How Computers Work — course index]]
 - [[how-computers-work/08-capstone/01-design-the-cpu|Module 28]] — the decisions this encodes
-- [[build-your-own-shit/17-your-own-cpu/index|Build Your Own CPU]] — the four implementations of this contract
+- [[build-your-own-shit/17-your-own-cpu|Build Your Own CPU]] — the four implementations of this contract
 - [[computer-architecture/03-instruction-sets|computer-architecture/instruction sets]] — RISC vs CISC, real ISAs
 
 ## About this lesson

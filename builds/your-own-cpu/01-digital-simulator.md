@@ -472,9 +472,9 @@ The differential test at the end is the technique the master guide insists on: t
 ## Related
 <!-- bite: 53951779-42bc-442e-8060-281a6646032d -->
 
-- [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
-- [[build-your-own-shit/17-your-own-cpu/03-python-emulator|Track 3 — Python emulator]] — build this first; it is your oracle
-- [[build-your-own-shit/17-your-own-cpu/02-verilog|Track 2 — Verilog]] — the same design, described rather than drawn
-- [[build-your-own-shit/17-your-own-cpu/04-breadboard|Track 4 — Breadboard]]
+- [[build-your-own-shit/17-your-own-cpu|PRIME-1 index and ISA spec]]
+- [[builds/your-own-cpu/03-python-emulator|Track 3 — Python emulator]] — build this first; it is your oracle
+- [[builds/your-own-cpu/02-verilog|Track 2 — Verilog]] — the same design, described rather than drawn
+- [[builds/your-own-cpu/04-breadboard|Track 4 — Breadboard]]
 - [[how-computers-work/05-combinational/04-the-alu|module 23]] — the ALU you are placing
 - [[how-computers-work/06-memory/02-registers-and-counters|module 25]] — the register file and PC

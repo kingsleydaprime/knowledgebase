@@ -242,7 +242,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 
 **D. A type checker.** → [[compilers/05-type-systems-and-checking|compilers/05]], and [[build-your-own-shit/04-your-own-language|guide 04]] option B.
 
-**E. Retarget it.** Emit ARM64, or PRIME-1 assembly from [[build-your-own-shit/17-your-own-cpu/index|guide 17]]. **A second target is the real test of whether your IR was well designed** — if the back end was properly separated, the front end and optimiser should need no changes at all.
+**E. Retarget it.** Emit ARM64, or PRIME-1 assembly from [[build-your-own-shit/17-your-own-cpu|guide 17]]. **A second target is the real test of whether your IR was well designed** — if the back end was properly separated, the front end and optimiser should need no changes at all.
 
 ## Per-language toolkit
 <!-- bite: a73459d0-0645-4155-8cf3-f9d74c2055fa -->
@@ -291,7 +291,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 <!-- bite: a41d221d-43c6-466e-8e87-ab230b990728 -->
 
 - [[build-your-own-shit/04-your-own-language|Your Own Language]] — the interpreter this is the sequel to
-- [[build-your-own-shit/17-your-own-cpu/index|Your Own CPU]] — retarget this compiler at PRIME-1 and close the loop
+- [[build-your-own-shit/17-your-own-cpu|Your Own CPU]] — retarget this compiler at PRIME-1 and close the loop
 - [[how-computers-work/08-capstone/06-build-the-language|How Computers Work, module 33]] — the minimal version, compiling to a 16-bit CPU
 - [[compilers/index|compilers/]] — the reference course for every stage here
 - [[computer-architecture/04-assembly|computer-architecture/assembly]] — the target language

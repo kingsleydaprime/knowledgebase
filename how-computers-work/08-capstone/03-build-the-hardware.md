@@ -364,14 +364,14 @@ control_derive: passed
 ## 8. Now build it — choose a track
 <!-- bite: 9bd86a84-4d25-44bd-b33d-187ab4397f6a -->
 
-The design is complete. **The four build tracks live in [[build-your-own-shit/17-your-own-cpu/index|build-your-own-shit/17-your-own-cpu]]**, because they are builds rather than lessons — and because you will keep them open beside a simulator rather than reading them straight through.
+The design is complete. **The four build tracks live in [[build-your-own-shit/17-your-own-cpu|build-your-own-shit/17-your-own-cpu]]**, because they are builds rather than lessons — and because you will keep them open beside a simulator rather than reading them straight through.
 
 | Track | You produce | Time | What only this track teaches |
 | :--- | :--- | :--- | :--- |
-| [[build-your-own-shit/17-your-own-cpu/03-python-emulator\|3 — Python emulator]] | Emulator + assembler | One evening | **What the ISA means**, and it becomes your oracle |
-| [[build-your-own-shit/17-your-own-cpu/01-digital-simulator\|1 — Digital simulator]] | A clickable circuit | A weekend | **What a datapath physically is** — you watch buses light up |
-| [[build-your-own-shit/17-your-own-cpu/02-verilog\|2 — Verilog]] | Synthesisable HDL | 2–3 evenings | How hardware is really described; runs on an FPGA |
-| [[build-your-own-shit/17-your-own-cpu/04-breadboard\|4 — Breadboard]] | A physical machine | Weeks | That all of it is voltages on wires |
+| [[builds/your-own-cpu/03-python-emulator\|3 — Python emulator]] | Emulator + assembler | One evening | **What the ISA means**, and it becomes your oracle |
+| [[builds/your-own-cpu/01-digital-simulator\|1 — Digital simulator]] | A clickable circuit | A weekend | **What a datapath physically is** — you watch buses light up |
+| [[builds/your-own-cpu/02-verilog\|2 — Verilog]] | Synthesisable HDL | 2–3 evenings | How hardware is really described; runs on an FPGA |
+| [[builds/your-own-cpu/04-breadboard\|4 — Breadboard]] | A physical machine | Weeks | That all of it is voltages on wires |
 
 **Do track 3 first**, whatever else you do. It takes an evening, it makes the ISA concrete, and every other track is debugged by diffing against it.
 
@@ -484,7 +484,7 @@ On a physical build you also want it to <strong>stop the clock</strong> or light
 <!-- bite: 283071aa-150b-487f-9a1b-57582133b42a -->
 
 - [[how-computers-work/index|How Computers Work — course index]]
-- [[build-your-own-shit/17-your-own-cpu/index|Build Your Own CPU]] — the four build tracks
+- [[build-your-own-shit/17-your-own-cpu|Build Your Own CPU]] — the four build tracks
 - [[how-computers-work/08-capstone/02-the-isa|Module 29]] — the ISA this control unit derives from
 - [[computer-architecture/06-the-datapath|computer-architecture/the datapath]]
 - [[computer-architecture/07-pipelining|computer-architecture/pipelining]] — the answer to single-cycle inefficiency

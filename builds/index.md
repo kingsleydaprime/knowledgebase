@@ -6,7 +6,7 @@ subject_group: true
 
 ## What this section is
 
-**Each subject here builds one real thing in one programming language, from an empty folder to a working program.**
+**Each subject here builds one real thing in one programming language (the CPU build uses four media), from an empty folder to a working program.**
 
 You type every file, and every file is explained. By the end you have something that runs, such as your own programming language, and you know what each line in it does.
 
@@ -36,6 +36,12 @@ You build a small language called Suya, with variables, choices, loops and funct
 You give Suya types, such as `let price: number = 1500;`, and a checker that refuses a wrong program before its first line runs. It starts from a finished dynamic Suya.
 
 - [[builds/static-language-in-rust/index|A Static Language in Rust]]: 5 lessons. Do the dynamic one in Rust first, because this one continues its code.
+
+**Your own CPU** (guide: [[build-your-own-shit/17-your-own-cpu|Your Own CPU]])
+
+You design a 16-bit processor called PRIME-1 and build the same chip in four media: as a Python emulator, as a clickable logic circuit, in Verilog, and on a breadboard.
+
+- [[builds/your-own-cpu/index|Your Own CPU]]: 4 lessons. The emulator first, because it becomes the reference the other three are tested against.
 
 ## Related
 
