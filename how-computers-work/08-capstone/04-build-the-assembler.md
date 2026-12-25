@@ -178,7 +178,7 @@ Your assembler works. You add one instruction near the top of a working program,
 
 Save as `assembler_lab.py` next to `prime1.py`, and run `python3 assembler_lab.py`.
 
-**The full two-pass assembler is in [[builds/your-own-cpu/03-python-emulator|track 3]]** — this lab demonstrates *why* it is built that way, and what it owes its user.
+**The full two-pass assembler is in [[practicals/your-own-cpu/03-python-emulator|track 3]]** — this lab demonstrates *why* it is built that way, and what it owes its user.
 
 ```python
 """Why an assembler needs two passes, and what good errors look like."""
@@ -431,7 +431,7 @@ Real assemblers distinguish <strong>local labels</strong> (often written <code>1
 <!-- bite: b3664c2c-5d4a-4b28-a108-ea3110573f08 -->
 
 - [[how-computers-work/index|How Computers Work — course index]]
-- [[builds/your-own-cpu/03-python-emulator|Track 3]] — the full assembler implementation
+- [[practicals/your-own-cpu/03-python-emulator|Track 3]] — the full assembler implementation
 - [[how-computers-work/08-capstone/02-the-isa|Module 29]] — the encoding being generated
 - [[compilers/08-code-generation|compilers/code generation]] — where assembly output and object files are covered
 

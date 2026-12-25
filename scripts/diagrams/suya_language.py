@@ -1,8 +1,8 @@
-"""Draw the pictures for the dynamic-language builds (builds/dynamically-typed-programming-language-in-go and -rust).
+"""Draw the pictures for the dynamic-language builds (practicals/dynamically-typed-programming-language-in-go and -rust).
 
     python3 scripts/diagrams/suya_language.py      # run from the vault root; needs Go
 
-Output: builds/images/suya-*.svg, shared by every language's version. The trees are not typed in by hand: the lesson's own Go
+Output: practicals/images/suya-*.svg, shared by every language's version. The trees are not typed in by hand: the lesson's own Go
 parser is run on each expression, its answer is asserted, and that answer is what gets drawn. The Rust
 lessons reuse those pictures and add suya-rust-*. The stack sizes were measured on 2026-12-24 (rustc 1.96, Linux,
 debug build): 1,000 nested Suya calls overflowed 2 and 4 MB and fitted in 8 and 16 MB.
@@ -16,8 +16,8 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, PIX2, TRUE, Svg, flowchart, save_dot  # noqa: E402
 
-GO = os.path.join('builds', 'dynamically-typed-programming-language-in-go')
-OUT = os.path.join('builds', 'images')
+GO = os.path.join('practicals', 'dynamically-typed-programming-language-in-go')
+OUT = os.path.join('practicals', 'images')
 LAB = {2: '02-building-the-tree', 3: '03-running-programs', 4: '04-functions-that-remember'}
 HEAD = (f'bgcolor="white"; pad=0.25; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=11, color="{INK}", arrowsize=0.8];')

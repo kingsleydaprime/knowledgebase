@@ -175,7 +175,7 @@ Flash is the end of a lineage, and the names are worth knowing because you will 
 | **ROM** | At manufacture, by the mask itself | Never | High-volume fixed firmware |
 | **PROM** | Once, by blowing fuses | Never | One-time configuration |
 | **EPROM** | Electrically | **Ultraviolet light**, ~20 minutes | Older firmware; the chip has a quartz window |
-| **EEPROM** | Electrically | **Electrically**, byte by byte | Small configuration stores, the [[builds/your-own-cpu/04-breadboard\|PRIME-1 control ROM]] |
+| **EEPROM** | Electrically | **Electrically**, byte by byte | Small configuration stores, the [[practicals/your-own-cpu/04-breadboard\|PRIME-1 control ROM]] |
 | **Flash** | Electrically | Electrically, **in large blocks** | SSDs, phones, everything |
 
 **The progression is one of steadily cheaper erasure.** Mask ROM cannot be changed at all. PROM's fuses are physically destroyed. EPROM needed UV photons energetic enough to knock trapped electrons off the floating gate — which is why those chips had a quartz window, and why a sticker over it was mandatory.

@@ -1,8 +1,8 @@
-"""Draw the pictures for the static Rust build of the Suya language (builds/statically-typed-programming-language-in-rust).
+"""Draw the pictures for the static Rust build of the Suya language (practicals/statically-typed-programming-language-in-rust).
 
     python3 scripts/diagrams/suya_static_rust.py    # run from the vault root (a few seconds once the labs are built)
 
-Output: builds/images/suya-static-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
+Output: practicals/images/suya-static-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
 picture is asserted against the lessons' own labs first. The times were measured on 2026-12-24 (Rust 1.96, Linux):
 the middle of 25 runs of fib(27) for each version.
 """
@@ -15,7 +15,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, TRUE, Svg, save_dot  # noqa: E402
 
-OUT = os.path.join('builds', 'images')
+OUT = os.path.join('practicals', 'images')
 BLUE, GREEN, YELLOW, RED, GREY = '#dbeafe', '#d1fae5', '#fef3c7', '#fee2e2', '#e5e7eb'
 HEAD = (f'bgcolor="white"; pad=0.25; fontname="{FONT}"; fontsize=13; color="{GREY}"; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=12, color="{INK}", arrowsize=0.8];')
@@ -23,7 +23,7 @@ HEAD = (f'bgcolor="white"; pad=0.25; fontname="{FONT}"; fontsize=13; color="{GRE
 
 def suya(lesson, source, build='statically-typed-programming-language-in-rust'):
     """Run one stage on some Suya source and return all it prints."""
-    lab, = glob.glob(f'builds/{build}/{lesson:02d}-*/labs/rust')
+    lab, = glob.glob(f'practicals/{build}/{lesson:02d}-*/labs/rust')
     with tempfile.NamedTemporaryFile('w', suffix='.suya') as f:
         f.write(source)
         f.flush()

@@ -1,8 +1,8 @@
-"""Draw the pictures for the Python build of the Suya language (builds/dynamically-typed-programming-language-in-python).
+"""Draw the pictures for the Python build of the Suya language (practicals/dynamically-typed-programming-language-in-python).
 
     python3 scripts/diagrams/suya_python.py    # run from the vault root (about 5 s)
 
-Output: builds/images/suya-python-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
+Output: practicals/images/suya-python-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
 picture is asserted against the lessons' own labs first. The times and the memory figures were measured on 2026-12-24
 (Python 3.14.11, Linux) with /usr/bin/time on fib(27) and cycle.suya; the other languages' times come from their lessons.
 """
@@ -15,14 +15,14 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, TRUE, Svg, save_dot  # noqa: E402
 
-OUT = os.path.join('builds', 'images')
+OUT = os.path.join('practicals', 'images')
 BLUE, GREEN, YELLOW, RED, GREY = '#dbeafe', '#d1fae5', '#fef3c7', '#fee2e2', '#e5e7eb'
 HEAD = (f'bgcolor="white"; pad=0.25; fontname="{FONT}"; fontsize=13; color="{GREY}"; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=11, color="{INK}", arrowsize=0.8];')
 
 
 def lab(lesson):
-    path, = glob.glob(f'builds/dynamically-typed-programming-language-in-python/{lesson:02d}-*/labs/python')
+    path, = glob.glob(f'practicals/dynamically-typed-programming-language-in-python/{lesson:02d}-*/labs/python')
     return path
 
 

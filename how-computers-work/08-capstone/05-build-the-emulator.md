@@ -426,7 +426,7 @@ Flip <code>RegWrite</code> to 0 for <code>ADD</code>, or <code>ALUSrc</code> to 
 <!-- bite: 921f5cbd-2975-47e4-9637-4762c1e25c64 -->
 
 - [[how-computers-work/index|How Computers Work — course index]]
-- [[builds/your-own-cpu/03-python-emulator|Track 3]] — the emulator implementation
+- [[practicals/your-own-cpu/03-python-emulator|Track 3]] — the emulator implementation
 - [[how-computers-work/08-capstone/03-build-the-hardware|Module 30]] — the datapath model this is diffed against
 - [[how-computers-work/08-capstone/02-the-isa|Module 29]] — the disassembler the debugger uses
 

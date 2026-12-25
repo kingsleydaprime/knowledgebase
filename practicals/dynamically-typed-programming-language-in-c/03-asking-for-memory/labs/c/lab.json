@@ -1,0 +1,26 @@
+{
+  "lesson": "practicals/dynamically-typed-programming-language-in-c/03-asking-for-memory/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "./suya",
+      "fizzbuzz.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "fizzbuzz.suya",
+    "interp.c",
+    "interp.h",
+    "scope.c",
+    "scope.h",
+    "value.c",
+    "value.h"
+  ]
+}

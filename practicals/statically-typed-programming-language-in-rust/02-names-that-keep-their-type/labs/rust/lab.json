@@ -1,0 +1,24 @@
+{
+  "lesson": "practicals/statically-typed-programming-language-in-rust/02-names-that-keep-their-type/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "fizzbuzz.suya"
+    ]
+  ],
+  "embedded": [
+    "fizzbuzz.suya"
+  ]
+}

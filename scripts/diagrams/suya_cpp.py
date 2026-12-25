@@ -1,8 +1,8 @@
-"""Draw the pictures for the C++ build of the Suya language (builds/dynamically-typed-programming-language-in-cpp).
+"""Draw the pictures for the C++ build of the Suya language (practicals/dynamically-typed-programming-language-in-cpp).
 
     python3 scripts/diagrams/suya_cpp.py    # run from the vault root; needs g++, make and libasan (about 20 s)
 
-Output: builds/images/suya-cpp-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
+Output: practicals/images/suya-cpp-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
 picture is asserted against the lessons' own labs first. Lesson 4 prints a version with a bug in it, which no lab
 keeps: NAIVE below turns the finished lab back into it, and this script checks that the lesson shows exactly that
 code and that AddressSanitizer still names the bug. The memory figures were measured on 2026-12-24 (GCC 16.2,
@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, PIX2, TRUE, Svg, save_dot  # noqa: E402
 
-OUT = os.path.join('builds', 'images')
+OUT = os.path.join('practicals', 'images')
 BLUE, GREEN, YELLOW, RED, GREY = '#dbeafe', '#d1fae5', '#fef3c7', '#fee2e2', '#e5e7eb'
 HEAD = (f'bgcolor="white"; pad=0.25; fontname="{FONT}"; fontsize=13; color="{GREY}"; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=11, color="{INK}", arrowsize=0.8];')
@@ -44,7 +44,7 @@ NAIVE = {
 
 
 def copy_of(lesson, name):
-    lab, = glob.glob(f'builds/dynamically-typed-programming-language-in-cpp/{lesson:02d}-*/labs/cpp')
+    lab, = glob.glob(f'practicals/dynamically-typed-programming-language-in-cpp/{lesson:02d}-*/labs/cpp')
     return shutil.copytree(lab, os.path.join(TMP, name), ignore=shutil.ignore_patterns('*.o', 'suya', 'suya-check'))
 
 
@@ -66,7 +66,7 @@ def build_all():
     for lesson in (1, 2, 3, 5):
         copy_of(lesson, str(lesson))
     naive = copy_of(4, 'naive')
-    lesson, = glob.glob('builds/dynamically-typed-programming-language-in-cpp/04-*/index.md')
+    lesson, = glob.glob('practicals/dynamically-typed-programming-language-in-cpp/04-*/index.md')
     with open(lesson) as f:
         lesson = f.read()
     for name, edits in NAIVE.items():

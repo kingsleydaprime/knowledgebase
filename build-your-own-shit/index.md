@@ -6,7 +6,7 @@
 
 Reading about how a database works is useful. Building a small one and watching it survive being killed halfway through a save is when it really sinks in. That's what these guides are for: everywhere else in the vault is reading, and this is where reading turns into building.
 
-A guide is a map: it says what your version must do and in what order, and you write the code. To build one together, with every line explained in one language, go to [[builds/index|Builds]].
+A guide is a map: it says what your version must do and in what order, and you write the code. To build one together, with every line explained in one language, go to [[practicals/index|Practicals]].
 
 Each guide works in any programming language, and follows the same plan:
 1. **What you're building,** and what you're deliberately leaving out.
@@ -91,6 +91,6 @@ Each guide works in any programming language, and follows the same plan:
 
 ## About this section
 
-- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. Guides 0 to 24 are written, and 25 to 43 are planned. Since December 2026 the full step-by-step builds are subjects of their own, in [[builds/index|Builds]].
+- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. Guides 0 to 24 are written, and 25 to 43 are planned. Since December 2026 the full step-by-step builds are subjects of their own, in [[practicals/index|Practicals]].
 - **How it grew:** the first guides came with the original courses. In August 2026 came the neural network, memory allocator, physics engine and React guides, plus three for the web3 course. In September 2026 six more (TCP/IP, Raft, compressor, ray tracer, debugger and LLM) gave courses that had no build guide one.
 - **Considered and not written:** a text editor (overlaps the shell), a BitTorrent client (more plumbing than insight), a web browser (too big to finish), and projects that are really just following a tutorial. A CHIP-8 emulator is left out because guide 17's Python emulator already covers it.

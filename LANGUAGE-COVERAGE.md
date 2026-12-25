@@ -477,9 +477,9 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[build-your-own-shit/14-your-own-blockchain\|build-your-own-shit/14-your-own-blockchain]] | Python | — |
 | other | [[build-your-own-shit/15-your-own-smart-contract-vm\|build-your-own-shit/15-your-own-smart-contract-vm]] | Python | — |
 | other | [[build-your-own-shit/16-your-own-token-and-wallet\|build-your-own-shit/16-your-own-token-and-wallet]] | Python | — |
-| other | [[builds/your-own-cpu/01-digital-simulator\|builds/your-own-cpu/01-digital-simulator]] | Python | — |
-| other | [[builds/your-own-cpu/03-python-emulator\|builds/your-own-cpu/03-python-emulator]] | Python | — |
-| other | [[builds/your-own-cpu/04-breadboard\|builds/your-own-cpu/04-breadboard]] | Python | — |
+| other | [[practicals/your-own-cpu/01-digital-simulator\|practicals/your-own-cpu/01-digital-simulator]] | Python | — |
+| other | [[practicals/your-own-cpu/03-python-emulator\|practicals/your-own-cpu/03-python-emulator]] | Python | — |
+| other | [[practicals/your-own-cpu/04-breadboard\|practicals/your-own-cpu/04-breadboard]] | Python | — |
 | other | [[build-your-own-shit/19-your-own-tcp-ip-stack\|build-your-own-shit/19-your-own-tcp-ip-stack]] | C | — |
 | other | [[compilers/06-intermediate-representations\|compilers/06-intermediate-representations]] | Rust | — |
 | other | [[compilers/07-optimisation\|compilers/07-optimisation]] | C | — |

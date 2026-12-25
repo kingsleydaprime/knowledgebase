@@ -1,0 +1,21 @@
+{
+  "lesson": "practicals/dynamically-typed-programming-language-in-cpp/04-when-the-brace-is-too-early/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "./suya",
+      "orders.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "orders.suya",
+    "scope.h"
+  ]
+}

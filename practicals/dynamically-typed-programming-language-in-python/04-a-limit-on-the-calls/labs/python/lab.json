@@ -1,0 +1,17 @@
+{
+  "lesson": "practicals/dynamically-typed-programming-language-in-python/04-a-limit-on-the-calls/index.md",
+  "run": [
+    [
+      "sh",
+      "test.sh",
+      "./suya.py"
+    ],
+    [
+      "./suya.py",
+      "orders.suya"
+    ]
+  ],
+  "embedded": [
+    "orders.suya"
+  ]
+}

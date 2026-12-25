@@ -85,7 +85,7 @@ So each section below gives you:
 
 **What to watch for:** the datapath diagram will look familiar, because you built every box in it. **The new idea is the control unit** — the block turning an opcode into the signals steering everything else.
 
-You have already met it concretely: the control table in [[builds/your-own-cpu/01-digital-simulator|the PRIME-1 build guide]] is exactly this, for a real ISA. **Read the datapath note with that table beside you** and the abstraction will not be abstract.
+You have already met it concretely: the control table in [[practicals/your-own-cpu/01-digital-simulator|the PRIME-1 build guide]] is exactly this, for a real ISA. **Read the datapath note with that table beside you** and the abstraction will not be abstract.
 
 ---
 

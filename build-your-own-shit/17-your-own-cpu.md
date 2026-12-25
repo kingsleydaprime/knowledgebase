@@ -53,10 +53,10 @@ By the end you will have:
 
 | Track | You produce | Time | What it teaches that others don't |
 | :--- | :--- | :--- | :--- |
-| **[[builds/your-own-cpu/01-digital-simulator\|1 — Digital simulator]]** | A clickable circuit | A weekend | **What a datapath physically is.** You see the buses light up and can single-step the clock |
-| **[[builds/your-own-cpu/02-verilog\|2 — Verilog]]** | Synthesisable HDL | 2–3 evenings | How hardware is really described and verified. Runs on an FPGA if you have one |
-| **[[builds/your-own-cpu/03-python-emulator\|3 — Python emulator]]** | An emulator + debugger | One evening | **What an ISA means** as a contract, independent of any implementation |
-| **[[builds/your-own-cpu/04-breadboard\|4 — Breadboard]]** | A physical machine | Weeks | That all of it is voltages on wires. Unforgettable, and slow |
+| **[[practicals/your-own-cpu/01-digital-simulator\|1 — Digital simulator]]** | A clickable circuit | A weekend | **What a datapath physically is.** You see the buses light up and can single-step the clock |
+| **[[practicals/your-own-cpu/02-verilog\|2 — Verilog]]** | Synthesisable HDL | 2–3 evenings | How hardware is really described and verified. Runs on an FPGA if you have one |
+| **[[practicals/your-own-cpu/03-python-emulator\|3 — Python emulator]]** | An emulator + debugger | One evening | **What an ISA means** as a contract, independent of any implementation |
+| **[[practicals/your-own-cpu/04-breadboard\|4 — Breadboard]]** | A physical machine | Weeks | That all of it is voltages on wires. Unforgettable, and slow |
 
 **Suggested order: 3 → 1 → 2 → 4.**
 
@@ -66,12 +66,12 @@ Then build the circuit to see it, then Verilog to describe it properly, then bre
 
 **The tracks in that order:**
 
-1. [[builds/your-own-cpu/03-python-emulator|03 — Python emulator]]
-2. [[builds/your-own-cpu/01-digital-simulator|01 — Digital simulator]]
-3. [[builds/your-own-cpu/02-verilog|02 — Verilog]]
-4. [[builds/your-own-cpu/04-breadboard|04 — Breadboard]]
+1. [[practicals/your-own-cpu/03-python-emulator|03 — Python emulator]]
+2. [[practicals/your-own-cpu/01-digital-simulator|01 — Digital simulator]]
+3. [[practicals/your-own-cpu/02-verilog|02 — Verilog]]
+4. [[practicals/your-own-cpu/04-breadboard|04 — Breadboard]]
 
-**Want PRIME-1 built with you, four ways?** [[builds/your-own-cpu/index|Your Own CPU]] is the build: the same four tracks as lessons, in the order above, with the emulator's code printed in full.
+**Want PRIME-1 built with you, four ways?** [[practicals/your-own-cpu/index|Your Own CPU]] is the build: the same four tracks as lessons, in the order above, with the emulator's code printed in full.
 
 ---
 
@@ -227,5 +227,5 @@ Whichever track you take, build in this sequence. **Each milestone runs.**
 - [[build-your-own-shit/04-your-own-language|Your Own Language]] — the compiler that will target PRIME-1
 - [[build-your-own-shit/05-your-own-os|Your Own OS]] — what runs on a *real* CPU
 - [[computer-architecture/index|computer-architecture/]] — pipelining, caches, and everything PRIME-1 leaves out
-- [[builds/your-own-cpu/index|Your Own CPU]] — PRIME-1 built four ways, step by step
+- [[practicals/your-own-cpu/index|Your Own CPU]] — PRIME-1 built four ways, step by step
 - [[build-your-own-shit/index|Build Your Own Shit index]]

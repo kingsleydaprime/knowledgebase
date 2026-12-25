@@ -1,8 +1,8 @@
-"""Draw the pictures for the C build of the Suya language (builds/dynamically-typed-programming-language-in-c).
+"""Draw the pictures for the C build of the Suya language (practicals/dynamically-typed-programming-language-in-c).
 
     python3 scripts/diagrams/suya_c.py      # run from the vault root; needs gcc and make
 
-Output: builds/images/suya-c-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
+Output: practicals/images/suya-c-*.svg. The lessons also reuse the pictures from suya_language.py. Each fact in a
 picture is asserted against the lessons' own labs first: tokens, sizes, trees, what gets freed. The two memory
 figures were measured on 2026-12-24 (GCC 16.2, Linux, -O2) with /usr/bin/time on busy.suya.
 """
@@ -16,7 +16,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, PIX2, TRUE, Svg, save_dot  # noqa: E402
 
-OUT = os.path.join('builds', 'images')
+OUT = os.path.join('practicals', 'images')
 BLUE, GREEN, YELLOW, RED, GREY = '#dbeafe', '#d1fae5', '#fef3c7', '#fee2e2', '#e5e7eb'
 HEAD = (f'bgcolor="white"; pad=0.25; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=11, color="{INK}", arrowsize=0.8];')
@@ -24,7 +24,7 @@ TMP = tempfile.mkdtemp()
 
 
 def build(lesson):
-    lab, = glob.glob(f'builds/dynamically-typed-programming-language-in-c/{lesson:02d}-*/labs/c')
+    lab, = glob.glob(f'practicals/dynamically-typed-programming-language-in-c/{lesson:02d}-*/labs/c')
     copy = os.path.join(TMP, str(lesson))
     if not os.path.exists(copy):
         shutil.copytree(lab, copy)

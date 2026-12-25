@@ -368,10 +368,10 @@ The design is complete. **The four build tracks live in [[build-your-own-shit/17
 
 | Track | You produce | Time | What only this track teaches |
 | :--- | :--- | :--- | :--- |
-| [[builds/your-own-cpu/03-python-emulator\|3 — Python emulator]] | Emulator + assembler | One evening | **What the ISA means**, and it becomes your oracle |
-| [[builds/your-own-cpu/01-digital-simulator\|1 — Digital simulator]] | A clickable circuit | A weekend | **What a datapath physically is** — you watch buses light up |
-| [[builds/your-own-cpu/02-verilog\|2 — Verilog]] | Synthesisable HDL | 2–3 evenings | How hardware is really described; runs on an FPGA |
-| [[builds/your-own-cpu/04-breadboard\|4 — Breadboard]] | A physical machine | Weeks | That all of it is voltages on wires |
+| [[practicals/your-own-cpu/03-python-emulator\|3 — Python emulator]] | Emulator + assembler | One evening | **What the ISA means**, and it becomes your oracle |
+| [[practicals/your-own-cpu/01-digital-simulator\|1 — Digital simulator]] | A clickable circuit | A weekend | **What a datapath physically is** — you watch buses light up |
+| [[practicals/your-own-cpu/02-verilog\|2 — Verilog]] | Synthesisable HDL | 2–3 evenings | How hardware is really described; runs on an FPGA |
+| [[practicals/your-own-cpu/04-breadboard\|4 — Breadboard]] | A physical machine | Weeks | That all of it is voltages on wires |
 
 **Do track 3 first**, whatever else you do. It takes an evening, it makes the ISA concrete, and every other track is debugged by diffing against it.
 

@@ -31,9 +31,9 @@ By the end **you will run a non-trivial program written in your own language.** 
 
 **[Crafting Interpreters](https://craftinginterpreters.com) is the companion to this guide.** It builds exactly this — a tree-walker in Java, then a bytecode VM in C — and it's free. This guide is the language-agnostic map; that book is the detailed walkthrough.
 
-**Want every line shown and explained?** [[builds/dynamically-typed-programming-language-in-go/index|A Dynamically Typed Programming Language in Go]], [[builds/dynamically-typed-programming-language-in-rust/index|A Dynamically Typed Programming Language in Rust]], [[builds/dynamically-typed-programming-language-in-c/index|A Dynamically Typed Programming Language in C]], [[builds/dynamically-typed-programming-language-in-cpp/index|A Dynamically Typed Programming Language in C++]] and [[builds/dynamically-typed-programming-language-in-python/index|A Dynamically Typed Programming Language in Python]] each build milestones 1 to 7 of this guide, a few files at a time. Pick the language you know.
+**Want every line shown and explained?** [[practicals/dynamically-typed-programming-language-in-go/index|A Dynamically Typed Programming Language in Go]], [[practicals/dynamically-typed-programming-language-in-rust/index|A Dynamically Typed Programming Language in Rust]], [[practicals/dynamically-typed-programming-language-in-c/index|A Dynamically Typed Programming Language in C]], [[practicals/dynamically-typed-programming-language-in-cpp/index|A Dynamically Typed Programming Language in C++]] and [[practicals/dynamically-typed-programming-language-in-python/index|A Dynamically Typed Programming Language in Python]] each build milestones 1 to 7 of this guide, a few files at a time. Pick the language you know.
 
-**Want types too?** [[builds/statically-typed-programming-language-in-rust/index|A Statically Typed Programming Language in Rust]] continues the Rust one, and adds a checker that finds mistakes before the program runs.
+**Want types too?** [[practicals/statically-typed-programming-language-in-rust/index|A Statically Typed Programming Language in Rust]] continues the Rust one, and adds a checker that finds mistakes before the program runs.
 
 ## The build order
 <!-- bite: 8f371632-44d4-46c2-866b-abb5f402c98b -->

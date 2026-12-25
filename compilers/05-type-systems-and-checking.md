@@ -250,7 +250,7 @@ For a language you're building:
 - [[compilers/06-intermediate-representations|Intermediate Representations]] — what comes after
 - [[languages/03-rust/09-traits|Rust: Traits]] · [[languages/05-cpp/09-templates-and-concepts|C++: Concepts]] — constrained polymorphism in practice
 - [[dsa/02-data-structures/10-union-find|Union-Find]] — the structure unification uses
-- [[builds/statically-typed-programming-language-in-rust/index|A Statically Typed Programming Language in Rust]] — build a type checker step by step
+- [[practicals/statically-typed-programming-language-in-rust/index|A Statically Typed Programming Language in Rust]] — build a type checker step by step
 - [[compilers/index|Compilers course map]]
 
 ## About this lesson

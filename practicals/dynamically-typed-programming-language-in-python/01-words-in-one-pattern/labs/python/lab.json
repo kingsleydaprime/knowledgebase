@@ -1,0 +1,21 @@
+{
+  "lesson": "practicals/dynamically-typed-programming-language-in-python/01-words-in-one-pattern/index.md",
+  "run": [
+    [
+      "sh",
+      "test.sh",
+      "./suya.py"
+    ],
+    [
+      "./suya.py",
+      "price.suya"
+    ]
+  ],
+  "embedded": [
+    "lexer.py",
+    "mistake.py",
+    "price.suya",
+    "suya.py",
+    "test.sh"
+  ]
+}

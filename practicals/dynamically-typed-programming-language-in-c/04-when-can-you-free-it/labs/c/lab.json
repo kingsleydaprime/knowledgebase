@@ -1,0 +1,22 @@
+{
+  "lesson": "practicals/dynamically-typed-programming-language-in-c/04-when-can-you-free-it/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "./suya",
+      "orders.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "busy.suya",
+    "interp.c",
+    "orders.suya"
+  ]
+}

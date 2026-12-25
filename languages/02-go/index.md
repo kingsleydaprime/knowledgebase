@@ -82,7 +82,7 @@ The standard library source is famously readable and is the best available Go st
 - **Not covered yet:** cgo and the FFI boundary; reflection beyond struct tags; gRPC and protobuf. Assembly and `unsafe` are left out on purpose.
 
 ## Related
-- [[builds/dynamically-typed-programming-language-in-go/index|A Dynamically Typed Programming Language in Go]] — use Go to build a small programming language, in four lessons
+- [[practicals/dynamically-typed-programming-language-in-go/index|A Dynamically Typed Programming Language in Go]] — use Go to build a small programming language, in four lessons
 - [[backend/frameworks/net-http/index|Go Backends]] — the frameworks
 - [[languages/index|Languages]] — the language/framework split rule
 - [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]] — goroutines among the alternatives

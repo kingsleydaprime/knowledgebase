@@ -1,0 +1,21 @@
+{
+  "lesson": "practicals/dynamically-typed-programming-language-in-c/05-finding-what-is-still-used/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "./suya",
+      "cycle.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "memory.c",
+    "memory.h"
+  ]
+}
