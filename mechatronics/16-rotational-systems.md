@@ -75,7 +75,7 @@ Put it next to X(s)/F(s) = 1/(Ms² + fs + K). It is the same equation with new l
 ## The exam's system: J, K and f in a line
 <!-- bite: 67140011-0c25-4132-9229-2720b7451c4f -->
 
-Every SSG 415 paper from 2020/21 onward, and quiz 2, sets this system: a torque T(t) turns an inertia J; a flexible shaft K joins J to a damper f; the damper's other side is a fixed wall.
+The SSG 415 papers of 2020/21 and 2023/24, and quiz 2, set this system: a torque T(t) turns an inertia J; a flexible shaft K joins J to a damper f; the damper's other side is a fixed wall.
 
 ![Rotational system: a torque T(t) turns an inertia J through angle theta1; a flexible shaft of torsional stiffness K joins J to a point at angle theta2, where a rotational damper f connects it to a fixed wall](images/model-rot-jkf-system.svg)
 

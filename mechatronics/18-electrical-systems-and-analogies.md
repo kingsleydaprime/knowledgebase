@@ -182,7 +182,7 @@ Notice that panels 2 and 3 have exactly the same shape, which is why force–cur
 ## Rotational systems: the exam's circuits
 <!-- bite: 72b3196f-9ae1-409b-93cd-d978ebe33c33 -->
 
-Every SSG 415 paper asks for the analogous circuits of the J–K–f system from [[mechatronics/16-rotational-systems|lesson 16]]: torque T on inertia J (θ₁), shaft K to a damper f (θ₂) on a wall. Its equations, in angular velocities ω = dθ/dt, are
+The SSG 415 papers of 2020/21 and 2023/24 ask for the analogous circuits of the J–K–f system from [[mechatronics/16-rotational-systems|lesson 16]]: torque T on inertia J (θ₁), shaft K to a damper f (θ₂) on a wall. Its equations, in angular velocities ω = dθ/dt, are
 
 $$J\frac{d\omega_1}{dt} + K\int(\omega_1 - \omega_2)\,dt = T, \qquad K\int(\omega_2 - \omega_1)\,dt + f\omega_2 = 0$$
 

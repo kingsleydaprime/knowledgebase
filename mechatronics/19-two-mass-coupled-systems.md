@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What makes it "coupled"
 <!-- bite: 9eabc039-4557-472a-a86e-da8527699115 -->
 
-In [[mechatronics/14-translational-systems|lesson 14]] the masses were coupled too, but here the coupling is the whole question. This system is set every year — 30 marks in 2024/25, 20 in 2025/26 — and the parts are always the same: equations, both analogies, the networks, the transfer function and what it means. So this lesson is one long worked example, done the way the exam wants it.
+In [[mechatronics/14-translational-systems|lesson 14]] the masses were coupled too, but here the coupling is the whole question. The two latest papers set this system, for 30 marks in 2024/25 and 20 in 2025/26, and both ask for the same parts: equations, both analogies, the networks, the transfer function and what it means. So this lesson is one long worked example, done the way the exam wants it.
 
 ## The two-train-car system
 <!-- bite: 05a9271d-f921-4e8a-859b-37bf3ccc7dd0 -->

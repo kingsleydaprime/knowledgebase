@@ -56,7 +56,7 @@ Castings arrive at a drill every 15 ± 4.5 minutes, uniform. Drilling takes 13.5
         START      100          ; run until 100 have left
 ```
 
-**Watch out:** a commonly copied version of this code says `GENERATE 10.0,2.5`, which matches neither the question (15 ± 4.5) nor the report. The model above uses the question's figures. The report's end time of 1,534.483 minutes is about 15.3 minutes per casting, consistent with 15 ± 4.5.
+**Watch out:** this question comes in two versions. This one has castings every 15 ± 4.5 minutes. The SSG 418 2023/24 paper has them every 10 ± 2.5 minutes, so its model says `GENERATE 10.0,2.5`. Each version has its own report, so use the numbers in your question. The report below ends at 1,534.483 minutes. That's about 15.3 minutes per casting, so it belongs to 15 ± 4.5. The other version is solved in [[old-unilag-systems-engineering/400l/ssg-418-mock-exam-1|SSG 418 Mock Exam 1]].
 
 ## Seeing worked example 1
 <!-- bite: 21069bfa-bff8-44bf-ab2e-4c2e596e9017 -->
@@ -140,10 +140,10 @@ To find how long 200 calls take, run it with `START 200` and read the `END TIME`
 ## Common pitfalls
 <!-- bite: 42d750ed-5e47-499a-972d-42e611870516 -->
 
-1. **Copying GENERATE 10.0,2.5 from an old example.** Use the figures in the question.
+1. **Mixing up the two versions of the drill question.** One has arrivals every 15 ± 4.5 minutes and the other every 10 ± 2.5. Use the figures in your question.
 2. **Expecting the utilisation to equal 0.9 exactly.** A run of 100 castings is one random sample.
 3. **Tabulating M1 too early.** It must come after the call ends to capture the whole time.
-4. **Forgetting the correction in the other direction.** `GENERATE 10.0,2.5` would give mean arrivals of $10$ against drilling of $13.5$ — an impossible, ever-growing queue; always re-check operands against the question.
+4. **Thinking a queue that keeps growing must be a mistake.** With `GENERATE 10.0,2.5`, a casting comes every $10$ minutes on average, but drilling takes $13.5$. The drill can never catch up, so the queue grows for as long as the model runs. In the 2023/24 paper that is the right answer.
 5. **Counting TRANSFER as progress.** Returning to `Again` restarts the gate test; it does not end the call, and `TERMINATE` does.
 6. **Reading block counts as times.** Entry counts say every casting passed; only the facility and queue entries give utilisation and waiting.
 
@@ -270,7 +270,7 @@ Operands and expectations first, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   No. Expected utilisation is $13.5/15 = 0.9$, and the drill run in the lesson reported $0.879$ — within sampling randomness of $100$ castings. A report of $0.45$ is half the expectation, far outside what $100$ random castings explain, so suspect the model instead: check the `GENERATE` operands (a copied $10.0,2.5$ line is exactly this trap), the `ADVANCE` time, and that `SEIZE`/`RELEASE` pair correctly.
+   No. Expected utilisation is $13.5/15 = 0.9$, and the drill run in the lesson reported $0.879$ — within sampling randomness of $100$ castings. A report of $0.45$ is half the expectation, far outside what $100$ random castings explain, so suspect the model instead: check the `GENERATE` operands (castings that come half as often would give about $0.45$), the `ADVANCE` time, and that `SEIZE`/`RELEASE` pair correctly.
 
    </details>
 
