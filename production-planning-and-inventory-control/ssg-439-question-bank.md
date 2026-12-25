@@ -9,6 +9,8 @@ Past questions for SSG 439 Production Planning and Control (Production Planning 
 
 **How to use this:** attempt each question closed-book, on paper, then open the Check block. If you are off, go to the linked lesson. For regression questions, lay out the full table ($x$, $Y$, $xY$, $x^2$, $Y^2$) before computing anything.
 
+**To sit a whole paper against the clock:** the three papers are also [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-1|Mock Exam 1]] (2025/26), [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-2|Mock Exam 2]] (2024/25) and [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-3|Mock Exam 3]] (2023/24), with full working and marks.
+
 **Paper format:** 2023/24: 90 minutes, Question 1 and any two others. 2024/25: 2 hours, any three. 2025/26: 2 hours, Question 1 and any three others. The class test: 45 minutes, answer all.
 
 **What comes up every year:** a forecasting calculation in Question 1 (least squares and correlation against an economic index, exponential smoothing, moving averages); the forecasting process flow chart; the elements of PPC; dispatching procedures and forms; limitations and functions of PPC; factors deciding the production control procedure. 2024/25 added JIT, EOQ and supply chain design.

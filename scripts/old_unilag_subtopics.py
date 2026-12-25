@@ -1195,10 +1195,13 @@ PAPERS.update({
 })
 
 
-PPB = "production-planning-and-inventory-control/ssg-439-question-bank#"
+_M439 = "old-unilag-systems-engineering/400l/ssg-439-mock-exam-"
 PAPERS.update({
-  "SSG 439": [("2025/26 paper", PPB + "2025/26 paper"), ("2024/25 paper", PPB + "2024/25 paper"),
-              ("2023/24 paper", PPB + "2023/24 paper"), ("Class test", PPB + "Class test")],
+  "SSG 439": [("Mock Exam 1: the real 2025/26 paper", _M439 + "1"), ("Mock Exam 2: the real 2024/25 paper", _M439 + "2"),
+              ("Mock Exam 3: the real 2023/24 paper", _M439 + "3"),
+              ("Mock Exam 4: aggregate planning, stock levels, ABC analysis, Johnson's rule and MRP", _M439 + "4"),
+              ("Mock Exam 5: line balancing, capacity, quantity discounts, distribution planning and kanban", _M439 + "5"),
+              ("The SSG 439 question bank: the three past papers and the class test, with short answers", "production-planning-and-inventory-control/ssg-439-question-bank")],
 })
 
 

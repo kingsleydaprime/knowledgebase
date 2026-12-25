@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" role="img">
+<title>Flow shop: both jobs go wash, fill, cap. Job shop: job 1 goes cut, drill, paint and job 2 goes drill, paint, cut</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Flow shop: one route for every job</text>
+<rect x="130.0" y="55.0" width="100.0" height="64.0" fill="#4b5563" stroke="#4b5563" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="180.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Wash</text>
+<rect x="310.0" y="55.0" width="100.0" height="64.0" fill="#4b5563" stroke="#4b5563" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="360.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Fill</text>
+<rect x="490.0" y="55.0" width="100.0" height="64.0" fill="#4b5563" stroke="#4b5563" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="540.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Cap</text>
+<text x="42.0" y="79.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Job 1</text>
+<line x1="68.0" y1="75.0" x2="123.0" y2="75.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 130.0 75.0 L 120.0 80.0 L 120.0 70.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="230.0" y1="75.0" x2="303.0" y2="75.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 310.0 75.0 L 300.0 80.0 L 300.0 70.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="410.0" y1="75.0" x2="483.0" y2="75.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 490.0 75.0 L 480.0 80.0 L 480.0 70.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="590.0" y1="75.0" x2="635.0" y2="75.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 642.0 75.0 L 632.0 80.0 L 632.0 70.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<text x="42.0" y="104.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Job 2</text>
+<line x1="68.0" y1="100.0" x2="123.0" y2="100.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 130.0 100.0 L 120.0 105.0 L 120.0 95.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<line x1="230.0" y1="100.0" x2="303.0" y2="100.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 310.0 100.0 L 300.0 105.0 L 300.0 95.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<line x1="410.0" y1="100.0" x2="483.0" y2="100.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 490.0 100.0 L 480.0 105.0 L 480.0 95.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<line x1="590.0" y1="100.0" x2="635.0" y2="100.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 642.0 100.0 L 632.0 105.0 L 632.0 95.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<text x="20.0" y="170.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Job shop: each job has its own route</text>
+<rect x="130.0" y="205.0" width="100.0" height="64.0" fill="#4b5563" stroke="#4b5563" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="180.0" y="242.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Cut</text>
+<rect x="310.0" y="205.0" width="100.0" height="64.0" fill="#4b5563" stroke="#4b5563" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="360.0" y="242.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Drill</text>
+<rect x="490.0" y="205.0" width="100.0" height="64.0" fill="#4b5563" stroke="#4b5563" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="540.0" y="242.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Paint</text>
+<text x="42.0" y="229.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Job 1</text>
+<line x1="68.0" y1="225.0" x2="123.0" y2="225.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 130.0 225.0 L 120.0 230.0 L 120.0 220.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="230.0" y1="225.0" x2="303.0" y2="225.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 310.0 225.0 L 300.0 230.0 L 300.0 220.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="410.0" y1="225.0" x2="483.0" y2="225.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 490.0 225.0 L 480.0 230.0 L 480.0 220.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="590.0" y1="225.0" x2="635.0" y2="225.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 642.0 225.0 L 632.0 230.0 L 632.0 220.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<text x="335.0" y="314.0" font-size="13" fill="#d97706" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Job 2 starts at Drill</text>
+<line x1="350.0" y1="312.0" x2="350.0" y2="276.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 350.0 269.0 L 355.0 279.0 L 345.0 279.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<line x1="410.0" y1="252.0" x2="483.0" y2="252.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 490.0 252.0 L 480.0 257.0 L 480.0 247.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<path d="M 540 269 L 540 292 L 180 292 L 180 278" stroke="#d97706" stroke-width="2" fill="none"/>
+<line x1="180.0" y1="285.0" x2="180.0" y2="276.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 180.0 269.0 L 185.0 279.0 L 175.0 279.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+<line x1="130.0" y1="252.0" x2="75.0" y2="252.0" stroke="#d97706" stroke-width="2"/>
+<path d="M 68.0 252.0 L 78.0 247.0 L 78.0 257.0 Z" stroke="#d97706" stroke-width="1" fill="#d97706"/>
+</svg>

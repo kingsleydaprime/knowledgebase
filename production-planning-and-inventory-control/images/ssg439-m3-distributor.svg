@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" role="img">
+<title>Sales against the economic index for seven years, with the line that gives 19.12 at an index of 127</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="174.5" y1="30.0" x2="174.5" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="174.5" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<line x1="269.1" y1="30.0" x2="269.1" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="269.1" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="363.6" y1="30.0" x2="363.6" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="363.6" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">110</text>
+<line x1="458.2" y1="30.0" x2="458.2" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="458.2" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="552.7" y1="30.0" x2="552.7" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="552.7" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">130</text>
+<line x1="80.0" y1="280.0" x2="600.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="284.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="80.0" y1="224.4" x2="600.0" y2="224.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="228.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="80.0" y1="168.9" x2="600.0" y2="168.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="172.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="80.0" y1="113.3" x2="600.0" y2="113.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="117.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="80.0" y1="57.8" x2="600.0" y2="57.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="61.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">24</text>
+<line x1="80.0" y1="280.0" x2="600.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">economic index</text>
+<text x="34.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 155.0)">sales (1000 units)</text>
+<path d="M 146.2 236.3 L 552.7 117.3" stroke="#d97706" stroke-width="2.5" fill="none"/>
+<circle cx="146.2" cy="209.2" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="477.1" cy="149.4" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="448.7" cy="178.6" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="552.7" cy="74.4" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="202.9" cy="230.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="496.0" cy="124.4" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="410.9" cy="186.9" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<line x1="524.4" y1="125.6" x2="524.4" y2="280.0" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+<circle cx="524.4" cy="125.6" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="514.4" y="115.6" font-size="14" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">19.12</text>
+<text x="100.0" y="54.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Y = −6.20 + 0.1993x</text>
+</svg>

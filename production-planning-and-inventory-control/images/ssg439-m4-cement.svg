@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" role="img">
+<title>Cement sales against the permit index, with the line that gives 22.65 at an index of 115</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="132.0" y1="30.0" x2="132.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="132.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="236.0" y1="30.0" x2="236.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="236.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<line x1="340.0" y1="30.0" x2="340.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="340.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="444.0" y1="30.0" x2="444.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="444.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">110</text>
+<line x1="548.0" y1="30.0" x2="548.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="548.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="80.0" y1="280.0" x2="600.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="284.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="80.0" y1="230.0" x2="600.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="234.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="80.0" y1="180.0" x2="600.0" y2="180.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="184.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="80.0" y1="130.0" x2="600.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="134.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="80.0" y1="80.0" x2="600.0" y2="80.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="84.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">24</text>
+<line x1="80.0" y1="30.0" x2="600.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">28</text>
+<line x1="80.0" y1="280.0" x2="600.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">permit index</text>
+<text x="34.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 155.0)">sales (1000 bags)</text>
+<path d="M 132.0 232.5 L 548.0 77.5" stroke="#d97706" stroke-width="2.5" fill="none"/>
+<circle cx="132.0" cy="230.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="236.0" cy="192.5" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="340.0" cy="167.5" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="444.0" cy="105.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="548.0" cy="80.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<line x1="496.0" y1="96.9" x2="496.0" y2="280.0" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+<circle cx="496.0" cy="96.9" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="486.0" y="86.9" font-size="14" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">22.65</text>
+<text x="100.0" y="54.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Y = −13 + 0.31x</text>
+</svg>

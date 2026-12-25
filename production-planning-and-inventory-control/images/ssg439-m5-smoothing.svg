@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>Milk sales for five weeks as dots and the smoothed forecast as a line reaching 46.55 in week 6</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="123.3" y1="30.0" x2="123.3" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="123.3" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="210.0" y1="30.0" x2="210.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="210.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="296.7" y1="30.0" x2="296.7" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="296.7" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="383.3" y1="30.0" x2="383.3" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="383.3" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="470.0" y1="30.0" x2="470.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="470.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="556.7" y1="30.0" x2="556.7" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="556.7" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="80.0" y1="270.0" x2="600.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="274.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">36</text>
+<line x1="80.0" y1="216.7" x2="600.0" y2="216.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="220.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="80.0" y1="163.3" x2="600.0" y2="163.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="167.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">44</text>
+<line x1="80.0" y1="110.0" x2="600.0" y2="110.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="114.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">48</text>
+<line x1="80.0" y1="56.7" x2="600.0" y2="56.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="60.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">52</text>
+<line x1="80.0" y1="270.0" x2="600.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">week</text>
+<text x="34.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 150.0)">cartons</text>
+<path d="M 123.3 216.7 L 210.0 216.7 L 296.7 184.7 L 383.3 181.5 L 470.0 142.2 L 556.7 129.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<circle cx="123.3" cy="216.7" r="6" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="210.0" cy="136.7" r="6" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="296.7" cy="176.7" r="6" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="383.3" cy="83.3" r="6" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="470.0" cy="110.0" r="6" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="556.7" cy="129.3" r="7" fill="#dc2626" stroke="#ffffff"/>
+<text x="556.7" y="115.3" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">46.55</text>
+<text x="100.0" y="52.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">● sold</text>
+<text x="100.0" y="72.0" font-size="14" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">— forecast</text>
+</svg>

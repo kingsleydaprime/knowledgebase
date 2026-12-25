@@ -32,6 +32,10 @@ All lessons are written. The route starts with production planning and control (
 
 Reference: [[production-planning-and-inventory-control/ssg-439-question-bank|SSG 439 question bank]]: the 2023/24, 2024/25 and 2025/26 papers and the class test, with worked answers.
 
+## Test yourself
+
+The five timed mock exams, three of them the real 2025/26, 2024/25 and 2023/24 papers, are on the course page, [[old-unilag-systems-engineering/400l/ssg-439-production-planning-and-inventory-control|SSG 439 Production Planning and Inventory Control]].
+
 ## About this course
 
 - **Status:** planned on 2026-12-05 from the SSG 439 (Production Planning and Inventory Control) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Renumbered and written on 2026-12-20 from the SSG 439 class notes, the PPC, forecasting and inventory slides, the IARE PPC notes and the 2023/24 to 2025/26 papers. The numbers in every worked example are checked, and the pictures drawn, by `scripts/diagrams/ppc_ssg439.py`.

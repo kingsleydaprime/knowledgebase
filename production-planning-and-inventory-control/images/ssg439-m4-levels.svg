@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" role="img">
+<title>Bearing stock falls with use, 500 arrive at the minimum of 260, and an order goes out at 540</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="300.0" x2="520.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="304.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="246.0" x2="520.0" y2="246.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="250.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="70.0" y1="192.0" x2="520.0" y2="192.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="196.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="70.0" y1="138.0" x2="520.0" y2="138.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="142.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">600</text>
+<line x1="70.0" y1="84.0" x2="520.0" y2="84.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="88.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="70.0" y1="30.0" x2="520.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<line x1="70.0" y1="300.0" x2="520.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="295.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time (days)</text>
+<text x="24.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 165.0)">bearings in stock</text>
+<path d="M 70.0 46.2 L 520.0 46.2" stroke="#7c3aed" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<text x="528.0" y="51.2" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">maximum 940</text>
+<path d="M 70.0 154.2 L 520.0 154.2" stroke="#d97706" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<text x="528.0" y="159.2" font-size="13" fill="#d97706" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">re-order 540</text>
+<path d="M 70.0 229.8 L 520.0 229.8" stroke="#059669" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<text x="528.0" y="234.8" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">minimum 260</text>
+<path d="M 70.0 278.4 L 520.0 278.4" stroke="#dc2626" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<text x="528.0" y="283.4" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">danger 80</text>
+<path d="M 70.0 94.8 L 245.8 229.8 L 245.8 94.8 L 421.6 229.8 L 421.6 94.8 L 520.0 170.4" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="147.3" cy="154.2" r="6" fill="#d97706" stroke="#ffffff"/>
+<text x="153.0" y="146.1" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">order</text>
+<text x="251.4" y="86.7" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">500 arrive</text>
+</svg>

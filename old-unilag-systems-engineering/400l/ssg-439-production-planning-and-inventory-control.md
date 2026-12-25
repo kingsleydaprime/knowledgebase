@@ -189,10 +189,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[production-planning-and-inventory-control/ssg-439-question-bank#2025/26 paper|2025/26 paper]]
-- [[production-planning-and-inventory-control/ssg-439-question-bank#2024/25 paper|2024/25 paper]]
-- [[production-planning-and-inventory-control/ssg-439-question-bank#2023/24 paper|2023/24 paper]]
-- [[production-planning-and-inventory-control/ssg-439-question-bank#Class test|Class test]]
+- [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-1|Mock Exam 1: the real 2025/26 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-2|Mock Exam 2: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-3|Mock Exam 3: the real 2023/24 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-4|Mock Exam 4: aggregate planning, stock levels, ABC analysis, Johnson's rule and MRP]]
+- [[old-unilag-systems-engineering/400l/ssg-439-mock-exam-5|Mock Exam 5: line balancing, capacity, quantity discounts, distribution planning and kanban]]
+- [[production-planning-and-inventory-control/ssg-439-question-bank|The SSG 439 question bank: the three past papers and the class test, with short answers]]
 
 ## About this page
 

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" width="660" height="240" role="img">
+<title>Gantt chart for R, P, T, S, Q: cutting runs from 0 to 27 and sewing from 2 to 32</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="90.0" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="121.8" y1="30.0" x2="121.8" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="121.8" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="153.5" y1="30.0" x2="153.5" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="153.5" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="185.3" y1="30.0" x2="185.3" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="185.3" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="217.1" y1="30.0" x2="217.1" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="217.1" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="248.8" y1="30.0" x2="248.8" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="248.8" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="280.6" y1="30.0" x2="280.6" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="280.6" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="312.4" y1="30.0" x2="312.4" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="312.4" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14</text>
+<line x1="344.1" y1="30.0" x2="344.1" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="344.1" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="375.9" y1="30.0" x2="375.9" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="375.9" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">18</text>
+<line x1="407.6" y1="30.0" x2="407.6" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="407.6" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="439.4" y1="30.0" x2="439.4" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="439.4" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">22</text>
+<line x1="471.2" y1="30.0" x2="471.2" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="471.2" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">24</text>
+<line x1="502.9" y1="30.0" x2="502.9" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="502.9" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">26</text>
+<line x1="534.7" y1="30.0" x2="534.7" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="534.7" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">28</text>
+<line x1="566.5" y1="30.0" x2="566.5" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="566.5" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="598.2" y1="30.0" x2="598.2" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="598.2" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">32</text>
+<line x1="630.0" y1="30.0" x2="630.0" y2="170.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="630.0" y="187.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">34</text>
+<text x="360.0" y="208.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hours</text>
+<text x="82.0" y="70.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Cutting</text>
+<rect x="90.0" y="40.5" width="31.8" height="49.0" fill="#059669" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="105.9" y="70.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<rect x="121.8" y="40.5" width="63.5" height="49.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="153.5" y="70.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P</text>
+<rect x="185.3" y="40.5" width="95.3" height="49.0" fill="#d97706" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="232.9" y="70.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<rect x="280.6" y="40.5" width="127.1" height="49.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="344.1" y="70.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S</text>
+<rect x="407.6" y="40.5" width="111.2" height="49.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="463.2" y="70.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Q</text>
+<text x="82.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Sewing</text>
+<rect x="121.8" y="110.5" width="79.4" height="49.0" fill="#059669" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="161.5" y="140.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<rect x="201.2" y="110.5" width="95.3" height="49.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="248.8" y="140.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P</text>
+<rect x="296.5" y="110.5" width="142.9" height="49.0" fill="#d97706" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="367.9" y="140.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<rect x="439.4" y="110.5" width="111.2" height="49.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="495.0" y="140.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S</text>
+<rect x="550.6" y="110.5" width="47.6" height="49.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.85"/>
+<text x="574.4" y="140.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Q</text>
+<text x="360.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Everything is finished at hour 32.</text>
+</svg>
