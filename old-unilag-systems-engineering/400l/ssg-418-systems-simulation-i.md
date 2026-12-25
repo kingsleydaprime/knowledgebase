@@ -119,6 +119,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
+- [[old-unilag-systems-engineering/400l/ssg-418-mock-exam-1|Mock Exam 1: the real 2023/24 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-418-mock-exam-2|Mock Exam 2: models, the pendulum, circuits and a repair shop in GPSS/H]]
+- [[old-unilag-systems-engineering/400l/ssg-418-mock-exam-3|Mock Exam 3: a queue by hand, random numbers, Monte Carlo and continuous systems]]
 - [[systems-simulation/ssg-517-question-bank#SSG 418, 2023/24 paper|SSG 418, 2023/24 paper]]
 - [[systems-simulation/ssg-517-question-bank#SSG 418, 2021/22 paper|SSG 418, 2021/22 paper]]
 - [[systems-simulation/ssg-517-question-bank#SSG 418 practice questions|SSG 418 practice questions]]

@@ -5,7 +5,7 @@ kind: reference
 
 # SSG 418 and SSG 517 Question Bank
 
-Every past and practice question from SSG 418 (Systems Simulation 1: the 2021/22 and 2023/24 papers and the practice questions) and SSG 517 (Systems Simulation 2: the 2024/25 and 2025/26 papers) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it. The two SSG 517 papers are solved in the mock exams.
+Every past and practice question from SSG 418 (Systems Simulation 1: the 2021/22 and 2023/24 papers and the practice questions) and SSG 517 (Systems Simulation 2: the 2024/25 and 2025/26 papers) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it. The two SSG 517 papers and the SSG 418 2023/24 paper are solved in the mock exams.
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the linked lesson and compare. The value is in the attempt.
 
@@ -120,6 +120,8 @@ A warehouse uses a fleet of autonomous robots to move goods from storage to pack
 
 ## SSG 418, 2023/24 paper
 
+This paper is solved, as a timed exam, in [[old-unilag-systems-engineering/400l/ssg-418-mock-exam-1|SSG 418 Mock Exam 1]].
+
 ### Q1: congestion in a capital city
 
 - **(a)** The government wants to cut traffic congestion in the capital with a bypass, a congestion tax or better public transport. Why can't it simply experiment on the real roads? → [[systems-simulation/02-when-to-simulate|02 — When to Simulate]]
@@ -158,7 +160,7 @@ A warehouse uses a fleet of autonomous robots to move goods from storage to pack
 
 ## SSG 418, 2021/22 paper
 
-Only some of this paper's numbering was kept.
+Only some of this paper's numbering was kept. All the questions below are solved in [[old-unilag-systems-engineering/400l/ssg-418-mock-exam-2|SSG 418 Mock Exam 2]], with added numbers.
 
 ### Q3: a pendulum on a moving support
 

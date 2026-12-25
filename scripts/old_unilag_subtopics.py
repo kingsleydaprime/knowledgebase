@@ -1167,8 +1167,12 @@ PAPERS.update({
 })
 
 
+_M418 = "old-unilag-systems-engineering/400l/ssg-418-mock-exam-"
 PAPERS.update({
-  "SSG 418": [("SSG 418, 2023/24 paper", SIB + "SSG 418, 2023/24 paper"), ("SSG 418, 2021/22 paper", SIB + "SSG 418, 2021/22 paper"),
+  "SSG 418": [("Mock Exam 1: the real 2023/24 paper", _M418 + "1"),
+              ("Mock Exam 2: models, the pendulum, circuits and a repair shop in GPSS/H", _M418 + "2"),
+              ("Mock Exam 3: a queue by hand, random numbers, Monte Carlo and continuous systems", _M418 + "3"),
+              ("SSG 418, 2023/24 paper", SIB + "SSG 418, 2023/24 paper"), ("SSG 418, 2021/22 paper", SIB + "SSG 418, 2021/22 paper"),
               ("SSG 418 practice questions", SIB + "SSG 418 practice questions")],
 })
 
