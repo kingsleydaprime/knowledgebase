@@ -80,15 +80,25 @@ Look at the second form. There is no pressure in it! If you double the pressure,
 
 **Find the speed of sound in air at 0 °C and at 27 °C. ($\gamma = 1.40$, $M = 0.029$ kg/mol, $R = 8.31$ J/mol K)**
 
+$\gamma = 1.40$, $R = 8.31$ J/(mol K), $T = 273$ K, $M = 0.029$ kg/mol, $v = ?$.
+
 $$\begin{aligned}
 v &= \sqrt{\frac{\gamma RT}{M}} &&\text{put T = 273 K in} \\
-&= \sqrt{\frac{1.40 \times 8.31 \times 273}{0.029}} &&\text{work it out} \\
+&= \sqrt{\frac{1.40 \times 8.31 \times 273}{0.029}} &&\text{multiply 1.40 by 8.31} \\
+&= \sqrt{\frac{11.634 \times 273}{0.029}} &&\text{multiply 11.634 by 273} \\
+&= \sqrt{\frac{3176}{0.029}} &&\text{divide} \\
+&= \sqrt{109\,500} &&\text{take the square root} \\
 &= \mathbf{331 \text{ m/s}}
 \end{aligned}$$
 
+$\gamma = 1.40$, $R = 8.31$ J/(mol K), $T = 300$ K, $M = 0.029$ kg/mol, $v = ?$.
+
 $$\begin{aligned}
 v &= \sqrt{\frac{\gamma RT}{M}} &&\text{put T = 300 K in} \\
-&= \sqrt{\frac{1.40 \times 8.31 \times 300}{0.029}} &&\text{work it out} \\
+&= \sqrt{\frac{1.40 \times 8.31 \times 300}{0.029}} &&\text{multiply 1.40 by 8.31} \\
+&= \sqrt{\frac{11.634 \times 300}{0.029}} &&\text{multiply 11.634 by 300} \\
+&= \sqrt{\frac{3490.2}{0.029}} &&\text{divide} \\
+&= \sqrt{120\,400} &&\text{take the square root} \\
 &= \mathbf{347 \text{ m/s}}
 \end{aligned}$$
 
@@ -103,10 +113,15 @@ Each degree adds about 0.6 m/s.
 
 $v$ goes with $\sqrt T$:
 
+$T_1 = 273$ K, $v_2 = 400$ m/s, $v_1 = 331$ m/s, $T_2 = ?$.
+
 $$\begin{aligned}
-\frac{v_2}{v_1} &= \sqrt{\frac{T_2}{T_1}} &&\text{square both sides, and multiply by T₁} \\
+\frac{v_2}{v_1} &= \sqrt{\frac{T_2}{T_1}} &&\text{square both sides} \\
+\left(\frac{v_2}{v_1}\right)^2 &= \frac{T_2}{T_1} &&\text{multiply both sides by T₁} \\
 T_2 &= T_1\left(\frac{v_2}{v_1}\right)^2 &&\text{put the values in} \\
-&= 273 \times \left(\frac{400}{331}\right)^2 &&\text{work it out} \\
+&= 273 \times \left(\frac{400}{331}\right)^2 &&\text{divide 400 by 331} \\
+&= 273 \times 1.2085^{2} &&\text{square 1.2085} \\
+&= 273 \times 1.4605 &&\text{multiply} \\
 &= \mathbf{399 \text{ K}}
 \end{aligned}$$
 
@@ -133,15 +148,21 @@ A solid can do one more thing: it can carry a **sideways** shake too, because it
 
 **Find the speed of sound in water ($K = 2.2 \times 10^9$ Pa, 1000 kg/m³) and in a steel rail ($E = 2.0 \times 10^{11}$ Pa, 7850 kg/m³).**
 
+$K = 2.2 \times 10^9$ Pa, $\rho = 1000$ kg/m³, $v = ?$.
+
 $$\begin{aligned}
 v &= \sqrt{\frac K\rho} &&\text{put the water in} \\
-&= \sqrt{\frac{2.2 \times 10^9}{1000}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{2.2 \times 10^9}{1000}} &&\text{divide} \\
+&= \sqrt{2\,200\,000} &&\text{take the square root} \\
 &= \mathbf{1480 \text{ m/s}}
 \end{aligned}$$
 
+$E = 2.0 \times 10^{11}$ Pa, $\rho = 7850$ kg/m³, $v = ?$.
+
 $$\begin{aligned}
 v &= \sqrt{\frac E\rho} &&\text{put the steel in} \\
-&= \sqrt{\frac{2.0 \times 10^{11}}{7850}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{2.0 \times 10^{11}}{7850}} &&\text{divide} \\
+&= \sqrt{2.548 \times 10^7} &&\text{take the square root} \\
 &= \mathbf{5050 \text{ m/s}}
 \end{aligned}$$
 
@@ -152,11 +173,15 @@ v &= \sqrt{\frac E\rho} &&\text{put the steel in} \\
 
 **A man strikes a rail 1020 m from you. You hear the blow twice: first through the steel, then through the air. How long is the gap? (340 m/s in air, 5050 m/s in steel)**
 
+$d = 1020$ m, $v = 340$ m/s, $t = ?$.
+
 $$\begin{aligned}
 t &= \frac dv &&\text{put the air in} \\
 &= \frac{1020}{340} &&\text{divide} \\
 &= 3.00 \text{ s}
 \end{aligned}$$
+
+$d = 1020$ m, $v = 5050$ m/s, $t = ?$.
 
 $$\begin{aligned}
 t &= \frac dv &&\text{put the steel in} \\
@@ -200,16 +225,24 @@ A whisper has 30 dB, talk 60 dB, a generator beside you 90 dB. Above 85 dB, all 
 
 **A generator gives $1.0 \times 10^{-5}$ W/m² at your window. Find its level. The neighbour starts a second one, just the same. What is the level now?**
 
+$I = 1.0 \times 10^{-5}$ W/m², $I_0 = 1.0 \times 10^{-12}$ W/m², $\beta = ?$.
+
 $$\begin{aligned}
 \beta &= 10\log_{10}\frac{I}{I_0} &&\text{put the values in} \\
 &= 10\log_{10}\frac{1.0 \times 10^{-5}}{1.0 \times 10^{-12}} &&\text{divide} \\
-&= 10\log_{10}10^7 &&\text{the log is 7} \\
+&= 10\log_{10}10^7 &&\text{work out the power} \\
+&= 10 \log_{10}(1 \times 10^7) &&\text{take the log} \\
+&= 10 \times 7 &&\text{multiply} \\
 &= \mathbf{70 \text{ dB}}
 \end{aligned}$$
 
+$I = 2.0 \times 10^{-5}$ W/m², $I_0 = 1.0 \times 10^{-12}$ W/m², $\beta = ?$.
+
 $$\begin{aligned}
-\beta &= 10\log_{10}\frac{I}{I_0} &&\text{put twice the intensity in} \\
-&= 10\log_{10}(2.0 \times 10^7) &&\text{work it out} \\
+\beta &= 10\log_{10}\frac{I}{I_0} &&\text{put the values in} \\
+&= 10 \log_{10}\left(\frac{2.0 \times 10^{-5}}{1.0 \times 10^{-12}}\right) &&\text{divide} \\
+&= 10 \log_{10}(2 \times 10^7) &&\text{take the log} \\
+&= 10 \times 7.301 &&\text{multiply} \\
 &= \mathbf{73 \text{ dB}}
 \end{aligned}$$
 
@@ -241,21 +274,23 @@ The antinode sits a little outside the open end. This small extra length is the 
 
 **A pipe is 0.25 m long. Find its fundamental and the next note (a) open at both ends, and (b) closed at one end. ($v = 340$ m/s; no end correction.)**
 
-(a)
+(a) $v = 340$ m/s, $L = 0.25$ m, $f_1 = ?$.
 
 $$\begin{aligned}
 f_1 &= \frac{v}{2L} &&\text{put the values in} \\
-&= \frac{340}{2 \times 0.25} &&\text{divide} \\
+&= \frac{340}{2 \times 0.25} &&\text{multiply below} \\
+&= \frac{340}{0.5} &&\text{divide} \\
 &= \mathbf{680 \text{ Hz}}
 \end{aligned}$$
 
 The next one is $2f_1 = \mathbf{1360}$ **Hz**.
 
-(b)
+(b) $v = 340$ m/s, $L = 0.25$ m, $f_1 = ?$.
 
 $$\begin{aligned}
 f_1 &= \frac{v}{4L} &&\text{put the values in} \\
-&= \frac{340}{4 \times 0.25} &&\text{divide} \\
+&= \frac{340}{4 \times 0.25} &&\text{multiply below} \\
+&= \frac{340}{1} &&\text{divide} \\
 &= \mathbf{340 \text{ Hz}}
 \end{aligned}$$
 
@@ -334,11 +369,16 @@ The next one is $3f_1 = \mathbf{1020}$ **Hz**, because only odd ones fit.
 
    <details><summary>Answer</summary>
 
+   $\gamma = 1.667$, $R = 8.31$ J/(mol K), $T = 293$ K, $M = 0.0040$ kg/mol, $v = ?$.
+
    $$\begin{aligned}
-   v &= \sqrt{\frac{\gamma RT}{M}} &&\text{put the values in} \\
-   &= \sqrt{\frac{1.667 \times 8.31 \times 293}{0.0040}} &&\text{work it out} \\
-   &= \mathbf{1007 \text{ m/s}}
-   \end{aligned}$$
+v &= \sqrt{\frac{\gamma RT}{M}} &&\text{put the values in} \\
+&= \sqrt{\frac{1.667 \times 8.31 \times 293}{0.0040}} &&\text{multiply 1.667 by 8.31} \\
+&= \sqrt{\frac{13.85 \times 293}{0.0040}} &&\text{multiply 13.85 by 293} \\
+&= \sqrt{\frac{4058.05}{0.0040}} &&\text{divide} \\
+&= \sqrt{1\,015\,000} &&\text{take the square root} \\
+&= \mathbf{1007 \text{ m/s}}
+\end{aligned}$$
 
    That's why a voice full of helium sounds like a cartoon.
 
@@ -349,11 +389,14 @@ The next one is $3f_1 = \mathbf{1020}$ **Hz**, because only odd ones fit.
 
    <details><summary>Answer</summary>
 
+   $E = 7.0 \times 10^{10}$ Pa, $\rho = 2800$ kg/m³, $v = ?$.
+
    $$\begin{aligned}
-   v &= \sqrt{\frac E\rho} &&\text{put the values in} \\
-   &= \sqrt{\frac{7.0 \times 10^{10}}{2800}} &&\text{divide, and take the root} \\
-   &= \mathbf{5000 \text{ m/s}}
-   \end{aligned}$$
+v &= \sqrt{\frac E\rho} &&\text{put the values in} \\
+&= \sqrt{\frac{7.0 \times 10^{10}}{2800}} &&\text{divide} \\
+&= \sqrt{2.5 \times 10^7} &&\text{take the square root} \\
+&= \mathbf{5000 \text{ m/s}}
+\end{aligned}$$
 
    </details>
 
@@ -362,9 +405,13 @@ The next one is $3f_1 = \mathbf{1020}$ **Hz**, because only odd ones fit.
 
    <details><summary>Answer</summary>
 
+   $I = 1.0 \times 10^{-6}$ W/m², $I_0 = 1.0 \times 10^{-12}$ W/m², $\beta = ?$.
+
    $$\begin{aligned}
    \beta &= 10\log_{10}\frac{I}{I_0} &&\text{put the values in} \\
-   &= 10\log_{10}10^6 &&\text{the log is 6} \\
+   &= 10 \log_{10}\left(\frac{1.0 \times 10^{-6}}{1.0 \times 10^{-12}}\right) &&\text{divide} \\
+   &= 10 \log_{10}(1\,000\,000) &&\text{take the log} \\
+   &= 10 \times 6 &&\text{multiply} \\
    &= \mathbf{60 \text{ dB}}
    \end{aligned}$$
 
@@ -375,8 +422,11 @@ The next one is $3f_1 = \mathbf{1020}$ **Hz**, because only odd ones fit.
 
    <details><summary>Answer</summary>
 
+   $v = 340$ m/s, $L = 0.17$ m, $f_1 = ?$.
+
    $$\begin{aligned}
    f_1 &= \frac{v}{4L} &&\text{put the values in} \\
+   &= \frac{340}{4 \times 0.17} &&\text{multiply below} \\
    &= \frac{340}{0.68} &&\text{divide} \\
    &= \mathbf{500 \text{ Hz}}
    \end{aligned}$$
@@ -390,9 +440,13 @@ The next one is $3f_1 = \mathbf{1020}$ **Hz**, because only odd ones fit.
 
    <details><summary>Answer</summary>
 
+   $v = 340$ m/s, $f_1 = 200$ Hz, $L = ?$.
+
    $$\begin{aligned}
-   f_1 &= \frac{v}{2L} &&\text{multiply both sides by L, and divide by f₁} \\
+   f_1 &= \frac{v}{2L} &&\text{multiply both sides by L} \\
+   Lf_1 &= \frac v2 &&\text{divide both sides by f₁} \\
    L &= \frac{v}{2f_1} &&\text{put the values in} \\
+   &= \frac{340}{2 \times 200} &&\text{multiply below} \\
    &= \frac{340}{400} &&\text{divide} \\
    &= \mathbf{0.85 \text{ m}}
    \end{aligned}$$

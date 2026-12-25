@@ -89,13 +89,19 @@ $$\frac1f = \frac1u + \frac1v \qquad m = \frac vu$$
 
 **An object is 30 cm from a converging lens with $f = 20$ cm. Find the image and its magnification.**
 
+$f = 20$ cm, $u = 30$ cm, $v = ?$.
+
 $$\begin{aligned}
 \frac1f &= \frac1u + \frac1v &&\text{take 1/u from both sides} \\
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
-&= \frac{1}{20} - \frac{1}{30} &&\text{subtract} \\
-&= \frac{1}{60} &&\text{turn both sides over} \\
+&= \frac{1}{20} - \frac{1}{30} &&\text{divide 1 by 20} \\
+&= 0.05 - \frac{1}{30} &&\text{divide} \\
+&= 0.05 - 0.03333 &&\text{subtract} \\
+&= 0.01667 &&\text{turn both sides over} \\
 v &= \mathbf{60 \text{ cm}}
 \end{aligned}$$
+
+$v = 60$ cm, $u = 30$ cm, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac vu &&\text{put the values in} \\
@@ -112,12 +118,18 @@ It is real, upside down and twice as tall: a projector.
 
 **An ant is 6.0 cm from a converging lens with $f = 10$ cm. What do you see?**
 
+$f = 10$ cm, $u = 6.0$ cm, $v = ?$.
+
 $$\begin{aligned}
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
-&= \frac{1}{10} - \frac{1}{6.0} &&\text{subtract} \\
-&= -\frac{1}{15} &&\text{turn both sides over} \\
+&= \frac{1}{10} - \frac{1}{6.0} &&\text{divide 1 by 10} \\
+&= 0.1 - \frac{1}{6.0} &&\text{divide} \\
+&= 0.1 - 0.1667 &&\text{subtract} \\
+&= -0.0667 &&\text{turn both sides over} \\
 v &= \mathbf{-15 \text{ cm}}
 \end{aligned}$$
+
+$v = -15$ cm, $u = 6.0$ cm, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac{|v|}{u} &&\text{put the values in} \\
@@ -136,12 +148,18 @@ The minus means virtual. You see an **upright** ant, 2.5 times as big, 15 cm awa
 
 The lens diverges, so $f = -15$ cm.
 
+$f = -15$ cm, $u = 30$ cm, $v = ?$.
+
 $$\begin{aligned}
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
-&= -\frac{1}{15} - \frac{1}{30} &&\text{subtract} \\
-&= -\frac{3}{30} &&\text{turn both sides over} \\
+&= \frac{1}{-15} - \frac{1}{30} &&\text{divide 1 by -15} \\
+&= -0.06667 - \frac{1}{30} &&\text{divide} \\
+&= -0.06667 - 0.03333 &&\text{subtract} \\
+&= -0.1 &&\text{turn both sides over} \\
 v &= \mathbf{-10 \text{ cm}}
 \end{aligned}$$
+
+$v = -10$ cm, $u = 30$ cm, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac{|v|}{u} &&\text{put the values in} \\
@@ -173,12 +191,20 @@ This is the **lens maker's formula**. $r_1$ and $r_2$ are the radii of the two f
 
 **A lens of glass with $n = 1.50$ bulges on both sides, with radii of 20 cm and 30 cm. Find its focal length and power. Then a diverging lens of $-2.0$ D is put against it. What is $f$ now?**
 
+$n = 1.50$, $r_1 = 20$ cm, $r_2 = 30$ cm, $f = ?$.
+
 $$\begin{aligned}
 \frac1f &= (n - 1)\left(\frac{1}{r_1} + \frac{1}{r_2}\right) &&\text{put the values in} \\
-&= 0.50\left(\frac{1}{20} + \frac{1}{30}\right) &&\text{add the fractions} \\
-&= 0.50 \times \frac{1}{12} &&\text{multiply, and turn both sides over} \\
+&= (1.50 - 1) \left(\frac{1}{20} + \frac{1}{30}\right) &&\text{subtract in the bracket} \\
+&= 0.5 \left(\frac{1}{20} + \frac{1}{30}\right) &&\text{divide 1 by 20} \\
+&= 0.5 \left(0.05 + \frac{1}{30}\right) &&\text{divide 1 by 30} \\
+&= 0.5 (0.05 + 0.03333) &&\text{add in the bracket} \\
+&= 0.5 \times 0.08333 &&\text{multiply} \\
+&= 0.041665 &&\text{turn both sides over} \\
 f &= \mathbf{24 \text{ cm}}
 \end{aligned}$$
+
+$f = 0.24$ m, $P = ?$.
 
 $$\begin{aligned}
 P &= \frac1f &&\text{put f in, in metres} \\
@@ -186,11 +212,16 @@ P &= \frac1f &&\text{put f in, in metres} \\
 &= \mathbf{4.17 \text{ D}}
 \end{aligned}$$
 
+$P_1 = 4.17$ D, $P_2 = -2.0$ D, $f = ?$.
+
 $$\begin{aligned}
 P &= P_1 + P_2 &&\text{put the values in} \\
-&= 4.17 - 2.0 &&\text{subtract} \\
-&= 2.17 \text{ D} &&\text{f is 1/P} \\
-f &= \mathbf{0.46 \text{ m}}
+&= 4.17 + (-2.0) &&\text{add} \\
+&= 2.17 \text{ D} &&\text{use the formula of the power} \\
+P &= \frac1f &&\text{turn both sides over} \\
+f &= \frac1P &&\text{put P in} \\
+&= \frac{1}{2.17} &&\text{divide} \\
+&= \mathbf{0.46 \text{ m}}
 \end{aligned}$$
 
 ![The first lens alone: 24 cm; with the second one: 46 cm.](images/len-ex4.svg)
@@ -214,24 +245,46 @@ A normal eye sees clearly from 25 cm (the **near point**) to as far as you like 
 
 (a) A far thing ($u = \infty$, so $\frac1u = 0$) must seem to stand at 50 cm: a virtual image, $v = -50$ cm.
 
+$u = \infty$, so $\frac1u = 0$, $v = -50$ cm, $f = ?$.
+
 $$\begin{aligned}
 \frac1f &= \frac1u + \frac1v &&\text{put the values in} \\
 &= 0 - \frac{1}{50} &&\text{turn both sides over} \\
 f &= \mathbf{-50 \text{ cm}}
 \end{aligned}$$
 
-$P = \dfrac{1}{-0.50} = \mathbf{-2.0}$ **D**, a diverging lens.
+$f = -0.50$ m, $P = ?$.
+
+$$\begin{aligned}
+P &= \frac1f &&\text{put the values in} \\
+&= \frac{1}{-0.50} &&\text{divide} \\
+&= \mathbf{-2.0 \text{ D}}
+\end{aligned}$$
+
+It is a diverging lens.
 
 (b) A book at $u = 25$ cm must seem to stand at 100 cm: $v = -100$ cm.
 
+$u = 25$ cm, $v = -100$ cm, $f = ?$.
+
 $$\begin{aligned}
 \frac1f &= \frac1u + \frac1v &&\text{put the values in} \\
-&= \frac{1}{25} - \frac{1}{100} &&\text{subtract} \\
-&= \frac{3}{100} &&\text{turn both sides over} \\
+&= \frac{1}{25} + \frac{1}{-100} &&\text{divide 1 by 25} \\
+&= 0.04 + \frac{1}{-100} &&\text{divide} \\
+&= 0.04 + (-0.01) &&\text{add} \\
+&= 0.03 &&\text{turn both sides over} \\
 f &= \mathbf{33.3 \text{ cm}}
 \end{aligned}$$
 
-$P = \dfrac{1}{0.333} = \mathbf{+3.0}$ **D**, a converging lens.
+$f = 0.333$ m, $P = ?$.
+
+$$\begin{aligned}
+P &= \frac1f &&\text{put the values in} \\
+&= \frac{1}{0.333} &&\text{divide} \\
+&= \mathbf{+3.0 \text{ D}}
+\end{aligned}$$
+
+It is a converging lens.
 
 ![Ada's lens moves far things to 50 cm; Papa's lens moves the book to 100 cm.](images/len-ex5.svg)
 
@@ -246,7 +299,16 @@ With the image at the near point $D = 25$ cm:
 
 $$M = 1 + \frac Df$$
 
-For $f = 5.0$ cm: $M = 1 + \dfrac{25}{5.0} = \mathbf{6}$. With the image far away, for relaxed eyes, it is $\dfrac Df = 5$.
+$D = 25$ cm, $f = 5.0$ cm, $M = ?$.
+
+$$\begin{aligned}
+M &= 1 + \frac Df &&\text{put the values in} \\
+&= 1 + \frac{25}{5.0} &&\text{divide} \\
+&= 1 + 5 &&\text{add} \\
+&= \mathbf{6}
+\end{aligned}$$
+
+With the image far away, for relaxed eyes, it is $\dfrac Df = 5$.
 
 ![The object is at a small angle for the bare eye, and at a big angle through the lens.](images/len-magnifier.svg)
 
@@ -282,23 +344,29 @@ This is for relaxed eyes, with the last image very far away. The image is upside
 
 **(a) A microscope has $f_o = 1.0$ cm and $f_e = 5.0$ cm. The object is 1.1 cm from the objective. Find $M$. (b) A telescope has $f_o = 100$ cm and $f_e = 5.0$ cm. Find $M$ and its length.**
 
-(a)
+(a) $f_o = 1.0$ cm, $u_o = 1.1$ cm, $v_o = ?$.
 
 $$\begin{aligned}
 \frac{1}{v_o} &= \frac{1}{f_o} - \frac{1}{u_o} &&\text{put the values in} \\
-&= \frac{1}{1.0} - \frac{1}{1.1} &&\text{subtract} \\
-&= \frac{1}{11} &&\text{turn both sides over} \\
+&= \frac{1}{1.0} - \frac{1}{1.1} &&\text{divide 1 by 1.0} \\
+&= 1 - \frac{1}{1.1} &&\text{divide 1 by 1.1} \\
+&= 1 - 0.9091 &&\text{subtract} \\
+&= 0.0909 &&\text{turn both sides over} \\
 v_o &= 11 \text{ cm}
 \end{aligned}$$
 
+$v_o = 11$ cm, $u_o = 1.1$ cm, $D = 25$ cm, $f_e = 5.0$ cm, $M = ?$.
+
 $$\begin{aligned}
 M &= \frac{v_o}{u_o}\left(1 + \frac{D}{f_e}\right) &&\text{put the values in} \\
-&= \frac{11}{1.1}\left(1 + \frac{25}{5.0}\right) &&\text{work out both parts} \\
+&= \frac{11}{1.1} \left(1 + \frac{25}{5.0}\right) &&\text{divide 11 by 1.1} \\
+&= 10 \left(1 + \frac{25}{5.0}\right) &&\text{divide 25 by 5.0} \\
+&= 10 (1 + 5) &&\text{add in the bracket} \\
 &= 10 \times 6 &&\text{multiply} \\
 &= \mathbf{60}
 \end{aligned}$$
 
-(b)
+(b) $f_o = 100$ cm, $f_e = 5.0$ cm, $M = ?$.
 
 $$\begin{aligned}
 M &= \frac{f_o}{f_e} &&\text{put the values in} \\
@@ -388,10 +456,14 @@ The length is $100 + 5.0 = \mathbf{105}$ **cm**.
 
    <details><summary>Answer</summary>
 
+   $f = 6.0$ cm, $u = 12$ cm, $v = ?$.
+
    $$\begin{aligned}
    \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
-   &= \frac{1}{6.0} - \frac{1}{12} &&\text{subtract} \\
-   &= \frac{1}{12} &&\text{turn both sides over} \\
+   &= \frac{1}{6.0} - \frac{1}{12} &&\text{divide 1 by 6.0} \\
+   &= 0.1667 - \frac{1}{12} &&\text{divide} \\
+   &= 0.1667 - 0.08333 &&\text{subtract} \\
+   &= 0.08337 &&\text{turn both sides over} \\
    v &= \mathbf{12 \text{ cm}}
    \end{aligned}$$
 
@@ -403,6 +475,8 @@ The length is $100 + 5.0 = \mathbf{105}$ **cm**.
    A lens has a focal length of 20 cm. Find its power in dioptres.
 
    <details><summary>Answer</summary>
+
+   $f = 0.20$ m, $P = ?$.
 
    $$\begin{aligned}
    P &= \frac1f &&\text{put f in, in metres} \\
@@ -417,14 +491,26 @@ The length is $100 + 5.0 = \mathbf{105}$ **cm**.
 
    <details><summary>Answer</summary>
 
+   $f = -20$ cm, $u = 20$ cm, $v = ?$.
+
    $$\begin{aligned}
-   \frac1v &= \frac1f - \frac1u &&\text{put the values in, with f = −20} \\
-   &= -\frac{1}{20} - \frac{1}{20} &&\text{add them up} \\
-   &= -\frac{1}{10} &&\text{turn both sides over} \\
+   \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
+   &= \frac{1}{-20} - \frac{1}{20} &&\text{divide 1 by -20} \\
+   &= -0.05 - \frac{1}{20} &&\text{divide} \\
+   &= -0.05 - 0.05 &&\text{subtract} \\
+   &= -0.1 &&\text{turn both sides over} \\
    v &= \mathbf{-10 \text{ cm}}
    \end{aligned}$$
 
-   $m = \dfrac{10}{20} = \mathbf{0.50}$. It is virtual, upright and half as tall.
+   $v = 10$ cm, $u = 20$ cm, $m = ?$.
+
+   $$\begin{aligned}
+   m &= \frac vu &&\text{put the values in} \\
+   &= \frac{10}{20} &&\text{divide} \\
+   &= \mathbf{0.50}
+   \end{aligned}$$
+
+   It is virtual, upright and half as tall.
 
    </details>
 
@@ -435,9 +521,14 @@ The length is $100 + 5.0 = \mathbf{105}$ **cm**.
 
    A flat face is part of an endless ball, so $\frac{1}{r_2} = 0$.
 
+   $\frac{1}{r_2} = 0$, $n = 1.50$, $r_1 = 25$ cm, $f = ?$.
+
    $$\begin{aligned}
    \frac1f &= (n - 1)\left(\frac{1}{r_1} + \frac{1}{r_2}\right) &&\text{put the values in} \\
-   &= 0.50 \times \frac{1}{25} &&\text{multiply, and turn both sides over} \\
+   &= (1.50 - 1)\left(\frac{1}{25} + 0\right) &&\text{subtract in the bracket} \\
+   &= 0.50 \times \frac{1}{25} &&\text{divide 1 by 25} \\
+   &= 0.50 \times 0.04 &&\text{multiply} \\
+   &= 0.02 &&\text{turn both sides over} \\
    f &= \mathbf{50 \text{ cm}}
    \end{aligned}$$
 
@@ -447,6 +538,8 @@ The length is $100 + 5.0 = \mathbf{105}$ **cm**.
    A telescope has $f_o = 90$ cm and $f_e = 3.0$ cm. Find its magnifying power for relaxed eyes.
 
    <details><summary>Answer</summary>
+
+   $f_o = 90$ cm, $f_e = 3.0$ cm, $M = ?$.
 
    $$\begin{aligned}
    M &= \frac{f_o}{f_e} &&\text{put the values in} \\

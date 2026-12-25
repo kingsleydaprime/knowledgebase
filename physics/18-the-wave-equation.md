@@ -89,23 +89,33 @@ Minus: it goes right. Plus: it goes left. Every solution is one of each, added.
 
 With $x$, each step brings out a 3:
 
+$\frac{\partial^2y}{\partial x^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial y}{\partial x} &= 0.02 \times 3\cos(3x - 12t) &&\text{differentiate again} \\
-\frac{\partial^2y}{\partial x^2} &= -0.02 \times 9\sin(3x - 12t) &&\text{this is −9y} \\
-\frac{\partial^2y}{\partial x^2} &= -9y
+\frac{\partial y}{\partial x} &= 0.02 \times 3\cos(3x - 12t) &&\text{differentiate again: another 3 comes out, and cos becomes −sin} \\
+\frac{\partial^2y}{\partial x^2} &= -0.02 \times 3 \times 3\sin(3x - 12t) &&\text{multiply 3 by 3} \\
+&= -9 \times 0.02\sin(3x - 12t) &&\text{write y for 0.02 sin(3x − 12t)} \\
+&= -9y
 \end{aligned}$$
 
 With $t$, each step brings out a $-12$:
 
-$$\begin{aligned}
-\frac{\partial y}{\partial t} &= 0.02 \times (-12)\cos(3x - 12t) &&\text{differentiate again} \\
-\frac{\partial^2y}{\partial t^2} &= -0.02 \times 144\sin(3x - 12t) &&\text{this is −144y} \\
-\frac{\partial^2y}{\partial t^2} &= -144y
-\end{aligned}$$
+$\frac{\partial^2y}{\partial t^2} = ?$.
 
 $$\begin{aligned}
-v^2 &= \frac{-144y}{-9y} &&\text{divide; y cancels} \\
-&= 16 &&\text{take the root} \\
+\frac{\partial y}{\partial t} &= 0.02 \times (-12)\cos(3x - 12t) &&\text{differentiate again: another −12 comes out, and cos becomes −sin} \\
+\frac{\partial^2y}{\partial t^2} &= -0.02 \times (-12) \times (-12)\sin(3x - 12t) &&\text{multiply −12 by −12} \\
+&= -144 \times 0.02\sin(3x - 12t) &&\text{write y for 0.02 sin(3x − 12t)} \\
+&= -144y
+\end{aligned}$$
+
+$\frac{\partial^2y}{\partial t^2} = -144y$, $\frac{\partial^2y}{\partial x^2} = -9y$, $v = ?$.
+
+$$\begin{aligned}
+\frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+&= \frac{-144y}{-9y} &&\text{divide; y cancels} \\
+&= 16 &&\text{take the square root of both sides} \\
 v &= \mathbf{4 \text{ m/s}}
 \end{aligned}$$
 
@@ -118,19 +128,29 @@ The ratio is a constant, so it **is** a wave.
 
 **Is $y = (x - 5t)^2$ a solution?**
 
+$\frac{\partial^2y}{\partial x^2} = ?$.
+
 $$\begin{aligned}
 \frac{\partial y}{\partial x} &= 2(x - 5t) &&\text{differentiate again} \\
 \frac{\partial^2y}{\partial x^2} &= 2
 \end{aligned}$$
 
-$$\begin{aligned}
-\frac{\partial y}{\partial t} &= 2(x - 5t)(-5) &&\text{differentiate again: another −5 comes out} \\
-\frac{\partial^2y}{\partial t^2} &= 50
-\end{aligned}$$
+$\frac{\partial^2y}{\partial t^2} = ?$.
 
 $$\begin{aligned}
-v^2 &= \frac{50}{2} &&\text{divide} \\
-&= 25 &&\text{take the root} \\
+\frac{\partial y}{\partial t} &= 2(x - 5t)(-5) &&\text{multiply 2 by −5} \\
+&= -10(x - 5t) &&\text{differentiate again: another −5 comes out} \\
+\frac{\partial^2y}{\partial t^2} &= -10 \times (-5) &&\text{multiply} \\
+&= 50
+\end{aligned}$$
+
+$\frac{\partial^2y}{\partial t^2} = 50$, $\frac{\partial^2y}{\partial x^2} = 2$, $v = ?$.
+
+$$\begin{aligned}
+\frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+&= \frac{50}{2} &&\text{divide} \\
+&= 25 &&\text{take the square root of both sides} \\
 v &= \mathbf{5}
 \end{aligned}$$
 
@@ -145,19 +165,31 @@ But $y = x^2 - 5t$ is **not** a wave. Its second derivatives are 2 and 0, and no
 
 **Show that $y = 0.04\sin 2x\,\cos 10t$ obeys the wave equation, and find $v$.**
 
+$\frac{\partial^2y}{\partial x^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial x^2} &= -2^2 \times 0.04\sin 2x\,\cos 10t &&\text{this is −4y} \\
+y &= 0.04\sin 2x\,\cos 10t &&\text{differentiate twice with x: 2 comes out each time, and sin becomes −sin} \\
+\frac{\partial^2y}{\partial x^2} &= -2^2 \times 0.04\sin 2x\,\cos 10t &&\text{square 2} \\
+&= -4 \times 0.04\sin 2x\,\cos 10t &&\text{write y for the rest} \\
 &= -4y
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial t^2} &= -10^2 \times 0.04\sin 2x\,\cos 10t &&\text{this is −100y} \\
+y &= 0.04\sin 2x\,\cos 10t &&\text{differentiate twice with t: 10 comes out each time, and cos becomes −cos} \\
+\frac{\partial^2y}{\partial t^2} &= -10^2 \times 0.04\sin 2x\,\cos 10t &&\text{square 10} \\
+&= -100 \times 0.04\sin 2x\,\cos 10t &&\text{write y for the rest} \\
 &= -100y
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = -100y$, $\frac{\partial^2y}{\partial x^2} = -4y$, $v = ?$.
+
 $$\begin{aligned}
-v^2 &= \frac{-100y}{-4y} &&\text{divide} \\
-&= 25 &&\text{take the root} \\
+\frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+&= \frac{-100y}{-4y} &&\text{divide; y cancels} \\
+&= 25 &&\text{take the square root of both sides} \\
 v &= \mathbf{5 \text{ m/s}}
 \end{aligned}$$
 
@@ -195,12 +227,18 @@ People are lazy, so they write the left side as $\nabla^2p$ ("del squared $p$").
 
 **A wave is $z = 0.01\sin(3x + 4y - 20t)$. Find its wave number, its speed and its wavelength.**
 
+$k_x = 3$ rad/m, $k_y = 4$ rad/m, $k = ?$.
+
 $$\begin{aligned}
 k &= \sqrt{k_x^2 + k_y^2} &&\text{put the values in} \\
-&= \sqrt{3^2 + 4^2} &&\text{square and add} \\
-&= \sqrt{25} &&\text{take the root} \\
+&= \sqrt{3^2 + 4^2} &&\text{square 3} \\
+&= \sqrt{9 + 4^2} &&\text{square 4} \\
+&= \sqrt{9 + 16} &&\text{add under the root} \\
+&= \sqrt{25} &&\text{take the square root} \\
 &= \mathbf{5 \text{ rad/m}}
 \end{aligned}$$
+
+$\omega = 20$ rad/s, $k = 5$ rad/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac\omega k &&\text{put the values in} \\
@@ -208,9 +246,12 @@ v &= \frac\omega k &&\text{put the values in} \\
 &= \mathbf{4 \text{ m/s}}
 \end{aligned}$$
 
+$k = 5$ rad/m, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{2\pi}{k} &&\text{put k in} \\
-&= \frac{2\pi}{5} &&\text{divide} \\
+&= \frac{2\pi}{5} &&\text{multiply on top} \\
+&= \frac{6.283}{5} &&\text{divide} \\
 &= \mathbf{1.26 \text{ m}}
 \end{aligned}$$
 
@@ -221,11 +262,20 @@ $$\begin{aligned}
 
 **A sound in air is $p = 2\sin(2x + 3y + 6z - \omega t)$, in pascals. Sound travels at 340 m/s. Find its frequency.**
 
+$k_x = 2$ rad/m, $k_y = 3$ rad/m, $k_z = 6$ rad/m, $k = ?$.
+
 $$\begin{aligned}
 k &= \sqrt{k_x^2 + k_y^2 + k_z^2} &&\text{put the values in} \\
-&= \sqrt{4 + 9 + 36} &&\text{add, and take the root} \\
+&= \sqrt{2^{2} + 3^{2} + 6^{2}} &&\text{square 2} \\
+&= \sqrt{4 + 3^{2} + 6^{2}} &&\text{square 3} \\
+&= \sqrt{4 + 9 + 6^{2}} &&\text{square 6} \\
+&= \sqrt{4 + 9 + 36} &&\text{add 9 under the root} \\
+&= \sqrt{13 + 36} &&\text{add under the root} \\
+&= \sqrt{49} &&\text{take the square root} \\
 &= 7 \text{ rad/m}
 \end{aligned}$$
+
+$v = 340$ m/s, $k = 7$ rad/m, $\omega = ?$.
 
 $$\begin{aligned}
 \omega &= vk &&\text{put the values in} \\
@@ -233,9 +283,12 @@ $$\begin{aligned}
 &= 2380 \text{ rad/s}
 \end{aligned}$$
 
+$\omega = 2380$ rad/s, $f = ?$.
+
 $$\begin{aligned}
 f &= \frac{\omega}{2\pi} &&\text{put ω in} \\
-&= \frac{2380}{2\pi} &&\text{divide} \\
+&= \frac{2380}{2\pi} &&\text{multiply below} \\
+&= \frac{2380}{6.283} &&\text{divide} \\
 &= \mathbf{379 \text{ Hz}}
 \end{aligned}$$
 
@@ -259,16 +312,33 @@ The notes of a string are 1, 2, 3 … times the first one, and they fit together
 
 **A drum skin is 0.30 m by 0.40 m, and waves run on it at 24 m/s. Find $f_{11}$ and $f_{21}$.**
 
+$v = 24$ m/s, $a = 0.30$ m, $b = 0.40$ m, $f_{11} = ?$.
+
 $$\begin{aligned}
 f_{11} &= \frac v2\sqrt{\left(\frac1a\right)^2 + \left(\frac1b\right)^2} &&\text{put the values in} \\
-&= 12\sqrt{\left(\frac{1}{0.30}\right)^2 + \left(\frac{1}{0.40}\right)^2} &&\text{square the fractions} \\
-&= 12\sqrt{11.11 + 6.25} &&\text{add, take the root, and multiply} \\
+&= \frac{24}{2} \sqrt{\left(\frac{1}{0.30}\right)^{2} + \left(\frac{1}{0.40}\right)^{2}} &&\text{divide 24 by 2} \\
+&= 12 \sqrt{\left(\frac{1}{0.30}\right)^{2} + \left(\frac{1}{0.40}\right)^{2}} &&\text{divide 1 by 0.30} \\
+&= 12 \sqrt{3.333^{2} + \left(\frac{1}{0.40}\right)^{2}} &&\text{square 3.333} \\
+&= 12 \sqrt{11.11 + \left(\frac{1}{0.40}\right)^{2}} &&\text{divide 1 by 0.40} \\
+&= 12 \sqrt{11.11 + 2.5^{2}} &&\text{square 2.5} \\
+&= 12 \sqrt{11.11 + 6.25} &&\text{add under the root} \\
+&= 12 \sqrt{17.36} &&\text{take the square root} \\
+&= 12 \times 4.167 &&\text{multiply} \\
 &= \mathbf{50 \text{ Hz}}
 \end{aligned}$$
 
+$v = 24$ m/s, $a = 0.30$ m, $b = 0.40$ m, $f_{21} = ?$.
+
 $$\begin{aligned}
 f_{21} &= \frac v2\sqrt{\left(\frac2a\right)^2 + \left(\frac1b\right)^2} &&\text{put the values in} \\
-&= 12\sqrt{44.44 + 6.25} &&\text{add, take the root, and multiply} \\
+&= \frac{24}{2} \sqrt{\left(\frac{2}{0.30}\right)^{2} + \left(\frac{1}{0.40}\right)^{2}} &&\text{divide 24 by 2} \\
+&= 12 \sqrt{\left(\frac{2}{0.30}\right)^{2} + \left(\frac{1}{0.40}\right)^{2}} &&\text{divide 2 by 0.30} \\
+&= 12 \sqrt{6.667^{2} + \left(\frac{1}{0.40}\right)^{2}} &&\text{square 6.667} \\
+&= 12 \sqrt{44.45 + \left(\frac{1}{0.40}\right)^{2}} &&\text{divide 1 by 0.40} \\
+&= 12 \sqrt{44.45 + 2.5^{2}} &&\text{square 2.5} \\
+&= 12 \sqrt{44.45 + 6.25} &&\text{add under the root} \\
+&= 12 \sqrt{50.7} &&\text{take the square root} \\
+&= 12 \times 7.120 &&\text{multiply} \\
 &= \mathbf{85.4 \text{ Hz}}
 \end{aligned}$$
 
@@ -349,9 +419,13 @@ Divide: $\dfrac{85.4}{50} = 1.71$. It isn't a whole number, so the two notes don
 
    The second derivatives are $-25y$ and $-1600y$.
 
+   $\frac{\partial^2y}{\partial t^2} = -1600y$, $\frac{\partial^2y}{\partial x^2} = -25y$, $v = ?$.
+
    $$\begin{aligned}
-   v^2 &= \frac{-1600y}{-25y} &&\text{divide} \\
-   &= 64 &&\text{take the root} \\
+   \frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+   v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+   &= \frac{-1600y}{-25y} &&\text{divide; y cancels} \\
+   &= 64 &&\text{take the square root of both sides} \\
    v &= \mathbf{8 \text{ m/s}}
    \end{aligned}$$
 
@@ -362,14 +436,24 @@ Divide: $\dfrac{85.4}{50} = 1.71$. It isn't a whole number, so the two notes don
 
    <details><summary>Answer</summary>
 
-   $$\begin{aligned}
-   \frac{\partial^2y}{\partial x^2} &= 6(x + 2t) \\
-   \frac{\partial^2y}{\partial t^2} &= 24(x + 2t)
-   \end{aligned}$$
+   $y = (x + 2t)^3$, $\frac{\partial^2y}{\partial x^2} = ?$, $\frac{\partial^2y}{\partial t^2} = ?$.
 
    $$\begin{aligned}
-   v^2 &= \frac{24(x + 2t)}{6(x + 2t)} &&\text{the brackets cancel} \\
-   &= 4 &&\text{take the root} \\
+   \frac{\partial y}{\partial x} &= 3(x + 2t)^2 &&\text{differentiate again} \\
+   \frac{\partial^2y}{\partial x^2} &= 6(x + 2t) &&\text{now with t: a 2 comes out} \\
+   \frac{\partial y}{\partial t} &= 3(x + 2t)^2 \times 2 &&\text{multiply 3 by 2} \\
+   &= 6(x + 2t)^2 &&\text{differentiate again: another 2 comes out} \\
+   \frac{\partial^2y}{\partial t^2} &= 12(x + 2t) \times 2 &&\text{multiply 12 by 2} \\
+   &= 24(x + 2t)
+   \end{aligned}$$
+
+   $\frac{\partial^2y}{\partial t^2} = 24(x + 2t)$, $\frac{\partial^2y}{\partial x^2} = 6(x + 2t)$, $v = ?$.
+
+   $$\begin{aligned}
+   \frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+   v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+   &= \frac{24(x + 2t)}{6(x + 2t)} &&\text{divide; the brackets cancel} \\
+   &= 4 &&\text{take the square root of both sides} \\
    v &= \mathbf{2}
    \end{aligned}$$
 
@@ -382,11 +466,18 @@ Divide: $\dfrac{85.4}{50} = 1.71$. It isn't a whole number, so the two notes don
 
    <details><summary>Answer</summary>
 
+   $k_x = 6$ rad/m, $k_y = 8$ rad/m, $k = ?$.
+
    $$\begin{aligned}
    k &= \sqrt{k_x^2 + k_y^2} &&\text{put the values in} \\
-   &= \sqrt{36 + 64} &&\text{add, and take the root} \\
+   &= \sqrt{6^{2} + 8^{2}} &&\text{square 6} \\
+   &= \sqrt{36 + 8^{2}} &&\text{square 8} \\
+   &= \sqrt{36 + 64} &&\text{add under the root} \\
+   &= \sqrt{100} &&\text{take the square root} \\
    &= 10 \text{ rad/m}
    \end{aligned}$$
+
+   $\omega = 20$ rad/s, $k = 10$ rad/m, $v = ?$.
 
    $$\begin{aligned}
    v &= \frac\omega k &&\text{put the values in} \\
@@ -401,9 +492,18 @@ Divide: $\dfrac{85.4}{50} = 1.71$. It isn't a whole number, so the two notes don
 
    <details><summary>Answer</summary>
 
+   $v = 70.71$ m/s, $a = 0.50$ m, $b = 0.50$ m, $f_{11} = ?$.
+
    $$\begin{aligned}
    f_{11} &= \frac v2\sqrt{\left(\frac1a\right)^2 + \left(\frac1b\right)^2} &&\text{put the values in} \\
-   &= 35.36\sqrt{4 + 4} &&\text{work it out} \\
+   &= \frac{70.71}{2} \sqrt{\left(\frac{1}{0.50}\right)^{2} + \left(\frac{1}{0.50}\right)^{2}} &&\text{divide 70.71 by 2} \\
+   &= 35.355 \sqrt{\left(\frac{1}{0.50}\right)^{2} + \left(\frac{1}{0.50}\right)^{2}} &&\text{divide 1 by 0.50} \\
+   &= 35.355 \sqrt{2^{2} + \left(\frac{1}{0.50}\right)^{2}} &&\text{square 2} \\
+   &= 35.355 \sqrt{4 + \left(\frac{1}{0.50}\right)^{2}} &&\text{divide 1 by 0.50} \\
+   &= 35.355 \sqrt{4 + 2^{2}} &&\text{square 2} \\
+   &= 35.355 \sqrt{4 + 4} &&\text{add under the root} \\
+   &= 35.355 \sqrt{8} &&\text{take the square root} \\
+   &= 35.355 \times 2.828 &&\text{multiply} \\
    &= \mathbf{100 \text{ Hz}}
    \end{aligned}$$
 

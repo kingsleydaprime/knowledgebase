@@ -47,12 +47,16 @@ In order, from long to short waves: radio, microwave, infrared, **visible light*
 
 **Yellow-orange light has a wavelength of 600 nm. Find its frequency, and the energy of one photon.**
 
+$c = 3.0 \times 10^8$ m/s, $\lambda = 600 \times 10^{-9}$ m, $f = ?$.
+
 $$\begin{aligned}
 c &= f\lambda &&\text{divide both sides by λ} \\
 f &= \frac c\lambda &&\text{put the values in} \\
 &= \frac{3.0 \times 10^8}{600 \times 10^{-9}} &&\text{divide} \\
 &= \mathbf{5.0 \times 10^{14} \text{ Hz}}
 \end{aligned}$$
+
+$h = 6.63 \times 10^{-34}$ J s, $f = 5.0 \times 10^{14}$ Hz, $E = ?$.
 
 $$\begin{aligned}
 E &= hf &&\text{put the values in} \\
@@ -99,15 +103,29 @@ Your image in a flat mirror is:
 
 Before: $i = 30°$, so the angle between the two rays is
 
+$i = 30°$, $r = i$, $i + r = ?$.
+
 $$\begin{aligned}
-i + r &= 2i &&\text{put i = 30° in} \\
+i + r &= 2i &&\text{put i in} \\
+&= 2 \times 30° &&\text{multiply} \\
 &= 60°
 \end{aligned}$$
 
-After: $i = 30° + 15° = 45°$.
+After the turn:
+
+$i_{\text{before}} = 30°$, $\text{turn of the mirror} = 15°$, $i = ?$.
 
 $$\begin{aligned}
-i + r &= 2i &&\text{put i = 45° in} \\
+i &= i_{\text{before}} + \text{turn of the mirror} &&\text{put the values in} \\
+&= 30° + 15° &&\text{add} \\
+&= 45°
+\end{aligned}$$
+
+$i = 45°$, $r = i$, $i + r = ?$.
+
+$$\begin{aligned}
+i + r &= 2i &&\text{put i in} \\
+&= 2 \times 45° &&\text{multiply} \\
 &= 90°
 \end{aligned}$$
 
@@ -135,13 +153,19 @@ Real distances are plus, and virtual ones are minus. A convex mirror has a minus
 
 **A candle stands 30 cm in front of a concave mirror with $f = 10$ cm. Where is the image, and how big is it?**
 
+$f = 10$ cm, $u = 30$ cm, $v = ?$.
+
 $$\begin{aligned}
 \frac1f &= \frac1u + \frac1v &&\text{take 1/u from both sides} \\
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
-&= \frac{1}{10} - \frac{1}{30} &&\text{subtract} \\
-&= \frac{2}{30} &&\text{turn both sides over} \\
+&= \frac{1}{10} - \frac{1}{30} &&\text{divide 1 by 10} \\
+&= 0.1 - \frac{1}{30} &&\text{divide} \\
+&= 0.1 - 0.03333 &&\text{subtract} \\
+&= 0.06667 &&\text{turn both sides over} \\
 v &= \mathbf{15 \text{ cm}}
 \end{aligned}$$
+
+$v = 15$ cm, $u = 30$ cm, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac vu &&\text{put the values in} \\
@@ -189,13 +213,19 @@ The frequency stays the same in glass. The speed gets smaller, so the wavelength
 
 **Light hits a glass block ($n = 1.50$) at 40° to the normal. Find its angle in the glass, and its speed there.**
 
+$n_1 = 1.00$, $\theta_1 = 40°$, $n_2 = 1.50$, $\theta_2 = ?$.
+
 $$\begin{aligned}
 n_1\sin\theta_1 &= n_2\sin\theta_2 &&\text{divide both sides by n₂} \\
 \sin\theta_2 &= \frac{n_1\sin\theta_1}{n_2} &&\text{put the values in} \\
-&= \frac{1.00 \times \sin 40°}{1.50} &&\text{work it out} \\
+&= \frac{1.00 \sin 40°}{1.50} &&\text{find sin 40°} \\
+&= \frac{1.00 \times 0.6428}{1.50} &&\text{multiply on top} \\
+&= \frac{0.6428}{1.50} &&\text{divide} \\
 &= 0.4285 &&\text{take the inverse sine} \\
 \theta_2 &= \mathbf{25.4°}
 \end{aligned}$$
+
+$c = 3.0 \times 10^8$ m/s, $n = 1.50$, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac cn &&\text{put the values in} \\
@@ -212,8 +242,11 @@ v &= \frac cn &&\text{put the values in} \\
 
 The rays from the bottom bend away from the normal as they leave the water. Your eye follows them straight back, and sees the bottom higher up.
 
+$\text{real depth} = 2.0$ m, $n = 1.33$, $\text{apparent depth} = ?$.
+
 $$\begin{aligned}
-n &= \frac{\text{real depth}}{\text{apparent depth}} &&\text{multiply by the apparent depth, and divide by n} \\
+n &= \frac{\text{real depth}}{\text{apparent depth}} &&\text{multiply both sides by the apparent depth} \\
+n \times \text{apparent depth} &= \text{real depth} &&\text{divide both sides by n} \\
 \text{apparent depth} &= \frac{\text{real depth}}{n} &&\text{put the values in} \\
 &= \frac{2.0}{1.33} &&\text{divide} \\
 &= \mathbf{1.50 \text{ m}}
@@ -233,7 +266,10 @@ Now go the other way: from glass into air. The ray bends **away** from the norma
 > **Total internal reflection happens when light in a denser medium hits the boundary at more than the critical angle: all of it is reflected.**
 
 $$\begin{aligned}
-n\sin C &= 1 \times \sin 90° &&\text{sin 90° is 1; divide both sides by n} \\
+n_1\sin\theta_1 &= n_2\sin\theta_2 &&\text{at the critical angle: glass to air, and 90° outside} \\
+n\sin C &= 1 \times \sin 90° &&\text{find sin 90°} \\
+n\sin C &= 1 \times 1 &&\text{multiply} \\
+n\sin C &= 1 &&\text{divide both sides by n} \\
 \sin C &= \mathbf{\frac1n}
 \end{aligned}$$
 
@@ -246,11 +282,15 @@ This is how an **optical fibre** works. Light runs inside a glass hair and bounc
 
 **Find the critical angle of glass ($n = 1.50$) and of diamond ($n = 2.42$).**
 
+$n = 1.50$, $C = ?$.
+
 $$\begin{aligned}
 \sin C &= \frac1n &&\text{put the glass in} \\
 &= \frac{1}{1.50} &&\text{take the inverse sine} \\
 C &= \mathbf{41.8°}
 \end{aligned}$$
+
+$n = 2.42$, $C = ?$.
 
 $$\begin{aligned}
 \sin C &= \frac1n &&\text{put the diamond in} \\
@@ -333,6 +373,8 @@ A diamond has a very small critical angle. So light that gets in bounces about m
 
    <details><summary>Answer</summary>
 
+   $n = 1.33$, $C = ?$.
+
    $$\begin{aligned}
    \sin C &= \frac1n &&\text{put n in} \\
    &= \frac{1}{1.33} &&\text{take the inverse sine} \\
@@ -346,9 +388,13 @@ A diamond has a very small critical angle. So light that gets in bounces about m
 
    <details><summary>Answer</summary>
 
+   $\theta_1 = 30°$, $n = 1.33$, $\theta_2 = ?$.
+
    $$\begin{aligned}
    \sin\theta_2 &= \frac{\sin\theta_1}{n} &&\text{put the values in} \\
-   &= \frac{0.500}{1.33} &&\text{take the inverse sine} \\
+   &= \frac{\sin 30°}{1.33} &&\text{find sin 30°} \\
+   &= \frac{0.5}{1.33} &&\text{divide} \\
+   &= 0.3759 &&\text{take the inverse sine} \\
    \theta_2 &= \mathbf{22.1°}
    \end{aligned}$$
 
@@ -358,6 +404,8 @@ A diamond has a very small critical angle. So light that gets in bounces about m
    A glass block ($n = 1.50$) is 6.0 cm thick. How thick does it look from straight above, in cm?
 
    <details><summary>Answer</summary>
+
+   $\text{real depth} = 6.0$ cm, $n = 1.50$, $\text{apparent depth} = ?$.
 
    $$\begin{aligned}
    \text{apparent depth} &= \frac{\text{real depth}}{n} &&\text{put the values in} \\
@@ -372,14 +420,28 @@ A diamond has a very small critical angle. So light that gets in bounces about m
 
    <details><summary>Answer</summary>
 
+   $f = 15$ cm, $u = 10$ cm, $v = ?$.
+
    $$\begin{aligned}
    \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
-   &= \frac{1}{15} - \frac{1}{10} &&\text{subtract} \\
-   &= -\frac{1}{30} &&\text{turn both sides over} \\
+   &= \frac{1}{15} - \frac{1}{10} &&\text{divide 1 by 15} \\
+   &= 0.06667 - \frac{1}{10} &&\text{divide} \\
+   &= 0.06667 - 0.1 &&\text{subtract} \\
+   &= -0.03333 &&\text{turn both sides over} \\
    v &= \mathbf{-30 \text{ cm}}
    \end{aligned}$$
 
-   The minus says that it is **virtual**: 30 cm behind the mirror. Its size is $m = \dfrac{30}{10} = \mathbf{3}$ times the object, and it stands upright. This is a shaving mirror.
+   The minus says that it is **virtual**: 30 cm behind the mirror. Leave the minus out for the size.
+
+   $v = 30$ cm, $u = 10$ cm, $m = ?$.
+
+   $$\begin{aligned}
+   m &= \frac vu &&\text{put the values in} \\
+   &= \frac{30}{10} &&\text{divide} \\
+   &= \mathbf{3}
+   \end{aligned}$$
+
+   It is 3 times as big as the object, and it stands upright. This is a shaving mirror.
 
    </details>
 
@@ -387,6 +449,8 @@ A diamond has a very small critical angle. So light that gets in bounces about m
    Light travels at $2.4 \times 10^8$ m/s in a liquid. Find its refractive index. ($c = 3.0 \times 10^8$ m/s)
 
    <details><summary>Answer</summary>
+
+   $c = 3.0 \times 10^8$ m/s, $v = 2.4 \times 10^8$ m/s, $n = ?$.
 
    $$\begin{aligned}
    n &= \frac cv &&\text{put the values in} \\

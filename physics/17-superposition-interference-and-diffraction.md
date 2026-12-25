@@ -35,6 +35,8 @@ The **displacement** is how far the stuff is from its rest, with a plus for up a
 
 **At one moment, wave 1 gives a cork a displacement of +3.0 cm, and wave 2 gives −5.0 cm. Where is the cork? The waves have those amplitudes: what are the greatest and the smallest amplitudes that they can make together?**
 
+$y_1 = 3.0$ cm, $y_2 = -5.0$ cm, $y = ?$.
+
 $$\begin{aligned}
 y &= y_1 + y_2 &&\text{put the values in} \\
 &= 3.0 + (-5.0) &&\text{add} \\
@@ -80,15 +82,20 @@ A whole wavelength extra puts the crests back on top of each other. Half a wavel
 
 **Two speakers play 680 Hz in step. You sit 4.00 m from one and 5.25 m from the other. Is it loud or quiet there? (Sound travels at 340 m/s.)**
 
+$v = 340$ m/s, $f = 680$ Hz, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac vf &&\text{put the values in} \\
 &= \frac{340}{680} &&\text{divide} \\
 &= 0.50 \text{ m}
 \end{aligned}$$
 
+$\text{path difference} = 5.25 - 4.00$ m, $\lambda = 0.50$ m, $\text{number of waves} = ?$.
+
 $$\begin{aligned}
 \text{number of waves} &= \frac{\text{path difference}}{\lambda} &&\text{put the values in} \\
-&= \frac{5.25 - 4.00}{0.50} &&\text{divide} \\
+&= \frac{5.25 - 4.00}{0.50} &&\text{subtract on top} \\
+&= \frac{1.25}{0.50} &&\text{divide} \\
 &= \mathbf{2.5}
 \end{aligned}$$
 
@@ -118,19 +125,25 @@ Check it: $\phi = 0$ gives $2A$, and $\phi = 180°$ gives 0. Good.
 
 **Two waves of amplitude 5.0 mm have a phase difference of (a) 90° and (b) 120°. Find the amplitude of their sum.**
 
-(a)
+(a) $A = 5.0$ mm, $\phi = 90°$, $A_R = ?$.
 
 $$\begin{aligned}
 A_R &= 2A\cos\frac\phi2 &&\text{put the values in} \\
-&= 2 \times 5.0 \times \cos 45° &&\text{work it out} \\
+&= 2 \times 5.0 \cos\left(\frac{90°}{2}\right) &&\text{divide 90° by 2} \\
+&= 2 \times 5.0 \cos 45° &&\text{find cos 45°} \\
+&= 2 \times 5.0 \times 0.7071 &&\text{multiply 2 by 5.0} \\
+&= 10 \times 0.7071 &&\text{multiply} \\
 &= \mathbf{7.07 \text{ mm}}
 \end{aligned}$$
 
-(b)
+(b) $A = 5.0$ mm, $\phi = 120°$, $A_R = ?$.
 
 $$\begin{aligned}
 A_R &= 2A\cos\frac\phi2 &&\text{put the values in} \\
-&= 2 \times 5.0 \times \cos 60° &&\text{work it out} \\
+&= 2 \times 5.0 \cos\left(\frac{120°}{2}\right) &&\text{divide 120° by 2} \\
+&= 2 \times 5.0 \cos 60° &&\text{find cos 60°} \\
+&= 2 \times 5.0 \times 0.5 &&\text{multiply 2 by 5.0} \\
+&= 10 \times 0.5 &&\text{multiply} \\
 &= \mathbf{5.0 \text{ mm}}
 \end{aligned}$$
 
@@ -155,7 +168,8 @@ Shake a rope that is tied to a wall. The wave comes back from the wall, upside d
 Both ends of a guitar string are tied, so they are nodes. The string must hold 1, 2, 3 … half waves:
 
 $$\begin{aligned}
-L &= n \times \frac{\lambda}{2} &&\text{multiply both sides by 2, and divide by n} \\
+L &= n \times \frac{\lambda}{2} &&\text{multiply both sides by 2} \\
+2L &= n\lambda &&\text{divide both sides by n} \\
 \lambda &= \frac{2L}{n} &&\text{put it in f = v/λ} \\
 f_n &= \mathbf{\frac{nv}{2L}}
 \end{aligned}$$
@@ -171,20 +185,29 @@ These are the **normal modes** of the string.
 
 **A string is 0.80 m long, has $\mu = 0.010$ kg/m, and a tension of 64 N. Find its fundamental and its third harmonic.**
 
+$T = 64$ N, $\mu = 0.010$ kg/m, $v = ?$.
+
 $$\begin{aligned}
 v &= \sqrt{\frac T\mu} &&\text{put the values in} \\
-&= \sqrt{\frac{64}{0.010}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{64}{0.010}} &&\text{divide} \\
+&= \sqrt{6400} &&\text{take the square root} \\
 &= 80 \text{ m/s}
 \end{aligned}$$
 
+$v = 80$ m/s, $L = 0.80$ m, $f_1 = ?$.
+
 $$\begin{aligned}
 f_1 &= \frac{v}{2L} &&\text{put the values in} \\
-&= \frac{80}{2 \times 0.80} &&\text{divide} \\
+&= \frac{80}{2 \times 0.80} &&\text{multiply below} \\
+&= \frac{80}{1.6} &&\text{divide} \\
 &= \mathbf{50 \text{ Hz}}
 \end{aligned}$$
 
+$f_1 = 50$ Hz, $f_3 = ?$.
+
 $$\begin{aligned}
-f_3 &= 3f_1 &&\text{put f₁ in} \\
+f_3 &= 3f_1 &&\text{put the values in} \\
+&= 3 \times 50 &&\text{multiply} \\
 &= \mathbf{150 \text{ Hz}}
 \end{aligned}$$
 
@@ -195,11 +218,15 @@ f_3 &= 3f_1 &&\text{put f₁ in} \\
 
 **A standing wave of 50 Hz has nodes 0.30 m apart. How fast do its waves travel?**
 
+$\text{node to node} = 0.30$ m, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= 2 \times \text{node to node} &&\text{put the value in} \\
 &= 2 \times 0.30 &&\text{multiply} \\
 &= 0.60 \text{ m}
 \end{aligned}$$
+
+$f = 50$ Hz, $\lambda = 0.60$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -242,9 +269,12 @@ $$I = I_0\cos^2\theta \qquad \text{(Malus' law)}$$
 
 After the first one: $\dfrac{8.0}{2} = 4.0$ W/m².
 
+$I_0 = 4.0$ W/m², $\theta = 60°$, $I = ?$.
+
 $$\begin{aligned}
 I &= I_0\cos^2\theta &&\text{put the values in} \\
-&= 4.0 \times \cos^2 60° &&\text{work it out} \\
+&= 4.0 \times (\cos 60°)^{2} &&\text{find cos 60°} \\
+&= 4.0 \times 0.5^{2} &&\text{square 0.5} \\
 &= 4.0 \times 0.25 &&\text{multiply} \\
 &= \mathbf{1.0 \text{ W/m}^2}
 \end{aligned}$$
@@ -324,17 +354,22 @@ At 90° nothing comes out: the polaroids are **crossed**.
 
    <details><summary>Answer</summary>
 
+   $v = 340$ m/s, $f = 850$ Hz, $\lambda = ?$.
+
    $$\begin{aligned}
    \lambda &= \frac vf &&\text{put the values in} \\
    &= \frac{340}{850} &&\text{divide} \\
    &= 0.40 \text{ m}
    \end{aligned}$$
 
+   $\text{path difference} = 4.2 - 3.0$ m, $\lambda = 0.40$ m, $\text{number of waves} = ?$.
+
    $$\begin{aligned}
-   \text{number of waves} &= \frac{\text{path difference}}{\lambda} &&\text{put the values in} \\
-   &= \frac{4.2 - 3.0}{0.40} &&\text{divide} \\
-   &= \mathbf{3.0}
-   \end{aligned}$$
+\text{number of waves} &= \frac{\text{path difference}}{\lambda} &&\text{put the values in} \\
+&= \frac{4.2 - 3.0}{0.40} &&\text{subtract on top} \\
+&= \frac{1.2}{0.40} &&\text{divide} \\
+&= \mathbf{3.0}
+\end{aligned}$$
 
    It is a whole number, so it is **loud**.
 
@@ -345,9 +380,14 @@ At 90° nothing comes out: the polaroids are **crossed**.
 
    <details><summary>Answer</summary>
 
+   $A = 4.0$ cm, $\phi = 60°$, $A_R = ?$.
+
    $$\begin{aligned}
    A_R &= 2A\cos\frac\phi2 &&\text{put the values in} \\
-   &= 2 \times 4.0 \times \cos 30° &&\text{work it out} \\
+   &= 2 \times 4.0 \cos\left(\frac{60°}{2}\right) &&\text{divide 60° by 2} \\
+   &= 2 \times 4.0 \cos 30° &&\text{find cos 30°} \\
+   &= 2 \times 4.0 \times 0.8660 &&\text{multiply 2 by 4.0} \\
+   &= 8 \times 0.8660 &&\text{multiply} \\
    &= \mathbf{6.93 \text{ cm}}
    \end{aligned}$$
 
@@ -358,9 +398,12 @@ At 90° nothing comes out: the polaroids are **crossed**.
 
    <details><summary>Answer</summary>
 
+   $v = 528$ m/s, $L = 0.60$ m, $f_1 = ?$.
+
    $$\begin{aligned}
    f_1 &= \frac{v}{2L} &&\text{put the values in} \\
-   &= \frac{528}{1.20} &&\text{divide} \\
+   &= \frac{528}{2 \times 0.60} &&\text{multiply below} \\
+   &= \frac{528}{1.2} &&\text{divide} \\
    &= \mathbf{440 \text{ Hz}}
    \end{aligned}$$
 
@@ -371,8 +414,11 @@ At 90° nothing comes out: the polaroids are **crossed**.
 
    <details><summary>Answer</summary>
 
+   $f_1 = 150$ Hz, $f_4 = ?$.
+
    $$\begin{aligned}
-   f_4 &= 4f_1 &&\text{put f₁ in} \\
+   f_4 &= 4f_1 &&\text{put the values in} \\
+   &= 4 \times 150 &&\text{multiply} \\
    &= \mathbf{600 \text{ Hz}}
    \end{aligned}$$
 
@@ -385,9 +431,13 @@ At 90° nothing comes out: the polaroids are **crossed**.
 
    The first polaroid leaves $\dfrac{12}{2} = 6.0$ W/m².
 
+   $I_0 = 6.0$ W/m², $\theta = 30°$, $I = ?$.
+
    $$\begin{aligned}
    I &= I_0\cos^2\theta &&\text{put the values in} \\
-   &= 6.0 \times \cos^2 30° &&\text{work it out} \\
+   &= 6.0 \times (\cos 30°)^{2} &&\text{find cos 30°} \\
+   &= 6.0 \times 0.8660^{2} &&\text{square 0.8660} \\
+   &= 6.0 \times 0.749956 &&\text{multiply} \\
    &= \mathbf{4.5 \text{ W/m}^2}
    \end{aligned}$$
 

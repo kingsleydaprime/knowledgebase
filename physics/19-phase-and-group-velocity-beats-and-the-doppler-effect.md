@@ -62,14 +62,24 @@ $\Delta$ means "the difference between the two". For a very small difference, $\
 
 **One wave has $\omega = 50$ rad/s and $k = 10$ rad/m. Another has $\omega = 54$ and $k = 11$. Find the phase velocity of each, and the group velocity.**
 
+wave 1 has $\omega = 50$ rad/s and $k = 10$ rad/m, wave 2 has $\omega = 54$ rad/s and $k = 11$ rad/m, $v_p = ?$.
+
 $$\begin{aligned}
-v_p &= \frac\omega k &&\text{put each wave in} \\
-&= \frac{50}{10} = \mathbf{5.0 \text{ m/s}} \qquad \frac{54}{11} = \mathbf{4.9 \text{ m/s}}
+v_p &= \frac\omega k &&\text{put wave 1 in} \\
+&= \frac{50}{10} &&\text{divide} \\
+&= \mathbf{5.0 \text{ m/s}} &&\text{now wave 2} \\
+v_p &= \frac\omega k &&\text{put wave 2 in} \\
+&= \frac{54}{11} &&\text{divide} \\
+&= \mathbf{4.9 \text{ m/s}}
 \end{aligned}$$
+
+$\omega$ goes from 50 to 54 rad/s, $k$ goes from 10 to 11 rad/m, $v_g = ?$.
 
 $$\begin{aligned}
 v_g &= \frac{\Delta\omega}{\Delta k} &&\text{put the differences in} \\
-&= \frac{54 - 50}{11 - 10} &&\text{subtract, and divide} \\
+&= \frac{54 - 50}{11 - 10} &&\text{subtract on top} \\
+&= \frac{4}{11 - 10} &&\text{subtract below} \\
+&= \frac{4}{1} &&\text{divide} \\
 &= \mathbf{4.0 \text{ m/s}}
 \end{aligned}$$
 
@@ -82,25 +92,34 @@ The crests run at about 5 m/s, but the group only makes 4 m/s.
 
 **In deep water, $\omega^2 = gk$. Find $v_p$ and $v_g$ for waves with $\lambda = 10$ m. ($g = 9.8$ m/s²)**
 
+$\lambda = 10$ m, $k = ?$.
+
 $$\begin{aligned}
 k &= \frac{2\pi}{\lambda} &&\text{put λ in} \\
-&= \frac{2\pi}{10} &&\text{divide} \\
+&= \frac{2\pi}{10} &&\text{multiply on top} \\
+&= \frac{6.283}{10} &&\text{divide} \\
 &= 0.628 \text{ rad/m}
 \end{aligned}$$
+
+$g = 9.8$ m/s², $k = 0.628$ rad/m, $v_p = ?$.
 
 $$\begin{aligned}
 v_p &= \frac\omega k &&\text{put ω = √(gk) in} \\
 &= \sqrt{\frac gk} &&\text{put the values in} \\
-&= \sqrt{\frac{9.8}{0.628}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{9.8}{0.628}} &&\text{divide} \\
+&= \sqrt{15.61} &&\text{take the square root} \\
 &= \mathbf{3.95 \text{ m/s}}
 \end{aligned}$$
 
 For the group, differentiate $\omega = \sqrt g\,k^{1/2}$:
 
+$v_p = 3.949$ m/s, $v_g = ?$.
+
 $$\begin{aligned}
-v_g &= \frac{d\omega}{dk} &&\text{differentiate} \\
-&= \frac12\sqrt{\frac gk} &&\text{this is half of v_p} \\
-&= \frac12 \times 3.95 &&\text{multiply} \\
+v_g &= \frac{d\omega}{dk} &&\text{differentiate the square root of gk} \\
+&= \frac12\sqrt{\frac gk} &&\text{the root is v_p} \\
+&= \frac{v_p}{2} &&\text{put the value in} \\
+&= \frac{3.949}{2} &&\text{divide} \\
 &= \mathbf{1.97 \text{ m/s}}
 \end{aligned}$$
 
@@ -130,10 +149,13 @@ Bats, doctors with ultrasound, and ships with sonar all measure distance in this
 
 **You clap, and the echo comes after 1.2 s. The speed of sound is 340 m/s. How far away is the cliff?**
 
+$v = 340$ m/s, $t = 1.2$ s, $d = ?$.
+
 $$\begin{aligned}
 2d &= vt &&\text{divide both sides by 2} \\
 d &= \frac{vt}{2} &&\text{put the values in} \\
-&= \frac{340 \times 1.2}{2} &&\text{work it out} \\
+&= \frac{340 \times 1.2}{2} &&\text{multiply on top} \\
+&= \frac{408}{2} &&\text{divide} \\
 &= \mathbf{204 \text{ m}}
 \end{aligned}$$
 
@@ -203,17 +225,25 @@ Don't memorise the signs. **Think:**
 
 (a) It comes nearer, so we need a bigger answer: minus below.
 
+$f = 800$ Hz, $v = 340$ m/s, $v_s = 34$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v}{v - v_s} &&\text{put the values in} \\
-&= 800 \times \frac{340}{340 - 34} &&\text{subtract, and work it out} \\
+&= 800 \times \frac{340}{340 - 34} &&\text{subtract below} \\
+&= 800 \times \frac{340}{306} &&\text{divide} \\
+&= 800 \times 1.111 &&\text{multiply} \\
 &= \mathbf{889 \text{ Hz}}
 \end{aligned}$$
 
 (b) It goes away: plus below.
 
+$f = 800$ Hz, $v = 340$ m/s, $v_s = 34$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v}{v + v_s} &&\text{put the values in} \\
-&= 800 \times \frac{340}{340 + 34} &&\text{add, and work it out} \\
+&= 800 \times \frac{340}{340 + 34} &&\text{add below} \\
+&= 800 \times \frac{340}{374} &&\text{divide} \\
+&= 800 \times 0.9091 &&\text{multiply} \\
 &= \mathbf{727 \text{ Hz}}
 \end{aligned}$$
 
@@ -226,9 +256,13 @@ f' &= f\,\frac{v}{v + v_s} &&\text{put the values in} \\
 
 You come nearer: plus on top. The bell stands still, so $v_s = 0$.
 
+$f = 680$ Hz, $v = 340$ m/s, $v_o = 20$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v + v_o}{v} &&\text{put the values in} \\
-&= 680 \times \frac{340 + 20}{340} &&\text{add, and work it out} \\
+&= 680 \times \frac{340 + 20}{340} &&\text{add on top} \\
+&= 680 \times \frac{360}{340} &&\text{divide} \\
+&= 680 \times 1.059 &&\text{multiply} \\
 &= \mathbf{720 \text{ Hz}}
 \end{aligned}$$
 
@@ -241,9 +275,13 @@ f' &= f\,\frac{v + v_o}{v} &&\text{put the values in} \\
 
 The car is first an observer that comes nearer, and then a source that comes nearer. For speeds much smaller than the wave speed $c$, both changes together give
 
+$v_{\text{car}} = 30$ m/s, $c = 3.0 \times 10^8$ m/s, $f = 1.0 \times 10^{10}$ Hz, $\Delta f = ?$.
+
 $$\begin{aligned}
 \Delta f &= \frac{2v_{\text{car}}}{c}\,f &&\text{put the values in} \\
-&= \frac{2 \times 30}{3.0 \times 10^8} \times 1.0 \times 10^{10} &&\text{work it out} \\
+&= \frac{2 \times 30}{3.0 \times 10^8} \times 1.0 \times 10^{10} &&\text{multiply 2 by 30} \\
+&= \frac{60}{3.0 \times 10^8} \times 1.0 \times 10^{10} &&\text{divide} \\
+&= 2 \times 10^{-7} \times 1.0 \times 10^{10} &&\text{multiply} \\
 &= \mathbf{2000 \text{ Hz}}
 \end{aligned}$$
 
@@ -322,11 +360,14 @@ The radar mixes the echo with its own wave and counts the **beats**: 2000 in eac
 
    <details><summary>Answer</summary>
 
+   $v = 1500$ m/s, $t = 1.6$ s, $d = ?$.
+
    $$\begin{aligned}
-   d &= \frac{vt}{2} &&\text{put the values in} \\
-   &= \frac{1500 \times 1.6}{2} &&\text{work it out} \\
-   &= \mathbf{1200 \text{ m}}
-   \end{aligned}$$
+d &= \frac{vt}{2} &&\text{put the values in} \\
+&= \frac{1500 \times 1.6}{2} &&\text{multiply on top} \\
+&= \frac{2400}{2} &&\text{divide} \\
+&= \mathbf{1200 \text{ m}}
+\end{aligned}$$
 
    </details>
 
@@ -335,15 +376,22 @@ The radar mixes the echo with its own wave and counts the **beats**: 2000 in eac
 
    <details><summary>Answer</summary>
 
+   $\omega = 3k^2$, $k = 2$ rad/m, $v_p = ?$.
+
    $$\begin{aligned}
    v_p &= \frac\omega k &&\text{put ω in} \\
-   &= 3k &&\text{put k = 2 in} \\
+   &= \frac{3k^2}{k} &&\text{cancel one k} \\
+   &= 3k &&\text{put k in} \\
+   &= 3 \times 2 &&\text{multiply} \\
    &= \mathbf{6 \text{ m/s}}
    \end{aligned}$$
 
+   $\omega = 3k^2$, $k = 2$ rad/m, $v_g = ?$.
+
    $$\begin{aligned}
    v_g &= \frac{d\omega}{dk} &&\text{differentiate} \\
-   &= 6k &&\text{put k = 2 in} \\
+   &= 6k &&\text{put k in} \\
+   &= 6 \times 2 &&\text{multiply} \\
    &= \mathbf{12 \text{ m/s}}
    \end{aligned}$$
 
@@ -365,9 +413,13 @@ The radar mixes the echo with its own wave and counts the **beats**: 2000 in eac
 
    <details><summary>Answer</summary>
 
+   $f = 600$ Hz, $v = 330$ m/s, $v_s = 30$ m/s, $f' = ?$.
+
    $$\begin{aligned}
    f' &= f\,\frac{v}{v - v_s} &&\text{put the values in} \\
-   &= 600 \times \frac{330}{300} &&\text{work it out} \\
+   &= 600 \times \frac{330}{330 - 30} &&\text{subtract below} \\
+   &= 600 \times \frac{330}{300} &&\text{divide} \\
+   &= 600 \times 1.1 &&\text{multiply} \\
    &= \mathbf{660 \text{ Hz}}
    \end{aligned}$$
 
@@ -380,11 +432,15 @@ The radar mixes the echo with its own wave and counts the **beats**: 2000 in eac
 
    You go away: minus on top.
 
+   $f = 500$ Hz, $v = 340$ m/s, $v_o = 34$ m/s, $f' = ?$.
+
    $$\begin{aligned}
-   f' &= f\,\frac{v - v_o}{v} &&\text{put the values in} \\
-   &= 500 \times \frac{340 - 34}{340} &&\text{work it out} \\
-   &= \mathbf{450 \text{ Hz}}
-   \end{aligned}$$
+f' &= f\,\frac{v - v_o}{v} &&\text{put the values in} \\
+&= 500 \times \frac{340 - 34}{340} &&\text{subtract on top} \\
+&= 500 \times \frac{306}{340} &&\text{divide} \\
+&= 500 \times 0.9 &&\text{multiply} \\
+&= \mathbf{450 \text{ Hz}}
+\end{aligned}$$
 
    </details>
 

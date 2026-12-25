@@ -65,16 +65,17 @@ Easy, it's only two old friends multiplied. The $\cos\omega't$ is the swinging y
 
 **A swing starts with an amplitude of 8.0 cm, and $\gamma = 0.50$ per second. (a) What is its amplitude after 2.0 s? (b) When is it half as big as at the start?**
 
-(a)
+(a) $A_0 = 8.0$ cm, $\gamma = 0.50$ per second, $t = 2.0$ s, $A = ?$.
 
 $$\begin{aligned}
 A &= A_0e^{-\gamma t} &&\text{put the values in} \\
 &= 8.0 \times e^{-0.50 \times 2.0} &&\text{multiply in the power} \\
-&= 8.0 \times e^{-1} &&\text{work it out} \\
+&= 8.0 \times e^{-1} &&\text{work out the power} \\
+&= 8.0 \times 0.3679 &&\text{multiply} \\
 &= \mathbf{2.94 \text{ cm}}
 \end{aligned}$$
 
-(b)
+(b) $A_0 = 8.0$ cm, $A = 4.0$ cm, $\gamma = 0.50$ per second, $t = ?$.
 
 $$\begin{aligned}
 A &= A_0e^{-\gamma t} &&\text{put A = 4.0 in} \\
@@ -93,13 +94,17 @@ t &= \mathbf{1.39 \text{ s}}
 
 After each swing, 0.90 of the amplitude is left.
 
+$n = 5$ swings, $\frac{A}{A_0} = ?$.
+
 $$\begin{aligned}
 \frac{A}{A_0} &= 0.90^n &&\text{put n = 5 in} \\
-&= 0.90^5 &&\text{work it out} \\
+&= 0.90^5 &&\text{work out the power} \\
 &= \mathbf{0.59}
 \end{aligned}$$
 
 The energy goes with the **square** of the amplitude.
+
+$\frac{A}{A_0} = 0.59$, $\frac{E}{E_0} = ?$.
 
 $$\begin{aligned}
 \frac{E}{E_0} &= \left(\frac{A}{A_0}\right)^2 &&\text{put the share in} \\
@@ -133,29 +138,43 @@ With light damping it also swings a little slower: $\omega' = \sqrt{\omega_0^2 -
 
 **A 2.0 kg mass is on a spring with $k = 50$ N/m, in oil with $b = 12$ kg/s. Does it swing? If so, find its period.**
 
+$k = 50$ N/m, $m = 2.0$ kg, $\omega_0 = ?$.
+
 $$\begin{aligned}
 \omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
-&= \sqrt{\frac{50}{2.0}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{50}{2.0}} &&\text{divide} \\
+&= \sqrt{25} &&\text{take the square root} \\
 &= 5.0 \text{ rad/s}
 \end{aligned}$$
 
+$b = 12$ kg/s, $m = 2.0$ kg, $\gamma = ?$.
+
 $$\begin{aligned}
 \gamma &= \frac{b}{2m} &&\text{put the values in} \\
-&= \frac{12}{2 \times 2.0} &&\text{divide} \\
+&= \frac{12}{2 \times 2.0} &&\text{multiply below} \\
+&= \frac{12}{4} &&\text{divide} \\
 &= 3.0 \text{ 1/s}
 \end{aligned}$$
 
 $\gamma$ is smaller than $\omega_0$, so the damping is **light**, and it swings.
 
+$\omega_0 = 5.0$ rad/s, $\gamma = 3.0$ per second, $\omega' = ?$.
+
 $$\begin{aligned}
 \omega' &= \sqrt{\omega_0^2 - \gamma^2} &&\text{put the values in} \\
-&= \sqrt{25 - 9.0} &&\text{subtract, and take the root} \\
+&= \sqrt{5.0^{2} - 3.0^{2}} &&\text{square 5.0} \\
+&= \sqrt{25 - 3.0^{2}} &&\text{square 3.0} \\
+&= \sqrt{25 - 9} &&\text{subtract under the root} \\
+&= \sqrt{16} &&\text{take the square root} \\
 &= 4.0 \text{ rad/s}
 \end{aligned}$$
 
+$\omega' = 4.0$ rad/s, $T = ?$.
+
 $$\begin{aligned}
 T &= \frac{2\pi}{\omega'} &&\text{put ω′ in} \\
-&= \frac{2\pi}{4.0} &&\text{divide} \\
+&= \frac{2\pi}{4.0} &&\text{multiply on top} \\
+&= \frac{6.283}{4.0} &&\text{divide} \\
 &= \mathbf{1.57 \text{ s}}
 \end{aligned}$$
 
@@ -168,18 +187,24 @@ T &= \frac{2\pi}{\omega'} &&\text{put ω′ in} \\
 
 When a car hits a pothole, you want it back in place at once, with no bouncing. That is critical damping, and the **shock absorber** gives it.
 
+$k = 16\,000$ N/m, $m = 250$ kg, $\omega_0 = ?$.
+
 $$\begin{aligned}
 \omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
-&= \sqrt{\frac{16\,000}{250}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{16\,000}{250}} &&\text{divide} \\
+&= \sqrt{64} &&\text{take the square root} \\
 &= 8.0 \text{ rad/s}
 \end{aligned}$$
 
 Critical means $\gamma = \omega_0$.
 
+$m = 250$ kg, $\omega_0 = 8.0$ rad/s, $b = ?$.
+
 $$\begin{aligned}
 \frac{b}{2m} &= \omega_0 &&\text{multiply both sides by 2m} \\
 b &= 2m\omega_0 &&\text{put the values in} \\
-&= 2 \times 250 \times 8.0 &&\text{multiply} \\
+&= 2 \times 250 \times 8.0 &&\text{multiply 2 by 250} \\
+&= 500 \times 8.0 &&\text{multiply} \\
 &= \mathbf{4000 \text{ kg/s}}
 \end{aligned}$$
 
@@ -221,22 +246,41 @@ Less drag ($b$ small) means a bigger swing. With no drag at all it would grow un
 
 **A 0.50 kg mass on a spring with $k = 200$ N/m has $b = 0.50$ kg/s. A force of 2.0 N drives it. Find its amplitude (a) at resonance, and (b) when the force drives it at 10 rad/s.**
 
-The natural frequency is $\omega_0 = \sqrt{\dfrac{200}{0.50}} = 20$ rad/s.
+First the natural frequency.
 
-(a)
+$k = 200$ N/m, $m = 0.50$ kg, $\omega_0 = ?$.
+
+$$\begin{aligned}
+\omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
+&= \sqrt{\frac{200}{0.50}} &&\text{divide} \\
+&= \sqrt{400} &&\text{take the square root} \\
+&= 20 \text{ rad/s}
+\end{aligned}$$
+
+(a) $F_0 = 2.0$ N, $b = 0.50$ kg/s, $\omega_0 = 20$ rad/s, $A = ?$.
 
 $$\begin{aligned}
 A &= \frac{F_0}{b\omega_0} &&\text{put the values in} \\
-&= \frac{2.0}{0.50 \times 20} &&\text{divide} \\
+&= \frac{2.0}{0.50 \times 20} &&\text{multiply below} \\
+&= \frac{2.0}{10} &&\text{divide} \\
 &= \mathbf{0.20 \text{ m}}
 \end{aligned}$$
 
-(b)
+(b) $F_0 = 2.0$ N, $m = 0.50$ kg, $\omega_0 = 20$ rad/s, $\omega = 10$ rad/s, $b = 0.50$ kg/s, $A = ?$.
 
 $$\begin{aligned}
 A &= \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (b\omega/m)^2}} &&\text{put the values in} \\
-&= \frac{4.0}{\sqrt{(400 - 100)^2 + 10^2}} &&\text{work out the root} \\
-&= \frac{4.0}{300} &&\text{divide} \\
+&= \frac{\frac{2.0}{0.50}}{\sqrt{(20^{2} - 10^{2})^{2} + \left(\frac{0.50 \times 10}{0.50}\right)^{2}}} &&\text{divide 2.0 by 0.50} \\
+&= \frac{4}{\sqrt{(20^{2} - 10^{2})^{2} + \left(\frac{0.50 \times 10}{0.50}\right)^{2}}} &&\text{square 20} \\
+&= \frac{4}{\sqrt{(400 - 10^{2})^{2} + \left(\frac{0.50 \times 10}{0.50}\right)^{2}}} &&\text{square 10} \\
+&= \frac{4}{\sqrt{(400 - 100)^{2} + \left(\frac{0.50 \times 10}{0.50}\right)^{2}}} &&\text{subtract under the root} \\
+&= \frac{4}{\sqrt{300^{2} + \left(\frac{0.50 \times 10}{0.50}\right)^{2}}} &&\text{square 300} \\
+&= \frac{4}{\sqrt{90\,000 + \left(\frac{0.50 \times 10}{0.50}\right)^{2}}} &&\text{multiply 0.50 by 10} \\
+&= \frac{4}{\sqrt{90\,000 + \left(\frac{5}{0.50}\right)^{2}}} &&\text{divide 5 by 0.50} \\
+&= \frac{4}{\sqrt{90\,000 + 10^{2}}} &&\text{square 10} \\
+&= \frac{4}{\sqrt{90\,000 + 100}} &&\text{add under the root} \\
+&= \frac{4}{\sqrt{90\,100}} &&\text{take the square root} \\
+&= \frac{4}{300.2} &&\text{divide} \\
 &= \mathbf{0.013 \text{ m}}
 \end{aligned}$$
 
@@ -276,11 +320,16 @@ The 37% is $e^{-1}$. After about $5\tau$ less than 1% is left, so we call it fin
 
 **The mass of 0.50 kg with $b = 0.50$ kg/s is switched on. How long does the transient last?**
 
+$b = 0.50$ kg/s, $m = 0.50$ kg, $\gamma = ?$.
+
 $$\begin{aligned}
 \gamma &= \frac{b}{2m} &&\text{put the values in} \\
-&= \frac{0.50}{2 \times 0.50} &&\text{divide} \\
+&= \frac{0.50}{2 \times 0.50} &&\text{multiply below} \\
+&= \frac{0.50}{1} &&\text{divide} \\
 &= 0.50 \text{ 1/s}
 \end{aligned}$$
+
+$\gamma = 0.50$ per second, $\tau = ?$.
 
 $$\begin{aligned}
 \tau &= \frac1\gamma &&\text{put γ in} \\
@@ -372,9 +421,13 @@ So we wait $5\tau = \mathbf{10}$ **s**. Then only the steady swing is left.
 
    <details><summary>Answer</summary>
 
+   $A_0 = 6.0$ cm, $\gamma = 0.25$ per second, $t = 4.0$ s, $A = ?$.
+
    $$\begin{aligned}
    A &= A_0e^{-\gamma t} &&\text{put the values in} \\
-   &= 6.0 \times e^{-1.0} &&\text{work it out} \\
+   &= 6.0 e^{-0.25 \times 4.0} &&\text{multiply 0.25 by 4.0} \\
+   &= 6.0 e^{-1} &&\text{work out the power} \\
+   &= 6.0 \times 0.3679 &&\text{multiply} \\
    &= \mathbf{2.21 \text{ cm}}
    \end{aligned}$$
 
@@ -384,6 +437,8 @@ So we wait $5\tau = \mathbf{10}$ **s**. Then only the steady swing is left.
    The amplitude of a swing is now 0.90 of what it was. What share of its energy is left?
 
    <details><summary>Answer</summary>
+
+   $\frac{A}{A_0} = 0.90$, $\frac{E}{E_0} = ?$.
 
    $$\begin{aligned}
    \frac{E}{E_0} &= \left(\frac{A}{A_0}\right)^2 &&\text{put the share in} \\
@@ -398,11 +453,32 @@ So we wait $5\tau = \mathbf{10}$ **s**. Then only the steady swing is left.
 
    <details><summary>Answer</summary>
 
-   $\omega_0 = \sqrt{\dfrac{100}{1.0}} = 10$ rad/s, and $\gamma = \dfrac{12}{2 \times 1.0} = 6.0$ per second. $\gamma < \omega_0$, so it is **light** damping.
+   $k = 100$ N/m, $m = 1.0$ kg, $b = 12$ kg/s, $\omega_0 = ?$, $\gamma = ?$.
+
+   $$\begin{aligned}
+   \omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
+   &= \sqrt{\frac{100}{1.0}} &&\text{divide} \\
+   &= \sqrt{100} &&\text{take the square root} \\
+   &= 10 \text{ rad/s}
+   \end{aligned}$$
+
+   $$\begin{aligned}
+   \gamma &= \frac{b}{2m} &&\text{put the values in} \\
+   &= \frac{12}{2 \times 1.0} &&\text{multiply below} \\
+   &= \frac{12}{2} &&\text{divide} \\
+   &= 6.0 \text{ per second}
+   \end{aligned}$$
+
+   $\gamma < \omega_0$, so it is **light** damping.
+
+   $\omega_0 = 10$ rad/s, $\gamma = 6.0$ per second, $\omega' = ?$.
 
    $$\begin{aligned}
    \omega' &= \sqrt{\omega_0^2 - \gamma^2} &&\text{put the values in} \\
-   &= \sqrt{100 - 36} &&\text{subtract, and take the root} \\
+   &= \sqrt{10^{2} - 6.0^{2}} &&\text{square 10} \\
+   &= \sqrt{100 - 6.0^{2}} &&\text{square 6.0} \\
+   &= \sqrt{100 - 36} &&\text{subtract under the root} \\
+   &= \sqrt{64} &&\text{take the square root} \\
    &= \mathbf{8.0 \text{ rad/s}}
    \end{aligned}$$
 
@@ -413,11 +489,14 @@ So we wait $5\tau = \mathbf{10}$ **s**. Then only the steady swing is left.
 
    <details><summary>Answer</summary>
 
+   $m = 3.0$ kg, $\omega_0 = 20$ rad/s, $b = ?$.
+
    $$\begin{aligned}
-   b &= 2m\omega_0 &&\text{put the values in} \\
-   &= 2 \times 3.0 \times 20 &&\text{multiply} \\
-   &= \mathbf{120 \text{ kg/s}}
-   \end{aligned}$$
+b &= 2m\omega_0 &&\text{put the values in} \\
+&= 2 \times 3.0 \times 20 &&\text{multiply 2 by 3.0} \\
+&= 6 \times 20 &&\text{multiply} \\
+&= \mathbf{120 \text{ kg/s}}
+\end{aligned}$$
 
    </details>
 
@@ -426,11 +505,14 @@ So we wait $5\tau = \mathbf{10}$ **s**. Then only the steady swing is left.
 
    <details><summary>Answer</summary>
 
+   $F_0 = 0.60$ N, $b = 0.40$ kg/s, $\omega_0 = 30$ rad/s, $A = ?$.
+
    $$\begin{aligned}
-   A &= \frac{F_0}{b\omega_0} &&\text{put the values in} \\
-   &= \frac{0.60}{0.40 \times 30} &&\text{divide} \\
-   &= \mathbf{0.050 \text{ m}}
-   \end{aligned}$$
+A &= \frac{F_0}{b\omega_0} &&\text{put the values in} \\
+&= \frac{0.60}{0.40 \times 30} &&\text{multiply below} \\
+&= \frac{0.60}{12} &&\text{divide} \\
+&= \mathbf{0.050 \text{ m}}
+\end{aligned}$$
 
    </details>
 

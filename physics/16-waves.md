@@ -83,6 +83,8 @@ The **source** fixes $f$, and the **medium** fixes $v$. The wavelength then has 
 
 **A station sends at 100 MHz. How long is one wave?**
 
+$v = 3.0 \times 10^{8}$ m/s, $f = 1.0 \times 10^{8}$ Hz, $\lambda = ?$.
+
 $$\begin{aligned}
 v &= f\lambda &&\text{divide both sides by f} \\
 \lambda &= \frac vf &&\text{put the values in, with 100 MHz = 1.0 × 10⁸ Hz} \\
@@ -99,11 +101,15 @@ That is why a car radio aerial is about a metre long and not a kilometre: it is 
 
 **A canoe goes up and down 12 times in 30 s. The crests are 1.5 m apart. How fast are the waves?**
 
+$\text{number of waves} = 12$, $\text{time} = 30$ s, $f = ?$.
+
 $$\begin{aligned}
 f &= \frac{\text{number of waves}}{\text{time}} &&\text{put the values in} \\
 &= \frac{12}{30} &&\text{divide} \\
 &= 0.40 \text{ Hz}
 \end{aligned}$$
+
+$f = 0.40$ Hz, $\lambda = 1.5$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -137,17 +143,25 @@ A minus between $\omega t$ and $kx$ means the wave goes to the **right**. A plus
 
 Compare it with $y = A\sin(\omega t - kx)$: $A = \mathbf{0.050}$ **m**, $\omega = 8\pi$ and $k = 4\pi$.
 
+$\omega = 8\pi$ rad/s, $f = ?$.
+
 $$\begin{aligned}
 f &= \frac{\omega}{2\pi} &&\text{put ω in} \\
-&= \frac{8\pi}{2\pi} &&\text{divide} \\
+&= \frac{8\pi}{2\pi} &&\text{cancel π} \\
+&= \frac{8}{2} &&\text{divide} \\
 &= \mathbf{4.0 \text{ Hz}}
 \end{aligned}$$
 
+$k = 4\pi$ rad/m, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{2\pi}{k} &&\text{put k in} \\
-&= \frac{2\pi}{4\pi} &&\text{divide} \\
+&= \frac{2\pi}{4\pi} &&\text{cancel π} \\
+&= \frac{2}{4} &&\text{divide} \\
 &= \mathbf{0.50 \text{ m}}
 \end{aligned}$$
+
+$f = 4.0$ Hz, $\lambda = 0.50$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -178,9 +192,12 @@ $$\phi = \frac{2\pi}{\lambda}\,\Delta x$$
 
 **Two corks float 0.15 m apart on waves of wavelength 0.60 m. Find their phase difference.**
 
+$\lambda = 0.60$ m, $\Delta x = 0.15$ m, $\phi = ?$.
+
 $$\begin{aligned}
 \phi &= \frac{2\pi}{\lambda}\,\Delta x &&\text{put the values in} \\
-&= \frac{2\pi}{0.60} \times 0.15 &&\text{work it out} \\
+&= \frac{2\pi}{0.60} \times 0.15 &&\text{multiply} \\
+&= \frac{0.30\pi}{0.60} &&\text{divide 0.30 by 0.60} \\
 &= \mathbf{\frac{\pi}{2} \text{ rad}}
 \end{aligned}$$
 
@@ -207,15 +224,20 @@ That's why a player tightens a string to make it sound higher, and why the thick
 
 **A rope 2.0 m long has a mass of 20 g. It is pulled with 64 N. How fast does a wave run along it?**
 
+$\text{mass} = 0.020$ kg, $\text{length} = 2.0$ m, $\mu = ?$.
+
 $$\begin{aligned}
 \mu &= \frac{\text{mass}}{\text{length}} &&\text{put the values in, in kg} \\
 &= \frac{0.020}{2.0} &&\text{divide} \\
 &= 0.010 \text{ kg/m}
 \end{aligned}$$
 
+$T = 64$ N, $\mu = 0.010$ kg/m, $v = ?$.
+
 $$\begin{aligned}
 v &= \sqrt{\frac T\mu} &&\text{put the values in} \\
-&= \sqrt{\frac{64}{0.010}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{64}{0.010}} &&\text{divide} \\
+&= \sqrt{6400} &&\text{take the square root} \\
 &= \mathbf{80 \text{ m/s}}
 \end{aligned}$$
 
@@ -241,15 +263,25 @@ Twice as far away, only a quarter is left. This is the **inverse square law**.
 
 **A lamp gives out 100 W in all directions. Find the intensity 5.0 m and 10 m away.**
 
+$P = 100$ W, $r = 5.0$ m, $I = ?$.
+
 $$\begin{aligned}
-I &= \frac{P}{4\pi r^2} &&\text{put r = 5.0 in} \\
-&= \frac{100}{4\pi \times 25} &&\text{work it out} \\
+I &= \frac{P}{4\pi r^2} &&\text{put the values in} \\
+&= \frac{100}{4 \pi \times 5.0^{2}} &&\text{square 5.0} \\
+&= \frac{100}{4 \pi \times 25} &&\text{multiply 4 by π} \\
+&= \frac{100}{12.57 \times 25} &&\text{multiply below} \\
+&= \frac{100}{314.25} &&\text{divide} \\
 &= \mathbf{0.318 \text{ W/m}^2}
 \end{aligned}$$
 
+$P = 100$ W, $r = 10$ m, $I = ?$.
+
 $$\begin{aligned}
-I &= \frac{P}{4\pi r^2} &&\text{put r = 10 in} \\
-&= \frac{100}{4\pi \times 100} &&\text{work it out} \\
+I &= \frac{P}{4\pi r^2} &&\text{put the values in} \\
+&= \frac{100}{4 \pi \times 10^{2}} &&\text{square 10} \\
+&= \frac{100}{4 \pi \times 100} &&\text{multiply 4 by π} \\
+&= \frac{100}{12.57 \times 100} &&\text{multiply below} \\
+&= \frac{100}{1257} &&\text{divide} \\
 &= \mathbf{0.0796 \text{ W/m}^2}
 \end{aligned}$$
 
@@ -328,6 +360,8 @@ Twice the distance gave a quarter of the intensity.
 
    <details><summary>Answer</summary>
 
+   $v = 340$ m/s, $f = 250$ Hz, $\lambda = ?$.
+
    $$\begin{aligned}
    v &= f\lambda &&\text{divide both sides by f} \\
    \lambda &= \frac vf &&\text{put the values in} \\
@@ -344,6 +378,8 @@ Twice the distance gave a quarter of the intensity.
 
    $A = \mathbf{0.020}$ **m**, $\omega = 30$ and $k = 6$.
 
+   $\omega = 30$ rad/s, $k = 6$ rad/m, $v = ?$.
+
    $$\begin{aligned}
    v &= \frac{\omega}{k} &&\text{put the values in} \\
    &= \frac{30}{6} &&\text{divide} \\
@@ -357,11 +393,14 @@ Twice the distance gave a quarter of the intensity.
 
    <details><summary>Answer</summary>
 
+   $T = 40$ N, $\mu = 0.025$ kg/m, $v = ?$.
+
    $$\begin{aligned}
-   v &= \sqrt{\frac T\mu} &&\text{put the values in} \\
-   &= \sqrt{\frac{40}{0.025}} &&\text{divide, and take the root} \\
-   &= \mathbf{40 \text{ m/s}}
-   \end{aligned}$$
+v &= \sqrt{\frac T\mu} &&\text{put the values in} \\
+&= \sqrt{\frac{40}{0.025}} &&\text{divide} \\
+&= \sqrt{1600} &&\text{take the square root} \\
+&= \mathbf{40 \text{ m/s}}
+\end{aligned}$$
 
    </details>
 
@@ -370,9 +409,12 @@ Twice the distance gave a quarter of the intensity.
 
    <details><summary>Answer</summary>
 
+   $\Delta x = 0.40$ m, $\lambda = 0.80$ m, $\phi = ?$.
+
    $$\begin{aligned}
    \phi &= \frac{360°}{\lambda}\,\Delta x &&\text{put the values in} \\
-   &= \frac{360°}{0.80} \times 0.40 &&\text{work it out} \\
+   &= \frac{360°}{0.80} \times 0.40 &&\text{divide} \\
+   &= 450° \times 0.40 &&\text{multiply} \\
    &= \mathbf{180°}
    \end{aligned}$$
 
@@ -387,8 +429,11 @@ Twice the distance gave a quarter of the intensity.
 
    The distance is 3 times as big, so the intensity is $3^2 = 9$ times as small.
 
+   $I_1 = 0.18$ W/m², $I_2 = ?$.
+
    $$\begin{aligned}
-   I_2 &= \frac{I_1}{3^2} &&\text{put the value in} \\
+   I_2 &= \frac{I_1}{3^2} &&\text{put the values in} \\
+   &= \frac{0.18}{3^{2}} &&\text{square 3} \\
    &= \frac{0.18}{9} &&\text{divide} \\
    &= \mathbf{0.020 \text{ W/m}^2}
    \end{aligned}$$

@@ -55,10 +55,16 @@ This is the best way to measure $n$. For a thin prism (a small $A$), it becomes 
 
 **A prism with $A = 60°$ turns yellow light by at least 40°. Find $n$.**
 
+$A = 60°$, $D = 40°$, $n = ?$.
+
 $$\begin{aligned}
-n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the angles in} \\
-&= \frac{\sin 50°}{\sin 30°} &&\text{find the sines} \\
-&= \frac{0.766}{0.500} &&\text{divide} \\
+n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the values in} \\
+&= \frac{\sin\left(\frac{60° + 40°}{2}\right)}{\sin\left(\frac{60°}{2}\right)} &&\text{add on top} \\
+&= \frac{\sin\left(\frac{100°}{2}\right)}{\sin\left(\frac{60°}{2}\right)} &&\text{divide 100° by 2} \\
+&= \frac{\sin 50°}{\sin\left(\frac{60°}{2}\right)} &&\text{find sin 50°} \\
+&= \frac{0.7660}{\sin\left(\frac{60°}{2}\right)} &&\text{divide 60° by 2} \\
+&= \frac{0.7660}{\sin 30°} &&\text{find sin 30°} \\
+&= \frac{0.7660}{0.5} &&\text{divide} \\
 &= \mathbf{1.53}
 \end{aligned}$$
 
@@ -69,14 +75,20 @@ n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the angles in} \\
 
 **A thin prism has $A = 10°$. Its glass has $n = 1.514$ for red and 1.532 for blue. By how much does it split them?**
 
+$n = 1.514$, $A = 10°$, $D = ?$.
+
 $$\begin{aligned}
-D &= (n - 1)A &&\text{put the red in} \\
+D &= (n - 1)A &&\text{put the values in} \\
+&= (1.514 - 1) \times 10° &&\text{subtract in the bracket} \\
 &= 0.514 \times 10° &&\text{multiply} \\
 &= 5.14°
 \end{aligned}$$
 
+$n = 1.532$, $A = 10°$, $D = ?$.
+
 $$\begin{aligned}
-D &= (n - 1)A &&\text{put the blue in} \\
+D &= (n - 1)A &&\text{put the values in} \\
+&= (1.532 - 1) \times 10° &&\text{subtract in the bracket} \\
 &= 0.532 \times 10° &&\text{multiply} \\
 &= 5.32°
 \end{aligned}$$
@@ -136,9 +148,12 @@ A longer wavelength or slits that are closer together make the fringes wider.
 
 **Light of 600 nm goes through slits 0.50 mm apart. The screen is 2.0 m away. Find the fringe spacing.**
 
+$\lambda = 600 \times 10^{-9}$ m, $D = 2.0$ m, $d = 0.50 \times 10^{-3}$ m, $y = ?$.
+
 $$\begin{aligned}
 y &= \frac{\lambda D}{d} &&\text{put the values in, in metres} \\
-&= \frac{600 \times 10^{-9} \times 2.0}{0.50 \times 10^{-3}} &&\text{work it out} \\
+&= \frac{600 \times 10^{-9} \times 2.0}{0.50 \times 10^{-3}} &&\text{multiply on top} \\
+&= \frac{1.2 \times 10^{-6}}{0.50 \times 10^{-3}} &&\text{divide} \\
 &= 2.4 \times 10^{-3} \text{ m} &&\text{change to mm} \\
 &= \mathbf{2.4 \text{ mm}}
 \end{aligned}$$
@@ -150,12 +165,24 @@ y &= \frac{\lambda D}{d} &&\text{put the values in, in metres} \\
 
 **Slits 0.40 mm apart make fringes on a screen 1.5 m away. From the first to the eleventh bright fringe is 22.1 mm. Find the wavelength.**
 
-From the 1st to the 11th there are **10** gaps, so $y = \dfrac{22.1}{10} = 2.21$ mm.
+From the 1st to the 11th there are **10** gaps.
+
+$\text{whole distance} = 22.1$ mm, $\text{gaps} = 10$, $y = ?$.
 
 $$\begin{aligned}
-y &= \frac{\lambda D}{d} &&\text{multiply both sides by d, and divide by D} \\
+y &= \frac{\text{whole distance}}{\text{gaps}} &&\text{put the values in} \\
+&= \frac{22.1}{10} &&\text{divide} \\
+&= 2.21 \text{ mm}
+\end{aligned}$$
+
+$y = 2.21 \times 10^{-3}$ m, $d = 0.40 \times 10^{-3}$ m, $D = 1.5$ m, $\lambda = ?$.
+
+$$\begin{aligned}
+y &= \frac{\lambda D}{d} &&\text{multiply both sides by d} \\
+yd &= \lambda D &&\text{divide both sides by D} \\
 \lambda &= \frac{yd}{D} &&\text{put the values in, in metres} \\
-&= \frac{2.21 \times 10^{-3} \times 0.40 \times 10^{-3}}{1.5} &&\text{work it out} \\
+&= \frac{2.21 \times 10^{-3} \times 0.40 \times 10^{-3}}{1.5} &&\text{multiply on top} \\
+&= \frac{8.84 \times 10^{-7}}{1.5} &&\text{divide} \\
 &= 5.89 \times 10^{-7} \text{ m} &&\text{change to nm} \\
 &= \mathbf{589 \text{ nm}}
 \end{aligned}$$
@@ -191,6 +218,8 @@ This puts a limit on every instrument. The light through a lens or an eye spread
 
 **Light of 500 nm goes through a slit 0.10 mm wide. How wide is the bright middle on a screen 2.0 m away?**
 
+$\lambda = 500 \times 10^{-9}$ m, $a = 0.10 \times 10^{-3}$ m, $\sin\theta = ?$.
+
 $$\begin{aligned}
 a\sin\theta &= \lambda &&\text{divide both sides by a} \\
 \sin\theta &= \frac\lambda a &&\text{put the values in} \\
@@ -221,22 +250,31 @@ Each colour has its own angle, so a grating splits light even better than a pris
 
 **A grating has 500 lines per mm. Light of 600 nm falls on it. Find the angles of the first and second orders. How many orders are there?**
 
+$N = 500\,000$ lines per metre, $d = ?$.
+
 $$\begin{aligned}
 d &= \frac1N &&\text{put N = 500,000 lines per metre in} \\
 &= \frac{1}{500\,000} &&\text{divide} \\
 &= 2.0 \times 10^{-6} \text{ m}
 \end{aligned}$$
 
+$n = 1$, $\lambda = 600 \times 10^{-9}$ m, $d = 2.0 \times 10^{-6}$ m, $\theta_1 = ?$.
+
 $$\begin{aligned}
-\sin\theta &= \frac{n\lambda}{d} &&\text{put n = 1 in} \\
-&= \frac{600 \times 10^{-9}}{2.0 \times 10^{-6}} &&\text{divide} \\
-&= 0.30 &&\text{take the inverse sine} \\
+\sin\theta &= \frac{n\lambda}{d} &&\text{put the values in} \\
+&= \frac{1 \times 600 \times 10^{-9}}{2.0 \times 10^{-6}} &&\text{multiply on top} \\
+&= \frac{6 \times 10^{-7}}{2.0 \times 10^{-6}} &&\text{divide} \\
+&= 0.3 &&\text{take the inverse sine} \\
 \theta_1 &= \mathbf{17.5°}
 \end{aligned}$$
 
+$n = 2$, $\lambda = 600 \times 10^{-9}$ m, $d = 2.0 \times 10^{-6}$ m, $\theta_2 = ?$.
+
 $$\begin{aligned}
-\sin\theta &= \frac{n\lambda}{d} &&\text{put n = 2 in} \\
-&= 0.60 &&\text{take the inverse sine} \\
+\sin\theta &= \frac{n\lambda}{d} &&\text{put the values in} \\
+&= \frac{2 \times 600 \times 10^{-9}}{2.0 \times 10^{-6}} &&\text{multiply on top} \\
+&= \frac{1.2 \times 10^{-6}}{2.0 \times 10^{-6}} &&\text{divide} \\
+&= 0.6 &&\text{take the inverse sine} \\
 \theta_2 &= \mathbf{36.9°}
 \end{aligned}$$
 
@@ -310,9 +348,16 @@ A sine can't be more than 1. $n = 3$ gives 0.90, and $n = 4$ gives 1.20. So the 
 
    <details><summary>Answer</summary>
 
+   $A = 60°$, $D = 37.2°$, $n = ?$.
+
    $$\begin{aligned}
-   n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the angles in} \\
-   &= \frac{\sin 48.6°}{\sin 30°} &&\text{find the sines, and divide} \\
+   n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the values in} \\
+   &= \frac{\sin\left(\frac{60° + 37.2°}{2}\right)}{\sin\left(\frac{60°}{2}\right)} &&\text{add on top} \\
+   &= \frac{\sin\left(\frac{97.2°}{2}\right)}{\sin\left(\frac{60°}{2}\right)} &&\text{divide 97.2° by 2} \\
+   &= \frac{\sin 48.6°}{\sin\left(\frac{60°}{2}\right)} &&\text{find sin 48.6°} \\
+   &= \frac{0.7501}{\sin\left(\frac{60°}{2}\right)} &&\text{divide 60° by 2} \\
+   &= \frac{0.7501}{\sin 30°} &&\text{find sin 30°} \\
+   &= \frac{0.7501}{0.5} &&\text{divide} \\
    &= \mathbf{1.50}
    \end{aligned}$$
 
@@ -323,11 +368,14 @@ A sine can't be more than 1. $n = 3$ gives 0.90, and $n = 4$ gives 1.20. So the 
 
    <details><summary>Answer</summary>
 
+   $\lambda = 450 \times 10^{-9}$ m, $D = 1.0$ m, $d = 0.25 \times 10^{-3}$ m, $y = ?$.
+
    $$\begin{aligned}
-   y &= \frac{\lambda D}{d} &&\text{put the values in, in metres} \\
-   &= \frac{450 \times 10^{-9} \times 1.0}{0.25 \times 10^{-3}} &&\text{work it out} \\
-   &= \mathbf{1.8 \times 10^{-3} \text{ m}}
-   \end{aligned}$$
+y &= \frac{\lambda D}{d} &&\text{put the values in, in metres} \\
+&= \frac{450 \times 10^{-9} \times 1.0}{0.25 \times 10^{-3}} &&\text{multiply on top} \\
+&= \frac{4.5 \times 10^{-7}}{0.25 \times 10^{-3}} &&\text{divide} \\
+&= \mathbf{1.8 \times 10^{-3} \text{ m}}
+\end{aligned}$$
 
    That is 1.8 mm.
 
@@ -338,17 +386,23 @@ A sine can't be more than 1. $n = 3$ gives 0.90, and $n = 4$ gives 1.20. So the 
 
    <details><summary>Answer</summary>
 
+   $N = 400\,000$ lines per metre, $d = ?$.
+
    $$\begin{aligned}
-   d &= \frac1N &&\text{put N = 400,000 lines per metre in} \\
+   d &= \frac1N &&\text{put the values in} \\
+   &= \frac{1}{400\,000} &&\text{divide} \\
    &= 2.5 \times 10^{-6} \text{ m}
    \end{aligned}$$
 
+   $n = 2$, $\lambda = 640 \times 10^{-9}$ m, $d = 2.5 \times 10^{-6}$ m, $\theta_2 = ?$.
+
    $$\begin{aligned}
-   \sin\theta &= \frac{n\lambda}{d} &&\text{put the values in} \\
-   &= \frac{2 \times 640 \times 10^{-9}}{2.5 \times 10^{-6}} &&\text{divide} \\
-   &= 0.512 &&\text{take the inverse sine} \\
-   \theta_2 &= \mathbf{30.8°}
-   \end{aligned}$$
+\sin\theta &= \frac{n\lambda}{d} &&\text{put the values in} \\
+&= \frac{2 \times 640 \times 10^{-9}}{2.5 \times 10^{-6}} &&\text{multiply on top} \\
+&= \frac{1.28 \times 10^{-6}}{2.5 \times 10^{-6}} &&\text{divide} \\
+&= 0.512 &&\text{take the inverse sine} \\
+\theta_2 &= \mathbf{30.8°}
+\end{aligned}$$
 
    </details>
 
@@ -357,7 +411,17 @@ A sine can't be more than 1. $n = 3$ gives 0.90, and $n = 4$ gives 1.20. So the 
 
    <details><summary>Answer</summary>
 
-   The angle is tiny, so $\sin\theta = \dfrac{9.0 \times 10^{-3}}{3.0} = 3.0 \times 10^{-3}$.
+   The angle is tiny, so $\sin\theta$ is nearly $\dfrac yD$.
+
+   $y = 9.0 \times 10^{-3}$ m, $D = 3.0$ m, $\sin\theta = ?$.
+
+   $$\begin{aligned}
+   \sin\theta &= \frac yD &&\text{put the values in} \\
+   &= \frac{9.0 \times 10^{-3}}{3.0} &&\text{divide} \\
+   &= 3.0 \times 10^{-3}
+   \end{aligned}$$
+
+   $a = 0.20 \times 10^{-3}$ m, $\sin\theta = 3.0 \times 10^{-3}$, $\lambda = ?$.
 
    $$\begin{aligned}
    \lambda &= a\sin\theta &&\text{put the values in} \\
@@ -374,7 +438,18 @@ A sine can't be more than 1. $n = 3$ gives 0.90, and $n = 4$ gives 1.20. So the 
 
    <details><summary>Answer</summary>
 
-   $\sin\theta$ can't be more than 1, so $n$ can't be more than $\dfrac d\lambda = \dfrac{1.6 \times 10^{-6}}{700 \times 10^{-9}} = 2.29$. The highest whole number is **2**.
+   $\sin\theta$ can't be more than 1, so put 1 in for it.
+
+   $\sin\theta = 1$, $d = 1.6 \times 10^{-6}$ m, $\lambda = 700 \times 10^{-9}$ m, $n = ?$.
+
+   $$\begin{aligned}
+   n &= \frac{d\sin\theta}{\lambda} &&\text{put the values in} \\
+   &= \frac{1.6 \times 10^{-6} \times 1}{700 \times 10^{-9}} &&\text{multiply on top} \\
+   &= \frac{1.6 \times 10^{-6}}{700 \times 10^{-9}} &&\text{divide} \\
+   &= 2.29
+   \end{aligned}$$
+
+   The highest whole number is **2**.
 
    </details>
 
