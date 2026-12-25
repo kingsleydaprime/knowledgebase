@@ -272,7 +272,7 @@ You can sketch first- and second-order step responses and calculate the four spe
 
 **Level:** Intermediate. **Covers:** Second-order systems, their four shapes, reading the poles, and the step specifications you design against.
 
-**Where it sits:** lesson 20 of 122, part 2 of 4 on time response.
+**Where it sits:** part 2 of 4 on time response.
 
 **Source:** `[reference]` and the author's course notes (A. M. Hussein, *Control Engineering*, Benha University, chapter 7). Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 

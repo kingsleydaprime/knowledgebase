@@ -228,7 +228,7 @@ You can test stability with Routh and find the stable gain range and the ultimat
 
 **Level:** Intermediate. **Covers:** Keeping the gain as a letter in the Routh array to find the stable range, the ultimate gain and the frequency of oscillation.
 
-**Where it sits:** lesson 24 of 122, part 2 of 3 on stability.
+**Where it sits:** part 2 of 3 on stability.
 
 **Source:** `[reference]`, assembled from standard control texts. The numbers are checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-16-` images from `scripts/diagrams/control_wave30.py`, which asserts every first column, gain range and oscillation frequency before drawing.

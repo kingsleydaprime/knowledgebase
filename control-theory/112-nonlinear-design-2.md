@@ -147,6 +147,6 @@ You can predict a limit cycle with a describing function and explain gain schedu
 
 **Level:** Advanced. **Covers:** The saturation describing function at three amplitudes, a bigger relay, and an interpolated gain schedule.
 
-**Where it sits:** lesson 112 of 122, part 2 of 4 on nonlinear design.
+**Where it sits:** part 2 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

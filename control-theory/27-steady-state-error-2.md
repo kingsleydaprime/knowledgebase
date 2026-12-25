@@ -208,7 +208,7 @@ You can compute any of the three error constants and design a gain for an accura
 
 **Level:** Intermediate. **Covers:** Velocity and acceleration constants worked, one system under three inputs, and choosing a gain to meet an error limit.
 
-**Where it sits:** lesson 27 of 122, part 2 of 4 on steady-state error.
+**Where it sits:** part 2 of 4 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapters 7 (introduction) and 8 (sections 1 to 3, example 1); gain design after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-18-` images from `scripts/diagrams/control_wave30.py`, which asserts every $K_p$, $K_v$, $K_a$ and designed gain before drawing.

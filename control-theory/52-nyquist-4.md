@@ -194,6 +194,6 @@ You can describe uncertainty, explain the waterbed, spot an impossible plant and
 
 **Level:** Advanced. **Covers:** How wrong a model can be, the waterbed effect, and the limits no controller can beat.
 
-**Where it sits:** lesson 52 of 122, part 4 of 5 on nyquist, before the inverse plots of [[control-theory/54-inverse-nyquist-plots-1|lesson 54]].
+**Where it sits:** part 4 of 5 on nyquist, before the inverse plots of [[control-theory/54-inverse-nyquist-plots-1|lesson 54]].
 
 **Source:** `[reference]`, assembled from standard control texts. The waterbed plot and the margins come from `scripts/diagrams/control_theory.py`.

@@ -202,6 +202,6 @@ That's the subject. To turn it into skill, build something: the [[control-theory
 
 **Level:** Advanced. **Covers:** MPC, reinforcement learning against classical control, learning-based control, control barrier functions, networked and data-driven control, and the subject's main takeaways.
 
-**Where it sits:** lesson 116 of 122, the last lesson of the subject.
+**Where it sits:** the last lesson of the subject.
 
 **Source:** `[reference]`, assembled from standard control texts.

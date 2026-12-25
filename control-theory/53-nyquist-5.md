@@ -189,6 +189,6 @@ You can describe uncertainty, explain the waterbed, spot an impossible plant and
 
 **Level:** Advanced. **Covers:** The robust stability test run, the waterbed bill for an unstable pole, feasible and impossible windows, and a loop that fails the checks.
 
-**Where it sits:** lesson 53 of 122, part 5 of 5 on nyquist, before the inverse plots of [[control-theory/54-inverse-nyquist-plots-1|lesson 54]].
+**Where it sits:** part 5 of 5 on nyquist, before the inverse plots of [[control-theory/54-inverse-nyquist-plots-1|lesson 54]].
 
 **Source:** `[reference]`, assembled from standard control texts. The waterbed plot and the margins come from `scripts/diagrams/control_theory.py`.

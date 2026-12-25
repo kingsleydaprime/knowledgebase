@@ -147,6 +147,6 @@ You can run a Kalman update by hand, tune $Q$ and $R$, check the innovation and 
 
 **Level:** Advanced. **Covers:** One full predict and update cycle, two cycles of the variance sawtooth, and the steady gain for a noisy model.
 
-**Where it sits:** lesson 69 of 122, part 2 of 2 on the kalman filter.
+**Where it sits:** part 2 of 2 on the kalman filter.
 
 **Source:** `[reference]`, assembled from standard control texts. The simulated filter comes from `scripts/diagrams/control_theory.py`, using a fixed random seed so the picture is reproducible.

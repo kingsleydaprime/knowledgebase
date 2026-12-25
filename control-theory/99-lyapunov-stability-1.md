@@ -213,6 +213,6 @@ You can state the definitions precisely and apply them to linear systems. **Next
 
 **Level:** Advanced. **Covers:** Exactly what "stable" means, and why converging isn't enough.
 
-**Where it sits:** lesson 99 of 122, part 1 of 8 on lyapunov stability.
+**Where it sits:** part 1 of 8 on lyapunov stability.
 
 **Source:** the author's notes from M. Dahleh, M. A. Dahleh and G. Verghese, *Lectures on Dynamic Systems and Control*, chapter 13, "Internal (Lyapunov) Stability", MIT OpenCourseWare 6.241J (sections 13.1 to 13.3). Figures computed in `scripts/diagrams/control_theory.py`.

@@ -204,6 +204,6 @@ You can discretise safely, write the difference equation, and debug a real loop.
 
 It carries four formula-first worked examples (ZOH-exact plant, four pole mappings, a hand-stepped Tustin PI and prewarping), each pictured, plus a runnable velocity-form PI check.
 
-**Where it sits:** lesson 85 of 122, part 4 of 4 on digital control.
+**Where it sits:** part 4 of 4 on digital control.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

@@ -406,6 +406,6 @@ Find the two eigenvalues, look at their signs and check whether they are complex
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** the shapes a two-state linear system can make, and how the eigenvalues decide them.
 
-**Where it sits:** lesson 89 of 122, part 3 of 6 on the phase plane. More worked examples are in part 4.
+**Where it sits:** part 3 of 6 on the phase plane. More worked examples are in part 4.
 
 **Source:** F. Abdollahi, *Nonlinear Control*, lecture 2, slides 12 to 25. Pictures and numbers are checked in `scripts/diagrams/control_theory.py`, `control_sweep.py` and `control_ssg531.py`.

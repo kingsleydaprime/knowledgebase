@@ -310,6 +310,6 @@ You can read a gain margin off the locus, draw a root contour for any uncertain 
 
 **Level:** Intermediate. **Covers:** robust stability and robust performance, gain margin from the root locus, root contours for parameters other than the gain, root sensitivity and its peak near breakaway points, and choosing a nominal gain that keeps the poles in the allowed region over a plant range.
 
-**Where it sits:** lesson 42 of 122, after the two root locus design lessons.
+**Where it sits:** after the two root locus design lessons.
 
 **Source:** written for the SSG 435 (Control Systems Analysis) robust-control question, with root sensitivity after N. S. Nise, *Control Systems Engineering*, chapter 8. Every pole, gain and sensitivity is checked in `scripts/diagrams/control_robust.py`.

@@ -194,6 +194,6 @@ You can say what a limit cycle is and classify one in polar form. **Next:** [[co
 
 It carries three formula-first worked examples (a stable radius-2 cycle, two cycles classified by signs, and a semi-stable ring), each pictured, plus a runnable polar check and a pictured sketch question.
 
-**Where it sits:** lesson 94 of 122, part 2 of 4 on limit cycles.
+**Where it sits:** part 2 of 4 on limit cycles.
 
 **Source:** the author's nonlinear-control lecture notes, F. Abdollahi, *Nonlinear Control*, lecture 2, slides 35 to 41. Portraits computed in `scripts/diagrams/control_theory.py`.

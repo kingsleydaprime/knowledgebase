@@ -318,6 +318,6 @@ You can model translational mechanical systems with any number of masses. **Next
 
 **Level:** Intermediate. **Covers:** mass, spring and damper laws, springs in parallel and series, mechanical networks and node equations, a two-mass system by Cramer's rule, and the force-voltage analogy.
 
-**Where it sits:** lesson 7 of 122, part 5 of 10 on modelling.
+**Where it sits:** part 5 of 10 on modelling.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 2 to 4, examples 1 to 5 and 13). Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

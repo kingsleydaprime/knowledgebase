@@ -205,6 +205,6 @@ You can predict a limit cycle with a describing function and explain gain schedu
 
 **Level:** Advanced. **Covers:** Predicting oscillations caused by hard nonlinearities, and gain scheduling.
 
-**Where it sits:** lesson 111 of 122, part 1 of 4 on nonlinear design.
+**Where it sits:** part 1 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

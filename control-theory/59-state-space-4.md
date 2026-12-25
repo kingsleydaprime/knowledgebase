@@ -321,6 +321,6 @@ You can turn a transfer function or differential equation into state space. **Ne
 
 **Level:** Intermediate. **Covers:** phase variables, decomposition with a constant numerator and with a numerator polynomial, state equations of a circuit, and characteristic equations three ways.
 
-**Where it sits:** lesson 59 of 122, part 4 of 5 on state space.
+**Where it sits:** part 4 of 5 on state space.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 5 (sections 2 to 6); examples after N. S. Nise. Checked numerically in `scripts/diagrams/control_theory.py`.

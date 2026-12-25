@@ -347,6 +347,6 @@ You can choose states and write a system as $A$, $B$, $C$, $D$. **Next:** [[cont
 
 **Level:** Advanced. **Covers:** the state-space form, what a state is and how to choose one, the suspension as a state-space model, changes of coordinates, why state space, and many-input systems.
 
-**Where it sits:** lesson 56 of 122, part 1 of 5 on state space, and the first lesson of modern control.
+**Where it sits:** part 1 of 5 on state space, and the first lesson of modern control.
 
 **Source:** `[reference]`, assembled from standard control texts. Questions 2 and 3 are based on problems 3.2-3 and 3.2-4 of the author's optimal-control problem sheets (see the [[control-theory/optimal-control-problem-bank|problem bank]]). The trajectory comes from `scripts/diagrams/control_theory.py`.

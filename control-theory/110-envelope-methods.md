@@ -567,6 +567,6 @@ Find where $L$ crosses the negative real axis. Its distance from 0 is $|L(j\omeg
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** the amplitude envelope, the equivalent gain of a relay and a saturation, finding the size and frequency of a swing, telling a stable swing from an unstable one, and checking the answer by simulation.
 
-**Where it sits:** lesson 110 of 122, between absolute stability ([[control-theory/108-absolute-stability-1|lesson 108]] and [[control-theory/109-absolute-stability-2|lesson 109]]) and nonlinear design, which starts at [[control-theory/111-nonlinear-design-1|lesson 111]].
+**Where it sits:** between absolute stability ([[control-theory/108-absolute-stability-1|lesson 108]] and [[control-theory/109-absolute-stability-2|lesson 109]]) and nonlinear design, which starts at [[control-theory/111-nonlinear-design-1|lesson 111]].
 
 **Source:** the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Pictures and numbers are checked in `scripts/diagrams/control_wave34.py` and `control_ssg531.py`.

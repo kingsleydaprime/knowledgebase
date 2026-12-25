@@ -150,6 +150,6 @@ You can compute $\dot{V}$ and use Lyapunov's theorem. **Next:** [[control-theory
 
 **Level:** Advanced. **Covers:** $\dot{V}$ along a computed trajectory, a sector energy with numbers, and pendulum energy with and without friction.
 
-**Where it sits:** lesson 102 of 122, part 4 of 8 on lyapunov stability.
+**Where it sits:** part 4 of 8 on lyapunov stability.
 
 **Source:** the author's notes from Dahleh, Dahleh and Verghese, *Lectures on Dynamic Systems and Control*, chapter 13 (section 13.4, examples 13.2 and 13.6), MIT OpenCourseWare 6.241J. Figure computed in `scripts/diagrams/control_theory.py`.

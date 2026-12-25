@@ -257,7 +257,7 @@ You can tune a PID by hand, by Ziegler–Nichols from a step test or the ultimat
 
 **Level:** Intermediate. **Covers:** Choosing the three gains by hand, by the Ziegler–Nichols recipes and by lambda tuning.
 
-**Where it sits:** lesson 34 of 122, part 3 of 4 on PID control.
+**Where it sits:** part 3 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and [[control-theory/32-pid-control-1|lesson 32]]'s figures come from the same controller in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-22-` images from `scripts/diagrams/control_wave30.py`, which asserts every Ziegler-Nichols, lambda and weighting number before drawing.

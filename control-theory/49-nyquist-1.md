@@ -201,6 +201,6 @@ You can apply $N = Z - P$, read three margins off a Nyquist plot, and use $M_s$.
 
 **Level:** Advanced. **Covers:** Deciding stability by counting how often one curve goes around −1, and the margins on that curve.
 
-**Where it sits:** lesson 49 of 122, part 1 of 5 on nyquist.
+**Where it sits:** part 1 of 5 on nyquist.
 
 **Source:** `[reference]`, assembled from standard control texts. The plot and its margins come from `scripts/diagrams/control_theory.py`.

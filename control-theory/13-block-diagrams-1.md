@@ -314,6 +314,6 @@ You can name a loop's parts and combine blocks three ways. **Next:** [[control-t
 
 **Level:** Intermediate. **Covers:** block diagram elements, feedback-system terms, series, parallel and feedback connections, canonical form, loop gain, the characteristic equation, and the cruise control as a loop.
 
-**Where it sits:** lesson 13 of 122, part 1 of 3 on block diagrams.
+**Where it sits:** part 1 of 3 on block diagrams.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 3 (sections 4 and 5); `[reference]` for the cruise-control example. Diagrams from `scripts/diagrams/control_theory.py`.

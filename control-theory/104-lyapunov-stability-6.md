@@ -149,6 +149,6 @@ You can prove global stability, use LaSalle, estimate a region of attraction, an
 
 **Level:** Advanced. **Covers:** A constant chosen afresh, an exact region of attraction, and discrete Lyapunov steps.
 
-**Where it sits:** lesson 104 of 122, part 6 of 8 on lyapunov stability.
+**Where it sits:** part 6 of 8 on lyapunov stability.
 
 **Source:** the author's notes from Dahleh, Dahleh and Verghese, *Lectures on Dynamic Systems and Control*, chapter 13 (examples 13.3 to 13.7), MIT OpenCourseWare 6.241J. Derivatives and the figure checked in `scripts/diagrams/control_theory.py`.

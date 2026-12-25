@@ -167,7 +167,7 @@ You can find any transfer function from a signal flow graph with Mason's formula
 
 **Level:** Intermediate. **Covers:** Three graphs worked by Mason's formula, including the slip with loops that touch nothing, and the procedure step by step.
 
-**Where it sits:** lesson 18 of 122, part 3 of 3 on signal flow graphs.
+**Where it sits:** part 3 of 3 on signal flow graphs.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 4 (section 5, examples 3 to 8). Both examples are checked numerically against a direct solution in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-13-` images from `scripts/diagrams/control_wave30.py`, which asserts every $\Delta$, cofactor and $T$ before drawing.

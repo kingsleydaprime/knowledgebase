@@ -170,6 +170,6 @@ You can state the definitions precisely and apply them to linear systems. **Next
 
 **Level:** Advanced. **Covers:** Two decaying modes, one discrete mode too big, escaping epsilon from a Jordan block, and a centre that keeps its radius.
 
-**Where it sits:** lesson 100 of 122, part 2 of 8 on lyapunov stability.
+**Where it sits:** part 2 of 8 on lyapunov stability.
 
 **Source:** the author's notes from M. Dahleh, M. A. Dahleh and G. Verghese, *Lectures on Dynamic Systems and Control*, chapter 13, "Internal (Lyapunov) Stability", MIT OpenCourseWare 6.241J (sections 13.1 to 13.3). Figures computed in `scripts/diagrams/control_theory.py`.

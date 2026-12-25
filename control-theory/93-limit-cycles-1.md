@@ -347,6 +347,6 @@ Find the rings, test the sign of $\dot{r}$ on each side, and read the type.
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** rhythms that a system keeps by itself, and their three kinds.
 
-**Where it sits:** lesson 93 of 122, part 1 of 4 on limit cycles. More worked examples are in part 2.
+**Where it sits:** part 1 of 4 on limit cycles. More worked examples are in part 2.
 
 **Source:** F. Abdollahi, *Nonlinear Control*, lecture 2, slides 35 to 41. Pictures and numbers are checked in `scripts/diagrams/control_theory.py`, `control_sweep.py` and `control_ssg531.py`.

@@ -149,6 +149,6 @@ You can solve the Lyapunov equation, use it as a stability test, and explain the
 
 **Level:** Advanced. **Covers:** A 2x2 Lyapunov equation solved by hand, both scalar equations, and the indirect bound with numbers.
 
-**Where it sits:** lesson 106 of 122, part 8 of 8 on lyapunov stability.
+**Where it sits:** part 8 of 8 on lyapunov stability.
 
 **Source:** the author's notes from Dahleh, Dahleh and Verghese, *Lectures on Dynamic Systems and Control*, chapter 13 (exercises 13.3, 13.4, 13.6, 13.7 and 13.8), MIT OpenCourseWare 6.241J. Numbers checked in `scripts/diagrams/control_theory.py`.

@@ -176,6 +176,6 @@ You can test controllability and observability and say why the stabilisable and 
 
 **Level:** Advanced. **Covers:** Both tests worked on fresh models, including an unstable mode the input can't reach and one the sensor can't see.
 
-**Where it sits:** lesson 63 of 122, part 2 of 2 on controllability and observability, the first of two on what state feedback can do.
+**Where it sits:** part 2 of 2 on controllability and observability, the first of two on what state feedback can do.
 
 **Source:** `[reference]`, assembled from standard control texts. Matrices checked in `scripts/diagrams/control_theory.py`.

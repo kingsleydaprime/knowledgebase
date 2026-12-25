@@ -294,6 +294,6 @@ You can handle reference and disturbance inputs together, and describe MIMO syst
 
 **Level:** Intermediate. **Covers:** superposition for several inputs, the general disturbance loop, a worked disturbance example with its steady-state effect, and transfer function matrices for MIMO systems.
 
-**Where it sits:** lesson 15 of 122, part 3 of 3 on block diagrams.
+**Where it sits:** part 3 of 3 on block diagrams.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 3 (section 7, examples 10 to 12 and 19). Checked numerically in `scripts/diagrams/control_theory.py`; the new step-response and coupling-bar pictures come from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

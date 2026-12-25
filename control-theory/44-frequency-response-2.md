@@ -180,6 +180,6 @@ You can turn $s$ into $j\omega$, use decibels, and sketch a Bode plot from its p
 
 **Level:** Intermediate. **Covers:** Four Bode problems worked: gain and phase at chosen frequencies, slopes with a zero, resonance, and a delay.
 
-**Where it sits:** lesson 44 of 122, part 2 of 6 on frequency response.
+**Where it sits:** part 2 of 6 on frequency response.
 
 **Source:** `[reference]`, assembled from standard control texts. Plots computed by `scripts/diagrams/control_theory.py`.

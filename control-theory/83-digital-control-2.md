@@ -209,6 +209,6 @@ You can cost the hold, predict aliasing, choose a sample rate and test discrete 
 
 It carries four formula-first worked examples (pole mapping, hold-delay pricing, a folded vibration and sample-rate choice), each pictured, plus a runnable pole-map check.
 
-**Where it sits:** lesson 83 of 122, part 2 of 4 on digital control.
+**Where it sits:** part 2 of 4 on digital control.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`.

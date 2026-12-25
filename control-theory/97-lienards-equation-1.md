@@ -402,6 +402,6 @@ Find $f$, add it up to get $F$, and look at the shape: below zero first, one cro
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** Liénard's equation, the Liénard transformation, relaxation oscillations, and the theorem that says when there is a limit cycle.
 
-**Where it sits:** lesson 97 of 122, part 1 of 2 on Liénard's equation, and the last topic before Lyapunov stability. More worked examples are in part 2.
+**Where it sits:** part 1 of 2 on Liénard's equation, and the last topic before Lyapunov stability. More worked examples are in part 2.
 
 **Source:** the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Pictures and numbers are checked in `scripts/diagrams/control_wave34.py` and `control_ssg531.py`.

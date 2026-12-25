@@ -535,6 +535,6 @@ Compare two slopes to test for a pure gradient system. Use $S$ and $K$ to split 
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** the test for a pure gradient system, finding a potential, the symmetric and skew-symmetric split of a linear system, a limit cycle at the bottom of a potential, and when the split gives no verdict.
 
-**Where it sits:** lesson 107 of 122, after the Lyapunov lessons and before absolute stability.
+**Where it sits:** after the Lyapunov lessons and before absolute stability.
 
 **Source:** written for the SSG 531 outline topic "gradient system decomposition" in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. The outline gives only the name, so this lesson takes the standard meaning: a gradient part plus a remainder. Pictures and numbers are checked in `scripts/diagrams/control_wave34.py` and `control_ssg531.py`.

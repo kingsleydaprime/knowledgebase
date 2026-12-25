@@ -285,6 +285,6 @@ You can explain why adaptive control needs estimation, update a gain by the MIT 
 
 **Level:** Advanced. **Covers:** why adaptive control needs parameter estimation, the MRAC loop, the MIT rule and its ideal gain, convergence of a gain under the MIT rule, recursive least squares, the self-tuning regulator and certainty equivalence, and choosing between gain scheduling, MRAC and self-tuning.
 
-**Where it sits:** lesson 115 of 122, after the four nonlinear design lessons.
+**Where it sits:** after the four nonlinear design lessons.
 
 **Source:** written for the SSG 435 (Control Systems Analysis) adaptive-control question, after K. J. Åström and B. Wittenmark, *Adaptive Control*, chapters 3 and 5 (the MIT rule and self-tuning regulators). Every number is checked in `scripts/diagrams/control_robust.py`.

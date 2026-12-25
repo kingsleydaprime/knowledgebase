@@ -439,6 +439,6 @@ To show there is no loop, find the divergence and check that it keeps one sign. 
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** proving that an oscillation exists, or can't exist, without solving anything.
 
-**Where it sits:** lesson 95 of 122, part 3 of 4 on limit cycles. More worked examples are in part 4.
+**Where it sits:** part 3 of 4 on limit cycles. More worked examples are in part 4.
 
 **Source:** F. Abdollahi, *Nonlinear Control*, lecture 2, slides 42 to 52. Pictures and numbers are checked in `scripts/diagrams/control_theory.py`, `control_sweep.py` and `control_ssg531.py`.

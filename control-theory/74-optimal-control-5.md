@@ -246,6 +246,6 @@ You can sweep the Riccati equation, build the feedback, and price any gain. **Ne
 
 **Level:** Advanced. **Covers:** Turning an optimal plan into feedback with the Riccati sweep, and pricing a fixed gain.
 
-**Where it sits:** lesson 74 of 122, part 5 of 8 on optimal control.
+**Where it sits:** part 5 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, section 2.2 (problems 2.2-2, 2.2-3 and 2.2-4c). Numbers checked in `scripts/diagrams/control_theory.py`.

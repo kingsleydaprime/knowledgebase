@@ -587,6 +587,6 @@ Work out $\text{Re}\,G - \omega q\,\text{Im}\,G + \frac{1}{b}$. Use the worst po
 
 **Level:** Advanced, written for a beginner who has read the lesson listed at the top. **Covers:** the Popov criterion, the Popov plot, finding the multiplier $q$, and shifting a sector $[a, b]$ so that it starts at 0.
 
-**Where it sits:** lesson 109 of 122, part 2 of 2 on absolute stability.
+**Where it sits:** part 2 of 2 on absolute stability.
 
 **Source:** the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Pictures and numbers are checked in `scripts/diagrams/control_wave34.py` and `control_ssg531.py`.

@@ -149,6 +149,6 @@ You can design feedback-linearising and sliding-mode controllers, and describe b
 
 **Level:** Advanced. **Covers:** Cancelling a pendulum coefficient, what a wrong coefficient leaves, and sliding-mode numbers with a boundary layer.
 
-**Where it sits:** lesson 114 of 122, part 4 of 4 on nonlinear design.
+**Where it sits:** part 4 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts.

@@ -59,7 +59,7 @@ $$\begin{aligned}
 \text{returned} &= 3 &&\text{no filter removes any}
 \end{aligned}$$
 
-The query evaluates $\mathbf{3}$ items and returns $\mathbf{3}$ orders, in stored sort-key order, live takings $8600$ as lesson 02 counted. The profile item in the same partition is not evaluated, because the key condition selected the slice before reading: that selection, not a filter, is what saves the work.
+The query evaluates $\mathbf{3}$ items and returns $\mathbf{3}$ orders, in stored sort-key order, live takings $8600$ as [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] counted. The profile item in the same partition is not evaluated, because the key condition selected the slice before reading: that selection, not a filter, is what saves the work.
 
 ![Query on CUSTOMER#1 evaluating the three ORDER# items and returning all three orders.](images/dy-03-query-ada-orders.svg)
 
@@ -83,7 +83,7 @@ $$\begin{aligned}
 \text{returned} &= 1 &&\text{result}
 \end{aligned}$$
 
-Evaluated stays $\mathbf{3}$ and returned falls to $\mathbf{1}$. The filter did its job of shaping the answer and none of the job of reducing the read, which is why lesson 02 designs sort keys that encode the tests good filters keep failing to save money on. Had status been part of a designed sort key, the slice itself would have evaluated $1$.
+Evaluated stays $\mathbf{3}$ and returned falls to $\mathbf{1}$. The filter did its job of shaping the answer and none of the job of reducing the read, which is why [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] designs sort keys that encode the tests good filters keep failing to save money on. Had status been part of a designed sort key, the slice itself would have evaluated $1$.
 
 ![Key condition evaluating three Ada orders while a status filter returns only the ready one.](images/dy-03-key-vs-filter.svg)
 
@@ -108,7 +108,7 @@ $$\begin{aligned}
 &= 13 &&\text{result}
 \end{aligned}$$
 
-The scan evaluates $\mathbf{26}$ items to return $\mathbf{2}$, thirteen evaluated per returned order. Against worked example 2's query evaluating $3$ for $3$ returned, the scan reads nearly nine times the modelled items for a smaller answer. That ratio, not ideology, is why lesson 06 builds the pending order an index path instead of letting every kitchen board refresh pay it.
+The scan evaluates $\mathbf{26}$ items to return $\mathbf{2}$, thirteen evaluated per returned order. Against worked example 2's query evaluating $3$ for $3$ returned, the scan reads nearly nine times the modelled items for a smaller answer. That ratio, not ideology, is why [[databases/engines/dynamodb/06-indexes-1|lesson 06]] builds the pending order an index path instead of letting every kitchen board refresh pay it.
 
 ![Scan evaluating all 26 modelled items to return the two pending orders.](images/dy-03-scan-cost.svg)
 
@@ -117,7 +117,7 @@ The scan evaluates $\mathbf{26}$ items to return $\mathbf{2}$, thirteen evaluate
 
 **Formula.** Strong read units for a stated $3$ KB item $=$ ceil$(3 \div 4) = 1$ RCU. Eventual read units $=$ strong units $\div 2$.
 
-**Knowns:** lesson 10 states the documented rounding rules proved there; this example borrows the $3$ KB stated size only. Both reads ask for the same $1$ dish item.
+**Knowns:** [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] states the documented rounding rules proved there; this example borrows the $3$ KB stated size only. Both reads ask for the same $1$ dish item.
 
 **Want:** strong units, eventual units, and their ratio $= ?$
 
@@ -134,26 +134,26 @@ $$\begin{aligned}
 &= 2 &&\text{result}
 \end{aligned}$$
 
-The same modelled answer costs $\mathbf{1}$ RCU strongly consistent and $\mathbf{0.5}$ RCU eventually consistent, ratio $\mathbf{2}$. Consistency here is a per-read purchase, not an engine personality: the kitchen board reads eventually, the just-placed order confirmation reads its own write strongly on the base table, and no read of lesson 06's GSIs can buy strong at any price.
+The same modelled answer costs $\mathbf{1}$ RCU strongly consistent and $\mathbf{0.5}$ RCU eventually consistent, ratio $\mathbf{2}$. Consistency here is a per-read purchase, not an engine personality: the kitchen board reads eventually, the just-placed order confirmation reads its own write strongly on the base table, and no read of [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s GSIs can buy strong at any price.
 
 ![One modelled dish read priced at 1 RCU strongly consistent and 0.5 RCU eventually consistent.](images/dy-03-consistency-reads.svg)
 
 ## Common pitfalls
 <!-- bite: 46caa4ce-4dcc-4041-8da8-4114760f7829 -->
 
-1. **Reading evaluated as returned.** A filter returning $1$ of $3$ evaluated still read $3$. Capacity bills the $3$; lesson 10 turns that sentence into units.
+1. **Reading evaluated as returned.** A filter returning $1$ of $3$ evaluated still read $3$. Capacity bills the $3$; [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] turns that sentence into units.
 2. **Querying without the partition key.** A query missing its partition equality is a scan wearing a query's clothes. The key condition's first clause is compulsory for a reason.
 3. **Sorting in code what the sort key already ordered.** Ada's history returns in `SK` order. Re-sorting it teaches nothing and hides a design that already worked.
 4. **Treating a missing key as an error.** `GetItem` on `DISH#99` returning no item is a normal $0$, worked example 1's other branch, and checkout must answer dish-not-found from it.
-5. **Scanning the till screen.** The pending question gets a GSI in lesson 06 precisely because worked example 4's $26$-for-$2$ ratio repeats every refresh.
+5. **Scanning the till screen.** The pending question gets a GSI in [[databases/engines/dynamodb/06-indexes-1|lesson 06]] precisely because worked example 4's $26$-for-$2$ ratio repeats every refresh.
 6. **Asking a GSI for a strong read.** Global indexes are eventually consistent only. Strong questions are designed onto the base table or its LSI.
 
 ## Limits: where these read shapes bend
 <!-- bite: 989bc259-8df5-446d-98a6-33b17faf9c1b -->
 
-- **Pages, not partitions, bound a single call.** A query or scan stops at the documented page shape and continues only with its continuation key, lesson 10 counts the items. Code that assumes one call returns a whole neighbourhood will silently truncate large ones.
-- **Key conditions are a small language.** Equality on the partition key plus one sort-key test is the whole neighbourhood grammar. Richer questions need indexes, lesson 06, not cleverer expressions.
-- **Strong reads exist only where stated.** Base table and LSI paths, per read, at double price. GSIs and the transactional read shapes of lesson 08 carry their own rules, labelled there.
+- **Pages, not partitions, bound a single call.** A query or scan stops at the documented page shape and continues only with its continuation key, [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] counts the items. Code that assumes one call returns a whole neighbourhood will silently truncate large ones.
+- **Key conditions are a small language.** Equality on the partition key plus one sort-key test is the whole neighbourhood grammar. Richer questions need indexes, [[databases/engines/dynamodb/06-indexes-1|lesson 06]], not cleverer expressions.
+- **Strong reads exist only where stated.** Base table and LSI paths, per read, at double price. GSIs and the transactional read shapes of [[databases/engines/dynamodb/08-transactions-and-concurrency-1|lesson 08]] carry their own rules, labelled there.
 - **Local cannot prove the prices.** Capacity units are a service accounting shape; Local's read behaviour is queued live, and every unit figure here is the documented model, asserted in Python.
 
 ## Check your understanding: worked problems
@@ -162,7 +162,7 @@ The same modelled answer costs $\mathbf{1}$ RCU strongly consistent and $\mathbf
 Fresh partitions, same counting. Exact answers are modelled over the canonical seed.
 
 1. <!-- q: exact id="e1d92a6a" answer="3" -->
-   A strongly consistent read of one stated $9$ KB item: lesson 10's rule is one RCU per started $4$ KB block. How many RCU?
+   A strongly consistent read of one stated $9$ KB item: [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]]'s rule is one RCU per started $4$ KB block. How many RCU?
 
    <details><summary>Answer</summary>
 
@@ -212,7 +212,7 @@ You are ready for the next note when you can, without looking:
 - write the key condition for a partition slice and say what the filter adds;
 - recite where strong reads exist and where they cannot be bought.
 
-**Recap:** exact keys fetch one item, keyed neighbourhoods read designed slices, filters reshape answers after payment, and scans evaluate the whole table. Reads are bought per question, and the key design from lesson 02 is what makes the cheap questions cheap.
+**Recap:** exact keys fetch one item, keyed neighbourhoods read designed slices, filters reshape answers after payment, and scans evaluate the whole table. Reads are bought per question, and the key design from [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] is what makes the cheap questions cheap.
 
 **Previous:** [[databases/engines/dynamodb/04-querying-1|04 — Querying 1: GetItem, Query, Scan and Consistency]].
 

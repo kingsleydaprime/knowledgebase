@@ -230,6 +230,6 @@ You can design feedback-linearising and sliding-mode controllers, and describe b
 
 **Level:** Advanced. **Covers:** Cancelling, overpowering or learning a nonlinearity.
 
-**Where it sits:** lesson 113 of 122, part 3 of 4 on nonlinear design.
+**Where it sits:** part 3 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts.

@@ -500,6 +500,6 @@ Turn the two slopes into two points, $-\frac{1}{a}$ and $-\frac{1}{b}$. Draw the
 
 **Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** sectors, absolute stability, the circle criterion with its disc and half-plane, and testing Nyquist curves against them.
 
-**Where it sits:** lesson 108 of 122, part 1 of 2 on absolute stability, after the Lyapunov lessons.
+**Where it sits:** part 1 of 2 on absolute stability, after the Lyapunov lessons.
 
 **Source:** the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Pictures and numbers are checked in `scripts/diagrams/control_wave34.py` and `control_ssg531.py`.

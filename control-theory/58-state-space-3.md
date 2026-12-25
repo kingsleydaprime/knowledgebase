@@ -177,6 +177,6 @@ You can solve the state equation, find poles as eigenvalues, convert to and from
 
 **Level:** Advanced. **Covers:** A repeated pole from a mechanics model, a sign slip that makes a model unstable, the matrix exponential series, and discretising.
 
-**Where it sits:** lesson 58 of 122, part 3 of 5 on state space.
+**Where it sits:** part 3 of 5 on state space.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

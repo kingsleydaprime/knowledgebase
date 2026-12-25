@@ -264,6 +264,6 @@ You can write the Hamiltonian, the three equations and the boundary conditions, 
 
 **Level:** Advanced. **Covers:** Choosing the inputs that make a cost smallest, and the Hamiltonian recipe solved on a two-step problem.
 
-**Where it sits:** lesson 70 of 122, part 1 of 8 on optimal control.
+**Where it sits:** part 1 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, chapter 2 (problems 2.1-1, 2.1-2, 2.2-6). Numbers and the cost curve are checked in `scripts/diagrams/control_theory.py`.

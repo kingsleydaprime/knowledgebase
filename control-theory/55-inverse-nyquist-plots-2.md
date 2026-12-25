@@ -214,6 +214,6 @@ You can draw $1/L$, read both margins, transform the sensitivity disc, and count
 
 **Level:** Advanced. **Covers:** Both margins, two clockwise wraps, an unstable plant and the inverted sensitivity disc, all read on the inverse plot.
 
-**Where it sits:** lesson 55 of 122, part 2 of 2 on inverse nyquist plots, the last classical lesson before state space (33).
+**Where it sits:** part 2 of 2 on inverse nyquist plots, the last classical lesson before state space (33).
 
 Planned from the SSG 435 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave31.py`; the runnable check was extracted from this lesson and run with the output shown.

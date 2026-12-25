@@ -180,6 +180,6 @@ You can apply $N = Z - P$, read three margins off a Nyquist plot, and use $M_s$.
 
 **Level:** Advanced. **Covers:** Encirclements counted on a fresh contour, an unstable plant the loop stabilises, and all three margins on one curve.
 
-**Where it sits:** lesson 50 of 122, part 2 of 5 on nyquist.
+**Where it sits:** part 2 of 5 on nyquist.
 
 **Source:** `[reference]`, assembled from standard control texts. The plot and its margins come from `scripts/diagrams/control_theory.py`.

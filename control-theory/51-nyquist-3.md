@@ -321,6 +321,6 @@ You can sketch polar and Nyquist plots by hand and apply the criterion to them. 
 
 **Level:** Intermediate. **Covers:** polar plots of basic factors, the sketching procedure, a type-0 third-order example, poles at the origin and the infinite arc, and the criterion on a sketched plot.
 
-**Where it sits:** lesson 51 of 122, part 3 of 5 on nyquist, part 2 of the Nyquist lessons.
+**Where it sits:** part 3 of 5 on nyquist, part 2 of the Nyquist lessons.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 13 (sections 1 and 2, examples 1 to 7). Plots computed in `scripts/diagrams/control_theory.py`.

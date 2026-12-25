@@ -221,6 +221,6 @@ You can write and solve the continuous Euler–Lagrange equations for linear pla
 
 It carries four formula-first worked examples (a leakier plant, a free end, an unstable plant and the suspension test solved), each pictured, plus a runnable simulation check.
 
-**Where it sits:** lesson 76 of 122, part 7 of 8 on optimal control.
+**Where it sits:** part 7 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, section 3.2 (problems 3.2-2 to 3.2-6). Numbers and the figure are checked in `scripts/diagrams/control_theory.py`.
