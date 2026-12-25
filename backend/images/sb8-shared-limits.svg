@@ -1,71 +1,81 @@
-<svg role="img" width="642pt" height="194pt"
- viewBox="0.00 0.00 642.00 194.00" xmlns="http://www.w3.org/2000/svg">
-<title>Three copies of the app ask one row in PostgreSQL, which says when the bucket is full again. Five guesses are allowed in total, and the sixth is refused, whichever copy gets it</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-176 624.15,-176 624.15,18 -18,18"/>
+<svg role="img" width="642pt" height="208pt"
+ viewBox="0.00 0.00 642.00 208.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three copies of the app ask one key in a second Redis, which says when the bucket is full again. Five guesses are allowed in total, and the sixth is refused, whichever copy gets it. If that Redis is down, each copy counts alone, up to five</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 190.29)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-190.29 624.15,-190.29 624.15,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.1,-97.54C113.1,-97.54 12,-97.54 12,-97.54 6,-97.54 0,-91.54 0,-85.54 0,-85.54 0,-72.46 0,-72.46 0,-66.46 6,-60.46 12,-60.46 12,-60.46 113.1,-60.46 113.1,-60.46 119.1,-60.46 125.1,-66.46 125.1,-72.46 125.1,-72.46 125.1,-85.54 125.1,-85.54 125.1,-91.54 119.1,-97.54 113.1,-97.54"/>
-<text xml:space="preserve" text-anchor="middle" x="62.55" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wrong passwords</text>
-<text xml:space="preserve" text-anchor="middle" x="62.55" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for Ada</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.1,-111.83C113.1,-111.83 12,-111.83 12,-111.83 6,-111.83 0,-105.83 0,-99.83 0,-99.83 0,-86.75 0,-86.75 0,-80.75 6,-74.75 12,-74.75 12,-74.75 113.1,-74.75 113.1,-74.75 119.1,-74.75 125.1,-80.75 125.1,-86.75 125.1,-86.75 125.1,-99.83 125.1,-99.83 125.1,-105.83 119.1,-111.83 113.1,-111.83"/>
+<text xml:space="preserve" text-anchor="middle" x="62.55" y="-94.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wrong passwords</text>
+<text xml:space="preserve" text-anchor="middle" x="62.55" y="-80.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for Ada</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.7,-158C239.7,-158 173.1,-158 173.1,-158 167.1,-158 161.1,-152 161.1,-146 161.1,-146 161.1,-134 161.1,-134 161.1,-128 167.1,-122 173.1,-122 173.1,-122 239.7,-122 239.7,-122 245.7,-122 251.7,-128 251.7,-134 251.7,-134 251.7,-146 251.7,-146 251.7,-152 245.7,-158 239.7,-158"/>
-<text xml:space="preserve" text-anchor="middle" x="206.4" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 1</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.7,-172.29C239.7,-172.29 173.1,-172.29 173.1,-172.29 167.1,-172.29 161.1,-166.29 161.1,-160.29 161.1,-160.29 161.1,-148.29 161.1,-148.29 161.1,-142.29 167.1,-136.29 173.1,-136.29 173.1,-136.29 239.7,-136.29 239.7,-136.29 245.7,-136.29 251.7,-142.29 251.7,-148.29 251.7,-148.29 251.7,-160.29 251.7,-160.29 251.7,-166.29 245.7,-172.29 239.7,-172.29"/>
+<text xml:space="preserve" text-anchor="middle" x="206.4" y="-148.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 1</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M108.04,-98.13C122.44,-104.33 138.54,-111.25 153.43,-117.65"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="152.19,-120.17 160.65,-120.75 154.4,-115.02 152.19,-120.17"/>
+<path fill="none" stroke="#1f2933" d="M108.04,-112.42C122.44,-118.62 138.54,-125.54 153.43,-131.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.19,-134.46 160.65,-135.04 154.4,-129.31 152.19,-134.46"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.7,-97C239.7,-97 173.1,-97 173.1,-97 167.1,-97 161.1,-91 161.1,-85 161.1,-85 161.1,-73 161.1,-73 161.1,-67 167.1,-61 173.1,-61 173.1,-61 239.7,-61 239.7,-61 245.7,-61 251.7,-67 251.7,-73 251.7,-73 251.7,-85 251.7,-85 251.7,-91 245.7,-97 239.7,-97"/>
-<text xml:space="preserve" text-anchor="middle" x="206.4" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 2</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.7,-111.29C239.7,-111.29 173.1,-111.29 173.1,-111.29 167.1,-111.29 161.1,-105.29 161.1,-99.29 161.1,-99.29 161.1,-87.29 161.1,-87.29 161.1,-81.29 167.1,-75.29 173.1,-75.29 173.1,-75.29 239.7,-75.29 239.7,-75.29 245.7,-75.29 251.7,-81.29 251.7,-87.29 251.7,-87.29 251.7,-99.29 251.7,-99.29 251.7,-105.29 245.7,-111.29 239.7,-111.29"/>
+<text xml:space="preserve" text-anchor="middle" x="206.4" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 2</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M125.35,-79C134.03,-79 142.9,-79 151.42,-79"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="151.34,-81.8 159.34,-79 151.34,-76.2 151.34,-81.8"/>
+<path fill="none" stroke="#1f2933" d="M125.35,-93.29C134.03,-93.29 142.9,-93.29 151.42,-93.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="151.34,-96.09 159.34,-93.29 151.34,-90.49 151.34,-96.09"/>
 </g>
 <g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.7,-36C239.7,-36 173.1,-36 173.1,-36 167.1,-36 161.1,-30 161.1,-24 161.1,-24 161.1,-12 161.1,-12 161.1,-6 167.1,0 173.1,0 173.1,0 239.7,0 239.7,0 245.7,0 251.7,-6 251.7,-12 251.7,-12 251.7,-24 251.7,-24 251.7,-30 245.7,-36 239.7,-36"/>
-<text xml:space="preserve" text-anchor="middle" x="206.4" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 3</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.7,-50.29C239.7,-50.29 173.1,-50.29 173.1,-50.29 167.1,-50.29 161.1,-44.29 161.1,-38.29 161.1,-38.29 161.1,-26.29 161.1,-26.29 161.1,-20.29 167.1,-14.29 173.1,-14.29 173.1,-14.29 239.7,-14.29 239.7,-14.29 245.7,-14.29 251.7,-20.29 251.7,-26.29 251.7,-26.29 251.7,-38.29 251.7,-38.29 251.7,-44.29 245.7,-50.29 239.7,-50.29"/>
+<text xml:space="preserve" text-anchor="middle" x="206.4" y="-26.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 3</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M108.04,-59.87C122.44,-53.67 138.54,-46.75 153.43,-40.35"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="154.4,-42.98 160.65,-37.25 152.19,-37.83 154.4,-42.98"/>
+<path fill="none" stroke="#1f2933" d="M108.04,-74.16C122.44,-67.96 138.54,-61.04 153.43,-54.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.4,-57.27 160.65,-51.54 152.19,-52.12 154.4,-57.27"/>
 </g>
 <g id="node5" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M448.8,-104.29C448.8,-104.29 299.7,-104.29 299.7,-104.29 293.7,-104.29 287.7,-98.29 287.7,-92.29 287.7,-92.29 287.7,-65.71 287.7,-65.71 287.7,-59.71 293.7,-53.71 299.7,-53.71 299.7,-53.71 448.8,-53.71 448.8,-53.71 454.8,-53.71 460.8,-59.71 460.8,-65.71 460.8,-65.71 460.8,-92.29 460.8,-92.29 460.8,-98.29 454.8,-104.29 448.8,-104.29"/>
-<text xml:space="preserve" text-anchor="middle" x="374.25" y="-86.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one row in PostgreSQL</text>
-<text xml:space="preserve" text-anchor="middle" x="374.25" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guess:ada@example.com</text>
-<text xml:space="preserve" text-anchor="middle" x="374.25" y="-59.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">full again at 12:15</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M448.8,-126.58C448.8,-126.58 299.7,-126.58 299.7,-126.58 293.7,-126.58 287.7,-120.58 287.7,-114.58 287.7,-114.58 287.7,-88 287.7,-88 287.7,-82 293.7,-76 299.7,-76 299.7,-76 448.8,-76 448.8,-76 454.8,-76 460.8,-82 460.8,-88 460.8,-88 460.8,-114.58 460.8,-114.58 460.8,-120.58 454.8,-126.58 448.8,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="374.25" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis only for limits</text>
+<text xml:space="preserve" text-anchor="middle" x="374.25" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guess:ada@example.com</text>
+<text xml:space="preserve" text-anchor="middle" x="374.25" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">full again at 12:15</text>
 </g>
 <g id="edge4" class="edge">
-<path fill="none" stroke="#1f2933" d="M252.28,-123.49C265.15,-118.76 279.58,-113.45 293.87,-108.2"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="294.77,-110.85 301.32,-105.46 292.84,-105.59 294.77,-110.85"/>
+<path fill="none" stroke="#1f2933" d="M252.28,-139.95C261.95,-136.86 272.5,-133.49 283.21,-130.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="284.01,-132.75 290.78,-127.64 282.31,-127.41 284.01,-132.75"/>
 </g>
 <g id="edge5" class="edge">
-<path fill="none" stroke="#1f2933" d="M252.28,-79C260.33,-79 268.98,-79 277.83,-79"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="277.59,-81.8 285.59,-79 277.59,-76.2 277.59,-81.8"/>
+<path fill="none" stroke="#1f2933" d="M252.28,-95.45C260.33,-95.84 268.98,-96.26 277.83,-96.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="277.47,-99.47 285.6,-97.06 277.74,-93.88 277.47,-99.47"/>
 </g>
 <g id="edge6" class="edge">
-<path fill="none" stroke="#1f2933" d="M252.28,-34.51C265.15,-39.24 279.58,-44.55 293.87,-49.8"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="292.84,-52.41 301.32,-52.54 294.77,-47.15 292.84,-52.41"/>
+<path fill="none" stroke="#1f2933" d="M251.84,-50.78C267.43,-57.26 285.34,-64.72 302.54,-71.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="301.05,-74.29 309.52,-74.77 303.2,-69.12 301.05,-74.29"/>
+</g>
+<g id="node8" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M445.05,-50.58C445.05,-50.58 303.45,-50.58 303.45,-50.58 297.45,-50.58 291.45,-44.58 291.45,-38.58 291.45,-38.58 291.45,-12 291.45,-12 291.45,-6 297.45,0 303.45,0 303.45,0 445.05,0 445.05,0 451.05,0 457.05,-6 457.05,-12 457.05,-12 457.05,-38.58 457.05,-38.58 457.05,-44.58 451.05,-50.58 445.05,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="374.25" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">that Redis is down:</text>
+<text xml:space="preserve" text-anchor="middle" x="374.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each copy counts alone,</text>
+<text xml:space="preserve" text-anchor="middle" x="374.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">up to 5</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M252.28,-30.4C261.46,-30.01 271.44,-29.59 281.59,-29.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="281.56,-31.96 289.43,-28.83 281.32,-26.37 281.56,-31.96"/>
 </g>
 <g id="node6" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M594.15,-128.54C594.15,-128.54 508.8,-128.54 508.8,-128.54 502.8,-128.54 496.8,-122.54 496.8,-116.54 496.8,-116.54 496.8,-103.46 496.8,-103.46 496.8,-97.46 502.8,-91.46 508.8,-91.46 508.8,-91.46 594.15,-91.46 594.15,-91.46 600.15,-91.46 606.15,-97.46 606.15,-103.46 606.15,-103.46 606.15,-116.54 606.15,-116.54 606.15,-122.54 600.15,-128.54 594.15,-128.54"/>
-<text xml:space="preserve" text-anchor="middle" x="551.48" y="-111.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guesses 1 to 5</text>
-<text xml:space="preserve" text-anchor="middle" x="551.48" y="-97.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">are checked</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M594.15,-150.83C594.15,-150.83 508.8,-150.83 508.8,-150.83 502.8,-150.83 496.8,-144.83 496.8,-138.83 496.8,-138.83 496.8,-125.75 496.8,-125.75 496.8,-119.75 502.8,-113.75 508.8,-113.75 508.8,-113.75 594.15,-113.75 594.15,-113.75 600.15,-113.75 606.15,-119.75 606.15,-125.75 606.15,-125.75 606.15,-138.83 606.15,-138.83 606.15,-144.83 600.15,-150.83 594.15,-150.83"/>
+<text xml:space="preserve" text-anchor="middle" x="551.48" y="-133.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guesses 1 to 5</text>
+<text xml:space="preserve" text-anchor="middle" x="551.48" y="-119.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">are checked</text>
 </g>
 <g id="edge7" class="edge">
-<path fill="none" stroke="#1f2933" d="M461.32,-94.23C470,-95.76 478.7,-97.3 487.08,-98.78"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="486.52,-101.53 494.89,-100.17 487.5,-96.02 486.52,-101.53"/>
+<path fill="none" stroke="#1f2933" d="M461.32,-116.52C470,-118.05 478.7,-119.59 487.08,-121.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="486.52,-123.82 494.89,-122.46 487.5,-118.31 486.52,-123.82"/>
 </g>
 <g id="node7" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M588.9,-66C588.9,-66 514.05,-66 514.05,-66 508.05,-66 502.05,-60 502.05,-54 502.05,-54 502.05,-42 502.05,-42 502.05,-36 508.05,-30 514.05,-30 514.05,-30 588.9,-30 588.9,-30 594.9,-30 600.9,-36 600.9,-42 600.9,-42 600.9,-54 600.9,-54 600.9,-60 594.9,-66 588.9,-66"/>
-<text xml:space="preserve" text-anchor="middle" x="551.48" y="-42.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guess 6: 429</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M588.9,-88.29C588.9,-88.29 514.05,-88.29 514.05,-88.29 508.05,-88.29 502.05,-82.29 502.05,-76.29 502.05,-76.29 502.05,-64.29 502.05,-64.29 502.05,-58.29 508.05,-52.29 514.05,-52.29 514.05,-52.29 588.9,-52.29 588.9,-52.29 594.9,-52.29 600.9,-58.29 600.9,-64.29 600.9,-64.29 600.9,-76.29 600.9,-76.29 600.9,-82.29 594.9,-88.29 588.9,-88.29"/>
+<text xml:space="preserve" text-anchor="middle" x="551.48" y="-64.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guess 6: 429</text>
 </g>
 <g id="edge8" class="edge">
-<path fill="none" stroke="#1f2933" d="M461.32,-63.77C471.82,-61.92 482.34,-60.05 492.29,-58.29"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="492.76,-61.06 500.15,-56.9 491.78,-55.54 492.76,-61.06"/>
+<path fill="none" stroke="#1f2933" d="M461.32,-86.06C471.82,-84.21 482.34,-82.34 492.29,-80.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="492.76,-83.35 500.15,-79.19 491.78,-77.83 492.76,-83.35"/>
 </g>
 </g>
 </svg>

@@ -163,13 +163,16 @@ def etag():
 
 
 def shared_limits():
-    graph('shared-limits', 'Three copies of the app ask one row in PostgreSQL, which says when the bucket is full '
-          'again. Five guesses are allowed in total, and the sixth is refused, whichever copy gets it', f'''
+    graph('shared-limits', 'Three copies of the app ask one key in a second Redis, which says when the bucket is full '
+          'again. Five guesses are allowed in total, and the sixth is refused, whichever copy gets it. If that Redis '
+          'is down, each copy counts alone, up to five', f'''
       who [label="wrong passwords\\nfor Ada"];
       a [label="app, copy 1"]; b [label="app, copy 2"]; c [label="app, copy 3"];
-      row [label="one row in PostgreSQL\\nguess:ada@example.com\\nfull again at 12:15"];
+      row [label="Redis only for limits\\nguess:ada@example.com\\nfull again at 12:15"];
       yes [label="guesses 1 to 5\\nare checked", {OK}]; no [label="guess 6: 429", {BAD}];
-      who -> a; who -> b; who -> c; a -> row; b -> row; c -> row; row -> yes; row -> no;''')
+      alone [label="that Redis is down:\\neach copy counts alone,\\nup to 5", {GREY}];
+      who -> a; who -> b; who -> c; a -> row; b -> row; c -> row; row -> yes; row -> no;
+      c -> alone [style=dashed];''')
 
 
 # ---------------------------------------------------------------- 048, 049: short links

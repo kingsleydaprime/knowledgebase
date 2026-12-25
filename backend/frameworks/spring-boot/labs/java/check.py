@@ -52,6 +52,7 @@ PROBLEM = "application/problem+json"
 JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
 LIMITS = {"REQUESTS_PER_ADDRESS": "2000", "PASSWORDS_PER_ADDRESS": "100"}  # these checks send more than a customer does
 SECRETS = {"PAYSTACK_SECRET_KEY": "demo-paystack-secret", "OKADA_WEBHOOK_SECRET": "demo-okada-secret"}
+KEEP_ALL = ("--maxmemory-policy", "noeviction")   # for the Redis with the limits: full means an error, not a lost key
 SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
 
@@ -428,6 +429,27 @@ def cache_requests(stage, ok, sql, same, port, redis_port) -> None:
         etag_requests(ok, same, port)
 
 
+def limits_requests(ok, same, port, start, limits_port) -> None:
+    """Two copies of the app count together, and a Redis that is away doesn't give new guesses."""
+    _, output = start("copy")
+    other = int(re.search(r"port (\d+) \(http\)", output.read_text())[1])
+    def guess(where, email):
+        return send(where, "POST", "/auth/login", {"email": email, "password": "wrong-password"}, {})[0]
+    with redis(limits_port, *KEEP_ALL):
+        guess(port, "warm@example.com")   # the first one also connects
+        same("two copies count together", [guess(p, "bisi@example.com") for p in (port, other) * 4], [401] * 5 + [429] * 3)
+        wait = int(redis_cli(limits_port, "pttl", "guess:bisi@example.com"))
+        same("full again in 15 minutes", 880_000 < wait <= 900_000, True)
+        same("a guess for somebody else", guess(other, "kemi@example.com"), 401)
+        redis_cli(limits_port, "config", "set", "maxmemory", "1")   # full, so it answers every write with an error
+        same("a full Redis is like none", [guess(port, "dupe@example.com") for _ in range(6)], [401] * 5 + [429])
+        same("nothing written", redis_cli(limits_port, "exists", "guess:dupe@example.com"), "0")
+        same("nothing thrown away", redis_cli(limits_port, "exists", "guess:bisi@example.com"), "1")
+    same("without Redis nothing new", [guess(port, "seyi@example.com") for _ in range(6)], [401] * 5 + [429])
+    with redis(limits_port, *KEEP_ALL):   # empty, but this copy still remembers
+        same("an empty Redis gives nothing new", guess(port, "seyi@example.com"), 429)
+
+
 def link_requests(stage, ok, sql, same, port) -> None:
     """Short links: only the staff makes them, only to our own pages, and everybody may follow them."""
     staff, page = bearer(make_token(sub="100", role="staff")), "https://mamaput.example/menu?promo=friday"
@@ -725,7 +747,7 @@ def security_requests(stage, ok, together, same, port) -> None:
     ok("GET", "/v2/menu/1", 429, "too-many-requests", "requestId", h={"Origin": kitchen}, hd={allow: kitchen}, ct=PROBLEM)
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port) -> None:
+def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port, limits_port) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
@@ -993,7 +1015,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
                    "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
-               "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
+               "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
         ok("GET", "/v1/menu/1", 200, v1, hd=old)
         cors = "Origin, Access-Control-Request-Method, Access-Control-Request-Headers" if stage >= "032" else ""
         may = ", Authorization" if stage >= "047" else ""   # who asks decides what the answer holds
@@ -1085,6 +1107,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             payment_requests(stage, ok, sql, same, port, photos, start)
         if stage >= "046":
             cache_requests(stage, ok, sql, same, port, redis_port)
+        if stage >= "047":
+            limits_requests(ok, same, port, start, limits_port)
         if stage >= "048":
             link_requests(stage, ok, sql, same, port)
         if stage >= "032":
@@ -1135,6 +1159,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     env["OKADA_URL"] = f"http://localhost:{env['FAKE_OKADA_PORT']}/hooks/mama-put"
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
     env["CACHE_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # nobody listens there until cache_requests starts one
+    env["LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # the same, until limits_requests
     env |= {"WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms"}   # so that these checks wait less
     others = []
     if database:
@@ -1161,6 +1186,8 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if name == "worker":   # its clock is in New York, but its days must be days in Lagos
             command, ready = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication"
             extra = {"SPRING_PROFILES_ACTIVE": "postgres,worker", "SERVER_PORT": env["WORKER_PORT"], "TZ": "America/New_York"}
+        if name == "copy":
+            command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port())}
         output = BUILD / f"{stage}-{name}.txt"
         with output.open("w") as out:
             program = subprocess.Popen(command, env=env | extra, stdout=out, stderr=subprocess.STDOUT)
@@ -1219,7 +1246,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
         requests_for(stage, ok, race, sql, together, get, same, plan, port, photos, start,
-                     int(env["CACHE_REDIS_URL"].split(":")[-1]))
+                     int(env["CACHE_REDIS_URL"].split(":")[-1]), int(env["LIMITS_REDIS_URL"].split(":")[-1]))
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:
@@ -1242,8 +1269,9 @@ def main(args: list[str]) -> int:
     if "--drift-only" not in args:
         wanted = args or list(spec())
         BUILD.mkdir(exist_ok=True)
-        with postgres() as pg, redis() as cache, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
+        with postgres() as pg, redis() as cache, redis(None, *KEEP_ALL) as limits, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
             os.environ["TEST_REDIS_URL"] = f"redis://127.0.0.1:{cache}"   # for the tests of a stage
+            os.environ["TEST_LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{limits}"
             for stage, (count, found) in zip(wanted, pool.map(lambda s: check(s, pg), wanted)):
                 total += count
                 problems += found

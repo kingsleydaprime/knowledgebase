@@ -10,7 +10,4 @@ public interface Buckets {
 
     /** Puts one token back. */
     void giveBack(String key, int capacity, Duration window);
-
-    /** A full bucket is the same as a new one, so we can forget it. */
-    int forgetFull();
 }

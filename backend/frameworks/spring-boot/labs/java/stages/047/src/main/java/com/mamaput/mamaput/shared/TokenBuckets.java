@@ -41,16 +41,9 @@ public class TokenBuckets implements Buckets {
         long now = clock.millis();
         if (now - tidiedAt >= TIDY_EVERY_MILLIS) {
             tidiedAt = now;
-            forgetFull();
+            buckets.values().removeIf(TokenBucket::isFull);   // a full bucket is the same as a new one
         }
         return buckets.computeIfAbsent(key, k -> new TokenBucket(capacity, window, clock));
-    }
-
-    @Override
-    public int forgetFull() {
-        int before = buckets.size();
-        buckets.values().removeIf(TokenBucket::isFull);
-        return before - buckets.size();
     }
 
     int size() {

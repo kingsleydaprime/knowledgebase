@@ -257,24 +257,35 @@ So the counters have to be in one place. Where?
 | Place | Good | Not so good |
 |---|---|---|
 | Our cache Redis | Very fast | When it's full, it throws keys away. A lost counter means five new guesses. |
-| A second Redis that throws nothing away | Very fast | One more program to run, and what happens when it's down? |
-| **PostgreSQL** | It's there already. Without it nobody can log in anyway. | Slower: about a millisecond |
+| PostgreSQL | It's there already. Without it nobody can log in anyway. | Every guess writes to the disk |
+| **A second Redis that throws nothing away** | Very fast, even if we count every request one day | One more program to run, and it can be down |
 
-Checking a password is slow on purpose. One more millisecond doesn't matter there, so we take PostgreSQL. A Redis would be the better choice if we had to count *every* request.
+We take the second Redis. Many big companies count their limits like this, so it's worth knowing how. Start it in its own terminal and its own folder:
+
+```bash
+redis-server --port 6381 --maxmemory 128mb --maxmemory-policy noeviction --appendonly yes
+```
+
+1. **`noeviction`**: When it's full, it answers with an error. It never deletes a counter in silence.
+2. **`--appendonly yes`**: It writes every change to a file, so the counters are still there after a restart. In a crash, about the last second can be lost.
+
+In `application.properties`:
+
+```properties
+mama.put.limits-redis-url=${LIMITS_REDIS_URL:redis://localhost:6381}
+```
+
+And in the one for the tests, `src/test/resources/config/application.properties`, an address without a Redis:
+
+```properties
+mama.put.limits-redis-url=redis://localhost:1
+```
+
+**PostgreSQL would be simpler, and for Mama Put it's enough.** Logins are rare, and hashing makes them slow anyway, so one more millisecond doesn't matter. There's no new program, and nothing new that can be down. You'd have a table `buckets` with a `key` and a `full_at`, and one statement does everything: `INSERT … ON CONFLICT (key) DO UPDATE … WHERE … RETURNING`. It only writes if there's a token left. If no row comes back, the guess is refused. Take Redis when you count *every* request, or have very many users. If you have neither, choose PostgreSQL without a bad feeling.
 
 And the general limit, 600 requests for each address? It stays in memory. It protects *this* copy of the app from too much work, and three copies can do three times as much.
 
-`db/migration/V018__buckets.sql`:
-
-```sql
--- One row for each bucket that isn't full. A bucket without a row is full.
-CREATE TABLE buckets (
-    key     text        PRIMARY KEY,
-    full_at timestamptz NOT NULL
-);
-```
-
-There's no column for the tokens. We only write down **when the bucket will be full again**. Five tokens in 15 minutes means that each one takes 3 minutes to come back. So every guess moves that moment 3 minutes away, and it may be 15 minutes away at most:
+**We don't count tokens.** We only write down **when the bucket will be full again**. Five tokens in 15 minutes means that each one takes 3 minutes to come back. So every guess moves that moment 3 minutes away, and it may be 15 minutes away at most:
 
 | Time | What happens | Full again at |
 |---|---|---|
@@ -298,81 +309,133 @@ public interface Buckets {
 
     /** Puts one token back. */
     void giveBack(String key, int capacity, Duration window);
-
-    /** A full bucket is the same as a new one, so we can forget it. */
-    int forgetFull();
 }
 ```
 
-`shared/PgBuckets.java`:
+`shared/RedisBuckets.java`:
 
 ```java
 package com.mamaput.mamaput.shared;
 
 import java.time.Duration;
 import java.util.List;
-import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.stereotype.Repository;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.RedisScript;
+import org.springframework.stereotype.Component;
 
 /**
- * Buckets that all copies of the app share. We don't count tokens. We write down when the bucket will be full:
- * each token we take moves that moment a step away, and it can be one window away at most.
+ * Buckets that all copies of the app share, in a Redis that never throws a key away. We don't count tokens.
+ * We write down when the bucket will be full: each token moves that moment a step away, one window at most.
  */
-@Repository
+@Component
 @Profile("postgres")
-public class PgBuckets implements Buckets {
+public class RedisBuckets implements Buckets, DisposableBean {
 
-    private final NamedParameterJdbcTemplate jdbc;
+    private static final Logger LOG = LoggerFactory.getLogger(RedisBuckets.class);
 
-    public PgBuckets(NamedParameterJdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
+    /** Answers with two numbers: allowed (1 or 0), and the tokens left or the milliseconds to wait. */
+    private static final RedisScript<List> TAKE = RedisScript.of("""
+            local time = redis.call('TIME')
+            local now = time[1] * 1000 + math.floor(time[2] / 1000)
+            local window, step = tonumber(ARGV[1]), tonumber(ARGV[2])
+            local fullAt = math.max(tonumber(redis.call('GET', KEYS[1]) or 0), now) + step
+            if fullAt > now + window then
+                return {0, fullAt - now - window}
+            end
+            redis.call('SET', KEYS[1], fullAt, 'PXAT', fullAt)
+            return {1, math.floor((now + window - fullAt) / step)}
+            """, List.class);
 
-    private static Map<String, Object> params(String key, int capacity, Duration window) {
-        return Map.of("key", key, "window", window.toMillis() / 1000.0,
-                "step", window.toMillis() / 1000.0 / capacity);
+    private static final RedisScript<Long> GIVE_BACK = RedisScript.of("""
+            if redis.call('EXISTS', KEYS[1]) == 0 then
+                return 0
+            end
+            return redis.call('PEXPIREAT', KEYS[1], redis.call('DECRBY', KEYS[1], ARGV[1]))
+            """, Long.class);
+
+    private final LettuceConnectionFactory connection;
+    private final StringRedisTemplate redis;
+    private final TokenBuckets own = new TokenBuckets();   // what this copy of the app has allowed
+
+    public RedisBuckets(@Value("${mama.put.limits-redis-url}") String url) {
+        connection = new LettuceConnectionFactory(LettuceConnectionFactory.createRedisConfiguration(url),
+                LettuceClientConfiguration.builder().commandTimeout(Duration.ofMillis(200)).build());
+        connection.afterPropertiesSet();
+        connection.start();
+        redis = new StringRedisTemplate(connection);
     }
 
     @Override
     public TokenBucket.Take take(String key, int capacity, Duration window) {
-        Map<String, Object> params = params(key, capacity, window);
-        List<Double> left = jdbc.queryForList("""
-                INSERT INTO buckets AS b (key, full_at)
-                VALUES (:key, now() + make_interval(secs => :step))
-                ON CONFLICT (key) DO UPDATE
-                   SET full_at = greatest(b.full_at, now()) + make_interval(secs => :step)
-                 WHERE greatest(b.full_at, now()) + make_interval(secs => :step)
-                       <= now() + make_interval(secs => :window)
-                RETURNING (:window - extract(epoch FROM full_at - now())) / :step
-                """, params, Double.class);
-        if (!left.isEmpty()) {
-            return new TokenBucket.Take(true, left.getFirst().intValue(), 0);
+        TokenBucket.Take here = own.take(key, capacity, window);
+        if (!here.allowed()) {
+            return here;
         }
-        List<Double> wait = jdbc.queryForList("""
-                SELECT extract(epoch FROM full_at - now()) + :step - :window FROM buckets WHERE key = :key
-                """, params, Double.class);
-        return new TokenBucket.Take(false, 0,
-                wait.isEmpty() ? 1 : Math.max(1, (long) Math.ceil(wait.getFirst())));
+        List<?> answer;
+        try {
+            answer = redis.execute(TAKE, List.of(key), millis(window), step(capacity, window));
+        } catch (DataAccessException ex) {
+            LOG.warn("the limits Redis can't count: {}. This copy counts alone.", ex.getClass().getSimpleName());
+            return here;
+        }
+        long number = (Long) answer.get(1);
+        if ((Long) answer.get(0) == 1) {
+            return new TokenBucket.Take(true, (int) number, 0);
+        }
+        own.giveBack(key, capacity, window);   // nobody used it
+        return new TokenBucket.Take(false, 0, Math.ceilDiv(number, 1000L));
     }
 
     @Override
     public void giveBack(String key, int capacity, Duration window) {
-        jdbc.update("UPDATE buckets SET full_at = full_at - make_interval(secs => :step) WHERE key = :key",
-                params(key, capacity, window));
+        own.giveBack(key, capacity, window);
+        try {
+            redis.execute(GIVE_BACK, List.of(key), step(capacity, window));
+        } catch (DataAccessException ex) {
+            LOG.warn("the limits Redis can't give back: {}", ex.getClass().getSimpleName());
+        }
+    }
+
+    private static String millis(Duration window) {
+        return String.valueOf(window.toMillis());
+    }
+
+    private static String step(int capacity, Duration window) {
+        return String.valueOf(window.toMillis() / capacity);
     }
 
     @Override
-    public int forgetFull() {
-        return jdbc.update("DELETE FROM buckets WHERE full_at <= now()", Map.of());
+    public void destroy() {
+        connection.destroy();
     }
 }
 ```
 
-Look at `take`. It checks and writes in *one* statement, and PostgreSQL lets only one of them at a time change a row. If we read first and wrote afterwards, twenty guesses at once would all read "still one left".
+The text in `TAKE` is a small program in **Lua**, a simple language that Redis understands. `KEYS[1]` is the key, and `ARGV` holds the window and the step in milliseconds.
 
-It also uses the database's clock, `now()`. Three computers never agree completely on the time. Now they don't have to.
+1. **It checks and writes in one step.** Redis runs one script at a time, from the beginning to the end. If we read first and wrote afterwards, twenty guesses at once would all read "still one left".
+2. **It uses Redis's own clock**, `TIME`. Three computers never agree completely on the time. Now they don't have to.
+3. **`PXAT` deletes the key at the moment when the bucket is full.** A full bucket is the same as no bucket. So the emails that people tried disappear by themselves, too.
+
+**And when this Redis is down?** There are three answers:
+
+| We could | Then |
+|---|---|
+| refuse all logins | Nobody can work, because a helper program is down |
+| let everybody guess | The limit is gone, and somebody may be waiting for just that |
+| **count in our own memory** | Each copy still allows only 5 |
+
+We take the third one. That's why each copy *always* counts in `own` as well, and not only when Redis is down. So it already knows what it has allowed when the trouble starts. If three copies run without Redis, somebody can get up to 15 guesses, as in Security 1. That's worse than 5, but it's still a limit. A full Redis answers with an error, and we treat it the same way.
+
+There's a price: while Redis is down, each question to it may wait 200 milliseconds, so logins get slower.
 
 `shared/TokenBuckets.java` keeps its buckets in memory, and now has the same methods:
 
@@ -420,16 +483,9 @@ public class TokenBuckets implements Buckets {
         long now = clock.millis();
         if (now - tidiedAt >= TIDY_EVERY_MILLIS) {
             tidiedAt = now;
-            forgetFull();
+            buckets.values().removeIf(TokenBucket::isFull);   // a full bucket is the same as a new one
         }
         return buckets.computeIfAbsent(key, k -> new TokenBucket(capacity, window, clock));
-    }
-
-    @Override
-    public int forgetFull() {
-        int before = buckets.size();
-        buckets.values().removeIf(TokenBucket::isFull);
-        return before - buckets.size();
     }
 
     int size() {
@@ -505,21 +561,12 @@ public class PasswordLimits {
 }
 ```
 
-The table holds the emails that people tried. Full buckets tell us nothing, so we delete them every night. In `jobs/CleanUpJob.java`, add `Buckets buckets` to the constructor:
-
-```java
-    @Override
-    public void run(String day) {
-        LOG.info("forgot {} old jobs and {} full buckets", store.forgetDone(Duration.ofDays(30)), buckets.forgetFull());
-    }
-```
-
-![Three copies of the app and one table in PostgreSQL. A guesser sends wrong passwords for Ada's email to all three. Each copy asks the same row, which says when the bucket will be full again. Five guesses are allowed in total, and the sixth is refused, no matter which copy gets it.](../../../images/sb8-shared-limits.svg)
+![Three copies of the app and a second Redis, only for limits. A guesser sends wrong passwords for Ada's email to all three. Each copy asks the same key, which says when the bucket will be full again. Five guesses are allowed in total, and the sixth is refused, no matter which copy gets it. If that Redis is down, each copy counts alone, up to five.](../../../images/sb8-shared-limits.svg)
 
 ## Step 4: the tests
 <!-- bite: 019833da-4cb1-4f21-b858-2c99d2d95608 -->
 
-`shared/PgBucketsTest.java`:
+`shared/RedisBucketsTest.java` needs the Redis from step 3:
 
 ```java
 package com.mamaput.mamaput.shared;
@@ -529,58 +576,71 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import org.junit.jupiter.api.BeforeEach;
+import java.util.concurrent.TimeUnit;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
-/** The same rules as in TokenBucketTest, but the database keeps the time. */
-@SpringBootTest
-@ActiveProfiles("postgres")
-class PgBucketsTest {
+/** Two copies of the app and one Redis for the limits. */
+class RedisBucketsTest {
 
     private static final Duration WINDOW = Duration.ofMinutes(15);
+    private static final String REDIS = System.getenv().getOrDefault("TEST_LIMITS_REDIS_URL", "redis://localhost:6381");
 
-    @Autowired
-    Buckets buckets;
+    private final String ada = "guess:ada-" + UUID.randomUUID();
+    private final RedisBuckets first = new RedisBuckets(REDIS);
+    private final RedisBuckets second = new RedisBuckets(REDIS);
+    private final LettuceConnectionFactory connection =
+            new LettuceConnectionFactory(LettuceConnectionFactory.createRedisConfiguration(REDIS));
+    private final StringRedisTemplate redis = new StringRedisTemplate();
 
-    @Autowired
-    JdbcTemplate jdbc;
-
-    @BeforeEach
-    void allFull() {
-        jdbc.update("DELETE FROM buckets");
+    RedisBucketsTest() {
+        connection.afterPropertiesSet();
+        connection.start();
+        redis.setConnectionFactory(connection);
+        redis.afterPropertiesSet();
     }
 
-    private TokenBucket.Take take() {
-        return buckets.take("guess:ada@example.com", 5, WINDOW);
+    @AfterEach
+    void cleanUp() {
+        redis.delete(ada);
+        first.destroy();
+        second.destroy();
+        connection.destroy();
     }
 
-    /** We can't move the database's clock. So we move the moment that it wrote down. */
+    private TokenBucket.Take take(Buckets copy) {
+        return copy.take(ada, 5, WINDOW);
+    }
+
+    /** We can't move Redis's clock. So we move the moment that it wrote down. */
     private void forward(int seconds) {
-        jdbc.update("UPDATE buckets SET full_at = full_at - make_interval(secs => ?)", seconds);
+        long fullAt = redis.opsForValue().decrement(ada, seconds * 1000L);
+        redis.expireAt(ada, Instant.ofEpochMilli(fullAt));
     }
 
     @Test
     void theSixthMustWaitThreeMinutes() {
         for (int left = 4; left >= 0; left--) {
-            assertEquals(new TokenBucket.Take(true, left, 0), take());
+            assertEquals(new TokenBucket.Take(true, left, 0), take(left % 2 == 0 ? first : second));
         }
-        TokenBucket.Take sixth = take();
+        TokenBucket.Take sixth = take(second);
         assertFalse(sixth.allowed());
         assertTrue(sixth.retryAfterSeconds() > 170 && sixth.retryAfterSeconds() <= 180, sixth.toString());
+        long millis = redis.getExpire(ada, TimeUnit.MILLISECONDS) - Duration.ofMinutes(12).toMillis();
+        assertTrue(sixth.retryAfterSeconds() * 1000 >= millis, "too early: " + sixth + ", but it needs " + millis + " ms");
         forward(170);
-        assertFalse(take().allowed());
+        assertFalse(take(second).allowed());
         forward(10);
-        assertTrue(take().allowed());
-        assertFalse(take().allowed());
-        assertTrue(buckets.take("guess:bola@example.com", 5, WINDOW).allowed());
+        assertTrue(take(second).allowed());
+        assertFalse(take(second).allowed());
     }
 
     @Test
@@ -588,7 +648,8 @@ class PgBucketsTest {
         List<Future<TokenBucket.Take>> takes = new ArrayList<>();
         try (var threads = Executors.newFixedThreadPool(20)) {
             for (int i = 0; i < 40; i++) {
-                takes.add(threads.submit(this::take));
+                Buckets copy = i % 2 == 0 ? first : second;
+                takes.add(threads.submit(() -> take(copy)));
             }
         }
         int allowed = 0;
@@ -600,25 +661,60 @@ class PgBucketsTest {
 
     @Test
     void neverHoldsMoreThanFive() {
-        take();
-        buckets.giveBack("guess:ada@example.com", 5, WINDOW);
-        buckets.giveBack("guess:ada@example.com", 5, WINDOW);
-        forward(100_000);
+        take(first);
+        first.giveBack(ada, 5, WINDOW);
+        first.giveBack(ada, 5, WINDOW);
         for (int i = 0; i < 5; i++) {
-            assertTrue(take().allowed());
+            assertTrue(take(second).allowed());
         }
-        assertFalse(take().allowed());
-        buckets.giveBack("guess:ada@example.com", 5, WINDOW);
-        assertTrue(take().allowed());
+        assertFalse(take(second).allowed());
+        second.giveBack(ada, 5, WINDOW);
+        assertTrue(take(second).allowed());
     }
 
     @Test
-    void onlyFullBucketsAreForgotten() {
-        take();
-        buckets.take("address:1.2.3.4", 60, WINDOW);   // full again in 15 seconds
-        forward(20);
-        assertEquals(1, buckets.forgetFull());
-        assertEquals(3, take().remaining());
+    void aFullBucketDisappearsByItself() {
+        take(first);
+        long millis = redis.getExpire(ada, TimeUnit.MILLISECONDS);
+        assertTrue(millis > 170_000 && millis <= 180_000, "full again in " + millis + " ms");
+        first.giveBack(ada, 5, WINDOW);
+        assertFalse(redis.hasKey(ada));
+    }
+
+    @Test
+    void whenRedisForgetsThisCopyStillRemembers() {
+        for (int i = 0; i < 5; i++) {
+            assertTrue(take(first).allowed());
+        }
+        redis.delete(ada);   // somebody started it again, and it was empty
+        assertFalse(take(first).allowed());
+    }
+
+    @Test
+    void aRefusedGuessCostsNothingHere() {
+        for (int i = 0; i < 5; i++) {
+            take(second);
+        }
+        for (int i = 0; i < 9; i++) {
+            assertFalse(take(first).allowed());
+        }
+        redis.delete(ada);
+        assertTrue(take(first).allowed());
+    }
+
+    @Test
+    void withoutRedisEachCopyCountsAlone() {
+        RedisBuckets alone = new RedisBuckets("redis://localhost:1");
+        try {
+            for (int i = 0; i < 5; i++) {
+                assertTrue(take(alone).allowed());
+            }
+            assertFalse(take(alone).allowed());
+            alone.giveBack(ada, 5, WINDOW);
+            assertTrue(take(alone).allowed());
+        } finally {
+            alone.destroy();
+        }
     }
 }
 ```
@@ -806,7 +902,7 @@ Some old tests need a small change:
 ## Trying it
 <!-- bite: 16e61906-a437-4c71-be1b-2fbb95cd0ad2 -->
 
-We started the app twice, with one PostgreSQL and one Valkey. Both showed jollof for 1,500. Then the staff changed the price through the first copy. The very next answer of *both* said 2,000. In Valkey there were two generations:
+We started the app twice, with one PostgreSQL and two Valkeys: one for copies, one for limits. Both showed jollof for 1,500. Then the staff changed the price through the first copy. The very next answer of *both* said 2,000. In the first Valkey there were two generations:
 
 ```text
 menu:0:dish:1
@@ -841,7 +937,19 @@ the last lesson:  401 401 401 401 401 401 401 401 401 401 429 429
 this lesson:      401 401 401 401 401 429 429 429 429 429 429 429
 ```
 
-Then we restarted the second copy and tried once more. In the last lesson that gave another guess (`401`). Now it's still `429`, with `Retry-After: 178`.
+Then we restarted the second copy and tried once more. In the last lesson that gave another guess (`401`). Now it's still `429`, with `Retry-After: 171`. We restarted the Redis with the limits, too, and Ada's key was still there.
+
+At last we stopped that Redis, and sent twelve wrong passwords for Bola:
+
+```text
+no limits Redis:  401 401 401 401 401 401 401 401 401 401 429 429
+```
+
+Each copy allowed five and then stopped. Logins were slower, about half a second each. The log said:
+
+```text
+WARN … RedisBuckets : the limits Redis can't count: QueryTimeoutException. This copy counts alone.
+```
 
 ## The Java in this lesson
 <!-- bite: 462d226e-9f11-45e4-81e4-2b6107bdec33 -->
@@ -849,7 +957,8 @@ Then we restarted the second copy and tried once more. In the last lesson that g
 1. **`TransactionSynchronization`**: You give Spring a piece of work, and it does it at a certain point of the transaction. `afterCommit` runs only if the transaction really worked.
 2. **`ResponseBodyAdvice<Envelope<?>>`**: Spring calls it for each answer, just before it's written. `supports` says for which methods. That's one place instead of nine controller methods.
 3. **`new NoCache() { … }`**: An anonymous class. It's a `NoCache` with one method changed, just for this test.
-4. **`left.getFirst().intValue()`**: Cuts off everything after the point. 3.99 tokens are 3 whole ones.
+4. **`Math.ceilDiv(number, 1000L)`**: Divides and rounds *up*. 179,001 milliseconds become 180 seconds. If we rounded down, the phone would come back too early.
+5. **`DisposableBean`**: Spring calls `destroy` when the app stops, so we close our connection there. Spring Boot makes only one Redis connection by itself, the one for the cache. This second one is ours, so we open and close it.
 
 ## Your project so far
 <!-- bite: 83bd8c76-5a5d-4aad-9586-d23534e7e604 -->
@@ -859,20 +968,18 @@ mama-put/src/
 ├── main/
 │   ├── java/com/mamaput/mamaput/
 │   │   ├── auth/PasswordLimits.java              ← asks the shared Buckets
-│   │   ├── jobs/CleanUpJob.java                  ← + forgets full buckets
 │   │   ├── menu/
 │   │   │   ├── MenuCopies.java                   ← NEW: who may keep the menu
 │   │   │   └── MenuService · PhotoService · PhotoJob   ← + cache.changed("menu")
 │   │   └── shared/
 │   │       ├── Cache · RedisCache · NoCache      ← + groups and generations
 │   │       ├── EtagConfig.java                   ← NEW
-│   │       ├── Buckets · PgBuckets               ← NEW
+│   │       ├── Buckets · RedisBuckets            ← NEW
 │   │       └── TokenBuckets · RateLimitFilter    ← changed
 │   └── resources/
-│       ├── application.properties                ← + sorted maps
-│       └── db/migration/V018__buckets.sql        ← NEW
+│       └── application.properties                ← + sorted maps, the limits Redis
 └── test/java/com/mamaput/mamaput/
-    ├── shared/PgBucketsTest.java                 ← NEW
+    ├── shared/RedisBucketsTest.java              ← NEW
     └── eight tests that already existed          ← changed
 ```
 
@@ -884,7 +991,8 @@ mama-put/src/
 3. **`public` for something personal.** A program between you and the phone gives Ada's orders to Bola. `no-store` for everything, and exceptions one by one.
 4. **Forgetting `Vary`.** Whatever changes the answer belongs in there.
 5. **Counters in a Redis that throws keys away.** For a copy that's fine. For a limit it's a gift.
-6. **Reading a counter first and writing it later.** Do both in one statement.
+6. **Reading a counter first and writing it later.** Do both in one step: one script in Redis, or one statement in PostgreSQL.
+7. **No plan for the day when the limits Redis is down.** Decide it now, or an outage decides it for you.
 
 ## Check your understanding
 <!-- bite: 47a76bee-eddb-4d3a-8957-8edcf77256b4 -->
@@ -942,7 +1050,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   **5**. All three ask the same row. With the counters in memory it would have been all 12.
+   **5**. All three ask the same key. With the counters in memory it would have been all 12.
 
    </details>
 
@@ -956,11 +1064,11 @@ Try each one before you open the answer.
    </details>
 
 7. <!-- q: open id="ad75ba72" -->
-   Why did we move the limit for passwords into the database, but not the limit for all requests?
+   Why do all copies share the limit for passwords, but not the limit for all requests?
 
    <details><summary>Answer</summary>
 
-   The first one protects Ada's account, and for her it doesn't matter which copy of the app gets the guess. It's also rare, and slow anyway. The second one protects one copy of the app from too much work. Writing a row for every request would cost more than most requests do.
+   The first one protects Ada's account, and for her it doesn't matter which copy of the app gets the guess. The second one protects one copy of the app from too much work, so each copy can count for itself.
 
    </details>
 
@@ -969,7 +1077,7 @@ Try each one before you open the answer.
 
 1. Take the `if` out of `changed`, so that it always raises the number at once. Which test fails? Put it back.
 2. Open the menu in your browser with the developer tools open, and look at the network tab. Reload after 15 seconds. Which status do you see?
-3. Guess wrong six times, and then look at the table: `SELECT key, full_at - now() FROM buckets;`. Why does the row for your address have a different time?
+3. Guess wrong six times, and then ask the Redis with the limits: `redis-cli -p 6381 keys '*'`, and `redis-cli -p 6381 pttl …` for each key. Why does the key for your address have a different time?
 
 **Done when** a new price shows at once on two copies of the app, a phone gets a `304`, and a restart doesn't give anybody new guesses.
 
@@ -991,5 +1099,5 @@ Mama wants to send a text message to her customers: "Friday special! Look:" and 
 ## About this lesson
 <!-- bite: 5016fb02-da6f-414c-86f3-29a106742904 -->
 
-- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9. We used Valkey for everything, and didn't try Redis itself. All tests pass. For "Trying it", two copies of the app ran on one laptop, and `curl` played the phone. We didn't try a real browser, a real phone, or a program that keeps copies in the middle. We broke it on purpose ten times (a change that tells nobody, a photo that tells nobody, an upload that tells nobody, telling before the commit, reading the number after loading, a public copy for the staff, no `Vary`, a sixth guess, saved-up tokens, deleting buckets that aren't full), and in the end the tests noticed each one. For the two about photos there was no check at first, so we wrote it.
+- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9. We used Valkey for everything, and didn't try Redis itself. All tests pass. For "Trying it", two copies of the app ran on one laptop, and `curl` played the phone. We didn't try a real browser, a real phone, or a program that keeps copies in the middle. The Redis with the limits was also started again, stopped and full. The PostgreSQL way for the limits isn't printed here, but an earlier version of this lesson used it, and it passed the same kind of tests. We broke the caching rules on purpose seven times (a change that tells nobody, a photo that tells nobody, an upload that tells nobody, telling before the commit, reading the number after loading, a public copy for the staff, no `Vary`) and the limits ten times (among them a sixth guess, reading first and writing later, saved-up tokens, a key without an end, no limit without Redis, a waiting time that's rounded down). In the end the tests noticed each one. For the two about photos and the rounding there was no check at first, so we wrote it.
 - **Level:** Advanced. Lesson 47, part 2 of 2 on caching, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers generations, telling the cache after the commit, `Cache-Control`, `ETag` and `Vary`, and limits that several copies of the app share.

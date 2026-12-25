@@ -630,10 +630,9 @@
       "src/main/java/com/mamaput/mamaput/shared/Buckets.java",
       "src/main/java/com/mamaput/mamaput/shared/Cache.java",
       "src/main/java/com/mamaput/mamaput/shared/EtagConfig.java",
-      "src/main/java/com/mamaput/mamaput/shared/PgBuckets.java",
+      "src/main/java/com/mamaput/mamaput/shared/RedisBuckets.java",
       "src/main/java/com/mamaput/mamaput/shared/TokenBuckets.java",
-      "src/main/resources/db/migration/V018__buckets.sql",
-      "src/test/java/com/mamaput/mamaput/shared/PgBucketsTest.java"
+      "src/test/java/com/mamaput/mamaput/shared/RedisBucketsTest.java"
     ]
   },
   "048": {
@@ -652,7 +651,7 @@
       "src/main/java/com/mamaput/mamaput/links/LinksService.java",
       "src/main/java/com/mamaput/mamaput/links/NewLink.java",
       "src/main/java/com/mamaput/mamaput/links/PgLinksRepository.java",
-      "src/main/resources/db/migration/V019__links.sql",
+      "src/main/resources/db/migration/V018__links.sql",
       "src/test/java/com/mamaput/mamaput/links/FollowLinkTest.java",
       "src/test/java/com/mamaput/mamaput/links/LinksServiceTest.java"
     ]

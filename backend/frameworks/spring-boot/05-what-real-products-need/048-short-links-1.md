@@ -100,7 +100,7 @@ Read the digits from the bottom to the top: `4c92`.
 ## Step 2: the table
 <!-- bite: 67a46bc9-443a-4609-8926-60a53403d2a6 -->
 
-`db/migration/V019__links.sql`:
+`db/migration/V018__links.sql`:
 
 ```sql
 -- 238328 is 62 * 62 * 62, the first number that has four digits in base 62.
@@ -841,7 +841,7 @@ mama-put/src/
 │   │       └── BadDestinationException · LinkNotFoundException
 │   └── resources/
 │       ├── application.properties                ← + public-url, link-hosts
-│       └── db/migration/V019__links.sql          ← NEW
+│       └── db/migration/V018__links.sql          ← NEW
 └── test/java/com/mamaput/mamaput/
     ├── links/LinksServiceTest · FollowLinkTest   ← NEW
     └── OpenApiContractTest · RouteAuditTest · PermissionsTableTest   ← + four routes
