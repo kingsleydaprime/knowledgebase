@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/backend_testing.py      # run from the vault root
 
-The lessons' labs were run on 2026-12-25 (all but Load Testing 3), so the numbers here are the ones the lessons work out from each lab's
+The lessons' labs were run on 2026-12-25, so the numbers here are the ones the lessons work out from each lab's
 settings, asserted against them. When a lab is run, put its measured numbers here and in the lesson together.
 Output: backend/images/bt-*.svg.
 """
@@ -130,7 +130,7 @@ def spike():
     s.save('bt-spike.svg', OUT)
 
 
-PER_REQ_KB, RATE = 0.6, 100
+PER_REQ_KB, RATE = 0.42, 100   # measured 2026-12-25: 2.52 MB in 60 s
 
 
 def soak():

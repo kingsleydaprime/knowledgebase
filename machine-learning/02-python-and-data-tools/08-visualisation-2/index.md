@@ -313,6 +313,4 @@ seaborn draws data charts in one line from a DataFrame and column names, with `h
 ## About this lesson
 <!-- bite: 03289158-04d3-4a0e-a129-7e89d34a4130 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
-
 **Level:** Beginner to intermediate. Part 2 of 2 on visualisation, and the last lesson of section 02. **Covers:** seaborn with `data=`, `x=`, `y=`, `hue=` and `ax=`, histograms by group, box plots and outliers, scatter plots by group, correlation and the heatmap, confounders, the EDA loop, honest axes, and interactive charts. Written on 2026-12-03 from the second half of an older visualisation note, on Mama Put's data, where the temperature puzzle has a known answer. **Checked:** the box plot quartiles and outliers and the correlations are computed from the data and asserted by `scripts/diagrams/ml_data_tools.py`. **Lab:** `eda.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/08-visualisation-2/labs/python)); `python3 labs/run.py visualisation-2` makes the data, runs it, and checks this page still shows the same code.

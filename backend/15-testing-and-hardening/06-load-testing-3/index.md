@@ -95,7 +95,7 @@ Make 20 menu requests, logging in before each, then 20 more using the token pool
 
 <details><summary>What you should see</summary>
 
-Logging in each time: about 55 ms a request, almost all of it the password hash. From the pool: about 1 ms. A test that logs in on every iteration measures how fast the server hashes passwords and trips the login rate limit, and calls the result the menu's performance. In k6, make the tokens in `setup()`, which runs once before the virtual users start, and give each user one. Test login on its own, at the rate customers really log in.
+Logging in each time: about 70 ms a request, almost all of it the password hash. From the pool: about 2 ms. A test that logs in on every iteration measures how fast the server hashes passwords and trips the login rate limit, and calls the result the menu's performance. In k6, make the tokens in `setup()`, which runs once before the virtual users start, and give each user one. Test login on its own, at the rate customers really log in.
 
 </details>
 
@@ -108,7 +108,7 @@ With `LEAK=1`, send 100 menu requests a second for 60 seconds using the pool, sa
 
 <details><summary>What you should see</summary>
 
-After 10 seconds, about half a megabyte more, which looks like noise. After 60, a few megabytes, climbing every sample, never falling. At that rate it's a couple of hundred megabytes an hour: a 512 MB container is `OOMKilled` in a few hours, every day, and restarts hide it. A real soak runs for hours at the normal peak and graphs memory, open connections, pool use, queue lengths and disk, looking for anything that only goes up.
+After 10 seconds, less than a megabyte more, which looks like noise. After 60, about 2.5 megabytes, climbing every sample, never falling. At that rate it's about 150 megabytes an hour: a 512 MB container is `OOMKilled` in a few hours, every day, and restarts hide it. A real soak runs for hours at the normal peak and graphs memory, open connections, pool use, queue lengths and disk, looking for anything that only goes up.
 
 </details>
 
@@ -224,6 +224,5 @@ That's the load-testing half of the section. The rest breaks Mama Put one featur
 ## About this lesson
 <!-- bite: 4acd11db-b788-462a-b9ca-cdbe44c4e923 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 3 of 3 on load testing, backend section 15. The token-pool section comes from the earlier single "Load and Performance Testing" lesson.
-- **Checked (once run):** the lab runs `server.ts` as a child process with `--expose-gc` and `ws` 8.18.3, and asserts: 20 menu requests from a token pool are more than five times faster each than 20 that log in first; with `LEAK=1`, 100 requests a second for 60 seconds grow live heap by more than 1 MB and by more than three times the first 10 seconds' growth, with no sample falling more than 0.2 MB; 500 WebSocket connections are all counted by the server and all receive one broadcast within 1,000 ms. "About 55 ms", "about 1 ms" and "a couple of hundred megabytes an hour" are worked out, not measured. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs `server.ts` as a child process with `--expose-gc` and `ws` 8.18.3, and asserts: 20 menu requests from a token pool are more than five times faster each than 20 that log in first; with `LEAK=1`, 100 requests a second for 60 seconds grow live heap by more than 1 MB and by more than three times the first 10 seconds' growth, with no sample falling more than 0.2 MB; 500 WebSocket connections are all counted by the server and all receive one broadcast within 1,000 ms. One run measured 70.8 and 1.9 ms a request, 2.52 MB of growth in 60 seconds (about 151 MB an hour), and a broadcast reaching all 500 in 25 ms. Step 6 is the learner's own and isn't in the lab.

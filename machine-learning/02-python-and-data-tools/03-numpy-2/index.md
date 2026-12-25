@@ -334,6 +334,4 @@ A mask (`plates[rained == 1]`) picks the elements where a test is True; combine 
 ## About this lesson
 <!-- bite: e2376ade-f632-4cee-b205-59604bac9ea6 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
-
 **Level:** Beginner to intermediate. Part 2 of 2 on NumPy, lesson 3 of section 02. **Covers:** masks and combining them, 2-D indexing, `reshape`, `axis`, broadcasting and its rule, scaling with broadcasting, and views versus copies. Written on 2026-12-03 from the second half of an older NumPy note, on Mama Put's two years folded into weeks. **Checked:** the rainy and dry averages, the first three weeks, the weekday averages, the busiest week, week 0's differences and the scaled days are asserted by `scripts/diagrams/ml_data_tools.py`. **Lab:** `numpy_weeks.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/03-numpy-2/labs/python)); `python3 labs/run.py numpy-2` makes the data, runs it, and checks this page still shows the same code.

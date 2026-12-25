@@ -96,6 +96,7 @@ Now a Figure with three Axes in a row. Add:
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))      # one Figure, three Axes side by side
 axes[0].plot(df["date"], df["plates_sold"].rolling(7).mean())
 axes[0].set_title("7-day average over two years")
+axes[0].tick_params(axis="x", rotation=45)   # tilt the dates, or they overlap
 axes[1].hist(df["plates_sold"], bins=range(30, 150, 10))
 axes[1].set_title("How many days sold each amount")
 ```
@@ -163,6 +164,7 @@ fig.savefig("plots/weekday_bars.png", dpi=150)
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))      # one Figure, three Axes side by side
 axes[0].plot(df["date"], df["plates_sold"].rolling(7).mean())
 axes[0].set_title("7-day average over two years")
+axes[0].tick_params(axis="x", rotation=45)   # tilt the dates, or they overlap
 axes[1].hist(df["plates_sold"], bins=range(30, 150, 10))
 axes[1].set_title("How many days sold each amount")
 dry, wet = df[df["rained"] == 0], df[df["rained"] == 1]
@@ -288,7 +290,5 @@ A Figure is the whole picture; an Axes is one chart in it. `fig, ax = plt.subplo
 
 ## About this lesson
 <!-- bite: 0c011d32-8ee3-436f-bb7f-01ad6c50a034 -->
-
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Beginner. Part 1 of 2 on visualisation, lesson 7 of section 02. **Covers:** the Figure and Axes model, `plt.subplots`, bar charts, line charts, histograms and bins, scatter plots in two colours, labels, legends, `tight_layout` and `savefig`, and choosing a chart for the question. Rewritten on 2026-12-03 from an older visualisation note, split into two parts, on Mama Put's data. **Checked:** the weekday bars, the histogram counts and the scatter plot are drawn from the data by `scripts/diagrams/ml_data_tools.py`, which asserts the lesson's numbers. **Lab:** `charts.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/07-visualisation-1/labs/python)); `python3 labs/run.py visualisation-1` makes the data, runs it, and checks this page still shows the same code.

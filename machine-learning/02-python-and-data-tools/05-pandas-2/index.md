@@ -351,6 +351,4 @@ A new column is one vectorised line: `df["naira"] = df["plates_sold"] * 1500`. `
 ## About this lesson
 <!-- bite: f5ad9781-c0e9-462a-b01b-7852fc438cf5 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
-
 **Level:** Beginner. Part 2 of 3 on pandas, lesson 5 of section 02. **Covers:** derived columns, `.dt`, `pd.cut` and bins, `value_counts`, missing values with `isna`, `fillna` and `dropna`, `groupby` as split–apply–combine, the group order and `reindex`, and named aggregations with `.agg`. Written on 2026-12-03 from the middle of an older pandas note, on Mama Put's table. **Checked:** the band counts, the rain and weekday averages and the month table are asserted by `scripts/diagrams/ml_data_tools.py`. **Lab:** `pandas_groups.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/05-pandas-2/labs/python)); `python3 labs/run.py pandas-2` makes the data, runs it, and checks this page still shows the same code.

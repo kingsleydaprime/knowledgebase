@@ -219,7 +219,7 @@ print(f"iterrows {loop_s * 1000:.0f} ms, vectorised {vec_s * 1000:.2f} ms, same 
 ## Step 6: run it
 <!-- bite: f5ec36b5-8419-4839-a75f-6724c9baa27b -->
 
-Run `python pandas_prices.py`. It prints the year table, the two-year total, the five best days and Christmas Day exactly as shown in steps 2 to 4. The last line depends on your computer. It should look something like `iterrows 30 ms, vectorised 0.10 ms, same answer: True`: the times will differ, but the loop should be hundreds of times slower, and the answer the same.
+Run `python pandas_prices.py`. It prints the year table, the two-year total, the five best days and Christmas Day exactly as shown in steps 2 to 4. The last line depends on your computer. It should look something like `iterrows 80 ms, vectorised 0.50 ms, same answer: True`: the times will differ, but the loop should be well over a hundred times slower, and the answer the same.
 
 **Done when:** your year table shows ₦39,214,500 and ₦51,798,600, the total is ₦91,013,100, the five best days are the five Sundays above, Christmas Day is 83, and the last line ends `same answer: True`.
 
@@ -324,7 +324,5 @@ Try each one before you open the answer.
 
 ## About this lesson
 <!-- bite: 2998869c-bb66-4a84-87bf-a058660f0698 -->
-
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Beginner to intermediate. Part 3 of 3 on pandas, lesson 6 of section 02. **Covers:** `merge` and its key, left and inner joins, checking row counts, duplicate keys, `concat`, sorting by several keys, `set_index` and `reset_index`, and why `iterrows` is slow. Written on 2026-12-03 from the last part of an older pandas note, on Mama Put's 2025 price rise. **Checked:** the year totals, the two-year ₦91,013,100, the five best days and Christmas Day's 83 plates are asserted by `scripts/diagrams/ml_data_tools.py`; the timing is measured on your machine. **Lab:** `pandas_prices.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/06-pandas-3/labs/python)); `python3 labs/run.py pandas-3` makes the data, runs it, and checks this page still shows the same code.

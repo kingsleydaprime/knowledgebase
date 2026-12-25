@@ -48,7 +48,7 @@ That's pandas. The whole page is a **DataFrame**, one column is a **Series**, an
 1. **DataFrame**: This is pandas' table: rows and named columns, where each column can have its own type.
 2. **Series**: This is one column of a DataFrame: a NumPy array with labels on it.
 3. **Index**: This is the set of row labels down the left of a DataFrame or Series. After `read_csv`, it's 0, 1, 2…
-4. **dtype**: This is the type of one column, as in NumPy: `int64`, `float64`, or `object` (or `str` in pandas 3) for text.
+4. **dtype**: This is the type of one column, as in NumPy: `int64`, `float64`, or `str` for text (`object` before pandas 3).
 5. **`.loc`**: This picks rows and columns by their **labels**: the index label and the column name.
 6. **`.iloc`**: This picks rows and columns by their **positions**, counting from 0, like a list.
 7. **Boolean selection**: This is picking rows with a True/False Series, a mask, just as in NumPy.
@@ -76,8 +76,8 @@ These three lines are the first look at any new table. `df.shape` is `(731, 7)`:
 `df.dtypes` gives each column's type:
 
 ```text
-date            object
-weekday         object
+date               str
+weekday            str
 weekend          int64
 rained           int64
 temp_c         float64
@@ -86,7 +86,7 @@ plates_sold      int64
 dtype: object
 ```
 
-`object` means text (pandas 3 shows `str` instead). Notice `date` is text too: pandas doesn't guess dates unless you ask. You'll ask in the next lesson.
+`str` means text (before pandas 3, it showed `object`). Notice `date` is text too: pandas doesn't guess dates unless you ask. You'll ask in the next lesson.
 
 ## Step 1: what describe tells you
 <!-- bite: dc47ae7a-232c-44f0-9c41-732d4ba2a5f7 -->
@@ -320,7 +320,5 @@ A DataFrame is a table with named columns and an index of row labels; each colum
 
 ## About this lesson
 <!-- bite: 0a733c40-2c2e-40b8-a4db-a322b9dfc228 -->
-
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Beginner. Part 1 of 3 on pandas, lesson 4 of section 02. **Covers:** Series, DataFrame and the index, a first look with `shape`, `dtypes` and `describe`, the quartiles, picking columns, `.loc` and `.iloc`, boolean selection, and the one-step `.loc` assignment. Rewritten on 2026-12-03 from the first part of an older pandas note, split into three parts, on Mama Put's table. **Checked:** the describe numbers, row 5's 93 plates, the 49 rainy weekend days averaging 82.3 and the three days of 125 or more are asserted by `scripts/diagrams/ml_data_tools.py`. **Lab:** `pandas_look.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/04-pandas-1/labs/python)); `python3 labs/run.py pandas-1` makes the data, runs it, and checks this page still shows the same code.

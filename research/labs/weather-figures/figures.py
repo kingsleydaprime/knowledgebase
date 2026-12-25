@@ -34,9 +34,10 @@ plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.rig
 fig, ax = plt.subplots(figsize=(5, 3.2))
 names = list(hit)
 bars = ax.bar(names, [hit[n] for n in names], color='#2563eb')
-ax.bar_label(bars, labels=[f'{hit[n]:.0f}%' for n in names], padding=3)
+ax.bar_label(bars, labels=[f'{hit[n]:.0f}%' for n in names], label_type='center', color='white')   # inside the bar
 ax.axhline(best_guess, color='#f59e0b', linestyle='--', linewidth=1.5)
-ax.text(len(names) - 0.5, best_guess + 2, f'best simple guess, {best_guess:.0f}%', ha='right', color='#b45309')
+ax.set_xlim(-0.5, len(names) - 0.5)
+ax.text(len(names) - 0.45, best_guess, f'best simple\nguess, {best_guess:.0f}%', va='center', color='#b45309')   # beside the chart
 ax.set_ylim(0, 100)
 ax.set_ylabel(f'days rain called right (%, n = {len(days)})')
 fig.tight_layout()
@@ -47,7 +48,9 @@ fig.savefig('figures/fig1-hit-rate.pdf')
 fig, ax = plt.subplots(figsize=(5, 3.2))
 for i, a in enumerate(apps):
     errs = sorted(error[a, d] for d in days)
-    ax.scatter([i + (k % 5 - 2) * 0.05 for k in range(len(errs))], errs, s=12, color='#9ca3af')
+    # Days with the same error sit side by side, so no dot hides another.
+    x = [i + (k - errs.index(e) - (errs.count(e) - 1) / 2) * 0.035 for k, e in enumerate(errs)]
+    ax.scatter(x, errs, s=8, color='#9ca3af', clip_on=False)
     avg = sum(errs) / len(errs)
     ax.plot([i - 0.25, i + 0.25], [avg, avg], color='#2563eb', linewidth=2.5)
     ax.text(i + 0.3, avg, f'{avg:.1f} °C', va='center', color='#2563eb')

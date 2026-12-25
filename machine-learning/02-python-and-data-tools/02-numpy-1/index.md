@@ -302,6 +302,4 @@ A NumPy array is one block of numbers of one dtype, with a shape like `(731,)`. 
 ## About this lesson
 <!-- bite: bd06ac79-e308-4ac6-9d99-cd50f6e0a097 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
-
 **Level:** Beginner. Part 1 of 2 on NumPy, lesson 2 of section 02. **Covers:** arrays, shape, dtype and ndim, making arrays, one type per array, vectorised maths and comparisons, counting with a True/False array, and measuring the speed against a list. Rewritten on 2026-12-03 from an older NumPy note, split into two parts, on Mama Put's data. **Checked:** the totals, takings and the count of 61 busy days are asserted by `scripts/diagrams/ml_data_tools.py`; the timing is measured on your machine, so no number is promised. **Lab:** `numpy_basics.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/02-numpy-1/labs/python)); `python3 labs/run.py numpy-1` makes the data, runs it, and checks this page still shows the same code.

@@ -18,6 +18,7 @@ fig.savefig("plots/weekday_bars.png", dpi=150)
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))      # one Figure, three Axes side by side
 axes[0].plot(df["date"], df["plates_sold"].rolling(7).mean())
 axes[0].set_title("7-day average over two years")
+axes[0].tick_params(axis="x", rotation=45)   # tilt the dates, or they overlap
 axes[1].hist(df["plates_sold"], bins=range(30, 150, 10))
 axes[1].set_title("How many days sold each amount")
 dry, wet = df[df["rained"] == 0], df[df["rained"] == 1]

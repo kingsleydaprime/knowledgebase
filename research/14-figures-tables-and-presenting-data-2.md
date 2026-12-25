@@ -92,9 +92,10 @@ plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.rig
 fig, ax = plt.subplots(figsize=(5, 3.2))
 names = list(hit)
 bars = ax.bar(names, [hit[n] for n in names], color='#2563eb')
-ax.bar_label(bars, labels=[f'{hit[n]:.0f}%' for n in names], padding=3)
+ax.bar_label(bars, labels=[f'{hit[n]:.0f}%' for n in names], label_type='center', color='white')   # inside the bar
 ax.axhline(best_guess, color='#f59e0b', linestyle='--', linewidth=1.5)
-ax.text(len(names) - 0.5, best_guess + 2, f'best simple guess, {best_guess:.0f}%', ha='right', color='#b45309')
+ax.set_xlim(-0.5, len(names) - 0.5)
+ax.text(len(names) - 0.45, best_guess, f'best simple\nguess, {best_guess:.0f}%', va='center', color='#b45309')   # beside the chart
 ax.set_ylim(0, 100)
 ax.set_ylabel(f'days rain called right (%, n = {len(days)})')
 fig.tight_layout()
@@ -105,7 +106,9 @@ fig.savefig('figures/fig1-hit-rate.pdf')
 fig, ax = plt.subplots(figsize=(5, 3.2))
 for i, a in enumerate(apps):
     errs = sorted(error[a, d] for d in days)
-    ax.scatter([i + (k % 5 - 2) * 0.05 for k in range(len(errs))], errs, s=12, color='#9ca3af')
+    # Days with the same error sit side by side, so no dot hides another.
+    x = [i + (k - errs.index(e) - (errs.count(e) - 1) / 2) * 0.035 for k, e in enumerate(errs)]
+    ax.scatter(x, errs, s=8, color='#9ca3af', clip_on=False)
     avg = sum(errs) / len(errs)
     ax.plot([i - 0.25, i + 0.25], [avg, avg], color='#2563eb', linewidth=2.5)
     ax.text(i + 0.3, avg, f'{avg:.1f} °C', va='center', color='#2563eb')
@@ -126,7 +129,7 @@ print('Saved figures/fig1-hit-rate.svg and .pdf, figures/fig2-temp-error.svg and
 
 The top half is `analyse.py` again: the same thresholds from `plan.md`, the same scored days. That's on purpose: the figures must show exactly the numbers the Results section quotes.
 
-Figure 1 draws one bar per app, writes each value on its bar, fixes the axis at 0–100 and draws the best simple guess as a dashed line. Figure 2 draws every day's error as a grey dot and each app's average as a blue line, so the reader sees the spread as well as the average. Each figure is saved twice: SVG for the web and PDF for the paper.
+Figure 1 draws one bar per app, writes each value inside its bar, fixes the axis at 0–100 and draws the best simple guess as a dashed line, with its label beside the chart so it covers nothing. Figure 2 draws every day's error as a grey dot and each app's average as a blue line, so the reader sees the spread as well as the average. Each figure is saved twice: SVG for the web and PDF for the paper.
 
 ## Step 3: run it
 <!-- bite: a7ac4e9e-cc2f-4842-ba55-d48801e4d74e -->
@@ -288,8 +291,6 @@ Recap: colour is never the only difference, and vector stays sharp at any size. 
 ## About this lesson
 <!-- bite: be0acbb9-6046-45d2-9524-d127470f5bb0 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
-
 **Level:** intermediate. Part of the research subject, part B (writing it up). Part 2 of 2 on figures, tables and presenting data. It covers readability for everyone, tools, drawing the figures from the data with `figures.py`, running it, captions and Table 1 into the paper, and the honesty check. It moves the running study forward: `paper.md` gets Figure 1, Figure 2 and Table 1, and both figures are redrawn by the script whenever a number changes.
 
-**Lab:** `figures.py` is in `research/labs/weather-figures/`; `python3 labs/run.py weather-figures` runs it on [[research/08-analyzing-and-interpreting-results-1|lesson 08]]'s sample data and checks it prints this page's numbers and saves both figures. **Sources:** Edward Tufte's *The Visual Display of Quantitative Information* (chartjunk, data-ink); Rougier, Droettboom and Bourne, "Ten Simple Rules for Better Figures" (PLOS Computational Biology, 2014). Written to the course standard on 2026-12-08; the readable-figures picture comes from `scripts/diagrams/research.py`, which asserts what it draws.
+**Lab:** `figures.py` is in `research/labs/weather-figures/`; `python3 labs/run.py research/weather-figures` runs it on [[research/08-analyzing-and-interpreting-results-1|lesson 08]]'s sample data and checks it prints this page's numbers and saves both figures. **Sources:** Edward Tufte's *The Visual Display of Quantitative Information* (chartjunk, data-ink); Rougier, Droettboom and Bourne, "Ten Simple Rules for Better Figures" (PLOS Computational Biology, 2014). Written to the course standard on 2026-12-08; the readable-figures picture comes from `scripts/diagrams/research.py`, which asserts what it draws.
