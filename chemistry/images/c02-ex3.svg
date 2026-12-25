@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 100" width="468" height="100" role="img">
+<title>The shares of copper</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -10.0)">
+<rect x="40.0" y="24.0" width="330.0" height="46.0" fill="#d97706" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="370.0" y="24.0" width="110.0" height="46.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="205.0" y="53.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">copper-63: 75%</text>
+<text x="425.0" y="53.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">25%</text>
+<text x="425.0" y="92.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">copper-65</text>
+</g>
+</svg>

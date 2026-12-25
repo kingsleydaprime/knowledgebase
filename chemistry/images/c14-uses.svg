@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 146" width="542" height="146" role="img">
+<title>Staying safe</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -12.0)">
+<circle cx="100.0" cy="70.0" r="40" fill="#ffffff" stroke="#1f2933"/>
+<line x1="100.0" y1="70.0" x2="100.0" y2="44.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="100.0" y1="70.0" x2="116.0" y2="76.0" stroke="#1f2933" stroke-width="3"/>
+<text x="100.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">short time</text>
+<circle cx="230.0" cy="70.0" r="12" fill="#fde047" stroke="#1f2933"/>
+<line x1="246.0" y1="70.0" x2="370.0" y2="70.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="246.0" y1="65.0" x2="246.0" y2="75.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="370.0" y1="65.0" x2="370.0" y2="75.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="308.0" y="63.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">far</text>
+<path d="M 382.35 110 L 384.05 81.1 M 397.65 110 L 395.95 81.1" stroke="#1f2933" stroke-width="5.1" fill="none"/>
+<path d="M 375.55 84.5 L 378.1 57.300000000000004 Q 390 50.5 401.9 57.300000000000004 L 404.45 84.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="390.0" cy="42.9" r="10.2" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="386.6" cy="41.2" r="1.3" fill="#ffffff" stroke="none"/>
+<circle cx="393.4" cy="41.2" r="1.3" fill="#ffffff" stroke="none"/>
+<path d="M 385.75 46.25 Q 390 50.5 394.25 46.25" stroke="#ffffff" stroke-width="1.275" fill="none"/>
+<text x="310.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">long distance</text>
+<circle cx="460.0" cy="70.0" r="12" fill="#fde047" stroke="#1f2933"/>
+<rect x="500.0" y="26.0" width="20.0" height="90.0" fill="#64748b" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 552.35 110 L 554.05 81.1 M 567.65 110 L 565.95 81.1" stroke="#1f2933" stroke-width="5.1" fill="none"/>
+<path d="M 545.55 84.5 L 548.1 57.300000000000004 Q 560 50.5 571.9 57.300000000000004 L 574.45 84.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="560.0" cy="42.9" r="10.2" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="556.6" cy="41.2" r="1.3" fill="#ffffff" stroke="none"/>
+<circle cx="563.4" cy="41.2" r="1.3" fill="#ffffff" stroke="none"/>
+<path d="M 555.75 46.25 Q 560 50.5 564.25 46.25" stroke="#ffffff" stroke-width="1.275" fill="none"/>
+<text x="510.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a shield</text>
+</g>
+</svg>

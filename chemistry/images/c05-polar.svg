@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453 188" width="453" height="188" role="img">
+<title>Polar or not</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.8 10.0)">
+<line x1="120.0" y1="79.2" x2="58.0" y2="79.2" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="120.0" y1="72.8" x2="58.0" y2="72.8" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="120.0" y1="72.8" x2="182.0" y2="72.8" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="120.0" y1="79.2" x2="182.0" y2="79.2" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="58.0" cy="76.0" r="17.2" fill="#ef4444" stroke="#1f2933"/>
+<text x="58.0" y="81.2" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="182.0" cy="76.0" r="17.2" fill="#ef4444" stroke="#1f2933"/>
+<text x="182.0" y="81.2" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="120.0" cy="76.0" r="22" fill="#475569" stroke="#1f2933"/>
+<text x="120.0" y="82.6" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="100.0" y1="40.0" x2="50.0" y2="40.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 60.1 35.7 L 50.0 40.0 L 60.1 44.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="140.0" y1="40.0" x2="190.0" y2="40.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 179.9 44.3 L 190.0 40.0 L 179.9 35.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="120.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cancel: non-polar</text>
+<line x1="400.0" y1="60.0" x2="351.1" y2="98.2" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="400.0" y1="60.0" x2="448.9" y2="98.2" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="351.1" cy="98.2" r="11.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="351.1" y="101.6" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="448.9" cy="98.2" r="11.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="448.9" y="101.6" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="400.0" cy="60.0" r="20.2" fill="#ef4444" stroke="#1f2933"/>
+<text x="400.0" y="66.1" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="334.0" y1="88.0" x2="365.5" y2="63.4" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 360.2 73.0 L 365.5 63.4 L 354.9 66.2" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="466.0" y1="88.0" x2="434.5" y2="63.4" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 445.1 66.2 L 434.5 63.4 L 439.8 73.0" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="400.0" y1="36.0" x2="400.0" y2="4.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 404.3 14.1 L 400.0 4.0 L 395.7 14.1" stroke="#2563eb" stroke-width="4" fill="none"/>
+<text x="400.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">add up: polar</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 284" width="337" height="284" role="img">
+<title>Electrode potentials</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-58.1 -12.0)">
+<line x1="200.0" y1="26.0" x2="200.0" y2="282.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="192.0" y1="40.0" x2="208.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Mg</text>
+<text x="120.0" y="45.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">−2.37 V</text>
+<line x1="192.0" y1="91.1" x2="208.0" y2="91.1" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="96.1" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Al</text>
+<text x="120.0" y="96.1" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">−1.66 V</text>
+<line x1="192.0" y1="155.9" x2="208.0" y2="155.9" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="160.9" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Zn</text>
+<text x="120.0" y="160.9" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">−0.76 V</text>
+<line x1="192.0" y1="179.0" x2="208.0" y2="179.0" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="184.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Fe</text>
+<text x="120.0" y="184.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">−0.44 V</text>
+<line x1="192.0" y1="210.6" x2="208.0" y2="210.6" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="215.6" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">H₂</text>
+<text x="120.0" y="215.6" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">+0.00 V</text>
+<line x1="192.0" y1="235.1" x2="208.0" y2="235.1" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="240.1" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Cu</text>
+<text x="120.0" y="240.1" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">+0.34 V</text>
+<line x1="192.0" y1="268.2" x2="208.0" y2="268.2" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="273.2" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Ag</text>
+<text x="120.0" y="273.2" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">+0.80 V</text>
+<text x="230.0" y="45.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">gives electrons easily</text>
+<text x="230.0" y="273.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">takes electrons easily</text>
+</g>
+</svg>

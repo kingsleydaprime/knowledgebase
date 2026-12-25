@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 140" width="457" height="140" role="img">
+<title>Electrons and atoms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-37.0 -15.0)">
+<circle cx="60.0" cy="50.0" r="9" fill="#dc2626" stroke="#1f2933"/>
+<text x="60.0" y="55.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<text x="130.0" y="57.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="190.0" y="57.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ag⁺</text>
+<line x1="230.0" y1="50.0" x2="290.0" y2="50.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 279.9 54.3 L 290.0 50.0 L 279.9 45.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<circle cx="330.0" cy="50.0" r="21.0" fill="#cbd5e1" stroke="#1f2933"/>
+<text x="366.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 atom of silver</text>
+<circle cx="60.0" cy="120.0" r="9" fill="#dc2626" stroke="#1f2933"/>
+<text x="60.0" y="125.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="86.0" cy="120.0" r="9" fill="#dc2626" stroke="#1f2933"/>
+<text x="86.0" y="125.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<text x="130.0" y="127.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="190.0" y="127.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cu²⁺</text>
+<line x1="230.0" y1="120.0" x2="290.0" y2="120.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 279.9 124.3 L 290.0 120.0 L 279.9 115.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<circle cx="330.0" cy="120.0" r="21.0" fill="#d97706" stroke="#1f2933"/>
+<text x="366.0" y="126.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 atom of copper</text>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 225" width="532" height="225" role="img">
+<title>Counting particles</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-36.0 -0.8)">
+<rect x="50.0" y="61.0" width="36.0" height="99.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="68.0" y="53.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">11</text>
+<rect x="94.0" y="52.0" width="36.0" height="108.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="112.0" y="44.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12</text>
+<rect x="138.0" y="61.0" width="36.0" height="99.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="156.0" y="53.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">11</text>
+<text x="112.0" y="184.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<rect x="240.0" y="43.0" width="36.0" height="117.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="258.0" y="35.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">13</text>
+<rect x="284.0" y="34.0" width="36.0" height="126.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="302.0" y="26.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">14</text>
+<rect x="328.0" y="70.0" width="36.0" height="90.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="346.0" y="62.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10</text>
+<text x="302.0" y="184.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Al³⁺</text>
+<rect x="430.0" y="88.0" width="36.0" height="72.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="448.0" y="80.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="474.0" y="88.0" width="36.0" height="72.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="492.0" y="80.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="518.0" y="70.0" width="36.0" height="90.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="536.0" y="62.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10</text>
+<text x="492.0" y="184.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O²⁻</text>
+<text x="310.0" y="208.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">red: protons, grey: neutrons, blue: electrons</text>
+</g>
+</svg>

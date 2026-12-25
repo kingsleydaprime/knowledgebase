@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 174" width="240" height="174" role="img">
+<title>Swapping valencies</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-87.3 -4.0)">
+<text x="120.0" y="60.0" font-size="36" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Al</text>
+<text x="268.0" y="60.0" font-size="36" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="156.0" y="34.0" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="306.0" y="34.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="160.0" y1="44.0" x2="304.0" y2="108.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="306.0" y1="40.0" x2="152.0" y2="108.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="148.0" y="126.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="308.0" y="126.0" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="214.0" y="160.0" font-size="26" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Al₂O₃</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 80" width="349" height="80" role="img">
+<title>Oxygen</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="50.2" y1="45.0" x2="50.2" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 54.5 36.1 L 50.2 26.0 L 45.9 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="60.4" y1="25.0" x2="60.4" y2="44.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 56.1 33.9 L 60.4 44.0 L 64.7 33.9" stroke="#2563eb" stroke-width="2" fill="none"/>
+<text x="55.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1s</text>
+<rect x="84.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="94.2" y1="45.0" x2="94.2" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 98.5 36.1 L 94.2 26.0 L 89.9 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="104.4" y1="25.0" x2="104.4" y2="44.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 100.1 33.9 L 104.4 44.0 L 108.7 33.9" stroke="#2563eb" stroke-width="2" fill="none"/>
+<text x="99.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2s</text>
+<rect x="128.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="138.2" y1="45.0" x2="138.2" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 142.5 36.1 L 138.2 26.0 L 133.9 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="148.4" y1="25.0" x2="148.4" y2="44.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 144.1 33.9 L 148.4 44.0 L 152.7 33.9" stroke="#2563eb" stroke-width="2" fill="none"/>
+<rect x="158.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="173.0" y1="45.0" x2="173.0" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 177.3 36.1 L 173.0 26.0 L 168.7 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="188.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="203.0" y1="45.0" x2="203.0" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 207.3 36.1 L 203.0 26.0 L 198.7 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<text x="173.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2p</text>
+<text x="290.0" y="40.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">oxygen: 8</text>
+</g>
+</svg>

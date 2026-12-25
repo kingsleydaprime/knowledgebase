@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 136" width="568" height="136" role="img">
+<title>The race in a tube</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.2 -9.2)">
+<rect x="60.0" y="50.0" width="500.0" height="36.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="348.5" y="52.0" width="18.0" height="32.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="44.0" y="48.0" width="18.0" height="40.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="558.0" y="48.0" width="18.0" height="40.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="56.0" y="36.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NH₃</text>
+<text x="566.0" y="36.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">HCl</text>
+<text x="357.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">white ring</text>
+<line x1="60.0" y1="106.0" x2="357.0" y2="106.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="60.0" y1="101.0" x2="60.0" y2="111.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="357.0" y1="101.0" x2="357.0" y2="111.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="208.5" y="127.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">59.5 cm</text>
+<line x1="357.0" y1="106.0" x2="560.0" y2="106.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="357.0" y1="101.0" x2="357.0" y2="111.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="560.0" y1="101.0" x2="560.0" y2="111.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="458.5" y="127.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40.5 cm</text>
+</g>
+</svg>

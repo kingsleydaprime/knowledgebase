@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 181" width="558" height="181" role="img">
+<title>Hands</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-43.4 -9.0)">
+<line x1="80.0" y1="80.0" x2="130.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="132.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<circle cx="80.0" cy="80.0" r="19.8" fill="#f8fafc" stroke="#1f2933"/>
+<text x="80.0" y="86.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="80.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 hand</text>
+<line x1="230.0" y1="80.0" x2="280.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="282.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<line x1="230.0" y1="80.0" x2="180.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="178.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<circle cx="230.0" cy="80.0" r="23.9" fill="#ef4444" stroke="#1f2933"/>
+<text x="230.0" y="87.2" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="230.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 hands</text>
+<line x1="380.0" y1="80.0" x2="430.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="432.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<line x1="380.0" y1="80.0" x2="330.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="328.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<line x1="380.0" y1="80.0" x2="380.0" y2="130.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="380.0" cy="132.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<circle cx="380.0" cy="80.0" r="24.7" fill="#3b82f6" stroke="#1f2933"/>
+<text x="380.0" y="87.4" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<text x="380.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 hands</text>
+<line x1="530.0" y1="80.0" x2="580.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="582.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<line x1="530.0" y1="80.0" x2="530.0" y2="30.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="530.0" cy="28.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<line x1="530.0" y1="80.0" x2="480.0" y2="80.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="478.0" cy="80.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<line x1="530.0" y1="80.0" x2="530.0" y2="130.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="530.0" cy="132.0" r="5" fill="#fcd34d" stroke="#1f2933"/>
+<circle cx="530.0" cy="80.0" r="26" fill="#475569" stroke="#1f2933"/>
+<text x="530.0" y="87.8" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="530.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 hands</text>
+</g>
+</svg>

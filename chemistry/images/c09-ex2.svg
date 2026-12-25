@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 204" width="370" height="204" role="img">
+<title>Acid and base in a cup</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-30.0 4.0)">
+<path d="M 50.0 70.0 L 150.0 70.0 L 140.0 160.0 L 60.0 160.0 Z" fill="#f1f5f9" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 56.0 104.0 L 144.0 104.0 L 138.0 157.0 L 62.0 157.0 Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="2" fill-opacity="1"/>
+<rect x="44.0" y="62.0" width="112.0" height="9.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="84.0" y="10.0" width="8.0" height="126.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="86.0" y="93.0" width="4.0" height="41.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="118.0" y1="34.0" x2="118.0" y2="140.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="108.0" y1="140.0" x2="128.0" y2="140.0" stroke="#1f2933" stroke-width="3"/>
+<text x="100.0" y="182.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<path d="M 280.0 70.0 L 380.0 70.0 L 370.0 160.0 L 290.0 160.0 Z" fill="#f1f5f9" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 286.0 104.0 L 374.0 104.0 L 368.0 157.0 L 292.0 157.0 Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="2" fill-opacity="1"/>
+<rect x="274.0" y="62.0" width="112.0" height="9.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="314.0" y="10.0" width="8.0" height="126.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="316.0" y="43.5" width="4.0" height="90.5" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="348.0" y1="34.0" x2="348.0" y2="140.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="338.0" y1="140.0" x2="358.0" y2="140.0" stroke="#1f2933" stroke-width="3"/>
+<text x="330.0" y="182.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after: +6.8 °C</text>
+<line x1="180.0" y1="100.0" x2="240.0" y2="100.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 229.9 104.3 L 240.0 100.0 L 229.9 95.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+</g>
+</svg>

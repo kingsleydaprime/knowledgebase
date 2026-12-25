@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 182" width="540" height="182" role="img">
+<title>The molar volume</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-30.0 -6.0)">
+<circle cx="100.0" cy="76.0" r="56" fill="#e2e8f0" stroke="#1f2933"/>
+<path d="M 94.0 138.0 L 106.0 138.0 L 100.0 131.0 Z" fill="#e2e8f0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="100.0" y="72.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H₂</text>
+<text x="100.0" y="96.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">22.4 dm³</text>
+<text x="100.0" y="170.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 g</text>
+<circle cx="300.0" cy="76.0" r="56" fill="#fecaca" stroke="#1f2933"/>
+<path d="M 294.0 138.0 L 306.0 138.0 L 300.0 131.0 Z" fill="#fecaca" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="300.0" y="72.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O₂</text>
+<text x="300.0" y="96.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">22.4 dm³</text>
+<text x="300.0" y="170.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">32 g</text>
+<circle cx="500.0" cy="76.0" r="56" fill="#cbd5e1" stroke="#1f2933"/>
+<path d="M 494.0 138.0 L 506.0 138.0 L 500.0 131.0 Z" fill="#cbd5e1" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="500.0" y="72.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO₂</text>
+<text x="500.0" y="96.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">22.4 dm³</text>
+<text x="500.0" y="170.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">44 g</text>
+</g>
+</svg>

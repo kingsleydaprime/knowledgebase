@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 257" width="496" height="257" role="img">
+<title>Gold foil</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(2.5 5.0)">
+<circle cx="280.0" cy="28.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="280.0" cy="28.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="280.0" cy="70.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="280.0" cy="70.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="280.0" cy="112.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="280.0" cy="112.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="280.0" cy="154.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="280.0" cy="154.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="280.0" cy="196.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="280.0" cy="196.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="324.0" cy="28.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="324.0" cy="28.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="324.0" cy="70.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="324.0" cy="70.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="324.0" cy="112.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="324.0" cy="112.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="324.0" cy="154.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="324.0" cy="154.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="324.0" cy="196.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="324.0" cy="196.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="368.0" cy="28.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="368.0" cy="28.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="368.0" cy="70.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="368.0" cy="70.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="368.0" cy="112.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="368.0" cy="112.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="368.0" cy="154.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="368.0" cy="154.0" r="3.4" fill="#1f2933" stroke="none"/>
+<circle cx="368.0" cy="196.0" r="19" fill="#fef3c7" stroke="#d97706"/>
+<circle cx="368.0" cy="196.0" r="3.4" fill="#1f2933" stroke="none"/>
+<line x1="40.0" y1="49.0" x2="480.0" y2="49.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 469.9 53.3 L 480.0 49.0 L 469.9 44.7" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="40.0" y1="91.0" x2="480.0" y2="91.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 469.9 95.3 L 480.0 91.0 L 469.9 86.7" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="40.0" y1="133.0" x2="480.0" y2="133.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 469.9 137.3 L 480.0 133.0 L 469.9 128.7" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="40.0" y1="175.0" x2="480.0" y2="175.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 469.9 179.3 L 480.0 175.0 L 469.9 170.7" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="40.0" y1="112.0" x2="270.0" y2="112.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="272.0" y1="111.0" x2="113.1" y2="26.5" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 124.0 27.5 L 113.1 26.5 L 120.0 35.0" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<text x="105.1" y="27.3" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">bounces back</text>
+<text x="324.0" y="234.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gold foil</text>
+</g>
+</svg>

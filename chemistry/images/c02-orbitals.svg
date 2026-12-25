@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 196" width="554" height="196" role="img">
+<title>Shapes of orbitals</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-22.0 8.0)">
+<circle cx="80.0" cy="80.0" r="44" fill="#93c5fd" stroke="#1f2933"/>
+<text x="80.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">s: a ball</text>
+<path d="M 230 80 Q 264.7 52.9 304.0 80.0 Q 264.7 107.1 230 80 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<path d="M 230 80 Q 195.3 107.1 156.0 80.0 Q 195.3 52.9 230 80 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<text x="230.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">along x</text>
+<path d="M 370 80 Q 342.9 45.3 370.0 6.0 Q 397.1 45.3 370 80 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<path d="M 370 80 Q 397.1 114.7 370.0 154.0 Q 342.9 114.7 370 80 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<text x="370.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">along y</text>
+<path d="M 510 80 Q 515.4 36.3 562.3 27.7 Q 553.7 74.6 510 80 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<path d="M 510 80 Q 504.6 123.7 457.7 132.3 Q 466.3 85.4 510 80 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<text x="510.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">along z</text>
+</g>
+</svg>

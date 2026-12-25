@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 218" width="615" height="218" role="img">
+<title>Three kinds of hybrids</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-14.6 -0.0)">
+<path d="M 100 90 Q 75.5 39.7 100.0 14.0 Q 124.5 39.7 100 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<path d="M 100 90 Q 61.1 130.3 28.6 116.0 Q 44.3 84.1 100 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<path d="M 100 90 Q 140.3 128.9 126.0 161.4 Q 94.1 145.7 100 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<path d="M 100 90 Q 155.7 84.1 171.4 116.0 Q 138.9 130.3 100 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<circle cx="100.0" cy="90.0" r="13" fill="#475569" stroke="#1f2933"/>
+<text x="100.0" y="93.9" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="100.0" y="200.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sp³</text>
+<path d="M 320 90 Q 295.5 39.7 320.0 14.0 Q 344.5 39.7 320 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<path d="M 320 90 Q 288.7 136.4 254.2 128.0 Q 264.1 93.9 320 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<path d="M 320 90 Q 375.9 93.9 385.8 128.0 Q 351.3 136.4 320 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<circle cx="320.0" cy="90.0" r="13" fill="#475569" stroke="#1f2933"/>
+<text x="320.0" y="93.9" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="320.0" y="200.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sp²</text>
+<path d="M 540 90 Q 590.3 65.5 616.0 90.0 Q 590.3 114.5 540 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<path d="M 540 90 Q 489.7 114.5 464.0 90.0 Q 489.7 65.5 540 90 Z" stroke="#1f2933" stroke-width="1.6" fill="#c4b5fd"/>
+<circle cx="540.0" cy="90.0" r="13" fill="#475569" stroke="#1f2933"/>
+<text x="540.0" y="93.9" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="540.0" y="200.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sp</text>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 187" width="725" height="187" role="img">
+<title>Sizes of atoms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 9.4)">
+<circle cx="76.5" cy="60.0" r="36.5" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="76.5" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Li</text>
+<text x="76.5" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">152</text>
+<circle cx="151.8" cy="60.0" r="26.9" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="151.8" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Be</text>
+<text x="151.8" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">112</text>
+<circle cx="211.1" cy="60.0" r="20.4" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="211.1" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="211.1" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">85</text>
+<circle cx="262.0" cy="60.0" r="18.5" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="262.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="262.0" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">77</text>
+<circle cx="310.5" cy="60.0" r="18.0" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="310.5" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<text x="310.5" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">75</text>
+<circle cx="358.0" cy="60.0" r="17.5" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="358.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="358.0" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">73</text>
+<circle cx="404.8" cy="60.0" r="17.3" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="404.8" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="404.8" y="114.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">72</text>
+<text x="200.0" y="146.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">across a period: smaller</text>
+<circle cx="476.5" cy="60.0" r="36.5" fill="#fecaca" stroke="#1f2933"/>
+<text x="476.5" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Li</text>
+<text x="476.5" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">152</text>
+<circle cx="569.6" cy="60.0" r="44.6" fill="#fecaca" stroke="#1f2933"/>
+<text x="569.6" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<text x="569.6" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">186</text>
+<circle cx="681.7" cy="60.0" r="55.4" fill="#fecaca" stroke="#1f2933"/>
+<text x="681.7" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">K</text>
+<text x="681.7" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">231</text>
+<text x="570.0" y="160.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down a group: bigger</text>
+</g>
+</svg>

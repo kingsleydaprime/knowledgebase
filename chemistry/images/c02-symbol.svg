@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 103" width="272" height="103" role="img">
+<title>The numbers of an element</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-30.5 -27.2)">
+<text x="250.0" y="100.0" font-size="60" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<text x="200.0" y="62.0" font-size="26" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">23</text>
+<text x="200.0" y="112.0" font-size="26" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">11</text>
+<text x="170.0" y="60.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">protons + neutrons</text>
+<text x="170.0" y="110.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">protons</text>
+</g>
+</svg>

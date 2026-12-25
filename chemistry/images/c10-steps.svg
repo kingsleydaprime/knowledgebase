@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 138" width="548" height="138" role="img">
+<title>The slow step</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -16.0)">
+<path d="M 40.0 30.0 L 220.0 30.0 L 250.0 58.0 L 340.0 58.0 L 370.0 30.0 L 560.0 30.0 L 560.0 110.0 L 370.0 110.0 L 340.0 82.0 L 250.0 82.0 L 220.0 110.0 L 40.0 110.0 Z" fill="#bae6fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="80.0" y1="70.0" x2="170.0" y2="70.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 159.9 74.3 L 170.0 70.0 L 159.9 65.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<line x1="266.0" y1="70.0" x2="326.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 315.9 74.3 L 326.0 70.0 L 315.9 65.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="410.0" y1="70.0" x2="500.0" y2="70.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 489.9 74.3 L 500.0 70.0 L 489.9 65.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="130.0" y="136.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fast</text>
+<text x="295.0" y="136.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slow: it decides</text>
+<text x="466.0" y="136.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fast</text>
+</g>
+</svg>

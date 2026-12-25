@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img">
+<title>Four ionisation energies</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="16.0" width="27.3" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">first</text>
+<text x="125.3" y="36.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">738 kJ/mol</text>
+<rect x="90.0" y="60.0" width="53.7" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">second</text>
+<text x="151.7" y="80.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1,451 kJ/mol</text>
+<rect x="90.0" y="104.0" width="286.1" height="30.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">third</text>
+<text x="384.1" y="124.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">7,733 kJ/mol</text>
+<rect x="90.0" y="148.0" width="390.0" height="30.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">fourth</text>
+<text x="488.0" y="168.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">10,540 kJ/mol</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 156" width="600" height="156" role="img">
+<title>Three runs</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="150.0" y="16.0" width="82.5" height="30.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">run 1</text>
+<text x="240.5" y="36.0" font-size="14.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 ×</text>
+<rect x="150.0" y="60.0" width="330.0" height="30.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">run 2: double A</text>
+<text x="488.0" y="80.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 ×: order 2</text>
+<rect x="150.0" y="104.0" width="165.0" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">run 3: double B</text>
+<text x="323.0" y="124.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2 ×: order 1</text>
+</svg>

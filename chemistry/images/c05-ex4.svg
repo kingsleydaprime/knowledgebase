@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 226" width="718" height="226" role="img">
+<title>Four molecules</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(3.8 7.5)">
+<line x1="90.0" y1="90.0" x2="90.0" y2="28.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="90.0" y1="90.0" x2="31.7" y2="111.2" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 90.0 90.0 L 115.8 146.7 L 126.2 140.7 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="97.5" y1="93.6" x2="98.0" y2="92.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="105.0" y1="97.2" x2="106.1" y2="94.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="112.5" y1="100.7" x2="114.1" y2="96.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="120.0" y1="104.3" x2="122.2" y2="98.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="127.5" y1="107.9" x2="130.2" y2="100.4" stroke="#1f2933" stroke-width="2"/>
+<line x1="135.0" y1="111.5" x2="138.3" y2="102.5" stroke="#1f2933" stroke-width="2"/>
+<line x1="142.5" y1="115.1" x2="146.3" y2="104.5" stroke="#1f2933" stroke-width="2"/>
+<circle cx="90.0" cy="28.0" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="90.0" y="34.5" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="31.7" cy="111.2" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="31.7" y="117.7" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="121.0" cy="143.7" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="121.0" y="150.1" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="148.3" cy="111.2" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="148.3" y="117.7" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="90.0" cy="90.0" r="22" fill="#475569" stroke="#1f2933"/>
+<text x="90.0" y="96.6" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<path d="M 270 80 Q 252.0 51.2 270.0 28.0 Q 288.0 51.2 270 80 Z" stroke="#7c3aed" stroke-width="1.6" fill="#e9d5ff"/>
+<circle cx="275.0" cy="42.0" r="3.4" fill="#7c3aed" stroke="none"/>
+<circle cx="265.0" cy="42.0" r="3.4" fill="#7c3aed" stroke="none"/>
+<line x1="270.0" y1="80.0" x2="213.8" y2="106.2" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 270.0 80.0 L 269.4 142.3 L 281.4 141.2 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="277.2" y1="84.2" x2="277.8" y2="82.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="284.3" y1="88.4" x2="285.7" y2="85.5" stroke="#1f2933" stroke-width="2"/>
+<line x1="291.5" y1="92.7" x2="293.5" y2="88.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="298.6" y1="96.9" x2="301.3" y2="91.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="305.8" y1="101.1" x2="309.2" y2="93.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="312.9" y1="105.3" x2="317.0" y2="96.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="320.1" y1="109.5" x2="324.8" y2="99.4" stroke="#1f2933" stroke-width="2"/>
+<circle cx="213.8" cy="106.2" r="11.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="213.8" y="109.7" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="275.4" cy="141.8" r="11.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="275.4" y="145.2" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="326.2" cy="106.2" r="11.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="326.2" y="109.7" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="270.0" cy="80.0" r="20.9" fill="#3b82f6" stroke="#1f2933"/>
+<text x="270.0" y="86.3" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<line x1="440.0" y1="90.0" x2="440.0" y2="28.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="440.0" y1="90.0" x2="386.3" y2="121.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="440.0" y1="90.0" x2="493.7" y2="121.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="440.0" cy="28.0" r="15.9" fill="#86efac" stroke="#1f2933"/>
+<text x="440.0" y="32.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<circle cx="386.3" cy="121.0" r="15.9" fill="#86efac" stroke="#1f2933"/>
+<text x="386.3" y="125.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<circle cx="493.7" cy="121.0" r="15.9" fill="#86efac" stroke="#1f2933"/>
+<text x="493.7" y="125.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<circle cx="440.0" cy="90.0" r="23.1" fill="#fda4af" stroke="#1f2933"/>
+<text x="440.0" y="96.9" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<line x1="620.0" y1="90.0" x2="620.0" y2="28.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="620.0" y1="90.0" x2="561.7" y2="111.2" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 620.0 90.0 L 645.8 146.7 L 656.2 140.7 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="627.5" y1="93.6" x2="628.0" y2="92.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="635.0" y1="97.2" x2="636.1" y2="94.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="642.5" y1="100.7" x2="644.1" y2="96.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="650.0" y1="104.3" x2="652.2" y2="98.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="657.5" y1="107.9" x2="660.2" y2="100.4" stroke="#1f2933" stroke-width="2"/>
+<line x1="665.0" y1="111.5" x2="668.3" y2="102.5" stroke="#1f2933" stroke-width="2"/>
+<line x1="672.5" y1="115.1" x2="676.3" y2="104.5" stroke="#1f2933" stroke-width="2"/>
+<circle cx="620.0" cy="28.0" r="11.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="620.0" y="31.5" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="561.7" cy="111.2" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="561.7" y="117.7" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="651.0" cy="143.7" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="651.0" y="150.1" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="678.3" cy="111.2" r="21.5" fill="#22c55e" stroke="#1f2933"/>
+<text x="678.3" y="117.7" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="620.0" cy="90.0" r="22" fill="#475569" stroke="#1f2933"/>
+<text x="620.0" y="96.6" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="90.0" y="200.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">non-polar</text>
+<text x="270.0" y="200.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">polar</text>
+<text x="440.0" y="200.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">non-polar</text>
+<text x="620.0" y="200.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">polar</text>
+</g>
+</svg>

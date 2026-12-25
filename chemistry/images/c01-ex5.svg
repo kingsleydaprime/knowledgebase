@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 136" width="468" height="136" role="img">
+<title>Two oxides</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-36.2 -6.0)">
+<text x="70.0" y="48.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO</text>
+<rect x="116.0" y="20.0" width="102.0" height="42.0" fill="#475569" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="218.0" y="20.0" width="136.0" height="42.0" fill="#ef4444" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="167.0" y="47.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3.0 g C</text>
+<text x="286.0" y="47.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4.0 g O</text>
+<text x="70.0" y="114.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO₂</text>
+<rect x="116.0" y="86.0" width="102.0" height="42.0" fill="#475569" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="218.0" y="86.0" width="272.0" height="42.0" fill="#ef4444" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="167.0" y="113.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3.0 g C</text>
+<text x="354.0" y="113.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8.0 g O</text>
+</g>
+</svg>

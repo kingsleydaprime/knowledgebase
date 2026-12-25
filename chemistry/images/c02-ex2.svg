@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 162" width="418" height="162" role="img">
+<title>The average mass</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-56.0 -18.0)">
+<line x1="80.0" y1="110.0" x2="460.0" y2="110.0" stroke="#1f2933" stroke-width="4"/>
+<rect x="70.0" y="32.0" width="60.0" height="76.0" fill="#22c55e" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="425.0" y="82.0" width="30.0" height="26.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="100.0" y="76.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">75%</text>
+<text x="440.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">25%</text>
+<path d="M 185.0 112.0 L 171.0 140.0 L 199.0 140.0 Z" fill="#dc2626" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="185.0" y="162.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35.5</text>
+<text x="100.0" y="134.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<text x="440.0" y="134.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">37</text>
+</g>
+</svg>

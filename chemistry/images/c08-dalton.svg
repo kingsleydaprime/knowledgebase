@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 158" width="588" height="158" role="img">
+<title>Partial pressures</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -6.0)">
+<rect x="20.0" y="20.0" width="140.0" height="100.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="104.3" cy="88.4" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="141.3" cy="88.2" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="35.4" cy="67.4" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="60.6" cy="73.3" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<text x="90.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 kPa</text>
+<rect x="220.0" y="20.0" width="140.0" height="100.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="304.3" cy="88.4" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="341.3" cy="88.2" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="235.4" cy="67.4" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="260.6" cy="73.3" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="264.4" cy="101.6" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="246.7" cy="32.1" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="335.7" cy="54.7" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="302.0" cy="32.3" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<text x="290.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 kPa</text>
+<rect x="440.0" y="20.0" width="140.0" height="100.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="524.3" cy="88.4" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="561.3" cy="88.2" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="455.4" cy="67.4" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="480.6" cy="73.3" r="6.4" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="484.4" cy="101.6" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="466.7" cy="32.1" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="555.7" cy="54.7" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="522.0" cy="32.3" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="565.1" cy="33.7" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="539.7" cy="102.7" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="464.5" cy="88.9" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="513.9" cy="62.8" r="6.6" fill="#3b82f6" stroke="#1f2933"/>
+<text x="510.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">300 kPa</text>
+<text x="190.0" y="76.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="400.0" y="76.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">=</text>
+</g>
+</svg>

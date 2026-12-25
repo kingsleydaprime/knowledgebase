@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 136" width="347" height="136" role="img">
+<title>Twice the gas</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-28.6 -20.0)">
+<path d="M 90 110 Q 63.400000000000006 83.4 90 34.0 Q 116.6 83.4 90 110 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<text x="90.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 mol: 890 kJ</text>
+<path d="M 290 110 Q 263.4 83.4 290 34.0 Q 316.6 83.4 290 110 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<path d="M 330 110 Q 303.4 83.4 330 34.0 Q 356.6 83.4 330 110 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<text x="310.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 mol: 1780 kJ</text>
+</g>
+</svg>

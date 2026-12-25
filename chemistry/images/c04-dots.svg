@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 74" width="468" height="74" role="img">
+<title>Dot symbols</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-19.4 -2.8)">
+<text x="50.0" y="49.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<circle cx="70.0" cy="40.0" r="3.2" fill="#dc2626" stroke="none"/>
+<text x="150.0" y="49.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<circle cx="170.0" cy="40.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="130.0" cy="40.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="150.0" cy="20.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="150.0" cy="60.0" r="3.2" fill="#dc2626" stroke="none"/>
+<text x="250.0" y="49.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="270.0" cy="35.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="270.0" cy="45.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="230.0" cy="35.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="230.0" cy="45.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="250.0" cy="20.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="250.0" cy="60.0" r="3.2" fill="#dc2626" stroke="none"/>
+<text x="350.0" y="49.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="370.0" cy="35.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="370.0" cy="45.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="330.0" cy="35.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="330.0" cy="45.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="345.0" cy="20.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="355.0" cy="20.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="350.0" cy="60.0" r="3.2" fill="#dc2626" stroke="none"/>
+<text x="450.0" y="49.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ne</text>
+<circle cx="470.0" cy="35.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="470.0" cy="45.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="430.0" cy="35.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="430.0" cy="45.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="445.0" cy="20.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="455.0" cy="20.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="445.0" cy="60.0" r="3.2" fill="#dc2626" stroke="none"/>
+<circle cx="455.0" cy="60.0" r="3.2" fill="#dc2626" stroke="none"/>
+</g>
+</svg>

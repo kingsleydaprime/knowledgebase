@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 147" width="410" height="147" role="img">
+<title>A wave as big as an atom</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -8.0)">
+<path d="M 40.0 64.0 L 44.0 58.6 L 48.0 53.4 L 52.0 48.7 L 56.0 44.7 L 60.0 41.5 L 64.0 39.3 L 68.0 38.1 L 72.0 38.1 L 76.0 39.3 L 80.0 41.5 L 84.0 44.7 L 88.0 48.7 L 92.0 53.4 L 96.0 58.6 L 100.0 64.0 L 104.0 69.4 L 108.0 74.6 L 112.0 79.3 L 116.0 83.3 L 120.0 86.5 L 124.0 88.7 L 128.0 89.9 L 132.0 89.9 L 136.0 88.7 L 140.0 86.5 L 144.0 83.3 L 148.0 79.3 L 152.0 74.6 L 156.0 69.4 L 160.0 64.0 L 164.0 58.6 L 168.0 53.4 L 172.0 48.7 L 176.0 44.7 L 180.0 41.5 L 184.0 39.3 L 188.0 38.1 L 192.0 38.1 L 196.0 39.3 L 200.0 41.5 L 204.0 44.7 L 208.0 48.7 L 212.0 53.4 L 216.0 58.6 L 220.0 64.0 L 224.0 69.4 L 228.0 74.6 L 232.0 79.3 L 236.0 83.3 L 240.0 86.5 L 244.0 88.7 L 248.0 89.9 L 252.0 89.9 L 256.0 88.7 L 260.0 86.5 L 264.0 83.3 L 268.0 79.3 L 272.0 74.6 L 276.0 69.4 L 280.0 64.0" stroke="#dc2626" stroke-width="3" fill="none"/>
+<line x1="40.0" y1="110.0" x2="160.0" y2="110.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="40.0" y1="105.0" x2="40.0" y2="115.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="160.0" y1="105.0" x2="160.0" y2="115.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="100.0" y="131.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.364 nm</text>
+<circle cx="380.0" cy="64.0" r="42" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="380.0" cy="64.0" r="3" fill="#dc2626" stroke="none"/>
+<line x1="338.0" y1="116.0" x2="422.0" y2="116.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="338.0" y1="111.0" x2="338.0" y2="121.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="422.0" y1="111.0" x2="422.0" y2="121.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="380.0" y="137.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">an atom</text>
+</g>
+</svg>

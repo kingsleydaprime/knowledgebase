@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426 182" width="426" height="182" role="img">
+<title>Making a solution</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-29.9 -6.0)">
+<text x="90.0" y="90.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2.0 g NaOH</text>
+<line x1="140.0" y1="84.0" x2="190.0" y2="84.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 179.9 88.3 L 190.0 84.0 L 179.9 79.7" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<path d="M 220.0 150.0 L 340.0 150.0 L 310.6 84.5 L 249.4 84.5 Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="1" fill-opacity="1"/>
+<path d="M 260.8 20 L 260.8 59.0 L 220.0 150 L 340.0 150 L 299.2 59.0 L 299.2 20" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="280.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.20 mol/dm³</text>
+<text x="346.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">up to 250 cm³</text>
+</g>
+</svg>

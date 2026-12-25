@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 104" width="720" height="104" role="img">
+<title>Balancing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="117.2" height="64.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="73.6" y="48.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">write the</text>
+<text x="73.6" y="66.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">formulas</text>
+<line x1="135.2" y1="52.0" x2="155.2" y2="52.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="155.2" y1="52.0" x2="146.6" y2="57.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="155.2" y1="52.0" x2="146.6" y2="46.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="158.2" y="20.0" width="117.2" height="64.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="216.8" y="48.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">count each</text>
+<text x="216.8" y="66.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">element</text>
+<line x1="278.4" y1="52.0" x2="298.4" y2="52.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="298.4" y1="52.0" x2="289.8" y2="57.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="298.4" y1="52.0" x2="289.8" y2="46.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="301.4" y="20.0" width="117.2" height="64.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="360.0" y="48.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">numbers in</text>
+<text x="360.0" y="66.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">front</text>
+<line x1="421.6" y1="52.0" x2="441.6" y2="52.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="441.6" y1="52.0" x2="433.0" y2="57.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="441.6" y1="52.0" x2="433.0" y2="46.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="444.6" y="20.0" width="117.2" height="64.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="503.2" y="57.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no halves</text>
+<line x1="564.8" y1="52.0" x2="584.8" y2="52.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="584.8" y1="52.0" x2="576.2" y2="57.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="584.8" y1="52.0" x2="576.2" y2="46.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="587.8" y="20.0" width="117.2" height="64.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="646.4" y="57.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">count again</text>
+</svg>

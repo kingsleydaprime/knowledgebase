@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 142" width="495" height="142" role="img">
+<title>A cup of water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-30.0 -16.0)">
+<rect x="50.0" y="57.0" width="90.0" height="63.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 44 30 L 50 36 L 50 120 L 140 120 L 140 36 L 146 30" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="95.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">90 g</text>
+<line x1="160.0" y1="80.0" x2="210.0" y2="80.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 199.9 84.3 L 210.0 80.0 L 199.9 75.7" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="219.0" y="85.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">÷ 18</text>
+<text x="300.0" y="86.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5.0 mol</text>
+<line x1="350.0" y1="80.0" x2="390.0" y2="80.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 379.9 84.3 L 390.0 80.0 L 379.9 75.7" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="410.0" y="86.0" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3.01 × 10²⁴</text>
+</g>
+</svg>

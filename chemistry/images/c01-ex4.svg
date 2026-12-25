@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 549 128" width="549" height="128" role="img">
+<title>The same ratio</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-23.4 -6.0)">
+<text x="100.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">sample 1</text>
+<rect x="116.0" y="20.0" width="204.8" height="40.0" fill="#d97706" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="320.8" y="20.0" width="51.2" height="40.0" fill="#ef4444" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="218.4" y="46.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3.2 g Cu</text>
+<text x="382.0" y="46.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.80 g O</text>
+<text x="100.0" y="106.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">sample 2</text>
+<rect x="116.0" y="80.0" width="307.2" height="40.0" fill="#d97706" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="423.2" y="80.0" width="76.8" height="40.0" fill="#ef4444" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="269.6" y="106.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4.8 g Cu</text>
+<text x="510.0" y="106.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1.2 g O</text>
+</g>
+</svg>

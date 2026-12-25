@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 433 193" width="433" height="193" role="img">
+<title>Two routes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-56.9 -4.8)">
+<text x="80.0" y="50.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="420.0" y="180.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO₂</text>
+<text x="420.0" y="50.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO</text>
+<line x1="110.0" y1="42.0" x2="380.0" y2="42.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 369.9 46.3 L 380.0 42.0 L 369.9 37.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<line x1="420.0" y1="62.0" x2="420.0" y2="148.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 415.7 137.9 L 420.0 148.0 L 424.3 137.9" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<path d="M 90 62 Q 150 176 372 174" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="362.0" y1="174.0" x2="380.0" y2="174.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="380.0" y1="174.0" x2="371.4" y2="179.2" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="380.0" y1="174.0" x2="371.4" y2="168.8" stroke="#dc2626" stroke-width="2.8"/>
+<text x="250.0" y="30.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">step 1</text>
+<text x="434.0" y="110.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">step 2</text>
+<text x="140.0" y="160.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">straight</text>
+</g>
+</svg>

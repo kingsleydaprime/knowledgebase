@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 182" width="480" height="182" role="img">
+<title>Strong and weak</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-40.0 -16.0)">
+<rect x="60.0" y="49.5" width="170.0" height="110.5" fill="#e0f2fe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 54 30 L 60 36 L 60 160 L 230 160 L 230 36 L 236 30" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="145.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">strong: all split</text>
+<circle cx="209.8" cy="138.7" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="209.8" y="142.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="177.4" cy="104.0" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="177.4" y="108.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="145.0" cy="138.7" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="145.0" y="142.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="177.4" cy="69.3" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="177.4" y="73.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="209.8" cy="69.3" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="209.8" y="73.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="80.2" cy="138.7" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="80.2" y="142.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="112.6" cy="104.0" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="112.6" y="108.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="80.2" cy="104.0" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="80.2" y="108.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="145.0" cy="104.0" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="145.0" y="108.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="209.8" cy="104.0" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="209.8" y="108.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="112.6" cy="69.3" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="112.6" y="73.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="80.2" cy="69.3" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="80.2" y="73.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<rect x="330.0" y="49.5" width="170.0" height="110.5" fill="#e0f2fe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 324 30 L 330 36 L 330 160 L 500 160 L 500 36 L 506 30" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="415.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">weak: few split</text>
+<circle cx="479.8" cy="138.7" r="6" fill="#fca5a5" stroke="#1f2933"/>
+<text x="479.8" y="142.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="447.4" cy="104.0" r="9" fill="#86efac" stroke="#1f2933"/>
+<text x="447.4" y="108.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<circle cx="409.0" cy="138.7" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="420.0" cy="138.7" r="9" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="441.4" cy="69.3" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="452.4" cy="69.3" r="9" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="473.8" cy="69.3" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="484.8" cy="69.3" r="9" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="344.2" cy="138.7" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="355.2" cy="138.7" r="9" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="376.6" cy="104.0" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="387.6" cy="104.0" r="9" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="344.2" cy="104.0" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="355.2" cy="104.0" r="9" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="409.0" cy="104.0" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="420.0" cy="104.0" r="9" fill="#22c55e" stroke="#1f2933"/>
+</g>
+</svg>

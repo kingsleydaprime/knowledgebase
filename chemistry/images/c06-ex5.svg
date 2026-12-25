@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 252" width="342" height="252" role="img">
+<title>Along the diagonal</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(6.0 26.0)">
+<clipPath id="k1"><rect x="60" y="40" width="169.7" height="120"/></clipPath><g clip-path="url(#k1)">
+<circle cx="60.0" cy="40.0" r="52.0" fill="#fdba74" stroke="#1f2933"/>
+<circle cx="229.7" cy="40.0" r="52.0" fill="#fdba74" stroke="#1f2933"/>
+<circle cx="60.0" cy="160.0" r="52.0" fill="#fdba74" stroke="#1f2933"/>
+<circle cx="229.7" cy="160.0" r="52.0" fill="#fdba74" stroke="#1f2933"/>
+<circle cx="144.9" cy="100.0" r="52.0" fill="#fca5a5" stroke="#1f2933"/>
+</g>
+<rect x="60.0" y="40.0" width="169.7" height="120.0" fill="none" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="60.0" y1="160.0" x2="229.7" y2="40.0" stroke="#2563eb" stroke-width="3"/>
+<text x="250.0" y="84.0" font-size="17" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4r = √3 a</text>
+<text x="46.0" y="105.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="144.9" y="184.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">√2 a</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 122" width="667" height="122" role="img">
+<title>Steps for water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-17.8 -23.6)">
+<text x="70.0" y="56.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 + 1 + 1</text>
+<text x="70.0" y="82.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">= 8</text>
+<line x1="130.0" y1="62.0" x2="170.0" y2="62.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 159.9 66.3 L 170.0 62.0 L 159.9 57.7" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="240.0" y="71.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H   O   H</text>
+<line x1="300.0" y1="62.0" x2="334.0" y2="62.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 323.9 66.3 L 334.0 62.0 L 323.9 57.7" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="420.0" y="71.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="403.0" y1="62.0" x2="384.0" y2="62.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="368.0" y="71.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="437.0" y1="62.0" x2="456.0" y2="62.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="472.0" y="71.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="492.0" y1="62.0" x2="532.0" y2="62.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 521.9 66.3 L 532.0 62.0 L 521.9 57.7" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="610.0" y="71.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="615.0" cy="41.0" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="605.0" cy="41.0" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="605.0" cy="83.0" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="615.0" cy="83.0" r="3.4" fill="#dc2626" stroke="none"/>
+<line x1="593.0" y1="62.0" x2="574.0" y2="62.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="558.0" y="71.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="627.0" y1="62.0" x2="646.0" y2="62.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="662.0" y="71.1" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="70.0" y="128.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">count</text>
+<text x="240.0" y="128.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">place</text>
+<text x="420.0" y="128.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">join: 4 used</text>
+<text x="610.0" y="128.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lone pairs: 4 more</text>
+</g>
+</svg>

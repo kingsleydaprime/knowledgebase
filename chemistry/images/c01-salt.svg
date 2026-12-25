@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 551 154" width="551" height="154" role="img">
+<title>Salt</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(12.6 6.0)">
+<circle cx="70.0" cy="56.0" r="31.2" fill="#a855f7" stroke="#1f2933"/>
+<text x="70.0" y="65.4" font-size="27" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<text x="70.0" y="116.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a metal that explodes</text>
+<text x="150.0" y="64.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<circle cx="212.0" cy="56.0" r="25.3" fill="#22c55e" stroke="#1f2933"/>
+<text x="212.0" y="63.6" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="252.0" cy="56.0" r="25.3" fill="#22c55e" stroke="#1f2933"/>
+<text x="252.0" y="63.6" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<text x="232.0" y="116.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a poisonous gas</text>
+<line x1="300.0" y1="56.0" x2="360.0" y2="56.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 349.9 60.3 L 360.0 56.0 L 349.9 51.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<circle cx="410.0" cy="26.0" r="16.1" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="442.0" cy="26.0" r="18.0" fill="#a855f7" stroke="#1f2933"/>
+<circle cx="474.0" cy="26.0" r="16.1" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="506.0" cy="26.0" r="18.0" fill="#a855f7" stroke="#1f2933"/>
+<circle cx="410.0" cy="58.0" r="18.0" fill="#a855f7" stroke="#1f2933"/>
+<circle cx="442.0" cy="58.0" r="16.1" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="474.0" cy="58.0" r="18.0" fill="#a855f7" stroke="#1f2933"/>
+<circle cx="506.0" cy="58.0" r="16.1" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="410.0" cy="90.0" r="16.1" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="442.0" cy="90.0" r="18.0" fill="#a855f7" stroke="#1f2933"/>
+<circle cx="474.0" cy="90.0" r="16.1" fill="#22c55e" stroke="#1f2933"/>
+<circle cx="506.0" cy="90.0" r="18.0" fill="#a855f7" stroke="#1f2933"/>
+<text x="458.0" y="130.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">table salt</text>
+</g>
+</svg>

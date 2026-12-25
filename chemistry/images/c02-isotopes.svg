@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 142" width="351" height="142" role="img">
+<title>Isotopes of carbon</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-39.7 -15.5)">
+<circle cx="115.2" cy="66.0" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="102.1" cy="73.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="111.3" cy="51.7" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="120.4" cy="79.6" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="90.7" cy="62.6" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="128.4" cy="54.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="103.8" cy="88.9" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="98.2" cy="43.3" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="135.6" cy="75.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="83.4" cy="77.0" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="122.9" cy="38.5" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="119.5" cy="96.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="325.2" cy="66.0" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="312.1" cy="73.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="321.3" cy="51.7" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="330.4" cy="79.6" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="300.7" cy="62.6" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="338.4" cy="54.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="313.8" cy="88.9" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="308.2" cy="43.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="345.6" cy="75.3" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="293.4" cy="77.0" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="332.9" cy="38.5" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<circle cx="329.5" cy="96.3" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="291.3" cy="49.4" r="9" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="353.7" cy="58.6" r="9" fill="#cbd5e1" stroke="#1f2933"/>
+<text x="110.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">carbon-12: 6 + 6</text>
+<text x="320.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">carbon-14: 6 + 8</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503 274" width="503" height="274" role="img">
+<title>The hill</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-21.0 6.4)">
+<line x1="50.0" y1="230.0" x2="50.0" y2="24.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="24.0" x2="55.2" y2="32.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="24.0" x2="44.8" y2="32.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="230.0" x2="496.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="496.0" y1="230.0" x2="487.4" y2="235.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="496.0" y1="230.0" x2="487.4" y2="224.8" stroke="#1f2933" stroke-width="2"/>
+<text x="56.0" y="18.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">energy</text>
+<text x="490.0" y="250.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">time →</text>
+<path d="M 60 140.0 L 173.20000000000002 140.0 Q 217.2 140.0 239.2 96.0 Q 270.0 32.0 300.79999999999995 129.0 Q 322.8 206.0 366.8 206.0 L 480 206.0" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="120.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">reactants</text>
+<text x="428.4" y="196.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">products</text>
+<line x1="210.0" y1="140.0" x2="330.0" y2="140.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="270.0" y1="140.0" x2="270.0" y2="74.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 274.3 84.1 L 270.0 74.0 L 265.7 84.1" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="262.0" y="118.0" font-size="17" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">E<tspan dy="0.3em" font-size="75%">a</tspan></text>
+<line x1="478.0" y1="140.0" x2="478.0" y2="204.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 473.7 193.9 L 478.0 204.0 L 482.3 193.9" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="330.0" y1="140.0" x2="486.0" y2="140.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="488.0" y="176.0" font-size="16" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">ΔH</text>
+</g>
+</svg>

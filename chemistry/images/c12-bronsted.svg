@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 168" width="347" height="168" role="img">
+<title>Passing a proton</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-38.2 24.0)">
+<line x1="90.0" y1="50.0" x2="68.0" y2="66.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="90.0" y1="50.0" x2="112.0" y2="66.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="90.0" cy="50.0" r="20.2" fill="#ef4444" stroke="#1f2933"/>
+<text x="90.0" y="56.1" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="68.0" cy="66.0" r="13.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="68.0" y="70.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="112.0" cy="66.0" r="13.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="112.0" y="70.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="330.0" y1="50.0" x2="302.0" y2="60.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="330.0" y1="50.0" x2="358.0" y2="60.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="330.0" y1="50.0" x2="330.0" y2="82.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="330.0" cy="50.0" r="20.9" fill="#3b82f6" stroke="#1f2933"/>
+<text x="330.0" y="56.3" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="302.0" cy="60.0" r="13.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="302.0" y="64.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="358.0" cy="60.0" r="13.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="358.0" y="64.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="330.0" cy="82.0" r="13.6" fill="#f8fafc" stroke="#1f2933"/>
+<text x="330.0" y="86.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<path d="M 122 54 Q 200 -10 300 34" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<line x1="290.0" y1="28.0" x2="304.0" y2="37.0" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="304.0" y1="37.0" x2="294.0" y2="36.7" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="304.0" y1="37.0" x2="299.6" y2="28.0" stroke="#dc2626" stroke-width="2.6"/>
+<text x="212.0" y="56.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H⁺</text>
+<text x="90.0" y="126.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">acid: gives</text>
+<text x="330.0" y="126.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">base: takes</text>
+</g>
+</svg>

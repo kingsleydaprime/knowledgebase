@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 159" width="512" height="159" role="img">
+<title>Reading a formula</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-2.8 -24.8)">
+<text x="200.0" y="92.0" font-size="46" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="236.0" y="92.0" font-size="46" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="262.0" y="104.0" font-size="28" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="292.0" y="92.0" font-size="46" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="130.0" y1="56.0" x2="164.6" y2="76.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 153.7 74.6 L 164.6 76.0 L 158.0 67.2" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="126.0" y="50.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">three molecules</text>
+<line x1="262.0" y1="150.0" x2="262.0" y2="116.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 266.3 126.1 L 262.0 116.0 L 257.7 126.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="262.0" y="166.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two H in each</text>
+<line x1="376.0" y1="56.0" x2="336.2" y2="79.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 342.8 70.2 L 336.2 79.0 L 347.1 77.6" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="382.0" y="52.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">no number: one O</text>
+</g>
+</svg>

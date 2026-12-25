@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 104" width="457" height="104" role="img">
+<title>They add up to zero</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -10.0)">
+<rect x="60.0" y="24.0" width="45.0" height="34.0" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="105.0" y="24.0" width="315.0" height="34.0" fill="#dc2626" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="60.0" y="66.0" width="360.0" height="34.0" fill="#6b7280" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="82.0" y="47.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+1</text>
+<text x="262.0" y="47.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mn: +7</text>
+<text x="240.0" y="89.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 O: −8</text>
+<text x="436.0" y="68.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">sum: 0</text>
+</g>
+</svg>

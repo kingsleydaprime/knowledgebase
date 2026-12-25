@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 132" width="338" height="132" role="img">
+<title>Two decays</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-40.4 -1.6)">
+<text x="150.0" y="46.0" font-size="17" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">radium-226</text>
+<line x1="170.0" y1="40.0" x2="260.0" y2="40.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 249.9 44.3 L 260.0 40.0 L 249.9 35.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="212.0" y="30.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">α</text>
+<text x="276.0" y="46.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">radon-222</text>
+<text x="150.0" y="116.0" font-size="17" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">iodine-131</text>
+<line x1="170.0" y1="110.0" x2="260.0" y2="110.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 249.9 114.3 L 260.0 110.0 L 249.9 105.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="212.0" y="100.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">β</text>
+<text x="276.0" y="116.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">xenon-131</text>
+</g>
+</svg>

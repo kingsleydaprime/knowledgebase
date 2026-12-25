@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 125" width="638" height="125" role="img">
+<title>The pH scale</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-22.5 -0.8)">
+<rect x="40.0" y="66.0" width="43.4" height="26.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="82.9" y="66.0" width="43.4" height="26.0" fill="#ef4444" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="125.7" y="66.0" width="43.4" height="26.0" fill="#f97316" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="168.6" y="66.0" width="43.4" height="26.0" fill="#fb923c" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="211.4" y="66.0" width="43.4" height="26.0" fill="#fbbf24" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="254.3" y="66.0" width="43.4" height="26.0" fill="#fde047" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="297.1" y="66.0" width="43.4" height="26.0" fill="#bef264" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="340.0" y="66.0" width="43.4" height="26.0" fill="#4ade80" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="382.9" y="66.0" width="43.4" height="26.0" fill="#2dd4bf" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="425.7" y="66.0" width="43.4" height="26.0" fill="#22d3ee" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="468.6" y="66.0" width="43.4" height="26.0" fill="#38bdf8" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="511.4" y="66.0" width="43.4" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="554.3" y="66.0" width="43.4" height="26.0" fill="#6366f1" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="597.1" y="66.0" width="43.4" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0</text>
+<text x="82.9" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="125.7" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="168.6" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="211.4" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="254.3" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<text x="297.1" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<text x="340.0" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="382.9" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<text x="425.7" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<text x="468.6" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10</text>
+<text x="511.4" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">11</text>
+<text x="554.3" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12</text>
+<text x="597.1" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">13</text>
+<text x="640.0" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">14</text>
+<path d="M 82.9 64.0 L 75.9 51.0 L 89.9 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="82.9" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stomach</text>
+<path d="M 142.9 64.0 L 135.9 51.0 L 149.9 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="142.9" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lemon</text>
+<line x1="142.9" y1="51.0" x2="142.9" y2="30.0" stroke="#6b7280" stroke-width="1.4"/>
+<path d="M 254.3 64.0 L 247.3 51.0 L 261.3 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="254.3" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">coffee</text>
+<path d="M 322.9 64.0 L 315.9 51.0 L 329.9 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="322.9" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">milk</text>
+<line x1="322.9" y1="51.0" x2="322.9" y2="30.0" stroke="#6b7280" stroke-width="1.4"/>
+<path d="M 357.1 64.0 L 350.1 51.0 L 364.1 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="357.1" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">blood</text>
+<path d="M 468.6 64.0 L 461.6 51.0 L 475.6 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="468.6" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">soap</text>
+<path d="M 567.1 64.0 L 560.1 51.0 L 574.1 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="567.1" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lime water</text>
+<line x1="567.1" y1="51.0" x2="567.1" y2="30.0" stroke="#6b7280" stroke-width="1.4"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489 274" width="489" height="274" role="img">
+<title>With a catalyst</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-21.0 6.4)">
+<line x1="50.0" y1="230.0" x2="50.0" y2="24.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="24.0" x2="55.2" y2="32.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="24.0" x2="44.8" y2="32.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="230.0" x2="496.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="496.0" y1="230.0" x2="487.4" y2="235.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="496.0" y1="230.0" x2="487.4" y2="224.8" stroke="#1f2933" stroke-width="2"/>
+<text x="56.0" y="18.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">energy</text>
+<text x="490.0" y="250.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">time →</text>
+<path d="M 60 140.0 L 173.20000000000002 140.0 Q 217.2 140.0 239.2 96.0 Q 270.0 32.0 300.79999999999995 129.0 Q 322.8 206.0 366.8 206.0 L 480 206.0" stroke="#dc2626" stroke-width="3" fill="none"/>
+<path d="M 60 140.0 L 173.20000000000002 140.0 Q 217.2 140.0 239.2 118.99999999999999 Q 270.0 94.1 300.79999999999995 152.0 Q 322.8 206.0 366.8 206.0 L 480 206.0" stroke="#059669" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<text x="120.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">reactants</text>
+<text x="428.4" y="196.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">products</text>
+<text x="326.0" y="56.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">without</text>
+<text x="250.0" y="204.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">with a catalyst</text>
+</g>
+</svg>

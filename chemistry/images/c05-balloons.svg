@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583 220" width="583" height="220" role="img">
+<title>Balloons</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 2.0)">
+<path d="M 100 92 Q 161.3 50.6 180.0 92.0 Q 161.3 133.4 100 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<path d="M 100 92 Q 38.7 133.4 20.0 92.0 Q 38.7 50.6 100 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#93c5fd"/>
+<text x="100.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two</text>
+<path d="M 300 92 Q 258.6 30.7 300.0 12.0 Q 341.4 30.7 300 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<path d="M 300 92 Q 267.6 158.5 230.7 132.0 Q 226.2 86.8 300 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#93c5fd"/>
+<path d="M 300 92 Q 373.8 86.8 369.3 132.0 Q 332.4 158.5 300 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#bbf7d0"/>
+<text x="300.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">three</text>
+<path d="M 500 92 Q 458.6 30.7 500.0 12.0 Q 541.4 30.7 500 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#fca5a5"/>
+<path d="M 500 92 Q 456.5 151.9 424.8 119.4 Q 428.2 74.1 500 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#93c5fd"/>
+<path d="M 500 92 Q 541.4 153.3 500.0 172.0 Q 458.6 153.3 500 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#bbf7d0"/>
+<path d="M 500 92 Q 571.8 74.1 575.2 119.4 Q 543.5 151.9 500 92 Z" stroke="#1f2933" stroke-width="1.6" fill="#fde68a"/>
+<text x="500.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">four</text>
+</g>
+</svg>

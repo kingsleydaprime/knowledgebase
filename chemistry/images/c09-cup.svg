@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 195" width="345" height="195" role="img">
+<title>A cup calorimeter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-60.0 11.2)">
+<path d="M 80.0 80.0 L 180.0 80.0 L 170.0 170.0 L 90.0 170.0 Z" fill="#f1f5f9" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 86.0 114.0 L 174.0 114.0 L 168.0 167.0 L 92.0 167.0 Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="2" fill-opacity="1"/>
+<rect x="74.0" y="72.0" width="112.0" height="9.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="114.0" y="20.0" width="8.0" height="126.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="116.0" y="76.0" width="4.0" height="68.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="148.0" y1="44.0" x2="148.0" y2="150.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="138.0" y1="150.0" x2="158.0" y2="150.0" stroke="#1f2933" stroke-width="3"/>
+<text x="124.0" y="14.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">thermometer</text>
+<text x="210.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">stirrer</text>
+<text x="210.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lid</text>
+<text x="210.0" y="140.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the water catches the heat</text>
+</g>
+</svg>

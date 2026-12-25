@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 80" width="483" height="80" role="img">
+<title>Three rules</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -6.0)">
+<rect x="60.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="70.2" y1="45.0" x2="70.2" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 74.5 36.1 L 70.2 26.0 L 65.9 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="80.4" y1="25.0" x2="80.4" y2="44.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 76.1 33.9 L 80.4 44.0 L 84.7 33.9" stroke="#2563eb" stroke-width="2" fill="none"/>
+<text x="75.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1s</text>
+<rect x="104.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="114.2" y1="45.0" x2="114.2" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 118.5 36.1 L 114.2 26.0 L 109.9 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="124.4" y1="25.0" x2="124.4" y2="44.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 120.1 33.9 L 124.4 44.0 L 128.7 33.9" stroke="#2563eb" stroke-width="2" fill="none"/>
+<text x="119.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2s</text>
+<rect x="148.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="163.0" y1="45.0" x2="163.0" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 167.3 36.1 L 163.0 26.0 L 158.7 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="178.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="193.0" y1="45.0" x2="193.0" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 197.3 36.1 L 193.0 26.0 L 188.7 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="208.0" y="20.0" width="30.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="223.0" y1="45.0" x2="223.0" y2="26.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 227.3 36.1 L 223.0 26.0 L 218.7 36.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<text x="193.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2p</text>
+<text x="330.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">nitrogen: one in each p box</text>
+</g>
+</svg>

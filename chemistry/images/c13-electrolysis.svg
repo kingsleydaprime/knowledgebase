@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 246" width="366" height="246" role="img">
+<title>Electrolysis</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-73.3 2.4)">
+<rect x="120.0" y="126.0" width="260.0" height="104.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 114 100 L 120 106 L 120 230 L 380 230 L 380 106 L 386 100" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="160.0" y="110.0" width="20.0" height="96.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="320.0" y="110.0" width="20.0" height="96.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="170.0" y1="110.0" x2="170.0" y2="50.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="330.0" y1="110.0" x2="330.0" y2="50.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="170.0" y1="50.0" x2="238.0" y2="50.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="262.0" y1="50.0" x2="330.0" y2="50.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="238.0" y1="30.0" x2="238.0" y2="70.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="262.0" y1="40.0" x2="262.0" y2="60.0" stroke="#1f2933" stroke-width="6"/>
+<text x="228.0" y="26.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="276.0" y="30.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<text x="150.0" y="90.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">anode (+)</text>
+<text x="350.0" y="90.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">cathode (−)</text>
+<circle cx="226.0" cy="150.0" r="12" fill="#fca5a5" stroke="#1f2933"/>
+<text x="226.0" y="156.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<line x1="212.0" y1="150.0" x2="188.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 198.1 145.7 L 188.0 150.0 L 198.1 154.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<circle cx="274.0" cy="190.0" r="12" fill="#93c5fd" stroke="#1f2933"/>
+<text x="274.0" y="196.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<line x1="288.0" y1="190.0" x2="312.0" y2="190.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 301.9 194.3 L 312.0 190.0 L 301.9 185.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+</g>
+</svg>

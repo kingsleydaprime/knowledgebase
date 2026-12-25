@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 107" width="558" height="107" role="img">
+<title>On the pH scale</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-22.5 -18.8)">
+<rect x="40.0" y="66.0" width="37.6" height="26.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="77.1" y="66.0" width="37.6" height="26.0" fill="#ef4444" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="114.3" y="66.0" width="37.6" height="26.0" fill="#f97316" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="151.4" y="66.0" width="37.6" height="26.0" fill="#fb923c" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="188.6" y="66.0" width="37.6" height="26.0" fill="#fbbf24" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="225.7" y="66.0" width="37.6" height="26.0" fill="#fde047" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="262.9" y="66.0" width="37.6" height="26.0" fill="#bef264" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="300.0" y="66.0" width="37.6" height="26.0" fill="#4ade80" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="337.1" y="66.0" width="37.6" height="26.0" fill="#2dd4bf" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="374.3" y="66.0" width="37.6" height="26.0" fill="#22d3ee" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="411.4" y="66.0" width="37.6" height="26.0" fill="#38bdf8" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="448.6" y="66.0" width="37.6" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="485.7" y="66.0" width="37.6" height="26.0" fill="#6366f1" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="522.9" y="66.0" width="37.6" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0</text>
+<text x="77.1" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="114.3" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="151.4" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="188.6" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="225.7" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<text x="262.9" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<text x="300.0" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="337.1" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<text x="374.3" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<text x="411.4" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10</text>
+<text x="448.6" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">11</text>
+<text x="485.7" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12</text>
+<text x="522.9" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">13</text>
+<text x="560.0" y="108.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">14</text>
+<path d="M 103.1 64.0 L 96.1 51.0 L 110.1 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="103.1" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">HCl: 1.70</text>
+<path d="M 474.6 64.0 L 467.6 51.0 L 481.6 51.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="474.6" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NaOH: 11.70</text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453 176" width="453" height="176" role="img">
+<title>Four atoms in order</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 4.4)">
+<circle cx="46.7" cy="72.0" r="26.7" fill="#bbf7d0" stroke="#1f2933"/>
+<text x="46.7" y="78.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<text x="46.7" y="154.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">99 pm</text>
+<circle cx="136.7" cy="72.0" r="43.2" fill="#bbf7d0" stroke="#1f2933"/>
+<text x="136.7" y="78.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mg</text>
+<text x="136.7" y="154.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">160 pm</text>
+<circle cx="250.1" cy="72.0" r="50.2" fill="#bbf7d0" stroke="#1f2933"/>
+<text x="250.1" y="78.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<text x="250.1" y="154.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">186 pm</text>
+<circle cx="382.7" cy="72.0" r="62.4" fill="#bbf7d0" stroke="#1f2933"/>
+<text x="382.7" y="78.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">K</text>
+<text x="382.7" y="154.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">231 pm</text>
+</g>
+</svg>

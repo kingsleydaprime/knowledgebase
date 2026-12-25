@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 76" width="212" height="76" role="img">
+<title>Carbon dioxide</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-83.8 -11.9)">
+<text x="190.0" y="60.5" font-size="30" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="173.0" y1="53.2" x2="132.0" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="173.0" y1="46.8" x2="132.0" y2="46.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="116.0" y="60.5" font-size="30" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="109.8" cy="29.3" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="101.2" cy="34.3" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="101.2" cy="65.7" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="109.8" cy="70.7" r="3.4" fill="#dc2626" stroke="none"/>
+<line x1="207.0" y1="46.8" x2="248.0" y2="46.8" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="207.0" y1="53.2" x2="248.0" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="264.0" y="60.5" font-size="30" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="278.8" cy="34.3" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="270.2" cy="29.3" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="270.2" cy="70.7" r="3.4" fill="#dc2626" stroke="none"/>
+<circle cx="278.8" cy="65.7" r="3.4" fill="#dc2626" stroke="none"/>
+</g>
+</svg>

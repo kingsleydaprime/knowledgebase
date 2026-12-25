@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 162" width="550" height="162" role="img">
+<title>One mole of three things</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-25.0 -5.6)">
+<rect x="45.0" y="104.0" width="90.0" height="26.0" fill="#475569" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 39 44 L 45 50 L 45 130 L 135 130 L 135 50 L 141 44" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="90.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">carbon</text>
+<text x="90.0" y="34.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12 g</text>
+<rect x="255.0" y="90.0" width="90.0" height="40.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 249 44 L 255 50 L 255 130 L 345 130 L 345 50 L 351 44" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="300.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<text x="300.0" y="34.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">18 g</text>
+<rect x="465.0" y="74.0" width="90.0" height="56.0" fill="#f1f5f9" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 459 44 L 465 50 L 465 130 L 555 130 L 555 50 L 561 44" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="510.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">salt</text>
+<text x="510.0" y="34.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">58.5 g</text>
+</g>
+</svg>
