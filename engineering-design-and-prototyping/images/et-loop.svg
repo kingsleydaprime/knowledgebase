@@ -1,0 +1,44 @@
+<svg role="img" width="289pt" height="311pt"
+ viewBox="0.00 0.00 289.00 311.00" xmlns="http://www.w3.org/2000/svg">
+<title>Big data, then AI, then the engineer and a 3D printer, then a test on motorcycles, which sends new data back to the start</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 292.75)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-292.75 270.57,-292.75 270.57,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M149.12,-274.75C149.12,-274.75 13.12,-274.75 13.12,-274.75 7.12,-274.75 1.12,-268.75 1.12,-262.75 1.12,-262.75 1.12,-248.75 1.12,-248.75 1.12,-242.75 7.12,-236.75 13.12,-236.75 13.12,-236.75 149.12,-236.75 149.12,-236.75 155.12,-236.75 161.12,-242.75 161.12,-248.75 161.12,-248.75 161.12,-262.75 161.12,-262.75 161.12,-268.75 155.12,-274.75 149.12,-274.75"/>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-257.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Big data</text>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-242.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">shows what goes wrong</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M129.25,-199.75C129.25,-199.75 33,-199.75 33,-199.75 27,-199.75 21,-193.75 21,-187.75 21,-187.75 21,-173.75 21,-173.75 21,-167.75 27,-161.75 33,-161.75 33,-161.75 129.25,-161.75 129.25,-161.75 135.25,-161.75 141.25,-167.75 141.25,-173.75 141.25,-173.75 141.25,-187.75 141.25,-187.75 141.25,-193.75 135.25,-199.75 129.25,-199.75"/>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-182.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">AI</text>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-167.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">suggests designs</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.12,-236.33C81.12,-228.81 81.12,-219.92 81.12,-211.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="84.63,-211.68 81.13,-201.68 77.63,-211.68 84.63,-211.68"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M150.25,-113C150.25,-113 12,-113 12,-113 6,-113 0,-107 0,-101 0,-101 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 150.25,-75 150.25,-75 156.25,-75 162.25,-81 162.25,-87 162.25,-87 162.25,-101 162.25,-101 162.25,-107 156.25,-113 150.25,-113"/>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-95.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">The engineer chooses,</text>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-80.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">and 3D printing makes it</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.12,-161.36C81.12,-150.7 81.12,-137.02 81.12,-124.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="84.63,-124.87 81.13,-114.87 77.63,-124.87 84.63,-124.87"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M136,-38C136,-38 26.25,-38 26.25,-38 20.25,-38 14.25,-32 14.25,-26 14.25,-26 14.25,-12 14.25,-12 14.25,-6 20.25,0 26.25,0 26.25,0 136,0 136,0 142,0 148,-6 148,-12 148,-12 148,-26 148,-26 148,-32 142,-38 136,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Test</text>
+<text xml:space="preserve" text-anchor="middle" x="81.12" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">on real motorcycles</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.12,-74.58C81.12,-67.06 81.12,-58.17 81.12,-49.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="84.63,-49.93 81.13,-39.93 77.63,-49.93 84.63,-49.93"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#f59e0b" d="M140.62,-38.43C157.66,-46.78 174.27,-58.57 184.12,-75 213.04,-123.22 195.28,-153.63 163.12,-199.75 154.61,-211.96 142.43,-222.22 130.06,-230.44"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" points="128.53,-227.27 121.9,-235.53 132.24,-233.21 128.53,-227.27"/>
+<text xml:space="preserve" text-anchor="middle" x="225.19" y="-132.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;new data</text>
+</g>
+</g>
+</svg>

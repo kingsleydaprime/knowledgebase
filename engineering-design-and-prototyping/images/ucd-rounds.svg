@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img">
+<title>Success rates of 40%, 70% and 95% in three rounds, with a dashed line at 90%</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="270.0" x2="530.0" y2="270.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="274.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0%</text>
+<line x1="60.0" y1="224.0" x2="530.0" y2="224.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="228.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20%</text>
+<line x1="60.0" y1="178.0" x2="530.0" y2="178.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="182.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40%</text>
+<line x1="60.0" y1="132.0" x2="530.0" y2="132.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="136.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60%</text>
+<line x1="60.0" y1="86.0" x2="530.0" y2="86.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="90.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80%</text>
+<line x1="60.0" y1="40.0" x2="530.0" y2="40.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="44.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100%</text>
+<rect x="95.0" y="178.0" width="80.0" height="92.0" fill="#3b82f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="135.0" y="223.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40%</text>
+<text x="135.0" y="290.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Round 1</text>
+<text x="135.0" y="307.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8 of 20 pupils</text>
+<rect x="220.0" y="109.0" width="80.0" height="161.0" fill="#3b82f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="260.0" y="154.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">70%</text>
+<text x="260.0" y="290.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Round 2</text>
+<text x="260.0" y="307.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14 of 20 pupils</text>
+<rect x="345.0" y="51.5" width="80.0" height="218.5" fill="#059669" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="385.0" y="96.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">95%</text>
+<text x="385.0" y="290.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Round 3</text>
+<text x="385.0" y="307.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">19 of 20 pupils</text>
+<line x1="60.0" y1="63.0" x2="530.0" y2="63.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="528.0" y="81.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">needed: 90%</text>
+</svg>

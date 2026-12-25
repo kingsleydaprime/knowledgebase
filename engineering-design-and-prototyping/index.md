@@ -71,30 +71,32 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 ### Part 7: Prototyping and fabrication
 
 27. [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|27 — Prototyping and Testing Protocols]]: rough models, real models, and the tests that decide pass or fail.
-28. [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
-29. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: turning a CAD model into the moves a CNC machine follows to cut the part.
+28. [[engineering-design-and-prototyping/43-user-centred-design|43 — User-Centred Design]]: letting the people who will use a product shape it, round after round.
+29. [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
+30. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: turning a CAD model into the moves a CNC machine follows to cut the part.
 
 ### Part 8: Making it safe and proving it works
 
-30. [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
-31. [[engineering-design-and-prototyping/31-reliability|31 — Reliability]]: how likely a product is to keep working, and how to design that in.
-32. [[engineering-design-and-prototyping/32-safety-and-risk|32 — Safety and Risk]]: finding how a product could hurt someone, and removing the danger in the right order.
-33. [[engineering-design-and-prototyping/33-verification-validation-and-testing|33 — Verification, Validation and Testing]]: proving the design meets its requirements and suits its users.
+31. [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
+32. [[engineering-design-and-prototyping/31-reliability|31 — Reliability]]: how likely a product is to keep working, and how to design that in.
+33. [[engineering-design-and-prototyping/32-safety-and-risk|32 — Safety and Risk]]: finding how a product could hurt someone, and removing the danger in the right order.
+34. [[engineering-design-and-prototyping/33-verification-validation-and-testing|33 — Verification, Validation and Testing]]: proving the design meets its requirements and suits its users.
 
 ### Part 9: Making it and working as a professional
 
-34. [[engineering-design-and-prototyping/34-manufacturing-processes|34 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
-35. [[engineering-design-and-prototyping/35-professional-practice|35 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
-36. [[engineering-design-and-prototyping/36-technical-communication|36 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
-37. [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|37 — Technical Communication and Audience Analysis]]: definitions, characteristics, document types, ethics, and writing for experts, technicians, executives and laypersons (GEG 411).
+35. [[engineering-design-and-prototyping/34-manufacturing-processes|34 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
+36. [[engineering-design-and-prototyping/35-professional-practice|35 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
+37. [[engineering-design-and-prototyping/36-technical-communication|36 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
+38. [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|37 — Technical Communication and Audience Analysis]]: definitions, characteristics, document types, ethics, and writing for experts, technicians, executives and laypersons (GEG 411).
 
 ### Part 10: The whole process on one problem
 
-38. [[engineering-design-and-prototyping/38-study-desk-1|38 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
-39. [[engineering-design-and-prototyping/39-study-desk-2|39 — Study Desk 2: Refining, Detailing, Building and Testing]]: the same stand, from the chosen idea to the tests.
-40. [[engineering-design-and-prototyping/40-design-thinking|40 — Design Thinking]]: the five-stage version of the design process many books and teams use.
-41. [[engineering-design-and-prototyping/41-assemblies-and-motion-constraints|41 — Assemblies and Motion Constraints]]: component-based design, and assemblies whose parts move against constraints. *Coming soon.*
-42. [[engineering-design-and-prototyping/42-constrained-motion-and-animation|42 — Constrained Motion and Animation]]: animating an assembly to check how it moves. *Coming soon.*
+39. [[engineering-design-and-prototyping/38-study-desk-1|38 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
+40. [[engineering-design-and-prototyping/39-study-desk-2|39 — Study Desk 2: Refining, Detailing, Building and Testing]]: the same stand, from the chosen idea to the tests.
+41. [[engineering-design-and-prototyping/40-design-thinking|40 — Design Thinking]]: the five-stage version of the design process many books and teams use.
+42. [[engineering-design-and-prototyping/44-emerging-technologies-in-design|44 — Emerging Technologies in Design: AI, Big Data and 3D Printing]]: what three growing technologies change in design, and where they can go wrong.
+43. [[engineering-design-and-prototyping/41-assemblies-and-motion-constraints|41 — Assemblies and Motion Constraints]]: component-based design, and assemblies whose parts move against constraints. *Coming soon.*
+44. [[engineering-design-and-prototyping/42-constrained-motion-and-animation|42 — Constrained Motion and Animation]]: animating an assembly to check how it moves. *Coming soon.*
 
 ### Exam support (SSG 532)
 
@@ -117,6 +119,8 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 9. **Parts in series multiply their reliabilities,** so every extra part lowers reliability; parallel spares raise it. → [[engineering-design-and-prototyping/31-reliability|31]]
 10. **Design the hazard out before you reach for a warning label.** → [[engineering-design-and-prototyping/32-safety-and-risk|32]]
 11. **Verification: built right. Validation: built the right thing.** A design can pass every requirement and still fail its users. → [[engineering-design-and-prototyping/33-verification-validation-and-testing|33]]
+12. **Watch users try it, early and often.** They find mistakes that the designers can't see. → [[engineering-design-and-prototyping/43-user-centred-design|43]]
+13. **AI suggests, the engineer decides.** A prediction still has to pass a real test. → [[engineering-design-and-prototyping/44-emerging-technologies-in-design|44]]
 
 ## Related
 
@@ -128,8 +132,9 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 
 ## About this course
 
-- **Size:** 42 lessons and a question bank.
+- **Size:** 44 lessons and a question bank.
 - **History:** written in November 2026 from the author's own SSG 532 study notes. Extended the same month with ten lessons (05, 07, 16, 20, 24, 28, 29, 30, 32 and 33) so the subject covers the full official SSG 532 outline, and reordered so each topic leads into the next.
 - **Not in the lecture notes:** those ten lessons, plus lessons 06 (requirements), 15 (House of Quality), 21 to 23 (drawings and DFMA, materials, factor of safety), 25 to 27 (testing protocols, rapid prototyping, FMEA), 31 (manufacturing processes), 36 (design thinking) and parts of lessons 01, 02 and 09, were written from general engineering knowledge. Check them against a textbook.
 - **Lessons 22 and 29** (optimisation and CAM programming) were written in December 2026, also from general engineering knowledge.
-- **Diagrams** come from `scripts/diagrams/engineering_design.py` and `scripts/diagrams/edp_optimisation_and_cam.py`, which also check the worked totals and calculations in the lessons.
+- **Lessons 43 and 44** (user-centred design and emerging technologies), the water dispenser in lesson 06 and the blender in lesson 08 were added later that month, because the SSG 532 past papers ask about them.
+- **Diagrams** come from `scripts/diagrams/engineering_design.py`, `scripts/diagrams/edp_optimisation_and_cam.py` and `scripts/diagrams/edp_users_and_new_tools.py`, which also check the worked totals and calculations in the lessons.

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" role="img">
+<title>Old blender 40 s and 88 decibels, slower motor 75 s and 78 decibels, cover and rubber feet 40 s and 76 decibels; only the last is inside the box of 45 s and 80 decibels</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.0" y="194.2" width="164.3" height="120.8" fill="#d1fae5" stroke="#059669" stroke-width="1.5" fill-opacity="1"/>
+<text x="78.0" y="305.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">fast and quiet</text>
+<text x="70.0" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<text x="135.7" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<text x="201.4" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<text x="267.1" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<text x="332.9" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<text x="398.6" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">70</text>
+<text x="464.3" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<text x="530.0" y="333.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<text x="62.0" y="319.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">70</text>
+<text x="62.0" y="258.6" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">75</text>
+<text x="62.0" y="198.2" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<text x="62.0" y="137.8" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">85</text>
+<text x="62.0" y="77.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<line x1="70.0" y1="25.0" x2="70.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="315.0" x2="530.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="201.4" y1="97.5" x2="431.4" y2="218.3" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="328.4" y="149.9" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">compromise</text>
+<line x1="201.4" y1="107.5" x2="201.4" y2="231.5" stroke="#059669" stroke-width="2.5"/>
+<path d="M 201.4 231.5 L 204.9 224.3 L 197.9 224.3 Z" stroke="#059669" stroke-width="1" fill="#059669"/>
+<text x="191.4" y="145.8" font-size="14" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">TRIZ</text>
+<circle cx="201.4" cy="97.5" r="8" fill="#dc2626" stroke="#1f2933"/>
+<text x="201.4" y="83.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">old blender</text>
+<circle cx="431.4" cy="218.3" r="8" fill="#f59e0b" stroke="#1f2933"/>
+<text x="431.4" y="244.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">slower motor</text>
+<circle cx="201.4" cy="242.5" r="8" fill="#059669" stroke="#1f2933"/>
+<text x="183.4" y="266.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cover and feet</text>
+<text x="300.0" y="364.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time for one cup of pepper (seconds)</text>
+<text x="22" y="170.0" font-size="13" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 22 170.0)">noise (decibels)</text>
+</svg>

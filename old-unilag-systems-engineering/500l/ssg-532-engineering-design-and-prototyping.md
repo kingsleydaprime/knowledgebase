@@ -35,6 +35,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Types of requirements: what it must fit and survive|Types of requirements: what it must fit and survive]]
    - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Why well-defined requirements matter|Why well-defined requirements matter]] *(asked in past papers)*
    - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#What makes a good requirement|What makes a good requirement]]
+   - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#A bad list of requirements|Fixing a bad list of requirements]] *(asked in past papers)*
+   - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Finding the faults|Finding the faults]]
+   - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Sorting them, and finding what is missing|Sorting them, and finding what is missing]]
+   - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Rewriting them|Rewriting them]]
+   - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Checking that the new numbers agree|Checking that the new numbers agree]]
+   - [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Checking again: does the bigger tank fit?|Checking again: does the bigger tank fit?]]
 4. **[[engineering-design-and-prototyping/08-concept-generation-1|Conceiving a design]]**
    - [[engineering-design-and-prototyping/08-concept-generation-1#2. Morphological analysis|Brainstorming and morphological analysis]]
    - [[engineering-design-and-prototyping/08-concept-generation-1#3. TRIZ|TRIZ]]
@@ -43,6 +49,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/08-concept-generation-1#The 40 principles of TRIZ: 21 to 30|The 40 principles of TRIZ: 21 to 30]]
    - [[engineering-design-and-prototyping/08-concept-generation-1#The 40 principles of TRIZ: 31 to 40|The 40 principles of TRIZ: 31 to 40]]
    - [[engineering-design-and-prototyping/08-concept-generation-1#Using TRIZ on the backpack|Using TRIZ on the backpack]]
+   - [[engineering-design-and-prototyping/08-concept-generation-1#Solving a contradiction from start to finish|Solving a contradiction with TRIZ]] *(asked in past papers)*
+   - [[engineering-design-and-prototyping/08-concept-generation-1#The path your problem takes|The path your problem takes]]
+   - [[engineering-design-and-prototyping/08-concept-generation-1#Steps 1 and 2: the blender's contradiction|Steps 1 and 2: the blender's contradiction]]
+   - [[engineering-design-and-prototyping/08-concept-generation-1#Step 3: finding the principles|Step 3: finding the principles]]
+   - [[engineering-design-and-prototyping/08-concept-generation-1#Step 4: the new design, and checking both sides|Step 4: the new design, and checking both sides]]
+   - [[engineering-design-and-prototyping/08-concept-generation-1#Compromise or solution?|Compromise or solution?]]
    - [[engineering-design-and-prototyping/09-concept-generation-2#What SCAMPER is|SCAMPER]] *(asked in past papers)*
    - [[engineering-design-and-prototyping/09-concept-generation-2#The letters: S, C and A|The letters: S, C and A]]
    - [[engineering-design-and-prototyping/09-concept-generation-2#The letters: M, P, E and R|The letters: M, P, E and R]]
@@ -123,6 +135,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/40-design-thinking#How it maps onto the seven phases|How it maps onto the design process]]
    - [[engineering-design-and-prototyping/40-design-thinking#What each one adds|What each one adds]]
    - [[engineering-design-and-prototyping/40-design-thinking#The study desk, as design thinking|The study desk, as design thinking]]
+   - [[engineering-design-and-prototyping/40-design-thinking#Is it the same as user-centred design?|Is it the same as user-centred design?]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#What user-centred design is|User-centred design]] *(asked in past papers)*
+   - [[engineering-design-and-prototyping/43-user-centred-design#The four steps|The four steps]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#Steps 1 and 2: a handwashing station|Steps 1 and 2: a handwashing station]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#Steps 3 and 4: three rounds of trying|Steps 3 and 4: three rounds of trying]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#Measuring how well it works|Measuring how well it works]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#Did rounds 2 and 3 pass?|Did rounds 2 and 3 pass?]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#Why it matters when you make prototypes|Why it matters when you make prototypes]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#What it does for the product's success|What it does for the product's success]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#When asking users is not enough|When asking users is not enough]]
+   - [[engineering-design-and-prototyping/43-user-centred-design#Your turn: test something you already have|Your turn: test something you already have]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#What emerging technologies are|AI, big data and 3D printing in design]] *(asked in past papers)*
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#Big data: finding the real problem|Big data: finding the real problem]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#AI: many answers instead of a few|AI: many answers instead of a few]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#Choosing from what the AI offers|Choosing from what the AI offers]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#How much did we save?|How much did we save?]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#3D printing: making it the same week|3D printing: making it the same week]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#The three together|The three together]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#The limits and the dangers|The limits and the dangers]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#The next ten years|The next ten years]]
+   - [[engineering-design-and-prototyping/44-emerging-technologies-in-design#Your turn: put the three on one product|Your turn: put the three on one product]]
 
 ## Whole papers and mock exams
 

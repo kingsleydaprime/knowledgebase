@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>Water needed is 60 litres; a 40 litre tank runs dry, a 60 litre tank is enough and its water stands 0.24 m high on a 0.5 m wide floor space</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="71.0" width="120.0" height="144.0" fill="#bfdbfe" stroke="#3b82f6" stroke-width="3" fill-opacity="1"/>
+<text x="100.0" y="149.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60 litres</text>
+<text x="100.0" y="40.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Needed in 4 hours</text>
+<text x="100.0" y="277.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60 people × 0.25 × 4</text>
+<line x1="100.0" y1="231.0" x2="160.0" y2="231.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 160.0 231.0 L 153.7 228.0 L 153.7 234.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="100.0" y1="231.0" x2="40.0" y2="231.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 40.0 231.0 L 46.3 234.0 L 46.3 228.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="100.0" y="251.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5 m</text>
+<rect x="220.0" y="119.0" width="120.0" height="96.0" fill="#bfdbfe" stroke="#dc2626" stroke-width="3" fill-opacity="1"/>
+<text x="280.0" y="173.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40 litres</text>
+<text x="280.0" y="40.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Tank in the first list</text>
+<text x="280.0" y="277.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">runs dry</text>
+<line x1="280.0" y1="231.0" x2="340.0" y2="231.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 340.0 231.0 L 333.7 228.0 L 333.7 234.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="280.0" y1="231.0" x2="220.0" y2="231.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 220.0 231.0 L 226.3 234.0 L 226.3 228.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="280.0" y="251.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5 m</text>
+<rect x="400.0" y="71.0" width="120.0" height="144.0" fill="#bfdbfe" stroke="#059669" stroke-width="3" fill-opacity="1"/>
+<text x="460.0" y="149.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60 litres</text>
+<text x="460.0" y="40.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Tank after the check</text>
+<text x="460.0" y="277.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">enough</text>
+<line x1="460.0" y1="231.0" x2="520.0" y2="231.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 520.0 231.0 L 513.7 228.0 L 513.7 234.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="460.0" y1="231.0" x2="400.0" y2="231.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 400.0 231.0 L 406.3 234.0 L 406.3 228.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="460.0" y="251.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5 m</text>
+<line x1="532.0" y1="143.0" x2="532.0" y2="71.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 532.0 71.0 L 529.0 77.3 L 535.0 77.3 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="532.0" y1="143.0" x2="532.0" y2="215.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 532.0 215.0 L 535.0 208.7 L 529.0 208.7 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="548" y="143.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 548 143.0)">0.24 m</text>
+</svg>

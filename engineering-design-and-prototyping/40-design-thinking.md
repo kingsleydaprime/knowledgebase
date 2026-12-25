@@ -85,6 +85,16 @@ Here's the study desk again, told the design thinking way:
 
 Same project, same results. Design thinking just tells it from the student's side.
 
+## Is it the same as user-centred design?
+<!-- bite: e64eb2ff-7150-45c4-976e-3550399e2348 -->
+
+They're close relatives, and both start with the user. Remember the handwashing station from [[engineering-design-and-prototyping/43-user-centred-design|User-Centred Design]]? The difference is the question each one answers:
+
+- **Design thinking** asks, "what should we make?" It's a way to find a good idea when the problem itself is still unclear.
+- **User-centred design** asks, "does this work for the people who use it?" It keeps testing and improving one product until they can use it well.
+
+So a team can use design thinking to discover that pupils need a handwashing station at all, then user-centred design to get the tap to the right height.
+
 ## Common pitfalls
 <!-- bite: 8819ceeb-f1e3-4194-8e41-ffca31dea77e -->
 
@@ -158,7 +168,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 1c6432c4-d768-420e-b34c-eb25bfca3871 -->
 
-You can name the five stages of design thinking, map them onto the seven phases, and explain what each approach adds. That's the end of the extension lessons. **Next:** the [[engineering-design-and-prototyping/ssg-532-question-bank|SSG 532 question bank]], to practise on the real exam.
+You can name the five stages of design thinking, map them onto the seven phases, explain what each approach adds, and tell design thinking from user-centred design. **Next:** [[engineering-design-and-prototyping/44-emerging-technologies-in-design|Emerging Technologies in Design]]. The steps of design stay the same, but AI, big data and 3D printing are changing how fast each one goes.
 
 ## Related
 <!-- bite: 300df4a2-b36b-4f06-ba77-bce750bbbe7c -->
@@ -168,7 +178,7 @@ You can name the five stages of design thinking, map them onto the seven phases,
 ## About this lesson
 <!-- bite: 8565c167-3bc8-4f18-b005-842acfbf3563 -->
 
-**Level:** Beginner. **Covers:** the five stages of design thinking, how they map onto the seven-phase design process, what each approach adds, and the study desk told as design thinking.
+**Level:** Beginner. **Covers:** the five stages of design thinking, how they map onto the seven-phase design process, what each approach adds, the study desk told as design thinking, and how it differs from user-centred design.
 
 **Where it sits:** in part 10 (the whole process on one problem).
 

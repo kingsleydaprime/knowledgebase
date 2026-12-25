@@ -15,7 +15,8 @@ After this lesson you will be able to:
 
 1. explain why diverse concepts matter;
 2. describe brainstorming and morphological analysis, and build a small morphological chart;
-3. say what TRIZ is and apply a few of its 40 principles.
+3. say what TRIZ is and apply a few of its 40 principles;
+4. solve a contradiction with TRIZ, from start to finish.
 
 ## What concept generation is
 <!-- bite: cd577402-f39e-465f-8662-7b67cc28c6c5 -->
@@ -146,7 +147,84 @@ These principles are only a starting point. The key is to use them creatively an
 - **Universality (6):** the bag's back panel doubles as a seat cushion.
 - **Cushioning (11):** padding on the straps to reduce the impact on the shoulders.
 
-Four principles, four new concepts. TRIZ has one famous cousin that works by asking questions instead: SCAMPER, in the next lesson.
+Four principles, four new concepts.
+
+## Solving a contradiction from start to finish
+<!-- bite: 19902ad0-af7f-46ad-a77b-90e11d28ad99 -->
+
+On the backpack we used the principles as prompts, one at a time. But TRIZ is strongest when you have a real contradiction, where every fix seems to break something else. Then you follow four steps:
+
+1. **Say the contradiction:** what gets better, and what gets worse?
+2. **Make it general:** drop the product's own words, and name the two features in general words.
+3. **Find the principles** that have solved that kind of problem before.
+4. **Turn them into a real design,** and check that both sides are now good.
+
+## The path your problem takes
+<!-- bite: a8d5dba9-8e23-443c-8e5f-8a2fb3f18f97 -->
+
+The four steps don't go straight from the problem to the answer. They take a detour:
+
+![Four boxes joined in a path. Your problem, a loud blender, becomes a general problem, power against harmful noise. That leads to general answers, the TRIZ principles, which become your answer, a covered blender on rubber feet.](images/triz-steps.svg)
+
+You leave your own problem, visit the general one, and come back with an answer. That's how an idea from an aeroplane can end up in your kitchen.
+
+## Steps 1 and 2: the blender's contradiction
+<!-- bite: 02545dcf-6cf8-4a27-9ed7-257ed0b6a8b3 -->
+
+It's 5 a.m. Somebody is blending pepper, and now the whole house is awake. A company wants a blender that is powerful *and* quiet.
+
+**Step 1, say it.** Use this sentence, because it keeps you honest:
+
+> If we **make the motor more powerful**, then **the pepper blends faster**, but **the noise gets worse**.
+
+You need all three parts: the change, the good result and the bad result. "The blender is too loud" is only a complaint. It becomes a contradiction when you say what you'd lose by fixing it.
+
+**Step 2, make it general.** Now forget pepper:
+
+- **what gets better:** power;
+- **what gets worse:** a harmful side effect (noise).
+
+The full contradiction matrix has 39 general features like these, down the side and across the top. You find the row for what gets better and the column for what gets worse, and the box where they meet lists a few principles to try first.
+
+## Step 3: finding the principles
+<!-- bite: d3abb6d9-0796-40c5-85eb-9f1f28baa2fe -->
+
+In an exam you probably won't have the matrix. That's fine: go down the 40 principles and ask, "could this keep the power and cut the noise?" Four of them say yes:
+
+| Principle | The idea for the blender | Why the power stays |
+| --- | --- | --- |
+| Nesting (7) | Put the jar and motor inside a thick clear cover | The motor isn't touched; the cover traps the sound |
+| Cushioning (11) | Stand the motor on soft rubber feet | The shaking no longer reaches the table, which acts like a drum |
+| Periodic action (19) | Run in short bursts, so the pepper falls back onto the blades | The blades cut pepper, not air |
+| Feedback (23) | Sense when the pepper is smooth, and stop | No noise is made after the job is done |
+
+Look at the last column. It's the most important one. If an idea cuts the noise by making the blender weak, it hasn't solved the contradiction. It has only chosen a side.
+
+## Step 4: the new design, and checking both sides
+<!-- bite: 2d493e5e-01f3-4037-adc6-5c5eef67f030 -->
+
+The company chooses **nesting** and **cushioning** together: a clear cover that shuts over the jar, and rubber feet under the motor.
+
+Then it checks. The limits are at most 45 seconds for one cup of pepper, and at most 80 decibels. (A decibel is the unit for how loud a sound is. These readings are made up.)
+
+| Design | Time (seconds) | Noise (decibels) | Both limits met? |
+| --- | --- | --- | --- |
+| Old blender | 40 | 88 | No, too loud |
+| Same blender, slower motor | 75 | 78 | No, too slow |
+| Cover and rubber feet | 40 | 76 | Yes |
+
+## Compromise or solution?
+<!-- bite: 8a0519ee-4888-4899-bed2-03d57ab00605 -->
+
+Here are the same three blenders on a graph. The green box is where both limits are met:
+
+![Time against noise for three blenders. The old one is fast but loud, and the slower motor is quiet but slow. Only the one with a cover and rubber feet is inside the green box, at most 45 seconds and at most 80 decibels.](images/triz-blender.svg)
+
+The slower motor is a **compromise**: you give up some speed to buy some quiet. TRIZ looks for the design where you don't have to pay. That's the one sentence to remember about it.
+
+New problems can appear, of course. The cover may trap heat, so the motor needs an air path. That's a new contradiction, and you go round again.
+
+TRIZ has one famous cousin that works by asking questions instead: SCAMPER, in the next lesson.
 
 ## Common pitfalls
 <!-- bite: b6864628-94ca-46df-803c-8f0323864895 -->
@@ -154,6 +232,7 @@ Four principles, four new concepts. TRIZ has one famous cousin that works by ask
 1. **Judging ideas during brainstorming.** Quantity first. Judging is for concept selection.
 2. **Thinking TRIZ stands for English words.** The letters come from the Russian name.
 3. **Using the principles as rules.** They are prompts. Adapt them to your problem.
+4. **Calling a compromise a TRIZ solution.** "Make it a bit slower and a bit quieter" gives up something on both sides. Show that one side improved and the other didn't get worse.
 
 ## Check your understanding
 <!-- bite: e8942dce-20a5-4da5-918a-d8052476c2ab -->
@@ -227,10 +306,65 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: solving a contradiction
+<!-- bite: 8d118075-8a57-4838-ba4d-fc0dcb07e164 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="4120d6c1" -->
+   Which of these is a full contradiction, ready for TRIZ?
+
+   - [ ] The bus is too slow
+   - [ ] The bus must be cheap, safe and comfortable
+   - [x] If the bus has more seats, it carries more people, but it uses more fuel
+
+   <details><summary>Answer</summary>
+
+   The third one. It has the change (more seats), what gets better (people carried) and what gets worse (fuel used). The first is only a complaint, and the second is a list of wishes.
+
+   </details>
+
+2. <!-- q: gap id="d38206c9" answers="contradiction;general;principles|principle;both" -->
+   Fill in the gaps with one word each. With TRIZ you say the ___, make it ___, find the ___ that have solved it before, then turn them into a design and check that ___ sides are now good.
+
+   <details><summary>Answer</summary>
+
+   Contradiction, general, principles, both.
+
+   </details>
+
+3. <!-- q: mcq id="b272b6af" -->
+   A longer ladder reaches higher, but it is harder to carry. A designer makes a ladder whose sections slide inside each other. Which principle is this?
+
+   - [x] Nesting
+   - [ ] Cushioning
+   - [ ] Feedback
+
+   <details><summary>Answer</summary>
+
+   Nesting: one section sits inside another. It is long when you climb and short when you carry it, so neither side is given up.
+
+   </details>
+
+4. <!-- q: open id="084efe42" -->
+   A thicker cooler box keeps fish cold for longer, but there is less room inside for the fish. Use TRIZ to solve this from start to finish, with at least two principles.
+
+   <details><summary>Answer</summary>
+
+   **1. Say it:** if we make the walls thicker, the fish stays cold for longer, but there is less room inside.
+
+   **2. Make it general:** protection from heat gets better, while the space inside gets worse.
+
+   **3. Find principles, for example:** *composite materials (12)*: make a thin wall from layers of different materials, such as plastic, foam and shiny foil, so it blocks heat as well as a thick wall of one material. *Local quality (3)*: make only the part that lets in the most heat thicker, such as the lid under the sun. *Phase change (36)*: use ice packs, which take in a lot of heat as they melt.
+
+   **4. Design and check:** a thin layered wall with a thicker lid. Test how many hours the fish stays below the safe temperature, and measure the space inside. Both must be at least as good as the target, or it is only a compromise.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 2d63a31b-6127-44e0-baa7-c562102e6238 -->
 
-You can explain why diverse concepts matter, run a brainstorm, build a morphological chart, and apply TRIZ principles. **Next:** [[engineering-design-and-prototyping/09-concept-generation-2|09 — Concept Generation 2: SCAMPER]]: seven questions that turn an existing product into new ideas.
+You can explain why diverse concepts matter, run a brainstorm, build a morphological chart, and use TRIZ to solve a contradiction from start to finish. **Next:** [[engineering-design-and-prototyping/09-concept-generation-2|09 — Concept Generation 2: SCAMPER]]: seven questions that turn an existing product into new ideas.
 
 ## Related
 <!-- bite: 4b2a2ff9-9888-4160-ba14-d9c0b8a9ffaa -->
@@ -240,8 +374,8 @@ You can explain why diverse concepts matter, run a brainstorm, build a morpholog
 ## About this lesson
 <!-- bite: 1031cf06-5357-47f4-9e18-a8ae8d5171af -->
 
-**Level:** Beginner. **Covers:** what concept generation is, why diverse concepts matter, brainstorming (with brainwriting and round-robin), morphological analysis, and TRIZ with its 40 principles.
+**Level:** Beginner. **Covers:** what concept generation is, why diverse concepts matter, brainstorming (with brainwriting and round-robin), morphological analysis, TRIZ with its 40 principles, and a contradiction (a powerful but quiet blender) solved in four steps.
 
 **Where it sits:** in part 3 (generating ideas).
 
-**Source:** the author's own SSG 532 notes (lecture 2). The TRIZ list is the lecturer's version. The backpack morphological chart and TRIZ examples were added as worked examples.
+**Source:** the author's own SSG 532 notes (lecture 2). The TRIZ list is the lecturer's version. The backpack morphological chart and TRIZ examples were added as worked examples. The blender's four steps were written for the exam from general engineering knowledge, and its readings are made up.

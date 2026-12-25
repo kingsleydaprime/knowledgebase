@@ -22,6 +22,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/40-design-thinking#How it maps onto the seven phases|How it maps onto the seven phases]]
    - [[engineering-design-and-prototyping/40-design-thinking#What each one adds|What each one adds]]
    - [[engineering-design-and-prototyping/40-design-thinking#The study desk, as design thinking|The study desk, as design thinking]]
+   - [[engineering-design-and-prototyping/40-design-thinking#Is it the same as user-centred design?|Is it the same as user-centred design?]]
 2. **[[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|Engineering drawings: first and third angle orthographic projection]]**
    - [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma#What detailed design is|What detailed design is]]
    - [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma#Why drawings still matter in the age of 3D CAD|Why drawings still matter in the age of 3D CAD]]

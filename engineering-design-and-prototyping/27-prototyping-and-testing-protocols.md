@@ -81,7 +81,7 @@ Record the conditions, the sample of users, the results and any redesign actions
 
 The output of testing is a decision: **release or redesign**. If the stand tips at the highest setting, that's the dashed arrow from [[engineering-design-and-prototyping/02-the-design-process|lesson 2]]: back to detailed design for a wider base, then build and test again.
 
-Testing checks whether the product passes. But a smart team also asks a different question *before* testing: how could this fail? That's FMEA, in [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|lesson 30]], after a look at the fast ways to make prototypes.
+Testing checks whether the product passes. But a smart team also asks a different question *before* testing: how could this fail? That's FMEA, in [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|lesson 30]], after a look at designing with real users and at the fast ways to make prototypes.
 
 ## Common pitfalls
 <!-- bite: 2e41ab49-6cab-4432-a27e-0c959225512f -->
@@ -150,7 +150,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: f43bdda2-a3f8-471d-a2c7-4d57faca4aa6 -->
 
-You can tell low- from high-fidelity prototypes, say what a test protocol contains, and design one for performance and usability. **Next:** [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
+You can tell low- from high-fidelity prototypes, say what a test protocol contains, and design one for performance and usability. **Next:** [[engineering-design-and-prototyping/43-user-centred-design|User-Centred Design]]. A test is only as good as the people who try the product, so next we put the real users in the middle of the whole process.
 
 ## Related
 <!-- bite: 07967f0e-4141-4bc1-a936-6b7340a8abfe -->

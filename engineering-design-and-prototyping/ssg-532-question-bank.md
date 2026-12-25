@@ -71,7 +71,7 @@ The first six questions are the 2025/2026 paper; the two older papers follow.
 
 **(a)** Explain the key stages of the Engineering Design Process. *(7 marks)* → [[engineering-design-and-prototyping/02-the-design-process|02 — The Design Process]]
 
-**(b)** Discuss the importance of user-centered design (UCD) in engineering prototyping, highlighting its impact on product success. *(6 marks)* → no lesson teaches this by name yet; the nearest is [[engineering-design-and-prototyping/40-design-thinking|40 — Design Thinking]]
+**(b)** Discuss the importance of user-centered design (UCD) in engineering prototyping, highlighting its impact on product success. *(6 marks)* → [[engineering-design-and-prototyping/43-user-centred-design|43 — User-Centred Design]]
 
 **(c)** Describe three methods engineers can use to gather user needs and feedback. *(7 marks)* → [[engineering-design-and-prototyping/05-stakeholder-analysis|05 — Stakeholder Analysis]]
 
@@ -95,9 +95,9 @@ Four concepts for a wearable health monitor for athletes are compared on accurac
 
 An automobile manufacturer is designing a next-generation electric vehicle (EV) charging station that reduces charging time and optimizes energy efficiency.
 
-**(a)** Explain how TRIZ can be applied to overcome a key engineering contradiction in EV charging (e.g., fast charging vs. battery lifespan). *(6 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1|08 — Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]]
+**(a)** Explain how TRIZ can be applied to overcome a key engineering contradiction in EV charging (e.g., fast charging vs. battery lifespan). *(6 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1#Solving a contradiction from start to finish|08 — Solving a contradiction from start to finish]]
 
-**(b)** Apply at least two TRIZ principles to propose an innovative improvement for the charging system. *(7 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1|08 — Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]]
+**(b)** Apply at least two TRIZ principles to propose an innovative improvement for the charging system. *(7 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1#Step 3: finding the principles|08 — Finding the TRIZ principles]]
 
 **(c)** Develop a concept refinement strategy, considering safety, efficiency, and user experience. *(7 marks)* → [[engineering-design-and-prototyping/14-concept-refinement|14 — Concept Refinement]]
 
@@ -105,7 +105,7 @@ An automobile manufacturer is designing a next-generation electric vehicle (EV) 
 
 Eight unclear requirements for a delivery drone are given, such as "the drone should be cheap but high quality". The full list is in [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-2|Mock Exam 2]].
 
-**(a)** Identify at least four major issues with the given requirements. *(6 marks)* **(b)** Classify each requirement into Functional, Performance, Environmental, or Regulatory categories and suggest missing requirement types, if any. *(8 marks)* **(c)** Rewrite the requirements in a clear, measurable, and unambiguous format. *(6 marks)* → [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|06 — Requirements and Requirement Writing]]
+**(a)** Identify at least four major issues with the given requirements. *(6 marks)* **(b)** Classify each requirement into Functional, Performance, Environmental, or Regulatory categories and suggest missing requirement types, if any. *(8 marks)* **(c)** Rewrite the requirements in a clear, measurable, and unambiguous format. *(6 marks)* → [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#A bad list of requirements|06 — Requirements and Requirement Writing, from the bad list on]]
 
 ## 2023/2024 paper
 
@@ -115,9 +115,9 @@ Eight unclear requirements for a delivery drone are given, such as "the drone sh
 
 **1.** Explain the role of creativity and innovation in engineering design. How do these elements contribute to the development of novel solutions? *(5 marks)* → [[engineering-design-and-prototyping/02-the-design-process|02 — The Design Process]]
 
-**2.** Discuss the importance of considering user needs during design and prototyping. Describe methods engineers can use to gather and incorporate user feedback into their work. *(5 marks)* → [[engineering-design-and-prototyping/05-stakeholder-analysis|05 — Stakeholder Analysis]]
+**2.** Discuss the importance of considering user needs during design and prototyping. Describe methods engineers can use to gather and incorporate user feedback into their work. *(5 marks)* → [[engineering-design-and-prototyping/43-user-centred-design|43 — User-Centred Design]] and [[engineering-design-and-prototyping/05-stakeholder-analysis|05 — Stakeholder Analysis]]
 
-**3.** Discuss the impact of 3D printing, AI, and big data on future design processes. How do you envision these technologies shaping the field of engineering design in the next decade? *(5 marks)* → no lesson teaches this yet; [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]] covers 3D printing
+**3.** Discuss the impact of 3D printing, AI, and big data on future design processes. How do you envision these technologies shaping the field of engineering design in the next decade? *(5 marks)* → [[engineering-design-and-prototyping/44-emerging-technologies-in-design|44 — Emerging Technologies in Design]]
 
 ### Section B (2023/2024)
 

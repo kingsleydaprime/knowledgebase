@@ -1,0 +1,52 @@
+<svg role="img" width="308pt" height="394pt"
+ viewBox="0.00 0.00 308.00 394.00" xmlns="http://www.w3.org/2000/svg">
+<title>Four steps, understand, say what they need, make, try, with an arrow back when it is not good enough and one on to finishing the design when it is</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 375.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-375.5 289.88,-375.5 289.88,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M148,-357.5C148,-357.5 12,-357.5 12,-357.5 6,-357.5 0,-351.5 0,-345.5 0,-345.5 0,-331.5 0,-331.5 0,-325.5 6,-319.5 12,-319.5 12,-319.5 148,-319.5 148,-319.5 154,-319.5 160,-325.5 160,-331.5 160,-331.5 160,-345.5 160,-345.5 160,-351.5 154,-357.5 148,-357.5"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-340.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">1. Understand the users</text>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-325.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">and where they use it</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M142.75,-282.5C142.75,-282.5 17.25,-282.5 17.25,-282.5 11.25,-282.5 5.25,-276.5 5.25,-270.5 5.25,-270.5 5.25,-258.5 5.25,-258.5 5.25,-252.5 11.25,-246.5 17.25,-246.5 17.25,-246.5 142.75,-246.5 142.75,-246.5 148.75,-246.5 154.75,-252.5 154.75,-258.5 154.75,-258.5 154.75,-270.5 154.75,-270.5 154.75,-276.5 148.75,-282.5 142.75,-282.5"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-258.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2. Say what they need</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M80,-319.33C80,-311.74 80,-302.74 80,-294.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.5,-294.43 80,-284.43 76.5,-294.43 83.5,-294.43"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M133.75,-197.75C133.75,-197.75 26.25,-197.75 26.25,-197.75 20.25,-197.75 14.25,-191.75 14.25,-185.75 14.25,-185.75 14.25,-171.75 14.25,-171.75 14.25,-165.75 20.25,-159.75 26.25,-159.75 26.25,-159.75 133.75,-159.75 133.75,-159.75 139.75,-159.75 145.75,-165.75 145.75,-171.75 145.75,-171.75 145.75,-185.75 145.75,-185.75 145.75,-191.75 139.75,-197.75 133.75,-197.75"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-180.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3. Make something</text>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-165.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">they can try</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M80,-246.15C80,-235.54 80,-221.7 80,-209.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.5,-209.76 80,-199.76 76.5,-209.76 83.5,-209.76"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M127,-122.75C127,-122.75 33,-122.75 33,-122.75 27,-122.75 21,-116.75 21,-110.75 21,-110.75 21,-96.75 21,-96.75 21,-90.75 27,-84.75 33,-84.75 33,-84.75 127,-84.75 127,-84.75 133,-84.75 139,-90.75 139,-96.75 139,-96.75 139,-110.75 139,-110.75 139,-116.75 133,-122.75 127,-122.75"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-105.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">4. Let them try it,</text>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-90.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">and watch</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M80,-159.33C80,-151.81 80,-142.92 80,-134.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.5,-134.68 80,-124.68 76.5,-134.68 83.5,-134.68"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#f59e0b" d="M125.23,-123.19C141.01,-131.92 157.2,-143.96 167,-159.75 183.5,-186.35 188.44,-261.03 176,-282.5 168.48,-295.48 156.61,-305.66 143.75,-313.54"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" points="142.11,-310.44 135.1,-318.38 145.53,-316.55 142.11,-310.44"/>
+<text xml:space="preserve" text-anchor="middle" x="227.26" y="-217.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;not yet: go back</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M127,-36C127,-36 33,-36 33,-36 27,-36 21,-30 21,-24 21,-24 21,-12 21,-12 21,-6 27,0 33,0 33,0 127,0 127,0 133,0 139,-6 139,-12 139,-12 139,-24 139,-24 139,-30 133,-36 127,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Finish the design</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M80,-84.58C80,-73.83 80,-59.96 80,-47.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.5,-47.79 80,-37.79 76.5,-47.79 83.5,-47.79"/>
+<text xml:space="preserve" text-anchor="middle" x="118.25" y="-55.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;good enough</text>
+</g>
+</g>
+</svg>

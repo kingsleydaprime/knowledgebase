@@ -60,7 +60,7 @@ Discuss the importance of user-centered design (UCD) in engineering prototyping,
 1. People buy and keep a product that is easy and safe, so there are more sales and fewer returns.
 2. There are fewer redesigns and complaints after launch, which cuts cost.
 
-**Revise:** [[engineering-design-and-prototyping/40-design-thinking|Design Thinking]], [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|Prototyping and Testing Protocols]].
+**Revise:** [[engineering-design-and-prototyping/43-user-centred-design|User-Centred Design]].
 
 </details>
 
@@ -288,7 +288,7 @@ Explain how TRIZ (Theory of Inventive Problem Solving) can be applied to overcom
 3. **Look up the principles** that have solved that kind of contradiction before, using the contradiction matrix. Dynamicity, feedback and preliminary action are useful ones here.
 4. **Turn the principle into a real solution** for the charger, then check that both sides are satisfied.
 
-**Revise:** [[engineering-design-and-prototyping/08-concept-generation-1|Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]].
+**Revise:** [[engineering-design-and-prototyping/08-concept-generation-1#Solving a contradiction from start to finish|Solving a contradiction from start to finish]].
 
 </details>
 
@@ -308,7 +308,7 @@ Apply at least two TRIZ principles to propose an innovative improvement for the 
 
 **Together (1 mark):** the car arrives with its battery ready, gets a strong first burst, and the current is controlled to the end. The charge is quicker, and the battery is protected.
 
-**Revise:** [[engineering-design-and-prototyping/08-concept-generation-1|Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]].
+**Revise:** [[engineering-design-and-prototyping/08-concept-generation-1#Step 3: finding the principles|Finding the TRIZ principles]], [[engineering-design-and-prototyping/08-concept-generation-1#Step 4: the new design, and checking both sides|The new design, and checking both sides]].
 
 </details>
 
@@ -366,7 +366,7 @@ Identify at least four major issues with the given requirements. (6 marks)
 5. **Two requirements in one:** "user-friendly and error-free" needs two separate tests (7).
 6. **Missing conditions:** 15 minutes over what distance, and with what load? (8)
 
-**Revise:** [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|Requirements and Requirement Writing]].
+**Revise:** [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Finding the faults|Finding the faults]].
 
 </details>
 
@@ -398,7 +398,7 @@ Classify each requirement into Functional, Performance, Environmental, or Regula
 4. **Security and privacy:** protection from hackers, and rules for its camera.
 5. **Maintenance:** how quickly parts can be changed.
 
-**Revise:** [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|Requirements and Requirement Writing]].
+**Revise:** [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Sorting them, and finding what is missing|Sorting requirements, and finding what is missing]].
 
 </details>
 
@@ -422,7 +422,7 @@ Rewrite the requirements in a clear, measurable, and unambiguous format. (6 mark
 
 *Check that they agree with each other:* at 15 metres per second, 5 km takes $5000 \div 15 = 333$ seconds, about 5.6 minutes. That fits inside the 15 minutes in number 8, and the trip there and back fits inside the 30 minutes in number 4.
 
-**Revise:** [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|Requirements and Requirement Writing]], [[engineering-design-and-prototyping/07-requirements-engineering|Requirements Engineering]].
+**Revise:** [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Rewriting them|Rewriting requirements]], [[engineering-design-and-prototyping/06-requirements-and-requirement-writing#Checking that the new numbers agree|Checking that the new numbers agree]].
 
 </details>
 

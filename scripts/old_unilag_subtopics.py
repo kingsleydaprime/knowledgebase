@@ -816,6 +816,7 @@ SUBTOPICS.update({
     "Conceiving a design": dict(subs=[
       S("Brainstorming and morphological analysis", ED + "08-concept-generation-1#2. Morphological analysis", "Brainstorming produces many ideas fast; a morphological chart combines options for each function."),
       S("TRIZ", ED + "08-concept-generation-1#3. TRIZ", "TRIZ solves design contradictions with 40 standard inventive principles."),
+      S("Solving a contradiction with TRIZ", ED + "08-concept-generation-1#Solving a contradiction from start to finish", "Four steps from a contradiction to a design that is good on both sides.", True),
       S("SCAMPER", ED + "09-concept-generation-2#What SCAMPER is", "Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse: seven prompts for improving a design.", True),
       S("Applying SCAMPER step by step", ED + "09-concept-generation-2#Applying SCAMPER: the systematic steps", "How to run SCAMPER on a real product, shown on a backpack.", True),
       S("Biomimicry, analogy and collective intelligence", ED + "10-concept-generation-3#What these three techniques are", "Borrowing from nature, from other fields, and from many people at once."),
@@ -864,6 +865,7 @@ SUBTOPICS.update({
       S("Types of requirements", ED + "06-requirements-and-requirement-writing#Types of requirements: what it does and for whom", "Functional, performance, user or stakeholder requirements, and constraints, each shaping the design differently.", True),
       S("Why well-defined requirements matter", ED + "06-requirements-and-requirement-writing#Why well-defined requirements matter", "Clear requirements guide the design, reduce risk and make testing possible.", True),
       S("What makes a good requirement", ED + "06-requirements-and-requirement-writing#What makes a good requirement", "A good requirement is clear, measurable, testable and needed."),
+      S("Fixing a bad list of requirements", ED + "06-requirements-and-requirement-writing#A bad list of requirements", "Find the faults, sort the list, rewrite it, and check that the numbers agree.", True),
     ], past=[("Question 3(b): the importance of requirement writing", EDB + "Question 3"), ("Question 4(b): types of requirements", EDB + "Question 4")]),
     "Verifying requirements by structural testing": dict(subs=[
       S("The four ways to verify", ED + "33-verification-validation-and-testing#The four ways to verify", "Inspection, analysis, demonstration and test."),
@@ -878,6 +880,8 @@ SUBTOPICS.update({
     "Human creativity in design": dict(subs=[
       S("The five stages of design thinking", ED + "40-design-thinking#The five stages", "Empathise, define, ideate, prototype and test."),
       S("How it maps onto the design process", ED + "40-design-thinking#How it maps onto the seven phases", "Design thinking's stages line up with the seven phases of the design process."),
+      S("User-centred design", ED + "43-user-centred-design#What user-centred design is", "Study the users first, let them try each version, and change the design because of what you learn.", True),
+      S("AI, big data and 3D printing in design", ED + "44-emerging-technologies-in-design#What emerging technologies are", "What three growing technologies change in the design process, and their limits.", True),
     ]),
   },
   "SSG 533": {

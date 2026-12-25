@@ -1,0 +1,42 @@
+<svg role="img" width="442pt" height="161pt"
+ viewBox="0.00 0.00 442.00 161.00" xmlns="http://www.w3.org/2000/svg">
+<title>Your problem, a general problem, general answers, your answer, joined in that order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 142.75)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-142.75 423.5,-142.75 423.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M149.5,-38C149.5,-38 72,-38 72,-38 66,-38 60,-32 60,-26 60,-26 60,-12 60,-12 60,-6 66,0 72,0 72,0 149.5,0 149.5,0 155.5,0 161.5,-6 161.5,-12 161.5,-12 161.5,-26 161.5,-26 161.5,-32 155.5,-38 149.5,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Your problem</text>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">a loud blender</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M393.5,-38C393.5,-38 262,-38 262,-38 256,-38 250,-32 250,-26 250,-26 250,-12 250,-12 250,-6 256,0 262,0 262,0 393.5,0 393.5,0 399.5,0 405.5,-6 405.5,-12 405.5,-12 405.5,-26 405.5,-26 405.5,-32 399.5,-38 393.5,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="327.75" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Your answer</text>
+<text xml:space="preserve" text-anchor="middle" x="327.75" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">a cover and rubber feet</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M173.5,-124.75C173.5,-124.75 12,-124.75 12,-124.75 6,-124.75 0,-118.75 0,-112.75 0,-112.75 0,-98.75 0,-98.75 0,-92.75 6,-86.75 12,-86.75 12,-86.75 173.5,-86.75 173.5,-86.75 179.5,-86.75 185.5,-92.75 185.5,-98.75 185.5,-98.75 185.5,-112.75 185.5,-112.75 185.5,-118.75 179.5,-124.75 173.5,-124.75"/>
+<text xml:space="preserve" text-anchor="middle" x="92.75" y="-107.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">General problem</text>
+<text xml:space="preserve" text-anchor="middle" x="92.75" y="-92.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">power against harmful noise</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.02,-75.24C101.62,-62.97 104.57,-49.12 106.85,-38.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="95.62,-74.37 96.97,-84.88 102.47,-75.83 95.62,-74.37"/>
+<text xml:space="preserve" text-anchor="middle" x="125.7" y="-57.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;1 and 2</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M378.12,-124.75C378.12,-124.75 283.38,-124.75 283.38,-124.75 277.38,-124.75 271.38,-118.75 271.38,-112.75 271.38,-112.75 271.38,-98.75 271.38,-98.75 271.38,-92.75 277.38,-86.75 283.38,-86.75 283.38,-86.75 378.12,-86.75 378.12,-86.75 384.12,-86.75 390.12,-92.75 390.12,-98.75 390.12,-98.75 390.12,-112.75 390.12,-112.75 390.12,-118.75 384.12,-124.75 378.12,-124.75"/>
+<text xml:space="preserve" text-anchor="middle" x="330.75" y="-107.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">General answers</text>
+<text xml:space="preserve" text-anchor="middle" x="330.75" y="-92.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">TRIZ principles</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M185.79,-105.75C210.33,-105.75 236.41,-105.75 259.59,-105.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259.56,-109.25 269.56,-105.75 259.56,-102.25 259.56,-109.25"/>
+<text xml:space="preserve" text-anchor="middle" x="228.44" y="-110.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">3</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M330.1,-86.36C329.72,-75.7 329.24,-62.02 328.81,-49.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="332.3,-49.74 328.45,-39.87 325.31,-49.98 332.3,-49.74"/>
+<text xml:space="preserve" text-anchor="middle" x="335.8" y="-57.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;4</text>
+</g>
+</g>
+</svg>

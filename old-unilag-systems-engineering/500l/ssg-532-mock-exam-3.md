@@ -52,7 +52,7 @@ This is the real 2023/2024 SSG 532 (Engineering Design and Prototyping) exam, se
 
 **Using it (1 mark):** sort the comments by how serious and how common they are, turn them into measurable requirements, change the prototype, and test it again with users.
 
-**Revise:** [[engineering-design-and-prototyping/05-stakeholder-analysis|Stakeholder Analysis]], [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|Prototyping and Testing Protocols]].
+**Revise:** [[engineering-design-and-prototyping/43-user-centred-design|User-Centred Design]], [[engineering-design-and-prototyping/05-stakeholder-analysis|Stakeholder Analysis]].
 
 </details>
 
@@ -75,7 +75,7 @@ This is the real 2023/2024 SSG 532 (Engineering Design and Prototyping) exam, se
 2. Products will be made to fit one person, such as an artificial leg printed from a scan.
 3. The engineer's work will move from drawing parts to setting goals, checking results and taking responsibility. AI can be wrong, so testing, safety and privacy will matter even more.
 
-**Revise:** [[engineering-design-and-prototyping/28-rapid-prototyping|Rapid Prototyping]], [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|Multi-Objective Design Optimisation]].
+**Revise:** [[engineering-design-and-prototyping/44-emerging-technologies-in-design|Emerging Technologies in Design: AI, Big Data and 3D Printing]].
 
 </details>
 
