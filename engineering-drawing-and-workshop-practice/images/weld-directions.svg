@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>Leftward and rightward welding</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="160.0" width="295.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 168 160 Q 236.5 146 305 160 Z" stroke="#1f2933" stroke-width="1" fill="#fb923c"/>
+<circle cx="168.0" cy="160.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<path d="M 260 62 L 192 130" stroke="#eab308" stroke-width="9" fill="none"/>
+<path d="M 192.1 136.1 Q 177.0 151.3 161.4 160.6 Q 170.7 145.0 185.9 129.9 Z" stroke="none" stroke-width="1" fill="#bfdbfe"/>
+<path d="M 190.3 134.3 Q 186.4 138.1 182.0 140.0 Q 183.9 135.6 187.7 131.7 Z" stroke="none" stroke-width="1" fill="#2563eb"/>
+<line x1="63.0" y1="95.0" x2="160.0" y2="154.0" stroke="#64748b" stroke-width="4"/>
+<text x="266.0" y="54.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">torch</text>
+<text x="56.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">rod</text>
+<line x1="213.0" y1="200.0" x2="123.0" y2="200.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="123.0" y1="200.0" x2="131.6" y2="194.8" stroke="#2563eb" stroke-width="3"/>
+<line x1="123.0" y1="200.0" x2="131.6" y2="205.2" stroke="#2563eb" stroke-width="3"/>
+<text x="168.0" y="24.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leftward</text>
+<text x="168.0" y="230.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the rod goes first: thin plate</text>
+<rect x="345.0" y="160.0" width="295.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 355 160 Q 424.0 146 493 160 Z" stroke="#1f2933" stroke-width="1" fill="#fb923c"/>
+<circle cx="493.0" cy="160.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<path d="M 585 62 L 517 130" stroke="#eab308" stroke-width="9" fill="none"/>
+<path d="M 517.1 136.1 Q 502.0 151.3 486.4 160.6 Q 495.7 145.0 510.9 129.9 Z" stroke="none" stroke-width="1" fill="#bfdbfe"/>
+<path d="M 515.3 134.3 Q 511.4 138.1 507.0 140.0 Q 508.9 135.6 512.7 131.7 Z" stroke="none" stroke-width="1" fill="#2563eb"/>
+<line x1="388.0" y1="95.0" x2="485.0" y2="154.0" stroke="#64748b" stroke-width="4"/>
+<text x="591.0" y="54.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">torch</text>
+<text x="381.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">rod</text>
+<line x1="448.0" y1="200.0" x2="538.0" y2="200.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="538.0" y1="200.0" x2="529.4" y2="205.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="538.0" y1="200.0" x2="529.4" y2="194.8" stroke="#2563eb" stroke-width="3"/>
+<text x="493.0" y="24.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rightward</text>
+<text x="493.0" y="230.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the torch goes first: thick plate</text>
+<text x="118.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">moves</text>
+<text x="444.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">moves</text>
+</svg>

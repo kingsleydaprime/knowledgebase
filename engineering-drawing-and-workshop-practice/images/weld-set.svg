@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" width="660" height="400" role="img">
+<title>A gas welding set</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 70 350 L 70 156 Q 70 136 90.48 130 L 113.52000000000001 130 Q 134 136 134 156 L 134 350 Z" stroke="#1f2933" stroke-width="1.8" fill="#334155"/>
+<rect x="95.0" y="114.0" width="14.0" height="16.0" fill="#eab308" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="102.0" y="368.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">oxygen</text>
+<path d="M 190 350 L 190 191 Q 190 171 215.6 165 L 244.4 165 Q 270 171 270 191 L 270 350 Z" stroke="#1f2933" stroke-width="1.8" fill="#7f1d1d"/>
+<rect x="223.0" y="149.0" width="14.0" height="16.0" fill="#eab308" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="230.0" y="368.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">acetylene</text>
+<rect x="88.0" y="80.0" width="28.0" height="18.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="89.0" cy="66.0" r="12" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="115.0" cy="66.0" r="12" fill="#ffffff" stroke="#1f2933"/>
+<line x1="89.0" y1="66.0" x2="95.0" y2="60.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="115.0" y1="66.0" x2="110.0" y2="60.0" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="116.0" y="83.0" width="26.0" height="12.0" fill="#059669" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="216.0" y="115.0" width="28.0" height="18.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="217.0" cy="101.0" r="12" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="243.0" cy="101.0" r="12" fill="#ffffff" stroke="#1f2933"/>
+<line x1="217.0" y1="101.0" x2="223.0" y2="95.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="243.0" y1="101.0" x2="238.0" y2="95.0" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="244.0" y="118.0" width="26.0" height="12.0" fill="#059669" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<path d="M 142 89 C 330 40 330 250 452 262" stroke="#2563eb" stroke-width="5" fill="none"/>
+<path d="M 270 124 C 370 130 330 290 452 280" stroke="#dc2626" stroke-width="5" fill="none"/>
+<rect x="452.0" y="256.0" width="90.0" height="30.0" fill="#eab308" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<circle cx="470.0" cy="250.0" r="7" fill="#2563eb" stroke="#1f2933"/>
+<circle cx="470.0" cy="292.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<path d="M 542 271 L 585 271 L 606 292" stroke="#eab308" stroke-width="9" fill="none"/>
+<path d="M 612.6 290.4 Q 634.7 312.6 648.3 335.3 Q 625.6 321.7 603.4 299.6 Z" stroke="none" stroke-width="1" fill="#bfdbfe"/>
+<path d="M 609.9 293.1 Q 615.5 298.7 618.2 305.2 Q 611.7 302.5 606.1 296.9 Z" stroke="none" stroke-width="1" fill="#2563eb"/>
+<line x1="146.0" y1="26.0" x2="104.0" y2="60.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="104.0" cy="60.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="150.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">regulator, with two gauges</text>
+<line x1="296.0" y1="56.0" x2="141.0" y2="88.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="141.0" cy="88.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="300.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">flashback arrestor</text>
+<line x1="416.0" y1="136.0" x2="324.0" y2="153.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="324.0" cy="153.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="420.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">hoses</text>
+<line x1="560.0" y1="219.0" x2="520.0" y2="258.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="520.0" cy="258.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="560.0" y="214.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">blowpipe (torch)</text>
+<line x1="545.0" y1="326.0" x2="600.0" y2="286.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="600.0" cy="286.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="545.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">nozzle and flame</text>
+<line x1="400.0" y1="316.0" x2="468.0" y2="296.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="468.0" cy="296.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="400.0" y="330.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">control valves</text>
+<line x1="44.0" y1="96.0" x2="95.0" y2="121.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="95.0" cy="121.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="40.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">valve</text>
+<text x="330.0" y="386.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">blue: oxygen. Red: acetylene.</text>
+</svg>

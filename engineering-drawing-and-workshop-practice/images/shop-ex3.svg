@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240" role="img">
+<title>A bar turned down in two cuts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="52.0" width="380.0" height="120.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="110.0" y="55.6" width="310.0" height="112.8" fill="#fdba74" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="110.0" y="59.2" width="310.0" height="105.6" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<line x1="20.0" y1="112.0" x2="450.0" y2="112.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+<line x1="60.0" y1="52.0" x2="60.0" y2="172.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="172.0" x2="54.8" y2="163.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="172.0" x2="65.2" y2="163.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="172.0" x2="60.0" y2="52.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="52.0" x2="65.2" y2="60.6" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="52.0" x2="54.8" y2="60.6" stroke="#059669" stroke-width="1.5"/>
+<text x="68.0" y="116.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<line x1="250.0" y1="59.2" x2="250.0" y2="164.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="250.0" y1="164.8" x2="244.8" y2="156.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="250.0" y1="164.8" x2="255.2" y2="156.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="250.0" y1="164.8" x2="250.0" y2="59.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="250.0" y1="59.2" x2="255.2" y2="67.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="250.0" y1="59.2" x2="244.8" y2="67.8" stroke="#059669" stroke-width="1.5"/>
+<text x="258.0" y="116.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">44 mm</text>
+<line x1="110.0" y1="200.0" x2="420.0" y2="200.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="420.0" y1="200.0" x2="411.4" y2="205.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="420.0" y1="200.0" x2="411.4" y2="194.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="420.0" y1="200.0" x2="110.0" y2="200.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="110.0" y1="200.0" x2="118.6" y2="194.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="110.0" y1="200.0" x2="118.6" y2="205.2" stroke="#059669" stroke-width="1.5"/>
+<text x="265.0" y="194.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 mm</text>
+<text x="280.0" y="230.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">first cut: 50 to 47 mm. Second cut: 47 to 44 mm.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" width="660" height="320" role="img">
+<title>The blank of an open tray</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="36.0" width="50.0" height="50.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="0.8"/>
+<text x="65.0" y="66.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cut</text>
+<rect x="290.0" y="36.0" width="50.0" height="50.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="0.8"/>
+<text x="315.0" y="66.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cut</text>
+<rect x="40.0" y="236.0" width="50.0" height="50.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="0.8"/>
+<text x="65.0" y="266.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cut</text>
+<rect x="290.0" y="236.0" width="50.0" height="50.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="0.8"/>
+<text x="315.0" y="266.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cut</text>
+<path d="M 90.0 36.0 L 290.0 36.0 L 290.0 86.0 L 340.0 86.0 L 340.0 236.0 L 290.0 236.0 L 290.0 286.0 L 90.0 286.0 L 90.0 236.0 L 40.0 236.0 L 40.0 86.0 L 90.0 86.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 90 86 L 290 86 L 290 236 L 90 236 Z" stroke="#1f2933" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="190.0" y="166.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 × 150</text>
+<line x1="40.0" y1="22.0" x2="340.0" y2="22.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="340.0" y1="22.0" x2="331.4" y2="27.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="340.0" y1="22.0" x2="331.4" y2="16.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="340.0" y1="22.0" x2="40.0" y2="22.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="40.0" y1="22.0" x2="48.6" y2="16.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="40.0" y1="22.0" x2="48.6" y2="27.2" stroke="#059669" stroke-width="1.5"/>
+<text x="190.0" y="16.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">300 mm</text>
+<line x1="352.0" y1="36.0" x2="352.0" y2="286.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="352.0" y1="286.0" x2="346.8" y2="277.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="352.0" y1="286.0" x2="357.2" y2="277.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="352.0" y1="286.0" x2="352.0" y2="36.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="352.0" y1="36.0" x2="357.2" y2="44.6" stroke="#059669" stroke-width="1.5"/>
+<line x1="352.0" y1="36.0" x2="346.8" y2="44.6" stroke="#059669" stroke-width="1.5"/>
+<text x="360.0" y="165.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">250 mm</text>
+<path d="M 440.0 150.0 L 500.0 96.0 L 640.0 96.0 L 580.0 150.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#94a3b8"/>
+<path d="M 440.0 150.0 L 580.0 150.0 L 580.0 194.0 L 440.0 194.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 580.0 150.0 L 640.0 96.0 L 640.0 140.0 L 580.0 194.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#e2e8f0"/>
+<line x1="500.0" y1="96.0" x2="500.0" y2="138.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="500.0" y1="138.0" x2="626.0" y2="138.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="500.0" y1="138.0" x2="487.0" y2="150.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="540.0" y="222.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">folded</text>
+</svg>

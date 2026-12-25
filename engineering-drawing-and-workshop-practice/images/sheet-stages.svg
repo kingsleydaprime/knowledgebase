@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" width="700" height="190" role="img">
+<title>From flat sheet to finished part</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="74.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. mark out</text>
+<rect x="16.0" y="32.0" width="116.0" height="106.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 44 40 L 104 40 L 104 60 L 124 60 L 124 110 L 104 110 L 104 130 L 44 130 L 44 110 L 24 110 L 24 60 L 44 60 Z" stroke="#dc2626" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+<text x="212.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. cut</text>
+<path d="M 182.0 40.0 L 242.0 40.0 L 242.0 60.0 L 262.0 60.0 L 262.0 110.0 L 242.0 110.0 L 242.0 130.0 L 182.0 130.0 L 182.0 110.0 L 162.0 110.0 L 162.0 60.0 L 182.0 60.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 182 60 L 242 60 L 242 110 L 182 110 Z" stroke="#6b7280" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<text x="350.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. make holes</text>
+<path d="M 320.0 40.0 L 380.0 40.0 L 380.0 60.0 L 400.0 60.0 L 400.0 110.0 L 380.0 110.0 L 380.0 130.0 L 320.0 130.0 L 320.0 110.0 L 300.0 110.0 L 300.0 60.0 L 320.0 60.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 320 60 L 380 60 L 380 110 L 320 110 Z" stroke="#6b7280" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<circle cx="335.0" cy="85.0" r="6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="365.0" cy="85.0" r="6" fill="#ffffff" stroke="#1f2933"/>
+<text x="488.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. bend</text>
+<path d="M 444.0 74.0 L 508.0 74.0 L 508.0 124.0 L 444.0 124.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#e2e8f0"/>
+<path d="M 444.0 74.0 L 470.0 48.0 L 534.0 48.0 L 508.0 74.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#94a3b8"/>
+<path d="M 508.0 74.0 L 534.0 48.0 L 534.0 98.0 L 508.0 124.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="508.0" y1="74.0" x2="508.0" y2="124.0" stroke="#ffffff" stroke-width="4"/>
+<line x1="505.0" y1="74.0" x2="505.0" y2="124.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="511.0" y1="74.0" x2="511.0" y2="122.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="626.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. join</text>
+<path d="M 582.0 74.0 L 646.0 74.0 L 646.0 124.0 L 582.0 124.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#e2e8f0"/>
+<path d="M 582.0 74.0 L 608.0 48.0 L 672.0 48.0 L 646.0 74.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#94a3b8"/>
+<path d="M 646.0 74.0 L 672.0 48.0 L 672.0 98.0 L 646.0 124.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="646.0" cy="80.0" r="3.4" fill="#fb923c" stroke="#1f2933"/>
+<circle cx="646.0" cy="92.0" r="3.4" fill="#fb923c" stroke="#1f2933"/>
+<circle cx="646.0" cy="104.0" r="3.4" fill="#fb923c" stroke="#1f2933"/>
+<circle cx="646.0" cy="116.0" r="3.4" fill="#fb923c" stroke="#1f2933"/>
+</svg>

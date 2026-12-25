@@ -1335,3 +1335,15 @@ PAPERS.update({
               ("Mock Exam 2: a hanging rope, two leaves, and a triangular roof end", _M128 + "2"),
               ("Mock Exam 3: too big and too small, the endless trumpet, and a gutter", _M128 + "3")],
 })
+_M123 = "old-unilag-systems-engineering/100l/phs-123-mock-exam-"
+PAPERS.update({
+  "PHS 123": [("Mock Exam 1: a metal cylinder, squeezed air, and a ball in oil", _M123 + "1"),
+              ("Mock Exam 2: the wall of a pipe, water from a tap, and heating oil", _M123 + "2"),
+              ("Mock Exam 3: fifty swings, an echo on the screen, and five tuning forks", _M123 + "3")],
+})
+_M121 = "old-unilag-systems-engineering/100l/meg-121-mock-exam-"
+PAPERS.update({
+  "MEG 121": [("Mock Exam 1: a V groove, a steel bracket, and seven mistakes", _M121 + "1"),
+              ("Mock Exam 2: three flames, a threaded hole, and an oven tray", _M121 + "2"),
+              ("Mock Exam 3: a closed room, a big iron disc, and a press that is too small", _M121 + "3")],
+})

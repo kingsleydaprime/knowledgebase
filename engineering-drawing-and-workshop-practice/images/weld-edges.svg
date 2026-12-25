@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="600" height="210" role="img">
+<title>Edges for thin and thick plate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="90.0" width="95.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="145.0" y="90.0" width="95.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="140.0" y="140.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">up to about 3 mm:</text>
+<text x="140.0" y="160.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">square edges, small gap</text>
+<path d="M 330.0 70.0 L 412.0 70.0 L 440.0 118.0 L 330.0 118.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 556.0 70.0 L 474.0 70.0 L 446.0 118.0 L 556.0 118.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<text x="443.0" y="150.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">thicker: a V</text>
+<path d="M 420 84 Q 443 72 466 84" stroke="#059669" stroke-width="1.8" fill="none"/>
+<text x="443.0" y="58.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60° to 80°</text>
+<text x="300.0" y="194.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The V lets the flame reach the bottom.</text>
+</svg>

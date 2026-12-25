@@ -32,7 +32,11 @@ _M101 = "unilag-ccmas-systems-engineering/100l/mth-101-mock-exam-"
 _M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
 _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 _M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
+_M107 = "unilag-ccmas-systems-engineering/100l/phy-107-mock-exam-"
 PAPERS = {
+  "PHY 107": [("Mock Exam 1: a trolley on a slope, a dense glass, and an unknown liquid", _M107 + "1"),
+              ("Mock Exam 2: a lamp far away, a block of unknown weight, and a careless pendulum", _M107 + "2"),
+              ("Mock Exam 3: a dropped ball, two torch cells, and hot soup", _M107 + "3")],
   "MTH 101": [("Mock Exam 1: sports day, a bouncing ball and the cube roots of −8", _M101 + "1"),
               ("Mock Exam 2: a tide, a square root by hand and the fifth roots of 1", _M101 + "2"),
               ("Mock Exam 3: breakfast at the junction, the price of an orange and a rolling wheel", _M101 + "3")],
@@ -142,9 +146,12 @@ COURSES = [
     ("Gravitation, Kepler's laws, escape velocity and orbits", ["astronomy/06-gravity-and-relativity"]),
   ]),
   C(100, 1, "PHY 107", "General Physics Practical I", "1", "C", topics=[
-    ("The treatment of measurement errors", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors"]),
+    ("The treatment of measurement errors", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors", "mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2"]),
     ("Graphical analysis of results", ['physics/03-errors-and-graphs']),
-    ("Experiments with meters, the oscilloscope, mechanical and resonant systems, light, heat and viscosity", ['physics/24-lab-work-1-meters-and-the-oscilloscope', 'physics/25-lab-work-2-mechanics-heat-light-and-viscosity']),
+    ("Experiments with meters and the oscilloscope", ['physics/24-lab-work-1-meters-and-the-oscilloscope']),
+    ("Experiments with mechanical and resonant systems", ['physics/25-lab-work-2-mechanics-and-resonance']),
+    ("Experiments on heat", ['physics/26-lab-work-3-heat']),
+    ("Experiments on light and viscosity", ['physics/27-lab-work-4-light-and-viscosity']),
   ]),
   C(100, 1, "LAG-GET 103", "Engineering Applied Mathematics", "2", "C", prereq="MTH 101", topics=[
     ("Vectors in one to three dimensions and their components", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
@@ -424,8 +431,8 @@ COURSES = [
     ("Safety systems in engineering practice and in each workshop", ["engineering-design-and-prototyping/32-safety-and-risk"]),
     ("Measuring tools: rules, protractors, micrometers, vernier calipers and angle blocks", ['engineering-drawing-and-workshop-practice/08-measuring-tools']),
     ("Hand tools in the fitting shop and the wood shop", ['engineering-drawing-and-workshop-practice/09-fitting-shop-hand-tools', 'engineering-drawing-and-workshop-practice/10-wood-shop-tools']),
-    ("Oxy-acetylene welding", ['engineering-drawing-and-workshop-practice/11-oxy-acetylene-welding']),
-    ("Machine shop machines and power tools: sketching and labelling them", ['engineering-drawing-and-workshop-practice/12-machine-shop-machines-and-power-tools']),
+    ("Oxy-acetylene welding", ['engineering-drawing-and-workshop-practice/11-oxy-acetylene-welding', 'engineering-drawing-and-workshop-practice/12-oxy-acetylene-welding-2']),
+    ("Machine shop machines and power tools: sketching and labelling them", ['engineering-drawing-and-workshop-practice/13-machine-shop-machines-and-power-tools', 'engineering-drawing-and-workshop-practice/14-machine-shop-2']),
     ("Projects on the power saw, lathe, shaping machine and milling machine", ["engineering-design-and-prototyping/34-manufacturing-processes"]),
   ]),
   C(200, 2, "LAG-SSG 252", "Introduction to Numerical Methods", "2", "C", topics=[

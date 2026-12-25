@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" role="img">
+<title>Good and bad welds in section</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="70.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="120.0" y="70.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 89 70 Q 115 54 141 70 L 122 104 Q 115 111 108 104 Z" stroke="#1f2933" stroke-width="1.2" fill="#fb923c"/>
+<text x="115.0" y="152.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">good weld</text>
+<rect x="235.0" y="70.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="335.0" y="70.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 304 70 Q 330 54 356 70 L 335 86 L 325 86 Z" stroke="#1f2933" stroke-width="1.2" fill="#fb923c"/>
+<circle cx="330.0" cy="96.0" r="15" fill="none" stroke="#dc2626"/>
+<text x="330.0" y="152.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">did not go through</text>
+<rect x="450.0" y="70.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="550.0" y="70.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 519 70 Q 545 54 571 70 L 552 104 Q 545 111 538 104 Z" stroke="#1f2933" stroke-width="1.2" fill="#fb923c"/>
+<path d="M 519.0 69.0 L 505.0 69.0 L 516.0 81.0 Z" stroke="#dc2626" stroke-width="1.6" fill="#ffffff"/>
+<path d="M 571.0 69.0 L 585.0 69.0 L 574.0 81.0 Z" stroke="#dc2626" stroke-width="1.6" fill="#ffffff"/>
+<text x="545.0" y="152.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">undercut</text>
+<rect x="20.0" y="215.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="120.0" y="215.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 89 215 Q 115 199 141 215 L 122 249 Q 115 256 108 249 Z" stroke="#1f2933" stroke-width="1.2" fill="#fb923c"/>
+<circle cx="107.0" cy="220.0" r="3" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="121.0" cy="227.0" r="3" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="113.0" cy="237.0" r="3" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="125.0" cy="217.0" r="3" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="102.0" cy="213.0" r="3" fill="#ffffff" stroke="#1f2933"/>
+<text x="115.0" y="297.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gas holes (porosity)</text>
+<rect x="235.0" y="215.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="335.0" y="215.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 304 215 L 356 215 L 346 249 Q 344 277 330 273 Q 316 277 314 249 Z" stroke="#1f2933" stroke-width="1.2" fill="#fb923c"/>
+<path d="M 312 214 Q 330 241 348 214 Z" stroke="#ffffff" stroke-width="1" fill="#ffffff"/>
+<text x="330.0" y="297.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">burn-through</text>
+<rect x="450.0" y="215.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="550.0" y="215.0" width="90.0" height="34.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 505 215 Q 545 181 585 215 Z" stroke="#1f2933" stroke-width="1.2" fill="#fb923c"/>
+<line x1="505.0" y1="216.0" x2="585.0" y2="216.0" stroke="#dc2626" stroke-width="3"/>
+<text x="545.0" y="297.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lack of fusion</text>
+</svg>

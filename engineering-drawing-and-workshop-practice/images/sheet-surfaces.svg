@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>Four ways to make a surface</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 20.0 130.0 L 26.0 137.0 L 32.0 138.8 L 38.0 133.8 L 44.0 126.0 L 50.0 121.2 L 56.0 123.0 L 62.0 130.2 L 68.0 137.1 L 74.0 138.7 L 80.0 133.7 L 86.0 125.9 L 92.0 121.2 L 98.0 123.1 L 104.0 130.3 L 154.0 70.3 L 148.0 63.1 L 142.0 61.2 L 136.0 65.9 L 130.0 73.7 L 124.0 78.7 L 118.0 77.1 L 112.0 70.2 L 106.0 63.0 L 100.0 61.2 L 94.0 66.0 L 88.0 73.8 L 82.0 78.8 L 76.0 77.0 L 70.0 70.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#bfdbfe"/>
+<path d="M 20 130.0 L 26 137.0 L 32 138.8 L 38 133.8 L 44 126.0 L 50 121.2 L 56 123.0 L 62 130.2 L 68 137.1 L 74 138.7 L 80 133.7 L 86 125.9 L 92 121.2 L 98 123.1 L 104 130.3" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<line x1="116.0" y1="140.0" x2="160.0" y2="86.0" stroke="#059669" stroke-width="2.6"/>
+<line x1="160.0" y1="86.0" x2="158.6" y2="95.9" stroke="#059669" stroke-width="2.6"/>
+<line x1="160.0" y1="86.0" x2="150.6" y2="89.4" stroke="#059669" stroke-width="2.6"/>
+<text x="90.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">extrude</text>
+<path d="M 278 160 L 294 140 L 298 118 L 282 92 L 274 74 L 284 56 L 236 56 L 246 74 L 238 92 L 222 118 L 226 140 L 242 160 Z" stroke="#1f2933" stroke-width="1.2" fill="#bfdbfe"/>
+<path d="M 236 56 A 24 7 0 0 0 284 56 A 24 7 0 0 0 236 56" stroke="#1f2933" stroke-width="1.2" fill="#dbeafe"/>
+<path d="M 278 160 L 294 140 L 298 118 L 282 92 L 274 74 L 284 56" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<line x1="260.0" y1="32.0" x2="260.0" y2="170.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="8 4 2 4"/>
+<path d="M 278.8 44.8 A 20 20 0 0 1 241.2 44.8" stroke="#059669" stroke-width="2.4" fill="none"/>
+<line x1="242.5" y1="47.7" x2="241.2" y2="44.8" stroke="#059669" stroke-width="2.4"/>
+<line x1="241.2" y1="44.8" x2="249.5" y2="50.5" stroke="#059669" stroke-width="2.4"/>
+<line x1="241.2" y1="44.8" x2="240.1" y2="54.8" stroke="#059669" stroke-width="2.4"/>
+<text x="260.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">revolve</text>
+<path d="M 380 150 C 430 150 420 70 490 70" stroke="#93c5fd" stroke-width="30" fill="none"/>
+<path d="M 380 150 C 430 150 420 70 490 70" stroke="#059669" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<path d="M 380 135 A 7 15 0 0 0 380 165 A 7 15 0 0 0 380 135" stroke="#dc2626" stroke-width="3.4" fill="#dbeafe"/>
+<text x="435.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sweep</text>
+<path d="M 556.0 150.0 L 590.0 66.0 L 638.0 66.0 L 672.0 150.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#bfdbfe"/>
+<path d="M 556.0 150.0 L 642.0 150.0 L 672.0 132.0 L 586.0 132.0 Z" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<path d="M 590 66 A 24 8 0 0 1 638 66 A 24 8 0 0 1 590 66" stroke="#dc2626" stroke-width="3.2" fill="#dbeafe"/>
+<text x="614.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">loft</text>
+<text x="350.0" y="218.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red: the shape you draw. Green: how it moves.</text>
+</svg>

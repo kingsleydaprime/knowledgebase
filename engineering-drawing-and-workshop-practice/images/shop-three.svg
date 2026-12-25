@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 270" width="580" height="270" role="img">
+<title>Speed, feed and depth of cut</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="80.0" width="230.0" height="100.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="270.0" y="94.0" width="230.0" height="72.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="20.0" y1="130.0" x2="520.0" y2="130.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+<path d="M 270.0 166.0 L 300.0 176.0 L 300.0 236.0 L 268.0 236.0 L 268.0 182.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<text x="312.0" y="226.0" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">tool</text>
+<line x1="258.0" y1="214.0" x2="180.0" y2="214.0" stroke="#059669" stroke-width="3"/>
+<line x1="180.0" y1="214.0" x2="188.6" y2="208.8" stroke="#059669" stroke-width="3"/>
+<line x1="180.0" y1="214.0" x2="188.6" y2="219.2" stroke="#059669" stroke-width="3"/>
+<text x="168.0" y="218.0" font-size="14" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">feed</text>
+<line x1="150.0" y1="100.0" x2="150.0" y2="160.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="150.0" y1="160.0" x2="144.8" y2="151.4" stroke="#2563eb" stroke-width="3"/>
+<line x1="150.0" y1="160.0" x2="155.2" y2="151.4" stroke="#2563eb" stroke-width="3"/>
+<text x="162.0" y="118.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">cutting speed</text>
+<line x1="270.0" y1="180.0" x2="420.0" y2="180.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="404.0" y1="166.0" x2="404.0" y2="180.0" stroke="#dc2626" stroke-width="3"/>
+<text x="414.0" y="190.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">depth of cut</text>
+<text x="290.0" y="30.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The bar turns, so its surface comes down past the tool.</text>
+<path d="M 511.1 105.6 A 26 26 0 1 1 511.1 154.4" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="515.0" y1="155.5" x2="511.1" y2="154.4" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="511.1" y1="154.4" x2="520.7" y2="151.8" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="511.1" y1="154.4" x2="518.0" y2="161.7" stroke="#2563eb" stroke-width="2.4"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="600" height="210" role="img">
+<title>A bead seen from above</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="540.0" height="62.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="30.0" y="106.0" width="540.0" height="62.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 560 86 Q 538 104 560 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 543 86 Q 521 104 543 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 526 86 Q 504 104 526 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 509 86 Q 487 104 509 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 492 86 Q 470 104 492 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 475 86 Q 453 104 475 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 458 86 Q 436 104 458 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 441 86 Q 419 104 441 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 424 86 Q 402 104 424 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 407 86 Q 385 104 407 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 390 86 Q 368 104 390 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 373 86 Q 351 104 373 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 356 86 Q 334 104 356 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 339 86 Q 317 104 339 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 322 86 Q 300 104 322 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 305 86 Q 283 104 305 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 288 86 Q 266 104 288 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 271 86 Q 249 104 271 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 254 86 Q 232 104 254 122" stroke="#c2410c" stroke-width="2.4" fill="none"/>
+<path d="M 566 86 L 240 86 Q 218 104 240 122 L 566 122" stroke="#1f2933" stroke-width="1.4" fill="none"/>
+<circle cx="236.0" cy="104.0" r="15" fill="#dc2626" stroke="#1f2933"/>
+<line x1="110.0" y1="62.0" x2="224.0" y2="100.0" stroke="#64748b" stroke-width="5"/>
+<circle cx="60.0" cy="104.0" r="7" fill="#fb923c" stroke="#1f2933"/>
+<circle cx="130.0" cy="104.0" r="7" fill="#fb923c" stroke="#1f2933"/>
+<line x1="260.0" y1="33.0" x2="238.0" y2="90.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="238.0" cy="90.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="260.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">pool</text>
+<line x1="110.0" y1="33.0" x2="130.0" y2="66.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="130.0" cy="66.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="110.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">rod</text>
+<line x1="440.0" y1="33.0" x2="430.0" y2="86.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="430.0" cy="86.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="440.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">finished bead</text>
+<line x1="100.0" y1="178.0" x2="130.0" y2="112.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="130.0" cy="112.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="100.0" y="192.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">tacks</text>
+<line x1="330.0" y1="188.0" x2="230.0" y2="188.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="230.0" y1="188.0" x2="238.6" y2="182.8" stroke="#2563eb" stroke-width="3"/>
+<line x1="230.0" y1="188.0" x2="238.6" y2="193.2" stroke="#2563eb" stroke-width="3"/>
+<text x="345.0" y="192.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">direction of travel</text>
+</svg>

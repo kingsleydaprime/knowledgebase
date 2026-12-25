@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" width="520" height="440" role="img">
+<title>A pillar drilling machine</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="120.0" y="395.0" width="230.0" height="26.0" fill="#64748b" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="290.0" y="60.0" width="26.0" height="335.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="150.0" y="40.0" width="200.0" height="90.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="320.0" y="56.0" width="62.0" height="60.0" fill="#64748b" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="172.0" y="26.0" width="190.0" height="14.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="196.0" y="130.0" width="22.0" height="50.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 190.0 180.0 L 224.0 180.0 L 218.0 210.0 L 196.0 210.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<rect x="203.0" y="210.0" width="8.0" height="58.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 203.0 268.0 L 211.0 268.0 L 207.0 276.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#e2e8f0"/>
+<line x1="203.0" y1="222.0" x2="211.0" y2="216.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="203.0" y1="234.0" x2="211.0" y2="228.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="203.0" y1="246.0" x2="211.0" y2="240.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="203.0" y1="258.0" x2="211.0" y2="252.0" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="140.0" y="318.0" width="176.0" height="16.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="170.0" y="290.0" width="74.0" height="28.0" fill="#fb923c" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<circle cx="160.0" cy="100.0" r="8" fill="#1f2933" stroke="none"/>
+<line x1="160.0" y1="100.0" x2="104.0" y2="140.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="104.0" cy="140.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<line x1="260.0" y1="21.0" x2="270.0" y2="30.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="270.0" cy="30.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="260.0" y="16.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">belt and pulleys</text>
+<line x1="436.0" y1="56.0" x2="380.0" y2="80.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="380.0" cy="80.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="440.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">motor</text>
+<line x1="60.0" y1="166.0" x2="102.0" y2="146.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="102.0" cy="146.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="60.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">feed handle</text>
+<line x1="60.0" y1="212.0" x2="192.0" y2="196.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="192.0" cy="196.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="60.0" y="226.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">chuck</text>
+<line x1="60.0" y1="248.0" x2="202.0" y2="244.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="202.0" cy="244.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="60.0" y="262.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">drill</text>
+<line x1="60.0" y1="292.0" x2="170.0" y2="302.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="170.0" cy="302.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="60.0" y="306.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">workpiece</text>
+<line x1="60.0" y1="332.0" x2="140.0" y2="328.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="140.0" cy="328.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="60.0" y="346.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">table</text>
+<line x1="396.0" y1="226.0" x2="316.0" y2="226.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="316.0" cy="226.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="400.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">column</text>
+<line x1="396.0" y1="408.0" x2="350.0" y2="408.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="350.0" cy="408.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="400.0" y="412.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">base</text>
+<line x1="396.0" y1="154.0" x2="218.0" y2="154.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="218.0" cy="154.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="400.0" y="158.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">spindle</text>
+</svg>

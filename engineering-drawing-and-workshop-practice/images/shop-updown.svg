@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" role="img">
+<title>Up milling and down milling</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 20 172 L 160 172 Q 196 170 212 144 L 310 144 L 310 212 L 20 212 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 160 172 Q 196 170 212 144 L 222 144 Q 204 174 160 172 Z" stroke="#1f2933" stroke-width="1" fill="#fb923c"/>
+<path d="M 220.0 112.0 L 206.3 124.5 L 205.2 128.3 L 208.5 147.3 L 190.1 149.4 L 187.0 151.7 L 178.5 169.1 L 162.4 159.9 L 158.5 160.0 L 141.5 169.1 L 133.8 152.2 L 130.6 149.9 L 111.5 147.3 L 115.2 129.1 L 113.9 125.4 L 100.0 112.0 L 113.7 99.5 L 114.8 95.7 L 111.5 76.7 L 129.9 74.6 L 133.0 72.3 L 141.5 54.9 L 157.6 64.1 L 161.5 64.0 L 178.5 54.9 L 186.2 71.8 L 189.4 74.1 L 208.5 76.7 L 204.8 94.9 L 206.1 98.6 Z" stroke="#1f2933" stroke-width="1.6" fill="#94a3b8"/>
+<circle cx="160.0" cy="112.0" r="9" fill="#eab308" stroke="#1f2933"/>
+<path d="M 189.4 95.0 A 34 34 0 0 0 130.6 95.0" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="133.6" y1="90.6" x2="130.6" y2="95.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="130.6" y1="95.0" x2="131.2" y2="85.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="130.6" y1="95.0" x2="139.7" y2="90.9" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="245.0" y1="192.0" x2="155.0" y2="192.0" stroke="#059669" stroke-width="3"/>
+<line x1="155.0" y1="192.0" x2="163.6" y2="186.8" stroke="#059669" stroke-width="3"/>
+<line x1="155.0" y1="192.0" x2="163.6" y2="197.2" stroke="#059669" stroke-width="3"/>
+<text x="150.0" y="197.0" font-size="13" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">job moves</text>
+<text x="165.0" y="238.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">up milling</text>
+<text x="165.0" y="259.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">teeth against the feed, chip starts thin</text>
+<path d="M 350 172 L 490 172 Q 526 170 542 144 L 640 144 L 640 212 L 350 212 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 490 172 Q 526 170 542 144 L 552 144 Q 534 174 490 172 Z" stroke="#1f2933" stroke-width="1" fill="#fb923c"/>
+<path d="M 550.0 112.0 L 536.3 124.5 L 535.2 128.3 L 538.5 147.3 L 520.1 149.4 L 517.0 151.7 L 508.5 169.1 L 492.4 159.9 L 488.5 160.0 L 471.5 169.1 L 463.8 152.2 L 460.6 149.9 L 441.5 147.3 L 445.2 129.1 L 443.9 125.4 L 430.0 112.0 L 443.7 99.5 L 444.8 95.7 L 441.5 76.7 L 459.9 74.6 L 463.0 72.3 L 471.5 54.9 L 487.6 64.1 L 491.5 64.0 L 508.5 54.9 L 516.2 71.8 L 519.4 74.1 L 538.5 76.7 L 534.8 94.9 L 536.1 98.6 Z" stroke="#1f2933" stroke-width="1.6" fill="#94a3b8"/>
+<circle cx="490.0" cy="112.0" r="9" fill="#eab308" stroke="#1f2933"/>
+<path d="M 460.6 95.0 A 34 34 0 0 1 519.4 95.0" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="516.4" y1="90.6" x2="519.4" y2="95.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="519.4" y1="95.0" x2="510.3" y2="90.9" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="519.4" y1="95.0" x2="518.8" y2="85.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="575.0" y1="192.0" x2="485.0" y2="192.0" stroke="#059669" stroke-width="3"/>
+<line x1="485.0" y1="192.0" x2="493.6" y2="186.8" stroke="#059669" stroke-width="3"/>
+<line x1="485.0" y1="192.0" x2="493.6" y2="197.2" stroke="#059669" stroke-width="3"/>
+<text x="480.0" y="197.0" font-size="13" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">job moves</text>
+<text x="495.0" y="238.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down milling</text>
+<text x="495.0" y="259.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">teeth with the feed, chip starts thick</text>
+</svg>

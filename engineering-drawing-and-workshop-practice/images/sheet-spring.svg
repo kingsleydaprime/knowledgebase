@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
+<title>Springback</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 48 88 L 110 160 L 172 88" stroke="#64748b" stroke-width="9" fill="none"/>
+<path d="M 94.0 50.0 L 126.0 50.0 L 126.0 105.0 L 110.0 150.0 L 94.0 105.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#fbbf24"/>
+<text x="110.0" y="200.0" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bent to 92°</text>
+<path d="M 249 96 L 320 160 L 391 96" stroke="#64748b" stroke-width="9" fill="none"/>
+<path d="M 304.0 10.0 L 336.0 10.0 L 336.0 65.0 L 320.0 110.0 L 304.0 65.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#fbbf24"/>
+<line x1="354.0" y1="78.0" x2="354.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="354.0" y1="40.0" x2="359.2" y2="48.6" stroke="#1f2933" stroke-width="3"/>
+<line x1="354.0" y1="40.0" x2="348.8" y2="48.6" stroke="#1f2933" stroke-width="3"/>
+<text x="320.0" y="200.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the punch lifts</text>
+<path d="M 459 96 L 530 160 L 601 96" stroke="#64748b" stroke-width="9" fill="none"/>
+<text x="530.0" y="200.0" font-size="14.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">opens to 90°</text>
+<text x="320.0" y="222.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the change of angle is drawn bigger than it is</text>
+</svg>

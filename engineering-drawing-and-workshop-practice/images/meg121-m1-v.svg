@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img">
+<title>A V groove</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40.0 70.0 L 153.4 70.0 L 240.0 220.0 L 40.0 220.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 440.0 70.0 L 326.6 70.0 L 240.0 220.0 L 440.0 220.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 153.4 70.0 L 326.6 70.0 L 240.0 220.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#fb923c"/>
+<line x1="240.0" y1="70.0" x2="240.0" y2="220.0" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="153.4" y1="52.0" x2="326.6" y2="52.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="326.6" y1="52.0" x2="318.0" y2="57.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="326.6" y1="52.0" x2="318.0" y2="46.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="326.6" y1="52.0" x2="153.4" y2="52.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="153.4" y1="52.0" x2="162.0" y2="46.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="153.4" y1="52.0" x2="162.0" y2="57.2" stroke="#059669" stroke-width="1.5"/>
+<text x="240.0" y="46.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5.77 mm</text>
+<line x1="60.0" y1="72.0" x2="60.0" y2="218.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="218.0" x2="54.8" y2="209.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="218.0" x2="65.2" y2="209.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="218.0" x2="60.0" y2="72.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="72.0" x2="65.2" y2="80.6" stroke="#059669" stroke-width="1.5"/>
+<line x1="60.0" y1="72.0" x2="54.8" y2="80.6" stroke="#059669" stroke-width="1.5"/>
+<text x="68.0" y="149.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5 mm</text>
+<text x="228.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">30°</text>
+<text x="252.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">30°</text>
+<text x="240.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">area = 14.4 mm²</text>
+</svg>

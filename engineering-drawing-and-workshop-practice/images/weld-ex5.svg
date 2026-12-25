@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img">
+<title>A seam of 600 mm</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="50.0" width="83.0" height="36.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="71.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="71.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minute 1</text>
+<text x="71.0" y="126.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 litres</text>
+<rect x="113.0" y="50.0" width="83.0" height="36.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="154.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="154.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minute 2</text>
+<text x="154.0" y="126.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 litres</text>
+<rect x="196.0" y="50.0" width="83.0" height="36.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="237.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="237.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minute 3</text>
+<text x="237.0" y="126.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 litres</text>
+<rect x="279.0" y="50.0" width="83.0" height="36.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="320.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="320.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minute 4</text>
+<text x="320.0" y="126.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 litres</text>
+<rect x="362.0" y="50.0" width="83.0" height="36.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="403.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="403.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minute 5</text>
+<text x="403.0" y="126.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 litres</text>
+<rect x="445.0" y="50.0" width="83.0" height="36.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="486.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="486.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minute 6</text>
+<text x="486.0" y="126.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 litres</text>
+<text x="280.0" y="32.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">600 mm at 100 mm a minute</text>
+</svg>

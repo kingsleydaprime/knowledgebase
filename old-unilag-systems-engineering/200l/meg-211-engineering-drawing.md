@@ -43,6 +43,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]
 6. **[[engineering-design-and-prototyping/21-cad-packages|Professional design tools: Fusion 360, SolidWorks, Solid Edge]]**
 7. **[[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling|Sheet metal and surface modelling]]**
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#What sheet metal is|What sheet metal is]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#From flat sheet to finished part|From flat sheet to finished part]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Cutting a hole with a punch|Cutting a hole with a punch]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#The force of a punch|The force of a punch]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Worked example 1: the force of a punch|Worked example 1: the force of a punch]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#What happens inside a bend|What happens inside a bend]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#The bend allowance|The bend allowance]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Worked example 2: one bend|Worked examples]] (3)
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Cracks and springback|Cracks and springback]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Joining and finishing the edges|Joining and finishing the edges]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Sharp edges|Sharp edges]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Worked example 5: an open box|Worked example 5: an open box]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Surface modelling|Surface modelling]]
+   - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling#Four ways to make a surface|Four ways to make a surface]]
 8. **[[engineering-materials-and-the-environment/08-materials-selection-1|Material selection and rendering]]**
 
 ## About this page

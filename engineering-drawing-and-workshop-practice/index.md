@@ -17,7 +17,7 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 - [[engineering-drawing-and-workshop-practice/03-sectional-views|03 — Sectional Views]]: cutting an object open on paper to show its inside. *Coming soon.*
 - [[engineering-drawing-and-workshop-practice/04-conic-sections-in-drawing|04 — Conic Sections in Drawing]]: constructing the ellipse, parabola and hyperbola. *Coming soon.*
 - [[engineering-drawing-and-workshop-practice/05-development-of-surfaces|05 — Development of Surfaces]]: unfolding a 3D shape into a flat pattern. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling|06 — Sheet Metal and Surface Modelling]]: sheet metal parts and surfaces in CAD. *Coming soon.*
+- [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling|06 — Sheet Metal and Surface Modelling]]: cutting, bending and joining thin metal, and drawing surfaces in CAD.
 
 ### Part 2: the workshop
 
@@ -25,8 +25,10 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 - [[engineering-drawing-and-workshop-practice/08-measuring-tools|08 — Measuring Tools]]: rules, protractors, micrometers, vernier calipers and angle blocks. *Coming soon.*
 - [[engineering-drawing-and-workshop-practice/09-fitting-shop-hand-tools|09 — Fitting Shop Hand Tools]]: files, saws, chisels and the other tools of the fitting shop. *Coming soon.*
 - [[engineering-drawing-and-workshop-practice/10-wood-shop-tools|10 — Wood Shop Tools]]: the tools of the wood shop. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/11-oxy-acetylene-welding|11 — Oxy-Acetylene Welding]]: gas welding, its equipment and safety. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/12-machine-shop-machines-and-power-tools|12 — Machine Shop Machines and Power Tools]]: lathes, drills, milling machines and power tools, sketched and labelled. *Coming soon.*
+- [[engineering-drawing-and-workshop-practice/11-oxy-acetylene-welding|11 — Oxy-Acetylene Welding 1: The Equipment and the Flame]]: the gases, the parts of the set, the three flames, and how long a cylinder lasts.
+- [[engineering-drawing-and-workshop-practice/12-oxy-acetylene-welding-2|12 — Oxy-Acetylene Welding 2: Making the Weld]]: joints, edges, filler rod, faults, safety, cutting and brazing.
+- [[engineering-drawing-and-workshop-practice/13-machine-shop-machines-and-power-tools|13 — Machine Shop 1: The Lathe and the Drill]]: cutting speed and feed, the parts of each machine, and what they make.
+- [[engineering-drawing-and-workshop-practice/14-machine-shop-2|14 — Machine Shop 2: Milling, Shaping, Grinding and Power Tools]]: flat faces, gears, smooth finishes, and tools that you carry.
 
 ## Related
 
@@ -34,4 +36,4 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from GET 102, LAG-GET 101 and LAG-GET 102 that nothing in the vault taught yet. Every lesson is still a stub.
+Planned on 2026-12-17 to cover topics from GET 102, LAG-GET 101 and LAG-GET 102 that nothing in the vault taught yet. Written so far: 06 and 11 to 14 (2026-12-25), for MEG 121. The rest are stubs.

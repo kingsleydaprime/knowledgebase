@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" height="300" role="img">
+<title>Oxygen left in a cylinder</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90 230 L 90 86 Q 90 66 115.6 60 L 144.4 60 Q 170 66 170 86 L 170 230 Z" stroke="#1f2933" stroke-width="1.8" fill="#ffffff"/>
+<rect x="92.0" y="86.0" width="76.0" height="143.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="123.0" y="44.0" width="14.0" height="16.0" fill="#eab308" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="130.0" y="32.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 bar</text>
+<text x="130.0" y="254.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 000 litres</text>
+<path d="M 290 230 L 290 86 Q 290 66 315.6 60 L 344.4 60 Q 370 66 370 86 L 370 230 Z" stroke="#1f2933" stroke-width="1.8" fill="#ffffff"/>
+<rect x="292.0" y="172.4" width="76.0" height="56.6" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="323.0" y="44.0" width="14.0" height="16.0" fill="#eab308" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="330.0" y="32.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">80 bar</text>
+<text x="330.0" y="254.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4000 litres</text>
+<text x="230.0" y="286.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">space inside: 50 litres</text>
+</svg>

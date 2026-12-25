@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>A centre lathe</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="270.0" width="640.0" height="34.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="50.0" y="304.0" width="80.0" height="66.0" fill="#64748b" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="560.0" y="304.0" width="80.0" height="66.0" fill="#64748b" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="36.0" y="110.0" width="150.0" height="160.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="52.0" y="210.0" width="60.0" height="46.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="62.0" cy="226.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="82.0" cy="226.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="102.0" cy="226.0" r="5" fill="#1f2933" stroke="none"/>
+<rect x="186.0" y="128.0" width="34.0" height="104.0" fill="#64748b" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="214.0" y="140.0" width="16.0" height="20.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="214.0" y="200.0" width="16.0" height="20.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="222.0" y="164.0" width="270.0" height="32.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="300.0" y="252.0" width="120.0" height="20.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="322.0" y="236.0" width="76.0" height="16.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="344.0" y="208.0" width="32.0" height="28.0" fill="#eab308" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 344.0 212.0 L 326.0 198.0 L 344.0 222.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#dc2626"/>
+<rect x="300.0" y="272.0" width="120.0" height="44.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<circle cx="330.0" cy="294.0" r="12" fill="#ffffff" stroke="#1f2933"/>
+<path d="M 530.0 270.0 L 530.0 150.0 L 640.0 150.0 L 640.0 270.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#93c5fd"/>
+<path d="M 530.0 172.0 L 492.0 180.0 L 530.0 188.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="654.0" cy="180.0" r="14" fill="#ffffff" stroke="#1f2933"/>
+<rect x="640.0" y="174.0" width="12.0" height="12.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="130.0" y1="326.0" x2="560.0" y2="326.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="130.0" y1="326.0" x2="560.0" y2="326.0" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="100.0" y1="65.0" x2="100.0" y2="108.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="100.0" cy="108.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="100.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">headstock</text>
+<line x1="206.0" y1="91.0" x2="203.0" y2="126.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="203.0" cy="126.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="206.0" y="86.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">chuck</text>
+<line x1="300.0" y1="65.0" x2="300.0" y2="162.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="300.0" cy="162.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="300.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">workpiece</text>
+<line x1="420.0" y1="91.0" x2="366.0" y2="206.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="366.0" cy="206.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="420.0" y="86.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">tool post and tool</text>
+<line x1="585.0" y1="65.0" x2="585.0" y2="148.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="585.0" cy="148.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="585.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">tailstock</text>
+<line x1="480.0" y1="235.0" x2="420.0" y2="262.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="420.0" cy="262.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="480.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">carriage</text>
+<line x1="240.0" y1="374.0" x2="240.0" y2="304.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="240.0" cy="304.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="240.0" y="388.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">bed</text>
+<line x1="420.0" y1="374.0" x2="450.0" y2="328.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="450.0" cy="328.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="420.0" y="388.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">lead screw</text>
+<line x1="90.0" y1="376.0" x2="82.0" y2="232.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="82.0" cy="232.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="90.0" y="390.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">gearbox levers</text>
+</svg>

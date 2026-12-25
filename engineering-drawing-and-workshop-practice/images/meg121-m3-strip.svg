@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140" role="img">
+<title>A flat strip</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="50.0" width="239.9" height="30.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="160.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40</text>
+<rect x="279.9" y="50.0" width="30.2" height="30.0" fill="#fb923c" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="295.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5.03</text>
+<rect x="310.1" y="50.0" width="209.9" height="30.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="415.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<line x1="40.0" y1="100.0" x2="520.0" y2="100.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="520.0" y1="100.0" x2="511.4" y2="105.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="520.0" y1="100.0" x2="511.4" y2="94.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="520.0" y1="100.0" x2="40.0" y2="100.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="40.0" y1="100.0" x2="48.6" y2="94.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="40.0" y1="100.0" x2="48.6" y2="105.2" stroke="#059669" stroke-width="1.5"/>
+<text x="280.0" y="120.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">80.0 mm</text>
+</svg>
