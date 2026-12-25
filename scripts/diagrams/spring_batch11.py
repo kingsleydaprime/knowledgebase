@@ -1,4 +1,4 @@
-"""Diagrams for Spring Boot 063 on: more than one service.
+"""Diagrams for Spring Boot 063 to 065: more than one service.
 
 Run: python3 scripts/diagrams/spring_batch11.py  -> backend/images/sb11-*.svg
 """
@@ -57,8 +57,37 @@ def outbox():
       pay -> box [style=invis]; box -> relay [label="1. take it\\n "]; relay -> stream [label="2. send it\\n "]; relay -> box [label="\\n3. it's gone", constraint=false];''')
 
 
+def one_group():
+    graph('one-group', 'One stream, and two copies of notifications in one group. Each message goes to one of them. '
+          'Redis remembers how far the group has read', f'''
+      s [label="the stream orders\\n41   42   43   44", fillcolor="{FILL['ok']}"];
+      subgraph cluster_g {{ label="the group notifications"; fontname="{FONT}"; fontsize=12; style="rounded,dashed"; color="#64748b"; margin=12;
+        one [label="copy one\\ngets 41 and 43"]; two [label="copy two\\ngets 42 and 44"]; }}
+      s -> one; s -> two;''')
+
+
+def life_of_a_message():
+    graph('life-of-a-message', 'The life of a message. A copy takes it, and now it is in hand. If the work is done, the copy says so. '
+          'If the copy crashes or fails, the message stays in hand, and after a minute somebody takes it again. '
+          'What nobody can read, or what failed for a day, is put aside for a person', f'''
+      new [label="new"]; hand [label="in hand", fillcolor="{YELLOW}"]; done [label="done", fillcolor="{FILL['ok']}"]; dead [label="put aside,\\nfor a person", fillcolor="{RED}"];
+      new -> hand [label="a copy takes it"]; hand -> done [label="the email is out"]; hand -> dead [label="can't be read, or\\nfailed for a day"];
+      hand -> hand [label="crashed or failed:\\nagain after a minute"];''')
+
+
+def way_of_a_receipt():
+    graph('way-of-a-receipt', 'The way of a receipt. First, the app says that order 42 is paid. Second, notifications hears it. Third, it asks the app '
+          'for the address of customer 7. Fourth, the app answers. Fifth, notifications sends the email', f'''
+      app [label="the app", fillcolor="{FILL['ok']}"]; s [label="the stream\\nin Redis"]; note [label="notifications", fillcolor="{FILL['ok']}"]; mail [label="an email to Bayo", fillcolor="{YELLOW}"];
+      app -> s [label="1. 42 is paid\\nby customer 7"]; s -> note [label="2. a message"]; note -> app [label="3. who is 7?", constraint=false]; app -> note [label="4. Bayo, and his address", constraint=false];
+      note -> mail [label="5. your receipt"];''')
+
+
 if __name__ == '__main__':
     where_to_cut()
     who_owns_what()
     the_gap()
     outbox()
+    one_group()
+    life_of_a_message()
+    way_of_a_receipt()

@@ -10,7 +10,7 @@ From this folder:
     python3 check.py --save 016 DIR --base 014  store DIR as stage 016: only what differs from its base is kept
 
 From 063 on, a stage holds two apps: the old one at its root, and notifications/ with its own pom.xml and its own database.
-contracts/ holds what both agreed on. start("notifications") runs the second one.
+contracts/ holds what both agreed on. start("notifications") runs the second one. From 065 on it reads the stream, and start("notifications-2") runs another copy.
 
 stages/<lesson>/ holds the full new version of each file that lesson creates or changes. stages.json says which
 stage each one builds on (`base`), what it deletes (`remove`), and which files its lesson prints in full (`embedded`).
@@ -134,7 +134,7 @@ def postgres():
     try:
         subprocess.run(["initdb", "-D", folder / "data", "-U", "postgres", "-A", "trust", "-E", "UTF8", "--no-sync"],
                        check=True, stdout=subprocess.DEVNULL)
-        options = f"-p {port} -c listen_addresses=127.0.0.1 -c unix_socket_directories='' -c logging_collector=off -c fsync=off"
+        options = f"-p {port} -c listen_addresses=127.0.0.1 -c unix_socket_directories='' -c logging_collector=off -c fsync=off -c max_connections=300"
         subprocess.run(["pg_ctl", "-D", folder / "data", "-w", "-t", "20", "-l", folder / "server.txt", "-o", options, "start"],
                        check=True, stdout=subprocess.DEVNULL)
         yield port
@@ -671,7 +671,7 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
     program = printed = None
     if stage >= "041":
         sql("SELECT count(*) FILTER (WHERE kind = 'send-receipt'), count(*) FILTER (WHERE kind = 'send-webhook') FROM jobs",
-            "2|2")
+            "0|2" if stage >= "065" else "2|2")   # from 065 on, notifications writes to the customers
         program, printed = start("worker")
     same("Okada is asked, and is broken", wait_for(lambda: rider.read_text().count("500 broken") == 2), True)
     time.sleep(1)
@@ -688,7 +688,7 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
         return
 
     receipts = lambda: printed.read_text().count("Your receipt for order")
-    wait_for(lambda: receipts() >= (3 if stage >= "042" else 2))
+    wait_for(lambda: receipts() >= (3 if stage >= "042" else 2) or stage >= "065")
     if stage >= "042":
         same("the hourly check finds the lost payment", "1 were paid and we didn't know" in printed.read_text(), True)
         sql(f"SELECT status FROM payments WHERE reference = '{forgotten}'", "succeeded")
@@ -697,12 +697,13 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
         size = subprocess.run(["magick", "identify", "-format", "%wx%h", photos / small.split("/")[-1]], capture_output=True, text=True).stdout
         same("its size", size, "1024x682")
         ok("PATCH", f"/orders/{order}/status", 200, b={"status": "collected"}, h=tunde)
-        sql("SELECT count(*), bool_and(run_at - now() > interval '59 minutes') FROM jobs WHERE kind = 'ask-for-review'", "1|t")
-        sql("UPDATE jobs SET run_at = now() WHERE kind = 'ask-for-review'", "")
-        same("she's asked", wait_for(lambda: f"tell Mama how order {order} was" in printed.read_text()), True)
+        if stage < "065":
+            sql("SELECT count(*), bool_and(run_at - now() > interval '59 minutes') FROM jobs WHERE kind = 'ask-for-review'", "1|t")
+            sql("UPDATE jobs SET run_at = now() WHERE kind = 'ask-for-review'", "")
+            same("she's asked", wait_for(lambda: f"tell Mama how order {order} was" in printed.read_text()), True)
         ok("GET", "/admin/queues", 401)
         ok("GET", "/admin/queues", 403, h=ada)
-        ok("GET", "/admin/queues", 200, '{"kind":"ask-for-review","status":"done","count":1,"lateSeconds":0}', h=tunde)
+        ok("GET", "/admin/queues", 200, '{"kind":"ask-for-review","status":"done","count":1,"lateSeconds":0}' if stage < "065" else '{"kind":"send-webhook","status":"done","count":2', h=tunde)
     if stage >= "043":
         same("a summary for each of seven days", wait_for(lambda: printed.read_text().count("EMAIL to mama@example.com") == 7), True)
         same("the last day", f"Mama Put on {last} | Paid orders: 1. Money: ₦3,000" in printed.read_text(), True)
@@ -712,7 +713,7 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
         refund_requests(ok, sql, same, paystack, new_order, tunde, ada, keyed)
     if stage >= "045":
         reconcile_requests(ok, sql, same, paystack, new_order, new_payment, printed, tunde, ada)
-    wanted = 5 if stage >= "045" else 4 if stage >= "044" else 3 if stage >= "042" else 2
+    wanted = 0 if stage >= "065" else 5 if stage >= "045" else 4 if stage >= "044" else 3 if stage >= "042" else 2
     wait_for(lambda: receipts() >= wanted)
     same("receipts", receipts(), wanted)
     program.send_signal(signal.SIGTERM)
@@ -1299,6 +1300,80 @@ def outbox_requests(ok, sql, same, start, limits_port) -> None:
     worker.wait(timeout=40)
 
 
+def consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> None:
+    """Notifications reads the stream: one copy, no copy, two copies, and a copy that can't reach the app."""
+    ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
+    tunde = bearer(make_token(sub="100"))
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    logs = []
+
+    def begin(which="notifications"):
+        program, printed = start(which)
+        logs.append(printed)
+        time.sleep(1.2)   # it has made its group, or found it
+        return program, printed
+
+    said = {}   # a new start empties the log, so we keep what the old one said
+
+    def receipts(order) -> int:
+        return sum(log.read_text().count(f"Your receipt for order {order} ") for log in set(logs)) + said.get(order, 0)
+
+    def stop(program, how=signal.SIGTERM) -> None:
+        program.send_signal(how)
+        program.wait(timeout=40)
+
+    with redis(limits_port, *KEEP_ALL):
+        worker, printed = start("worker")
+        first, log = begin()
+        order = pay_for()
+        same("a receipt from the other program", wait_for(lambda: receipts(order) == 1), True)
+        same("with the right words", "Thank you, " in log.read_text() and "! We got ₦3,000." in log.read_text(), True)
+        same("written down", ours("SELECT count(*), max(kind) FROM sent_messages"), "1|receipt")
+
+        event = next(line for line in redis_cli(limits_port, "xrange", "orders", "-", "+").splitlines() if '"order.paid"' in line)
+        redis_cli(limits_port, "xadd", "orders", "*", "event", event)
+        redis_cli(limits_port, "xadd", "orders", "*", "event", "this isn't JSON")
+        same("a broken one is put aside", wait_for(lambda: redis_cli(limits_port, "xlen", "orders-dead") == "1"), True)
+        same("the same event again changes nothing", receipts(order), 1)
+
+        for status in ("ready", "collected"):
+            ok("PATCH", f"/orders/{order}/status", 200, b={"status": status}, h=tunde)
+        same("a question for later", wait_for(lambda: ours(f"SELECT ask_at - now() > interval '59 minutes' FROM reviews WHERE order_id = {order} AND asked_at IS NULL") == "t"), True)
+        ours("UPDATE reviews SET ask_at = now()")
+        same("she's asked", wait_for(lambda: f"tell Mama how order {order} was" in log.read_text()), True)
+
+        said[order] = 1
+        stop(first)
+        missed = [pay_for() for _ in range(3)]
+        wait_for(lambda: sum('"order.paid"' in line for line in redis_cli(limits_port, "xrange", "orders", "-", "+").splitlines()) >= 5)
+        first, log = begin()
+        same("what came while it was away", wait_for(lambda: [receipts(o) for o in missed] == [1, 1, 1]), True)
+        second, _ = begin("notifications-2")
+        shared = [pay_for() for _ in range(6)]
+        wait_for(lambda: all(receipts(o) for o in shared))
+        time.sleep(1)
+        same("two copies, and one receipt for each", [receipts(o) for o in shared], [1] * 6)
+        stop(second)
+        stop(first, signal.SIGKILL)
+
+        for o in missed + shared:
+            said[o] = receipts(o)
+        logs.clear()
+        lost, lost_log = begin("notifications-lost")   # it looks for the app where nobody is
+        late = pay_for()
+        same("it can't ask the app", wait_for(lambda: "isn't done, we try again" in lost_log.read_text()), True)
+        same("the message is still in hand", redis_cli(limits_port, "xpending", "orders", "notifications").split()[0], "1")
+        stop(lost, signal.SIGKILL)
+        first, log = begin()
+        same("another copy finishes the work", wait_for(lambda: receipts(late) == 1), True)
+        same("nothing in hand", wait_for(lambda: redis_cli(limits_port, "xpending", "orders", "notifications").split()[:1] == ["0"]), True)
+        same("only the broken one is aside", redis_cli(limits_port, "xlen", "orders-dead"), "1")
+        same("the app writes to no customer", "Your receipt" in printed.read_text() or "tell Mama how" in printed.read_text(), False)
+        sql("SELECT count(*) FROM jobs WHERE kind IN ('send-receipt', 'ask-for-review')", "0")
+        stop(first)
+        stop(worker)
+
+
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
@@ -1333,7 +1408,7 @@ def security_requests(stage, ok, together, same, port) -> None:
     ok("GET", "/v2/menu/1", 429, "too-many-requests", "requestId", h={"Origin": kitchen}, hd={allow: kitchen}, ct=PROBLEM)
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port, limits_port, grpc_port) -> None:
+def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port, limits_port, grpc_port) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
@@ -1598,7 +1673,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1651,7 +1726,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1665,7 +1740,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1711,6 +1786,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             mcp_requests(stage, ok, sql, same, port, start, limits_port)
         if stage >= "064":
             outbox_requests(ok, sql, same, start, limits_port)
+        if stage >= "065":
+            consumer_requests(ok, sql, same, pg, name, start, limits_port, pay_for)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
@@ -1727,6 +1804,8 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
     if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
         env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"
+    if "TEST_LIMITS_REDIS_URL" in env:   # each stage gets its own shelf, because some tests empty the stream
+        env["TEST_LIMITS_REDIS_URL"] += f"/{int(stage[:3]) % 16}"
     if database:
         for db in (f"test_{name}", f"run_{name}"):
             psql(pg, "postgres", "-c", f"CREATE DATABASE {db}")
@@ -1741,13 +1820,14 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     count += 1
     second = project / "notifications"
     if second.exists():   # the second app, with its own tests and its own database
+        for line in (second / "setup.sql").read_text().replace("mama_put_notifications", f"run_{name}_notifications").replace("mama_put", f"run_{name}").splitlines():
+            if line.startswith(("CREATE DATABASE", "REVOKE")):   # the role is there already, for all stages
+                psql(pg, "postgres", "-c", line)
+        env["TEST_NOTIFICATIONS_DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}_notifications_test"
         built = subprocess.run(["../mvnw", "-B", "-ntp", "-q", "package"], cwd=second, env=env, capture_output=True, text=True, timeout=300)
         if built.returncode:
             return count, [f"{stage}: build or tests of notifications failed", *[line[:300] for line in built.stdout.splitlines() if "ERROR" in line][:8]]
         count += 1
-        for line in (second / "setup.sql").read_text().replace("mama_put_notifications", f"run_{name}_notifications").replace("mama_put", f"run_{name}").splitlines():
-            if line.startswith(("CREATE DATABASE", "REVOKE")):   # the role is there already, for all stages
-                psql(pg, "postgres", "-c", line)
         env["NOTIFICATIONS_DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}_notifications"
         env["NOTIFICATIONS_PORT"] = str(free_port())
     if stage == "001":
@@ -1773,7 +1853,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
     env["CACHE_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # nobody listens there until cache_requests starts one
     env["LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # the same, until limits_requests
-    env |= {"MCP_STATE_SECRET": "only-for-these-checks-9876543210-9876543210", "WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms"}   # so that these checks wait less
+    env |= {"MCP_STATE_SECRET": "only-for-these-checks-9876543210-9876543210", "WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms", "STUCK_AFTER": "2s", "REVIEW_PAUSE": "500ms"}   # so that these checks wait less
     others = []
     if database:
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}"
@@ -1799,9 +1879,10 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if name == "worker":   # its clock is in New York, but its days must be days in Lagos
             command, ready = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication"
             extra = {"SPRING_PROFILES_ACTIVE": "postgres,worker", "SERVER_PORT": env["WORKER_PORT"], "TZ": "America/New_York"}
-        if name == "notifications":
+        if name.startswith("notifications"):
             command, ready = ["java", "-Xmx128m", "-jar", next((project / "notifications/target").glob("*-SNAPSHOT.jar"))], "Started NotificationsApplication"
-            extra = {"SERVER_PORT": env["NOTIFICATIONS_PORT"]}   # or it would take the port of the first app
+            extra = {"SERVER_PORT": env["NOTIFICATIONS_PORT"] if name == "notifications" else str(free_port()),   # or it would take the port of the first app
+                     "APP_GRPC": f"static://127.0.0.1:{free_port() if name.endswith('lost') else env['GRPC_PORT']}"}
         if name == "copy":
             command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
         output = BUILD / f"{stage}-{name}.txt"
@@ -1863,7 +1944,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
         if second.exists():
             second_app_requests(ok, sql, same, pg, name, start, int(env["NOTIFICATIONS_PORT"]))
-        requests_for(stage, ok, race, sql, together, get, same, plan, port, photos, start,
+        requests_for(stage, pg, name, ok, race, sql, together, get, same, plan, port, photos, start,
                      int(env["CACHE_REDIS_URL"].split(":")[-1]), int(env["LIMITS_REDIS_URL"].split(":")[-1]), env["GRPC_PORT"])
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")

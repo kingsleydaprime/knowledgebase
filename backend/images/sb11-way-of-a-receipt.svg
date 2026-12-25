@@ -1,0 +1,50 @@
+<svg role="img" width="729pt" height="169pt"
+ viewBox="0.00 0.00 729.00 169.00" xmlns="http://www.w3.org/2000/svg">
+<title>The way of a receipt. First, the app says that order 42 is paid. Second, notifications hears it. Third, it asks the app for the address of customer 7. Fourth, the app answers. Fifth, notifications sends the email.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 151.41)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-151.41 710.55,-151.41 710.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M54.6,-128.91C54.6,-128.91 12,-128.91 12,-128.91 6,-128.91 0,-122.91 0,-116.91 0,-116.91 0,-104.91 0,-104.91 0,-98.91 6,-92.91 12,-92.91 12,-92.91 54.6,-92.91 54.6,-92.91 60.6,-92.91 66.6,-98.91 66.6,-104.91 66.6,-104.91 66.6,-116.91 66.6,-116.91 66.6,-122.91 60.6,-128.91 54.6,-128.91"/>
+<text xml:space="preserve" text-anchor="middle" x="33.3" y="-105.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the app</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M255.65,-129.45C255.65,-129.45 195.05,-129.45 195.05,-129.45 189.05,-129.45 183.05,-123.45 183.05,-117.45 183.05,-117.45 183.05,-104.37 183.05,-104.37 183.05,-98.37 189.05,-92.37 195.05,-92.37 195.05,-92.37 255.65,-92.37 255.65,-92.37 261.65,-92.37 267.65,-98.37 267.65,-104.37 267.65,-104.37 267.65,-117.45 267.65,-117.45 267.65,-123.45 261.65,-129.45 255.65,-129.45"/>
+<text xml:space="preserve" text-anchor="middle" x="225.35" y="-112.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the stream</text>
+<text xml:space="preserve" text-anchor="middle" x="225.35" y="-98.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in Redis</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M66.97,-110.91C96.17,-110.91 139.43,-110.91 173.21,-110.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.96,-113.71 180.96,-110.91 172.96,-108.11 172.96,-113.71"/>
+<text xml:space="preserve" text-anchor="middle" x="116.35" y="-122.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">1. 42 is paid</text>
+<text xml:space="preserve" text-anchor="middle" x="116.35" y="-111.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">by customer 7</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M460.45,-128.91C460.45,-128.91 393.1,-128.91 393.1,-128.91 387.1,-128.91 381.1,-122.91 381.1,-116.91 381.1,-116.91 381.1,-104.91 381.1,-104.91 381.1,-98.91 387.1,-92.91 393.1,-92.91 393.1,-92.91 460.45,-92.91 460.45,-92.91 466.45,-92.91 472.45,-98.91 472.45,-104.91 472.45,-104.91 472.45,-116.91 472.45,-116.91 472.45,-122.91 466.45,-128.91 460.45,-128.91"/>
+<text xml:space="preserve" text-anchor="middle" x="426.77" y="-105.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M67.19,-97.22C93.44,-87.06 131.44,-74.08 166.1,-68.66 218.13,-60.53 232.49,-61.03 284.6,-68.66 314.04,-72.97 345.86,-82.09 371.83,-90.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="370.85,-93.37 379.32,-93.3 372.65,-88.07 370.85,-93.37"/>
+<text xml:space="preserve" text-anchor="middle" x="225.35" y="-69.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">4. Bayo, and his address</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.16,-110.91C298.09,-110.91 338.69,-110.91 371.19,-110.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="371.04,-113.71 379.04,-110.91 371.04,-108.11 371.04,-113.71"/>
+<text xml:space="preserve" text-anchor="middle" x="332.85" y="-111.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">2. a message</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M415.73,-92.43C405.32,-75.01 387.45,-49.48 365.1,-34.91 334.1,-14.71 321.3,-18.43 284.6,-13.66 195.08,-2.05 155.71,18.05 82.6,-34.91 65.57,-47.25 53.1,-67.62 45.1,-84.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="42.74,-82.58 41.95,-91.02 47.83,-84.92 42.74,-82.58"/>
+<text xml:space="preserve" text-anchor="middle" x="225.35" y="-14.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">3. who is 7?</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M680.55,-128.91C680.55,-128.91 584.7,-128.91 584.7,-128.91 578.7,-128.91 572.7,-122.91 572.7,-116.91 572.7,-116.91 572.7,-104.91 572.7,-104.91 572.7,-98.91 578.7,-92.91 584.7,-92.91 584.7,-92.91 680.55,-92.91 680.55,-92.91 686.55,-92.91 692.55,-98.91 692.55,-104.91 692.55,-104.91 692.55,-116.91 692.55,-116.91 692.55,-122.91 686.55,-128.91 680.55,-128.91"/>
+<text xml:space="preserve" text-anchor="middle" x="632.62" y="-105.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an email to Bayo</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M473.02,-110.91C499.37,-110.91 533.14,-110.91 562.74,-110.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="562.67,-113.71 570.67,-110.91 562.67,-108.11 562.67,-113.71"/>
+<text xml:space="preserve" text-anchor="middle" x="522.57" y="-111.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">5. your receipt</text>
+</g>
+</g>
+</svg>

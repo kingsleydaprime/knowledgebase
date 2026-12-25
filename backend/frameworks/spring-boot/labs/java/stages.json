@@ -883,5 +883,23 @@
       "src/main/resources/db/migration/V023__outbox.sql",
       "src/test/java/com/mamaput/mamaput/events/OutboxTest.java"
     ]
+  },
+  "065": {
+    "base": "064",
+    "remove": [
+      "src/main/java/com/mamaput/mamaput/payments/ReceiptJob.java",
+      "src/test/java/com/mamaput/mamaput/payments/ReceiptTest.java",
+      "src/main/java/com/mamaput/mamaput/orders/ReviewJob.java"
+    ],
+    "embedded": [
+      "contracts/customers.proto",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Customers.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/OrderMessages.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Reviews.java",
+      "notifications/src/main/java/com/mamaput/notifications/messages/Sender.java",
+      "notifications/src/main/resources/db/migration/V002__reviews.sql",
+      "notifications/src/test/resources/config/application.properties",
+      "src/main/java/com/mamaput/mamaput/grpc/CustomersGrpc.java"
+    ]
   }
 }
