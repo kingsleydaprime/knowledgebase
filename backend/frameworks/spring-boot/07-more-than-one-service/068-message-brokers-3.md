@@ -3,7 +3,7 @@ id: 3c3705e1-517a-415b-8d39-634135e01a08
 status: stub
 ---
 
-# Message Brokers 2: Kafka, Order and Choosing
+# Message Brokers 3: Kafka, Order and Choosing
 
 **Not written yet. This lesson will cover partitions keyed by order id, what keeping order costs, Azure Service Bus compared, and what Mama Put runs.**
 

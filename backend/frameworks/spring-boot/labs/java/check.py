@@ -97,7 +97,10 @@ def assemble(stage: str, dest: pathlib.Path) -> None:
 
 
 def lesson(stage: str) -> str:
-    return pathlib.Path(glob.glob(f"{SUBJECT}/*/{stage.split('-')[0]}-*.md")[0]).read_text()
+    """The lesson of this stage. If it was cut into 067 and 067a, both, unless 067a has a stage of its own (as 015a has)."""
+    number, stages = stage.split("-")[0], spec()
+    parts = [p for p in map(pathlib.Path, sorted(glob.glob(f"{SUBJECT}/*/{number}*-*.md"))) if (n := p.name.split("-")[0]) == number or n not in stages]
+    return "\n".join(p.read_text() for p in parts)
 
 
 def save(stage: str, source: pathlib.Path, base: str | None) -> None:
