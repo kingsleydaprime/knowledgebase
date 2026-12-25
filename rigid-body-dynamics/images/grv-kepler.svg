@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img">
+<title>An ellipse with equal areas</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 402.0 160.0 L 442.2 234.6 L 444.5 231.6 L 446.8 228.6 L 449.0 225.5 L 451.1 222.3 L 453.2 219.0 L 455.1 215.6 L 457.0 212.1 L 458.8 208.5 L 460.5 204.9 L 462.1 201.1 L 463.5 197.2 L 464.8 193.3 L 466.0 189.3 L 467.0 185.3 L 467.9 181.1 L 468.7 177.0 L 469.2 172.8 L 469.7 168.5 L 469.9 164.3 L 470.0 160.0 L 469.9 155.7 L 469.7 151.5 L 469.2 147.2 L 468.7 143.0 L 467.9 138.9 L 467.0 134.7 L 466.0 130.7 L 464.8 126.7 L 463.5 122.8 L 462.1 118.9 L 460.5 115.1 L 458.8 111.5 L 457.0 107.9 L 455.1 104.4 L 453.2 101.0 L 451.1 97.7 L 449.0 94.5 L 446.8 91.4 L 444.5 88.4 L 442.2 85.4 Z" fill="#fdba74" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 402.0 160.0 L 132.1 138.7 L 131.9 139.8 L 131.7 140.8 L 131.5 141.9 L 131.3 142.9 L 131.2 144.0 L 131.0 145.1 L 130.9 146.1 L 130.8 147.2 L 130.6 148.3 L 130.5 149.3 L 130.4 150.4 L 130.3 151.5 L 130.3 152.5 L 130.2 153.6 L 130.1 154.7 L 130.1 155.7 L 130.0 156.8 L 130.0 157.9 L 130.0 158.9 L 130.0 160.0 L 130.0 161.1 L 130.0 162.1 L 130.0 163.2 L 130.1 164.3 L 130.1 165.3 L 130.2 166.4 L 130.3 167.5 L 130.3 168.5 L 130.4 169.6 L 130.5 170.7 L 130.6 171.7 L 130.8 172.8 L 130.9 173.9 L 131.0 174.9 L 131.2 176.0 L 131.3 177.1 L 131.5 178.1 L 131.7 179.2 L 131.9 180.2 L 132.1 181.3 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<ellipse cx="300" cy="160" rx="170" ry="136.0" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<circle cx="402.0" cy="160.0" r="13" fill="#facc15" stroke="#1f2933"/>
+<circle cx="198.0" cy="160.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="198.0" y="206.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">empty focus</text>
+<text x="342.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sun at a focus</text>
+<text x="520.0" y="160.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">same time</text>
+<text x="72.0" y="160.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">same time</text>
+<text x="300.0" y="312.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">equal times, equal areas</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 120" width="620" height="120" role="img">
+<title>Checking a formula</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="179.3" height="80.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="104.7" y="54.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. Each term</text>
+<text x="104.7" y="76.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">write its dimensions</text>
+<line x1="197.3" y1="60.0" x2="217.3" y2="60.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="217.3" y1="60.0" x2="208.8" y2="65.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="217.3" y1="60.0" x2="208.8" y2="54.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="220.3" y="20.0" width="179.3" height="80.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="310.0" y="54.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. Pure numbers</text>
+<text x="310.0" y="76.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ignore them</text>
+<line x1="402.7" y1="60.0" x2="422.7" y2="60.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="422.7" y1="60.0" x2="414.1" y2="65.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="422.7" y1="60.0" x2="414.1" y2="54.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="425.7" y="20.0" width="179.3" height="80.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="515.3" y="54.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. Compare</text>
+<text x="515.3" y="76.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">any odd one out? wrong</text>
+</svg>

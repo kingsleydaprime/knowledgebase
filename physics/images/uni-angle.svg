@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" width="480" height="190" role="img">
+<title>An angle is a length over a length</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90 160 L 270 160 A 180 180 0 0 0 205.7 22.1 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<path d="M 124.0 160.0 L 124.0 159.3 L 124.0 158.5 L 123.9 157.8 L 123.9 157.0 L 123.8 156.3 L 123.7 155.6 L 123.6 154.8 L 123.5 154.1 L 123.3 153.4 L 123.2 152.6 L 123.0 151.9 L 122.8 151.2 L 122.6 150.5 L 122.4 149.8 L 122.2 149.1 L 121.9 148.4 L 121.7 147.7 L 121.4 147.0 L 121.1 146.3 L 120.8 145.6 L 120.5 145.0 L 120.2 144.3 L 119.8 143.6 L 119.4 143.0 L 119.1 142.4 L 118.7 141.7 L 118.3 141.1 L 117.9 140.5 L 117.4 139.9 L 117.0 139.3 L 116.5 138.7 L 116.0 138.1 L 115.6 137.6 L 115.1 137.0 L 114.6 136.5 L 114.0 136.0 L 113.5 135.4 L 113.0 134.9 L 112.4 134.4 L 111.9 134.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<text x="136.0" y="148.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<text x="180.0" y="180.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">radius: L</text>
+<text x="274.0" y="84.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">arc: L</text>
+<text x="390.0" y="130.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ = L ÷ L = 1</text>
+</svg>

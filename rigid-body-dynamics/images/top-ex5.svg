@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img">
+<title>A ship that turns</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40.0 80.0 L 500.0 80.0 L 590.0 120.0 L 500.0 160.0 L 40.0 160.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="150.0" y1="120.0" x2="420.0" y2="120.0" stroke="#1f2933" stroke-width="8"/>
+<rect x="230.0" y="92.0" width="110.0" height="56.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="252.0" y1="92.0" x2="252.0" y2="148.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="274.0" y1="92.0" x2="274.0" y2="148.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="296.0" y1="92.0" x2="296.0" y2="148.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="318.0" y1="92.0" x2="318.0" y2="148.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="140.0" y="106.0" width="20.0" height="28.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="410.0" y="106.0" width="20.0" height="28.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="150.0" y="74.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pushes up</text>
+<text x="420.0" y="74.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pushes down</text>
+<path d="M 594 108 Q 600 70 556 44" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="566.0" y1="49.0" x2="552.0" y2="42.0" stroke="#d97706" stroke-width="3"/>
+<line x1="552.0" y1="42.0" x2="562.0" y2="41.2" stroke="#d97706" stroke-width="3"/>
+<line x1="552.0" y1="42.0" x2="557.4" y2="50.4" stroke="#d97706" stroke-width="3"/>
+<text x="500.0" y="30.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the ship turns left</text>
+<text x="285.0" y="190.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">turbine, 300 rad/s</text>
+</svg>

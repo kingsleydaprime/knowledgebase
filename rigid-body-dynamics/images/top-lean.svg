@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" role="img">
+<title>Only the level part goes round</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="160.0" y1="20.0" x2="160.0" y2="260.0" stroke="#6b7280" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="160.0" y1="250.0" x2="271.3" y2="71.9" stroke="#2563eb" stroke-width="4"/>
+<path d="M 269.5 82.8 L 271.3 71.9 L 262.3 78.2" stroke="#2563eb" stroke-width="4" fill="none"/>
+<text x="276.1" y="64.3" font-size="18" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<line x1="160.0" y1="71.9" x2="271.3" y2="71.9" stroke="#dc2626" stroke-width="3"/>
+<line x1="271.3" y1="71.9" x2="262.7" y2="77.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="271.3" y1="71.9" x2="262.7" y2="66.8" stroke="#dc2626" stroke-width="3"/>
+<text x="215.6" y="115.9" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L sin θ</text>
+<path d="M 191.8 199.1 L 191.1 198.7 L 190.4 198.2 L 189.6 197.8 L 188.9 197.4 L 188.2 197.0 L 187.4 196.6 L 186.7 196.3 L 185.9 195.9 L 185.2 195.5 L 184.4 195.2 L 183.6 194.9 L 182.9 194.5 L 182.1 194.2 L 181.3 193.9 L 180.5 193.6 L 179.7 193.3 L 178.9 193.1 L 178.1 192.8 L 177.3 192.6 L 176.5 192.3 L 175.7 192.1 L 174.9 191.9 L 174.1 191.7 L 173.3 191.5 L 172.5 191.3 L 171.7 191.1 L 170.8 191.0 L 170.0 190.8 L 169.2 190.7 L 168.4 190.6 L 167.5 190.5 L 166.7 190.4 L 165.9 190.3 L 165.0 190.2 L 164.2 190.1 L 163.3 190.1 L 162.5 190.1 L 161.7 190.0 L 160.8 190.0 L 160.0 190.0" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="180.0" y="176.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<ellipse cx="160" cy="72" rx="111" ry="26" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="380.0" y="150.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">torque: mgr sin θ</text>
+</svg>

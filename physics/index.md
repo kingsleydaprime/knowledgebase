@@ -12,8 +12,8 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ### Part 1: measuring
 
-- [[physics/01-units-and-dimensions|01 — Units and Dimensions]]: space, time and mass, SI units, and the dimensions of a quantity. *Coming soon.*
-- [[physics/02-dimensional-analysis|02 — Dimensional Analysis]]: checking an equation by its dimensions, and finding a formula from them. *Coming soon.*
+- [[physics/01-units-and-dimensions|01 — Units and Dimensions]]: space, time and mass, SI units, and the dimensions of a quantity.
+- [[physics/02-dimensional-analysis|02 — Dimensional Analysis]]: checking an equation by its dimensions, and finding a formula from them.
 - [[physics/03-errors-and-graphs|03 — Errors and Graphs]]: measurement errors, plotting results, and reading a slope and intercept off a graph.
 
 ### Part 2: heat

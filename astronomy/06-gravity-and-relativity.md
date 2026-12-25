@@ -16,6 +16,8 @@ Why does a dropped phone fall? Newton's law of gravity works well enough to fly 
 
 $$F = G\frac{m_1 m_2}{r^2}$$
 
+[[rigid-body-dynamics/23-gravitation-and-orbits|Gravitation and Orbits]] works through this formula, Kepler's laws and escape velocity with numbers.
+
 **Newtonian gravity is astonishingly good.** It got humans to the Moon, runs every spacecraft trajectory in the Solar System, and predicted Neptune's existence from Uranus's orbital deviations before anyone saw it.
 
 **It is also, strictly, wrong** — and the first place it visibly failed was Mercury.

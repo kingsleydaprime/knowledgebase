@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>5 km and 12 km at right angles</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="236.0" x2="183.3" y2="236.0" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="183.3" y1="236.0" x2="174.8" y2="241.2" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="183.3" y1="236.0" x2="174.8" y2="230.8" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="183.3" y1="236.0" x2="183.3" y2="36.0" stroke="#059669" stroke-width="3.4"/>
+<line x1="183.3" y1="36.0" x2="188.5" y2="44.6" stroke="#059669" stroke-width="3.4"/>
+<line x1="183.3" y1="36.0" x2="178.2" y2="44.6" stroke="#059669" stroke-width="3.4"/>
+<line x1="100.0" y1="236.0" x2="183.3" y2="36.0" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="183.3" y1="36.0" x2="184.8" y2="45.9" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="183.3" y1="36.0" x2="175.3" y2="41.9" stroke="#dc2626" stroke-width="3.4"/>
+<text x="141.7" y="258.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 km</text>
+<text x="195.3" y="136.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">12 km</text>
+<text x="127.7" y="120.0" font-size="16" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">13 km</text>
+<path d="M 134.0 236.0 L 134.0 235.0 L 133.9 234.0 L 133.9 233.0 L 133.8 232.0 L 133.6 231.0 L 133.5 230.0 L 133.3 229.1 L 133.1 228.1 L 132.8 227.1 L 132.5 226.1 L 132.2 225.2 L 131.9 224.3 L 131.5 223.3 L 131.2 222.4 L 130.7 221.5 L 130.3 220.6 L 129.8 219.7 L 129.3 218.8 L 128.8 218.0 L 128.3 217.1 L 127.7 216.3 L 127.1 215.5 L 126.5 214.7 L 125.9 214.0 L 125.2 213.2 L 124.5 212.5 L 123.8 211.8 L 123.1 211.1 L 122.4 210.4 L 121.6 209.8 L 120.8 209.1 L 120.0 208.5 L 119.2 207.9 L 118.4 207.4 L 117.5 206.9 L 116.7 206.4 L 115.8 205.9 L 114.9 205.4 L 114.0 205.0 L 113.1 204.6" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="144.0" y="224.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">67.4°</text>
+</svg>

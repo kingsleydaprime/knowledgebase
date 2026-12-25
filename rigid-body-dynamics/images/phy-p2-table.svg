@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" role="img">
+<title>A block pulled across a table</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="110.0" width="290.0" height="14.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="70.0" y1="124.0" x2="70.0" y2="240.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="290.0" y1="124.0" x2="290.0" y2="240.0" stroke="#1f2933" stroke-width="5"/>
+<path d="M 108.0 66.0 L 172.0 66.0 L 172.0 110.0 L 108.0 110.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="140.0" y="93.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 kg</text>
+<circle cx="344.0" cy="96.0" r="16" fill="#e5e7eb" stroke="#1f2933" stroke-width="2"/>
+<line x1="330.0" y1="116.0" x2="344.0" y2="96.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="172.0" y1="80.0" x2="344.0" y2="80.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="360.0" y1="96.0" x2="360.0" y2="170.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 330.0 170.0 L 390.0 170.0 L 390.0 218.0 L 330.0 218.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="199.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 kg</text>
+<line x1="108.0" y1="96.0" x2="58.0" y2="96.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 68.1 91.7 L 58.0 96.0 L 68.1 100.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="49.0" y="101.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">10 N</text>
+<text x="250.0" y="70.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30 N</text>
+<text x="370.0" y="146.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">30 N</text>
+<line x1="410.0" y1="180.0" x2="410.0" y2="230.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 405.7 219.9 L 410.0 230.0 L 414.3 219.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="410.0" y="250.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 m/s²</text>
+</svg>

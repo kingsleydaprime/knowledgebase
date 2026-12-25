@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>Smaller g higher up</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="40.0" cy="115.0" r="100" fill="#93c5fd" stroke="#1f2933"/>
+<text x="74.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Earth</text>
+<line x1="216.7" y1="115.0" x2="148.0" y2="115.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 158.1 110.7 L 148.0 115.0 L 158.1 119.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="164.0" y="146.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9.81</text>
+<text x="164.0" y="176.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="257.1" y1="115.0" x2="240.0" y2="115.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 250.1 110.7 L 240.0 115.0 L 250.1 119.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="256.0" y="146.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2.45</text>
+<text x="256.0" y="176.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2R</text>
+<line x1="354.0" y1="115.0" x2="340.0" y2="115.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 350.1 110.7 L 340.0 115.0 L 350.1 119.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="356.0" y="146.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.09</text>
+<text x="356.0" y="176.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3R</text>
+<line x1="454.0" y1="115.0" x2="440.0" y2="115.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 450.1 110.7 L 440.0 115.0 L 450.1 119.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="456.0" y="146.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.61</text>
+<text x="456.0" y="176.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4R</text>
+<text x="330.0" y="40.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">g in m/s², at distances from the centre</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" width="440" height="240" role="img">
+<title>Two parallel axes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 110 130 Q 90 60 180 60 Q 260 50 300 100 Q 340 170 250 190 Q 140 206 110 130 Z" stroke="#1f2933" stroke-width="2" fill="#fde68a"/>
+<line x1="210.0" y1="20.0" x2="210.0" y2="220.0" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="290.0" y1="20.0" x2="290.0" y2="220.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="8 5"/>
+<circle cx="210.0" cy="126.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="198.0" y="122.0" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<line x1="210.0" y1="146.0" x2="290.0" y2="146.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="210.0" y1="141.0" x2="210.0" y2="151.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="290.0" y1="141.0" x2="290.0" y2="151.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="250.0" y="137.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<text x="206.0" y="236.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">smallest I</text>
+<text x="300.0" y="34.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">smallest I + md²</text>
+</svg>

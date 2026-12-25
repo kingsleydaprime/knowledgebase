@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img">
+<title>A ball falling through oil</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90 20 L 90 220 L 270 220 L 270 20" stroke="#1f2933" stroke-width="4" fill="none"/>
+<rect x="92.0" y="44.0" width="176.0" height="174.0" fill="#fef3c7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="180.0" cy="128.0" r="20" fill="#94a3b8" stroke="#1f2933" stroke-width="2"/>
+<line x1="180.0" y1="106.0" x2="180.0" y2="60.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 184.3 70.1 L 180.0 60.0 L 175.7 70.1" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="192.0" y="74.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">drag</text>
+<line x1="180.0" y1="150.0" x2="180.0" y2="196.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 175.7 185.9 L 180.0 196.0 L 184.3 185.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="192.0" y="190.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">weight</text>
+<text x="290.0" y="134.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">v</text>
+<line x1="310.0" y1="110.0" x2="310.0" y2="154.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 305.7 143.9 L 310.0 154.0 L 314.3 143.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+</svg>

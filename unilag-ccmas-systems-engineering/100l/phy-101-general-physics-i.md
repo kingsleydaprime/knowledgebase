@@ -16,6 +16,28 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[physics/01-units-and-dimensions|Space, time, units and dimensions]]**
+   - [[physics/01-units-and-dimensions#What a unit is|What a unit is]]
+   - [[physics/01-units-and-dimensions#Space, time and mass|Space, time and mass]]
+   - [[physics/01-units-and-dimensions#The seven base units|The seven base units]]
+   - [[physics/01-units-and-dimensions#Derived units|Derived units]]
+   - [[physics/01-units-and-dimensions#Prefixes: big and small|Prefixes: big and small]]
+   - [[physics/01-units-and-dimensions#Changing units: multiply by one|Changing units: multiply by one]]
+   - [[physics/01-units-and-dimensions#Worked example 1: a car's speed|Worked examples]] (2)
+   - [[physics/01-units-and-dimensions#What dimensions are|What dimensions are]]
+   - [[physics/01-units-and-dimensions#Worked example 3: force, energy, pressure|Worked examples]] (2)
+   - [[physics/01-units-and-dimensions#Quantities with no dimensions|Quantities with no dimensions]]
+   - [[physics/01-units-and-dimensions#Same dimensions, different things|Same dimensions, different things]]
+   - [[physics/02-dimensional-analysis#What dimensional analysis is|What dimensional analysis is]]
+   - [[physics/02-dimensional-analysis#Use 1: checking a formula|Use 1: checking a formula]]
+   - [[physics/02-dimensional-analysis#Worked example 1: a good formula|Worked examples]] (2)
+   - [[physics/02-dimensional-analysis#Use 2: the dimensions of a constant|Use 2: the dimensions of a constant]]
+   - [[physics/02-dimensional-analysis#Worked example 3: how sticky is oil?|Worked example 3: how sticky is oil?]]
+   - [[physics/02-dimensional-analysis#Use 3: finding a formula|Use 3: finding a formula]]
+   - [[physics/02-dimensional-analysis#Worked example 4: the swing of a pendulum|Worked example 4: the swing of a pendulum]]
+   - [[physics/02-dimensional-analysis#The pendulum, solved|The pendulum, solved]]
+   - [[physics/02-dimensional-analysis#Finding k with one experiment|Finding k with one experiment]]
+   - [[physics/02-dimensional-analysis#Worked example 5: a wave on a string|Worked example 5: a wave on a string]]
+   - [[physics/02-dimensional-analysis#What it can't do|What it can't do]]
 2. **[[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors and scalars]]**
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#What vectors are|What vectors are]]
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#The four parts of vectors|The four parts of vectors]]
@@ -59,6 +81,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Relative motion|Relative motion]]
    - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Worked example 6: two cars on one road|Worked examples]] (2)
 5. **[[statics/01-forces-and-newtons-laws|Newton's laws of motion]]**
+   - [[statics/01-forces-and-newtons-laws#What a force is|What a force is]]
+   - [[statics/01-forces-and-newtons-laws#The forces you will meet|The forces you will meet]]
+   - [[statics/01-forces-and-newtons-laws#Newton's first law|Newton's first law]]
+   - [[statics/01-forces-and-newtons-laws#Moving needs no force|Moving needs no force]]
+   - [[statics/01-forces-and-newtons-laws#Newton's second law|Newton's second law]]
+   - [[statics/01-forces-and-newtons-laws#Reading F = ma|Reading F = ma]]
+   - [[statics/01-forces-and-newtons-laws#Mass and weight are different|Mass and weight are different]]
+   - [[statics/01-forces-and-newtons-laws#Newton's third law|Newton's third law]]
+   - [[statics/01-forces-and-newtons-laws#Which pair is which?|Which pair is which?]]
+   - [[statics/01-forces-and-newtons-laws#The method on one page|The method on one page]]
+   - [[statics/01-forces-and-newtons-laws#Worked example 1: at rest, and at a steady speed|Worked examples]] (5)
 6. **[[rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1|Equations of motion and applying Newtonian mechanics]]**
    - [[rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1#What kinetics is|What kinetics is]]
    - [[rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1#Newton's three laws|Newton's three laws]]
@@ -122,15 +155,77 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#The moment of inertia comes out|The moment of inertia comes out]]
    - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#A rigid body on one page|A rigid body on one page]]
 9. **[[rigid-body-dynamics/10-angular-velocity-and-angular-momentum|Rotational motion, torque and angular momentum]]**
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#What angular velocity is|What angular velocity is]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Which way the arrow points|Which way the arrow points]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#The velocity of a point|The velocity of a point]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Worked example 1: a point on a turntable|Worked example 1: a point on a turntable]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Torque: the push that turns|Torque: the push that turns]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Worked example 2: a stubborn nut|Worked example 2: a stubborn nut]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#What angular momentum is|What angular momentum is]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Worked example 3: the bird|Worked example 3: the bird]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#A whole body: L = Iω|A whole body: L = Iω]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Worked example 4: a flywheel|Worked example 4: a flywheel]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#What changes it|What changes it]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#When nobody twists|When nobody twists]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Worked example 5: the skater|Worked examples]] (2)
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#When L and ω don't line up|When L and ω don't line up]]
+   - [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum#Why a lopsided wheel shakes|Why a lopsided wheel shakes]]
 10. **[[rigid-body-dynamics/08-moments-and-products-of-inertia|Moments of inertia]]**
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#What a moment of inertia is|What a moment of inertia is]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Why the distance is squared|Why the distance is squared]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Worked example 1: four balls on a frame|Worked example 1: four balls on a frame]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#From a sum to an integral|From a sum to an integral]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Worked example 2: a rod about its middle|Worked examples]] (2)
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#The ones to know|The ones to know]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Moving the axis|Moving the axis]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Worked example 4: swing it by the end, hang it by the rim|Worked example 4: swing it by the end, hang it by the rim]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Flat bodies: the perpendicular axis theorem|Flat bodies: the perpendicular axis theorem]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Worked example 5: spin a coin|Worked examples]] (2)
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#The radius of gyration|The radius of gyration]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Products of inertia|Products of inertia]]
+   - [[rigid-body-dynamics/08-moments-and-products-of-inertia#Worked example 7: balanced or lopsided?|Worked example 7: balanced or lopsided?]]
 11. **[[rigid-body-dynamics/15-spinning-tops-and-gyrostats|Gyroscopes and precession]]**
-12. **[[astronomy/06-gravity-and-relativity|Gravitation, Kepler's laws, escape velocity and orbits]]**
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#What a gyroscope is|What a gyroscope is]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#Three motions of a top|Three motions of a top]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#Why it doesn't fall|Why it doesn't fall]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#How fast does it precess?|How fast does it precess?]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#A slower spin walks faster|A slower spin walks faster]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#Worked example 1: a wheel on a string|Worked example 1: a wheel on a string]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#What if the top leans?|What if the top leans?]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#Worked example 2: a wooden top|Worked examples]] (2)
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#Which way does it go round?|Which way does it go round?]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#How fast is fast enough?|How fast is fast enough?]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#Worked example 4: wake-up time|Worked example 4: wake-up time]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#When you force it to turn|When you force it to turn]]
+   - [[rigid-body-dynamics/15-spinning-tops-and-gyrostats#What gyrostats are good for|What gyrostats are good for]]
+12. **[[rigid-body-dynamics/23-gravitation-and-orbits|Gravitation, Kepler's laws, escape velocity and orbits]]**
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#What gravitation is|What gravitation is]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Worked example 1: two friends|Worked example 1: two friends]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Where g comes from|Where g comes from]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Worked example 2: g on the ground and in a space station|Worked example 2: g on the ground and in a space station]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Kepler's three laws|Kepler's three laws]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Why the second law is true|Why the second law is true]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#A circular orbit|A circular orbit]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Worked example 3: the space station|Worked example 3: the space station]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#The third law from the first page|The third law from the first page]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Worked example 4: a year on Mars|Worked examples]] (2)
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Energy far from the ground|Energy far from the ground]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Escape velocity|Escape velocity]]
+   - [[rigid-body-dynamics/23-gravitation-and-orbits#Worked example 6: leaving the Earth and the Moon|Worked example 6: leaving the Earth and the Moon]]
    - [[astronomy/06-gravity-and-relativity#What gravity is|What gravity is]]
    - [[astronomy/06-gravity-and-relativity#Newton, and where he still works|Newton, and where he still works]]
    - [[astronomy/06-gravity-and-relativity#General relativity|General relativity]]
    - [[astronomy/06-gravity-and-relativity#Black holes|Black holes]]
    - [[astronomy/06-gravity-and-relativity#Neutron stars|Neutron stars]]
    - [[astronomy/06-gravity-and-relativity#Where GR is still open|Where GR is still open]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/100l/phy-101-mock-exam-1|Mock Exam 1: rain on a walker, a bullet in a block, and a wheel that won't fall]]
+- [[unilag-ccmas-systems-engineering/100l/phy-101-mock-exam-2|Mock Exam 2: a satellite, the spread of a blast, and a parachute]]
+- [[unilag-ccmas-systems-engineering/100l/phy-101-mock-exam-3|Mock Exam 3: a scale in a lift, a walk in a canoe, and a comet]]
 
 ## About this page
 

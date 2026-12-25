@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 270" width="380" height="270" role="img">
+<title>A disc cut into rings</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="190.0" cy="134.0" r="112" fill="#fde68a" stroke="#1f2933"/>
+<circle cx="190" cy="134" r="76" fill="none" stroke="#dc2626" stroke-width="12"/>
+<circle cx="190" cy="134" r="24" fill="none" stroke="#d6a25a"/>
+<circle cx="190" cy="134" r="46" fill="none" stroke="#d6a25a"/>
+<circle cx="190" cy="134" r="96" fill="none" stroke="#d6a25a"/>
+<line x1="190.0" y1="134.0" x2="190.0" y2="58.0" stroke="#2563eb" stroke-width="2.4"/>
+<text x="180.0" y="104.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r</text>
+<text x="330.0" y="212.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dr</text>
+<line x1="318.0" y1="206.0" x2="246.0" y2="184.0" stroke="#dc2626" stroke-width="1.4"/>
+<line x1="190.0" y1="134.0" x2="302.0" y2="134.0" stroke="#1f2933" stroke-width="2"/>
+<text x="232.0" y="128.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+</svg>

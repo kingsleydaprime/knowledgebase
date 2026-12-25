@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>Four balls on a frame</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90.0 40.0 L 330.0 40.0 L 330.0 220.0 L 90.0 220.0 Z" fill="none" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="210.0" y1="130.0" x2="330.0" y2="40.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="256.0" y="80.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.5 m</text>
+<circle cx="90.0" cy="40.0" r="17" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="90.0" y="45.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<circle cx="330.0" cy="40.0" r="17" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="330.0" y="45.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<circle cx="330.0" cy="220.0" r="17" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="330.0" y="225.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<circle cx="90.0" cy="220.0" r="17" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="90.0" y="225.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<circle cx="210.0" cy="130.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="210.0" y="156.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">axis</text>
+<line x1="90.0" y1="250.0" x2="330.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="90.0" y1="245.0" x2="90.0" y2="255.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="330.0" y1="245.0" x2="330.0" y2="255.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="210.0" y="242.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.8 m</text>
+<line x1="56.0" y1="40.0" x2="56.0" y2="220.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="61.0" y1="40.0" x2="51.0" y2="40.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="61.0" y1="220.0" x2="51.0" y2="220.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="46.0" y="135.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">0.6 m</text>
+</svg>

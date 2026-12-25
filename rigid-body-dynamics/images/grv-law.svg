@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" role="img">
+<title>The pull between two masses</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="110.0" cy="70.0" r="38" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="110.0" y="75.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m₁</text>
+<circle cx="420.0" cy="70.0" r="22" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="420.0" y="75.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m₂</text>
+<line x1="150.0" y1="70.0" x2="210.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 199.9 74.3 L 210.0 70.0 L 199.9 65.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="219.0" y="75.0" font-size="17" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="396.0" y1="70.0" x2="336.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 346.1 65.7 L 336.0 70.0 L 346.1 74.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="327.0" y="75.0" font-size="17" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="110.0" y1="128.0" x2="420.0" y2="128.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="110.0" y1="123.0" x2="110.0" y2="133.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="420.0" y1="123.0" x2="420.0" y2="133.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="265.0" y="119.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r, between the centres</text>
+<rect x="60.0" y="184.0" width="180.0" height="18.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="60.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">at r: F</text>
+<rect x="250.0" y="184.0" width="45.0" height="18.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">at 2r: F/4</text>
+<rect x="440.0" y="184.0" width="20.0" height="18.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="440.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">at 3r: F/9</text>
+</svg>

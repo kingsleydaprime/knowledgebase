@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>The same I</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="130" cy="105" r="85" fill="none" stroke="#1f2933" stroke-width="9"/>
+<line x1="130.0" y1="105.0" x2="130.0" y2="20.0" stroke="#6b7280" stroke-width="2.6"/>
+<line x1="130.0" y1="105.0" x2="56.4" y2="62.5" stroke="#6b7280" stroke-width="2.6"/>
+<line x1="130.0" y1="105.0" x2="56.4" y2="147.5" stroke="#6b7280" stroke-width="2.6"/>
+<line x1="130.0" y1="105.0" x2="130.0" y2="190.0" stroke="#6b7280" stroke-width="2.6"/>
+<line x1="130.0" y1="105.0" x2="203.6" y2="147.5" stroke="#6b7280" stroke-width="2.6"/>
+<line x1="130.0" y1="105.0" x2="203.6" y2="62.5" stroke="#6b7280" stroke-width="2.6"/>
+<circle cx="130.0" cy="105.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="276.0" y="112.0" font-size="30" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">=</text>
+<circle cx="420" cy="105" r="80" fill="none" stroke="#dc2626" stroke-width="5"/>
+<line x1="420.0" y1="105.0" x2="500.0" y2="105.0" stroke="#2563eb" stroke-width="2"/>
+<text x="456.0" y="98.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k</text>
+<text x="130.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3.6 kg, 0.288 kg m²</text>
+<text x="420.0" y="218.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3.6 kg, all at 0.283 m</text>
+</svg>

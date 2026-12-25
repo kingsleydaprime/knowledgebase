@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" width="520" height="150" role="img">
+<title>A wave on a string</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60 80 L 60 80.0 L 65 80.0 L 70 80.0 L 75 80.0 L 80 80.0 L 85 80.0 L 90 80.0 L 95 80.0 L 100 80.0 L 105 80.0 L 110 80.0 L 115 80.0 L 120 80.0 L 125 80.0 L 130 80.0 L 135 80.0 L 140 80.0 L 145 80.0 L 150 79.9 L 155 79.9 L 160 79.8 L 165 79.7 L 170 79.5 L 175 79.1 L 180 78.6 L 185 77.9 L 190 76.8 L 195 75.5 L 200 73.7 L 205 71.5 L 210 69.0 L 215 66.0 L 220 62.9 L 225 59.7 L 230 56.6 L 235 53.9 L 240 51.8 L 245 50.5 L 250 50.0 L 255 50.5 L 260 51.8 L 265 53.9 L 270 56.6 L 275 59.7 L 280 62.9 L 285 66.0 L 290 69.0 L 295 71.5 L 300 73.7 L 305 75.5 L 310 76.8 L 315 77.9 L 320 78.6 L 325 79.1 L 330 79.5 L 335 79.7 L 340 79.8 L 345 79.9 L 350 79.9 L 355 80.0 L 360 80.0 L 365 80.0 L 370 80.0 L 375 80.0 L 380 80.0 L 385 80.0 L 390 80.0 L 395 80.0 L 400 80.0 L 405 80.0 L 410 80.0 L 415 80.0 L 420 80.0 L 425 80.0 L 430 80.0 L 435 80.0 L 440 80.0 L 445 80.0 L 450 80.0 L 455 80.0 L 460 80.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<circle cx="60.0" cy="80.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="462.0" y1="80.0" x2="496.0" y2="80.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 485.9 84.3 L 496.0 80.0 L 485.9 75.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="505.0" y="85.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="260.0" y1="34.0" x2="320.0" y2="34.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 309.9 38.3 L 320.0 34.0 L 309.9 29.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="329.0" y="39.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">v</text>
+<text x="130.0" y="112.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mass of each metre: μ</text>
+</svg>

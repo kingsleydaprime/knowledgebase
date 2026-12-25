@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img">
+<title>One car seen from another</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="60.0" x2="220.0" y2="60.0" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="220.0" y1="60.0" x2="211.4" y2="65.2" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="220.0" y1="60.0" x2="211.4" y2="54.8" stroke="#2563eb" stroke-width="3.4"/>
+<text x="140.0" y="46.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A: 20 m/s east</text>
+<line x1="100.0" y1="200.0" x2="100.0" y2="90.0" stroke="#059669" stroke-width="3.4"/>
+<line x1="100.0" y1="90.0" x2="105.2" y2="98.6" stroke="#059669" stroke-width="3.4"/>
+<line x1="100.0" y1="90.0" x2="94.8" y2="98.6" stroke="#059669" stroke-width="3.4"/>
+<text x="112.0" y="150.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">B: 15 m/s north</text>
+<line x1="310.0" y1="60.0" x2="470.0" y2="60.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="470.0" y1="60.0" x2="461.4" y2="65.2" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="470.0" y1="60.0" x2="461.4" y2="54.8" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="470.0" y1="60.0" x2="470.0" y2="180.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="470.0" y1="180.0" x2="464.8" y2="171.4" stroke="#059669" stroke-width="2.4"/>
+<line x1="470.0" y1="180.0" x2="475.2" y2="171.4" stroke="#059669" stroke-width="2.4"/>
+<line x1="310.0" y1="60.0" x2="470.0" y2="180.0" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="470.0" y1="180.0" x2="460.1" y2="179.0" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="470.0" y1="180.0" x2="466.2" y2="170.7" stroke="#dc2626" stroke-width="3.4"/>
+<text x="390.0" y="48.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="482.0" y="124.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">−B</text>
+<text x="372.0" y="146.0" font-size="16" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">25 m/s</text>
+<text x="384.0" y="82.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">36.9°</text>
+</svg>

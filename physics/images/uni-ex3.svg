@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 230" width="530" height="230" role="img">
+<title>Dimensions as blocks</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 58.0 67.0 L 92.0 67.0 L 92.0 101.0 L 58.0 101.0 Z" fill="#fed7aa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="75.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">M</text>
+<path d="M 98.0 67.0 L 132.0 67.0 L 132.0 101.0 L 98.0 101.0 Z" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="115.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<line x1="29.0" y1="112.0" x2="161.0" y2="112.0" stroke="#1f2933" stroke-width="2.5"/>
+<path d="M 58.0 125.0 L 92.0 125.0 L 92.0 159.0 L 58.0 159.0 Z" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="75.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<path d="M 98.0 125.0 L 132.0 125.0 L 132.0 159.0 L 98.0 159.0 Z" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="115.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<text x="95.0" y="196.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">force</text>
+<path d="M 208.0 67.0 L 242.0 67.0 L 242.0 101.0 L 208.0 101.0 Z" fill="#fed7aa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="225.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">M</text>
+<path d="M 248.0 67.0 L 282.0 67.0 L 282.0 101.0 L 248.0 101.0 Z" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="265.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<path d="M 288.0 67.0 L 322.0 67.0 L 322.0 101.0 L 288.0 101.0 Z" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="305.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<line x1="199.0" y1="112.0" x2="331.0" y2="112.0" stroke="#1f2933" stroke-width="2.5"/>
+<path d="M 228.0 125.0 L 262.0 125.0 L 262.0 159.0 L 228.0 159.0 Z" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="245.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<path d="M 268.0 125.0 L 302.0 125.0 L 302.0 159.0 L 268.0 159.0 Z" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="285.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<text x="265.0" y="196.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">energy</text>
+<path d="M 418.0 67.0 L 452.0 67.0 L 452.0 101.0 L 418.0 101.0 Z" fill="#fed7aa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="435.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">M</text>
+<line x1="369.0" y1="112.0" x2="501.0" y2="112.0" stroke="#1f2933" stroke-width="2.5"/>
+<path d="M 378.0 125.0 L 412.0 125.0 L 412.0 159.0 L 378.0 159.0 Z" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="395.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<path d="M 418.0 125.0 L 452.0 125.0 L 452.0 159.0 L 418.0 159.0 Z" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="435.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<path d="M 458.0 125.0 L 492.0 125.0 L 492.0 159.0 L 458.0 159.0 Z" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="475.0" y="147.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<text x="435.0" y="196.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pressure</text>
+</svg>

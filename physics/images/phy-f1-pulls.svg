@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>6 N and 8 N at right angles</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="236.0" x2="250.0" y2="236.0" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="250.0" y1="236.0" x2="241.4" y2="241.2" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="250.0" y1="236.0" x2="241.4" y2="230.8" stroke="#2563eb" stroke-width="3.4"/>
+<line x1="250.0" y1="236.0" x2="250.0" y2="36.0" stroke="#059669" stroke-width="3.4"/>
+<line x1="250.0" y1="36.0" x2="255.2" y2="44.6" stroke="#059669" stroke-width="3.4"/>
+<line x1="250.0" y1="36.0" x2="244.8" y2="44.6" stroke="#059669" stroke-width="3.4"/>
+<line x1="100.0" y1="236.0" x2="250.0" y2="36.0" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="250.0" y1="36.0" x2="249.0" y2="45.9" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="250.0" y1="36.0" x2="240.7" y2="39.8" stroke="#dc2626" stroke-width="3.4"/>
+<text x="175.0" y="258.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 N</text>
+<text x="262.0" y="136.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8 N</text>
+<text x="161.0" y="120.0" font-size="16" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">10 N</text>
+<path d="M 134.0 236.0 L 134.0 235.2 L 134.0 234.4 L 133.9 233.6 L 133.9 232.9 L 133.8 232.1 L 133.7 231.3 L 133.6 230.5 L 133.4 229.7 L 133.3 229.0 L 133.1 228.2 L 132.9 227.4 L 132.7 226.7 L 132.5 225.9 L 132.2 225.2 L 132.0 224.4 L 131.7 223.7 L 131.4 222.9 L 131.1 222.2 L 130.8 221.5 L 130.4 220.8 L 130.0 220.1 L 129.7 219.4 L 129.3 218.7 L 128.9 218.0 L 128.4 217.4 L 128.0 216.7 L 127.6 216.1 L 127.1 215.4 L 126.6 214.8 L 126.1 214.2 L 125.6 213.6 L 125.1 213.0 L 124.5 212.5 L 124.0 211.9 L 123.4 211.3 L 122.8 210.8 L 122.2 210.3 L 121.6 209.8 L 121.0 209.3 L 120.4 208.8" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="144.0" y="224.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">53.1°</text>
+</svg>
