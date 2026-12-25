@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>The same ruler, two ways</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="121.0" width="210.0" height="21.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<line x1="15.0" y1="131.5" x2="255.0" y2="131.5" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="135.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flat: 30 mm × 3 mm</text>
+<rect x="400.0" y="26.0" width="21.0" height="210.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<line x1="340.0" y1="131.0" x2="480.0" y2="131.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="445.0" y1="26.0" x2="445.0" y2="131.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="440.0" y1="26.0" x2="450.0" y2="26.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="440.0" y1="131.0" x2="450.0" y2="131.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="454.0" y="83.5" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">15 mm</text>
+<text x="375.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">on its edge</text>
+</svg>

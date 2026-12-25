@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<title>The centroid of a T-shape</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="30.0" width="192.0" height="48.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<rect x="122.0" y="78.0" width="48.0" height="192.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<circle cx="146.0" cy="174.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="180.0" y="179.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">leg: 40</text>
+<circle cx="146.0" cy="54.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="156.0" y="59.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">plate: 90</text>
+<line x1="30.0" y1="114.0" x2="262.0" y2="114.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="270.0" y="119.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">centroid: 65 mm</text>
+<line x1="30.0" y1="270.0" x2="262.0" y2="270.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="270.0" y="275.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">measure from here: 0</text>
+</svg>

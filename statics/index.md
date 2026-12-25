@@ -23,4 +23,4 @@ Every lesson here is planned but not written yet, so each one shows as Coming so
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the GEG 113 (Engineering Applied Mathematics I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Every lesson is a stub for now.
+- **Status:** planned on 2026-12-05 from the GEG 113 (Engineering Applied Mathematics I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lesson 07 is written; the rest are stubs for now.

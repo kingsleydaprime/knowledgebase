@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 150" width="620" height="150" role="img">
+<title>Where the 1,360,000 comes from</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="153.5" height="50.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.8"/>
+<text x="96.8" y="62.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leg: own</text>
+<text x="96.8" y="79.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">360,000</text>
+<rect x="173.5" y="40.0" width="204.7" height="50.0" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.8"/>
+<text x="275.9" y="62.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leg: moved</text>
+<text x="275.9" y="79.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">480,000</text>
+<rect x="378.2" y="40.0" width="17.1" height="50.0" fill="#d97706" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.8"/>
+<line x1="386.8" y1="92.0" x2="386.8" y2="108.0" stroke="#d97706" stroke-width="1.5"/>
+<text x="386.8" y="124.0" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plate: own 40,000</text>
+<rect x="395.3" y="40.0" width="204.7" height="50.0" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.8"/>
+<text x="497.6" y="62.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plate: moved</text>
+<text x="497.6" y="79.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">480,000</text>
+<text x="20.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">I = 1,360,000 mm⁴</text>
+</svg>

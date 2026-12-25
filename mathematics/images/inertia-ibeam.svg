@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" width="420" height="310" role="img">
+<title>An I-beam is a rectangle with two parts taken out</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="20.0" width="130.0" height="260.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<rect x="60.0" y="33.0" width="58.5" height="234.0" fill="#ffffff" stroke="#d97706" stroke-width="1.5" fill-opacity="1"/>
+<text x="89.2" y="98.0" font-size="12.5" fill="#d97706" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">empty</text>
+<rect x="131.5" y="33.0" width="58.5" height="234.0" fill="#ffffff" stroke="#d97706" stroke-width="1.5" fill-opacity="1"/>
+<text x="160.8" y="98.0" font-size="12.5" fill="#d97706" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">empty</text>
+<line x1="40.0" y1="150.0" x2="215.0" y2="150.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="232.0" y1="20.0" x2="232.0" y2="280.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="227.0" y1="20.0" x2="237.0" y2="20.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="227.0" y1="280.0" x2="237.0" y2="280.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="241.0" y="155.0" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">200 mm</text>
+<line x1="325.0" y1="33.0" x2="325.0" y2="267.0" stroke="#d97706" stroke-width="1.4"/>
+<line x1="320.0" y1="33.0" x2="330.0" y2="33.0" stroke="#d97706" stroke-width="1.4"/>
+<line x1="320.0" y1="267.0" x2="330.0" y2="267.0" stroke="#d97706" stroke-width="1.4"/>
+<text x="334.0" y="155.0" font-size="13.5" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">180 mm</text>
+<text x="125.0" y="303.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm wide</text>
+</svg>

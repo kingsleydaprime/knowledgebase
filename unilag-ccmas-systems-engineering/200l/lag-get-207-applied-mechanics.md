@@ -23,6 +23,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[statics/08-trusses-and-structures|Analysis of simple structures and machine parts]]**
 7. **[[statics/10-friction|Friction]]**
 8. **[[statics/07-moments-of-inertia|Moments of inertia]]**
+   - [[statics/07-moments-of-inertia#What a moment of inertia is|What a moment of inertia is]]
+   - [[statics/07-moments-of-inertia#The balance point|The balance point]]
+   - [[statics/07-moments-of-inertia#Worked example 1: a rectangle, through its centre|Worked examples]] (2)
+   - [[statics/07-moments-of-inertia#Common shapes|Common shapes]]
+   - [[statics/07-moments-of-inertia#Moving the line|Moving the line]]
+   - [[statics/07-moments-of-inertia#Worked example 3: a circle about its edge|Worked examples]] (4)
+   - [[statics/07-moments-of-inertia#The radius of gyration|The radius of gyration]]
+   - [[statics/07-moments-of-inertia#Worked example 6: two radii of gyration|Worked example 6: two radii of gyration]]
+   - [[statics/07-moments-of-inertia#When a mass is turning|When a mass is turning]]
+   - [[statics/07-moments-of-inertia#Worked example 7: a rod, and two buckets|Worked example 7: a rod, and two buckets]]
 9. **[[rigid-body-dynamics/16-the-principle-of-virtual-work|The principle of virtual work]]**
 10. **[[rigid-body-dynamics/01-kinematics-of-a-particle|Kinematics of particles: rectilinear and curvilinear motion]]**
 11. **[[rigid-body-dynamics/02-kinetics-of-a-particle|Kinetics of particles: force, mass and acceleration]]**

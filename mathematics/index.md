@@ -91,9 +91,9 @@ Read in order; each lesson names what it needs.
 13. [[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Partial Fractions]]: breaking fractions apart so they can be integrated.
 14. [[mathematics/06-calculus/03-calculus-2/03-applications|Applications of Integration]]: volumes, lengths of curves, averages and probability.
 15. [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of Variables and Special Methods]]: integration by substitution and the special substitutions.
-16. [[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper Integrals]]: coming soon — integrals over infinite ranges or past a break in the function.
+16. [[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper Integrals]]: integrals over infinite ranges or past a break in the function.
 17. [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction Formulae]]: integrals that reduce step by step to simpler ones.
-18. [[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean Value Theorems for Integrals]]: coming soon — the average value of a function and the integral mean value theorem.
+18. [[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean Value Theorems for Integrals]]: the average value of a function and the integral mean value theorem.
 
 **Sequences and series**
 

@@ -66,6 +66,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[statics/05-distributed-forces|Distributed forces]]**
 14. **[[statics/06-centroids-and-centres-of-gravity|Centroids and centres of gravity]]**
 15. **[[statics/07-moments-of-inertia|Moments of inertia]]**
+   - [[statics/07-moments-of-inertia#What a moment of inertia is|What a moment of inertia is]]
+   - [[statics/07-moments-of-inertia#The balance point|The balance point]]
+   - [[statics/07-moments-of-inertia#Worked example 1: a rectangle, through its centre|Worked examples]] (2)
+   - [[statics/07-moments-of-inertia#Common shapes|Common shapes]]
+   - [[statics/07-moments-of-inertia#Moving the line|Moving the line]]
+   - [[statics/07-moments-of-inertia#Worked example 3: a circle about its edge|Worked examples]] (4)
+   - [[statics/07-moments-of-inertia#The radius of gyration|The radius of gyration]]
+   - [[statics/07-moments-of-inertia#Worked example 6: two radii of gyration|Worked example 6: two radii of gyration]]
+   - [[statics/07-moments-of-inertia#When a mass is turning|When a mass is turning]]
+   - [[statics/07-moments-of-inertia#Worked example 7: a rod, and two buckets|Worked example 7: a rod, and two buckets]]
 16. **[[statics/08-trusses-and-structures|Analysis of structures and trusses]]**
 17. **[[statics/09-beams-and-cables|Forces in beams and cables]]**
 18. **[[statics/10-friction|Friction]]**

@@ -1313,3 +1313,9 @@ PAPERS.update({
               ("Mock Exam 2: the whole course, with more proofs", _M126 + "2"),
               ("Mock Exam 3: the whole course, with more real-life questions", _M126 + "3")],
 })
+_M141 = "old-unilag-systems-engineering/100l/ssg-141-mock-exam-"
+PAPERS.update({
+  "SSG 141": [("Mock Exam 1: the snack seller, two shops, and a wooden beam", _M141 + "1"),
+              ("Mock Exam 2: the cheapest feed, tickets at the gate, and a round pole", _M141 + "2"),
+              ("Mock Exam 3: the carpenter, a secret code, and a T-shape", _M141 + "3")],
+})
