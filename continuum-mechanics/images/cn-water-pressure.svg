@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>Extra pressure in still water against depth: 0 at the surface, 9.8 kPa at 1 m, 19.6 kPa at 2 m and 29.4 kPa at 3 m. The line is straight because each metre of water adds the same weight</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="50.0" width="380.0" height="260.0" fill="#eff6ff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="90.0" y1="50.0" x2="90.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="90.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="198.6" y1="50.0" x2="198.6" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="198.6" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="307.1" y1="50.0" x2="307.1" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="307.1" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="415.7" y1="50.0" x2="415.7" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="415.7" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="90.0" y1="50.0" x2="470.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="90.0" y1="124.3" x2="470.0" y2="124.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="128.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="90.0" y1="198.6" x2="470.0" y2="198.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="202.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="90.0" y1="272.9" x2="470.0" y2="272.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="276.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="90.0" y1="310.0" x2="470.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="50.0" x2="90.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="346.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="44.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 180.0)">depth h (m)</text>
+<text x="280.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pressure above the air pressure (kPa)</text>
+<path d="M 90.0 50.0 L 462.8 310.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="196.5" cy="124.3" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="184.5" y="142.3" font-size="13" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9.8</text>
+<circle cx="303.0" cy="198.6" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="291.0" y="216.6" font-size="13" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">19.6</text>
+<circle cx="409.5" cy="272.9" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="397.5" y="290.9" font-size="13" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">29.4</text>
+<text x="500.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">p = ρgh</text>
+<text x="500.0" y="134.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ρg = 1000 × 9.81</text>
+<text x="500.0" y="158.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">   = 9810 Pa for each metre</text>
+<text x="500.0" y="182.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">at 3 m: 29.4 kPa</text>
+</svg>

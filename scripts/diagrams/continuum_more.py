@@ -1,4 +1,4 @@
-"""Draw the pictures for the continuum-mechanics lessons 06 to 11, and check every number in them.
+"""Draw the pictures for the continuum-mechanics lessons 06 to 12, and check every number in them.
 
     python3 scripts/diagrams/continuum_more.py      # run from the vault root
 
@@ -227,7 +227,103 @@ def equilibrium():
     s.save('cn-equilibrium.svg', OUT)
 
 
+# ---------- lesson 12: the balance pattern, on a tank
+def balance():
+    flow_in, flow_out, made = 5, 3, 0
+    assert flow_in - flow_out + made == 2
+    s = Svg(760, 330, 'A tank with water coming in at 5 kg/s and going out at 3 kg/s. No water is made inside, so the amount '
+                      'in the tank grows by 5 − 3 + 0 = 2 kg/s. Every balance law has this shape')
+    bx, by, w, h = 270, 50, 220, 190
+    s.rect(bx, by + 60, w, h - 60, '#bfdbfe')
+    s.path(f'M {bx} {by} L {bx} {by + h} L {bx + w} {by + h} L {bx + w} {by}', INK, width=3)
+    arrow(s, bx - 130, by + 90, bx - 8, by + 90, BLUE, 3)
+    s.text(bx - 70, by + 76, 'in: 5 kg/s', size=14, color=BLUE, weight='bold')
+    arrow(s, bx + w + 8, by + 150, bx + w + 130, by + 150, ORANGE, 3)
+    s.text(bx + w + 75, by + 136, 'out: 3 kg/s', size=14, color=ORANGE, weight='bold')
+    s.text(bx + w / 2, by + 110, 'made inside: 0', size=14, color=GREEN)
+    arrow(s, bx + w / 2, by + 56, bx + w / 2, by + 18, RED, 2.4)
+    s.text(bx + w / 2, by - 6 + 14, 'level rises', size=13, color=RED)
+    s.text(380, 285, 'rate of change = in − out + made inside', size=15, weight='bold')
+    s.text(380, 310, '5 − 3 + 0 = 2 kg/s', size=15, color=RED)
+    s.save('cn-balance.svg', OUT)
+
+
+# ---------- lesson 12: v = (2x1, −2x2, 0)
+def no_volume_change():
+    v = lambda x, y: (2 * x, -2 * y)
+    a, b, dt = 1.0, 1.0, 1e-6
+    close((v(a, 0)[0] - v(0, 0)[0]) + (v(0, b)[1] - v(0, 0)[1]), 0, 1e-12)
+    gx, gy = math.exp(2 * 0.2), math.exp(-2 * 0.2)       # stretch of a material square after 0.2 s
+    close(gx, 1.492)
+    close(gy, 0.670)
+    close(gx * gy, 1, 1e-12)
+    s = Svg(760, 380, 'The flow v = (2x₁, −2x₂, 0). Arrows point away along x₁ and inwards along x₂. A grey unit square of '
+                      'fluid becomes, 0.2 s later, the blue rectangle 1.492 wide and 0.670 high. Its area is still 1, '
+                      'because div v = 2 − 2 = 0')
+    p = Plot(s, 70, 30, 400, 280, 0, 2, 0, 1.4)
+    p.axes([0, 0.5, 1, 1.5, 2], [0, 0.5, 1], 'x₁', 'x₂')
+    poly(s, [p.P(0, 0), p.P(gx, 0), p.P(gx, gy), p.P(0, gy)], BLUE, '#dbeafe')
+    s.path('M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in (p.P(0, 0), p.P(1, 0), p.P(1, 1), p.P(0, 1))) + ' Z', GREY, width=2, dash='6 4')
+    for x in (0.25, 0.75, 1.25, 1.75):
+        for y in (0.2, 0.55, 0.9, 1.25):
+            vx, vy = v(x, y)
+            x0, y0 = p.P(x, y)
+            arrow(s, x0, y0, x0 + 11 * vx, y0 - 11 * vy, ORANGE, 1.8, 7)
+    rows_text(s, 500, 90, [('stretch along x₁: +2 each second', INK), ('squash along x₂: −2 each second', INK),
+                           ('div v = 2 − 2 = 0', RED), ('after 0.2 s:', GREY), ('1.492 × 0.670 = 1.000', BLUE)])
+    s.save('cn-no-volume-change.svg', OUT)
+
+
+# ---------- lesson 12: pressure in still water
+def water_pressure():
+    rho, g = 1000, 9.81
+    P = lambda h: rho * g * h / 1000
+    close(P(3), 29.43, 1e-9)
+    s = Svg(760, 360, 'Extra pressure in still water against depth: 0 at the surface, 9.8 kPa at 1 m, 19.6 kPa at 2 m and '
+                      '29.4 kPa at 3 m. The line is straight because each metre of water adds the same weight')
+    p = Plot(s, 90, 50, 380, 260, 0, 35, 3.5, 0)
+    s.rect(90, 50, 380, 260, '#eff6ff')
+    p.axes([0, 10, 20, 30], [0, 1, 2, 3], '', 'depth h (m)')
+    s.text(280, 24, 'pressure above the air pressure (kPa)', size=13)
+    p.curve([(0, 0), (P(3.5), 3.5)], BLUE)
+    for h in (1, 2, 3):
+        p.dot(P(h), h, RED)
+        x, y = p.P(P(h), h)
+        s.text(x - 12, y + 18, f'{P(h):.1f}', size=13, color=RED, anchor='end')
+    rows_text(s, 500, 110, [('p = ρgh', INK), ('ρg = 1000 × 9.81', INK), ('   = 9810 Pa for each metre', INK), ('at 3 m: 29.4 kPa', RED)])
+    s.save('cn-water-pressure.svg', OUT)
+
+
+# ---------- lesson 12: heating of sheared oil
+def shear_heating():
+    mu, U, h, rho, c = 0.1, 1.0, 0.001, 900, 2000
+    rate = U / h
+    tau, D12 = mu * rate, rate / 2
+    power = 2 * tau * D12
+    close(rate, 1000, 1e-9)
+    close(tau, 100, 1e-9)
+    close(power, 1e5, 1e-6)
+    close(power / (rho * c), 0.0556, 1e-4)
+    s = Svg(760, 320, 'Oil 1 mm thick between a fixed plate and a plate moving at 1 m/s. The speed grows from 0 to 1 m/s across '
+                      'the gap, the shear stress is 100 Pa, and the work done on the oil heats it by 0.056 °C each second')
+    x0, w, top, bot = 70, 380, 90, 230
+    s.rect(x0, top, w, bot - top, '#fef3c7')
+    s.rect(x0, top - 22, w, 22, GREY)
+    s.rect(x0, bot, w, 22, GREY)
+    arrow(s, x0 + 130, top - 38, x0 + 250, top - 38, RED, 3)
+    s.text(x0 + 190, top - 48, 'moving plate: 1 m/s', size=13, color=RED)
+    s.text(x0 + w / 2, bot + 42, 'fixed plate', size=13)
+    for i in range(1, 6):
+        y = bot - (bot - top) * i / 5 + 6
+        arrow(s, x0 + 60, y, x0 + 60 + 36 * i, y, ORANGE, 2.2, 8)
+    s.text(x0 + 320, (top + bot) / 2 + 5, 'oil, 1 mm', size=13)
+    rows_text(s, 490, 90, [('shear rate = 1/0.001 = 1000 per s', INK), ('σ₁₂ = 0.1 × 1000 = 100 Pa', INK),
+                           ('D₁₂ = 1000/2 = 500 per s', INK), ('work = 2 × 100 × 500', INK), ('   = 100 000 W/m³', RED)])
+    s.save('cn-shear-heating.svg', OUT)
+
+
 if __name__ == '__main__':
-    for f in (det_deriv, curl_check, material_deriv, inverting_motion, shear_flow, small_strain, stress_split, equilibrium):
+    for f in (det_deriv, curl_check, material_deriv, inverting_motion, shear_flow, small_strain, stress_split, equilibrium,
+              balance, no_volume_change, water_pressure, shear_heating):
         f()
-    print('continuum more (06-11): all numbers asserted, pictures drawn')
+    print('continuum more (06-12): all numbers asserted, pictures drawn')

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img">
+<title>The flow v = (2x₁, −2x₂, 0). Arrows point away along x₁ and inwards along x₂. A grey unit square of fluid becomes, 0.2 s later, the blue rectangle 1.492 wide and 0.670 high. Its area is still 1, because div v = 2 − 2 = 0</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="170.0" y1="30.0" x2="170.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="170.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="270.0" y1="30.0" x2="270.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="270.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="370.0" y1="30.0" x2="370.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="370.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="470.0" y1="30.0" x2="470.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="470.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="310.0" x2="470.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="314.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="210.0" x2="470.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="70.0" y1="110.0" x2="470.0" y2="110.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="114.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="310.0" x2="470.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="270.0" y="346.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁</text>
+<text x="24.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 170.0)">x₂</text>
+<path d="M 70.0 310.0 L 368.4 310.0 L 368.4 175.9 L 70.0 175.9 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<path d="M 70.0 310.0 L 270.0 310.0 L 270.0 110.0 L 70.0 110.0 Z" stroke="#6b7280" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="270.0" x2="125.5" y2="274.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 125.5 274.4 L 118.8 272.5 L 122.2 268.2 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="120.0" y1="200.0" x2="125.5" y2="212.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 125.5 212.1 L 120.4 207.4 L 125.3 205.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="120.0" y1="130.0" x2="125.5" y2="149.8" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 125.5 149.8 L 121.1 144.3 L 126.4 142.9 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="120.0" y1="60.0" x2="125.5" y2="87.5" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 125.5 87.5 L 121.6 81.7 L 126.9 80.6 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="220.0" y1="270.0" x2="236.5" y2="274.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 236.5 274.4 L 229.6 275.4 L 231.0 270.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="220.0" y1="200.0" x2="236.5" y2="212.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 236.5 212.1 L 229.7 210.5 L 232.9 206.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="220.0" y1="130.0" x2="236.5" y2="149.8" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 236.5 149.8 L 230.3 146.6 L 234.5 143.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="220.0" y1="60.0" x2="236.5" y2="87.5" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 236.5 87.5 L 230.8 83.4 L 235.5 80.6 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="320.0" y1="270.0" x2="347.5" y2="274.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 347.5 274.4 L 340.7 276.1 L 341.6 270.7 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="320.0" y1="200.0" x2="347.5" y2="212.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 347.5 212.1 L 340.5 212.0 L 342.7 207.0 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="320.0" y1="130.0" x2="347.5" y2="149.8" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 347.5 149.8 L 340.7 148.2 L 343.9 143.8 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="320.0" y1="60.0" x2="347.5" y2="87.5" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 347.5 87.5 L 341.0 84.9 L 344.9 81.0 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="420.0" y1="270.0" x2="458.5" y2="274.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 458.5 274.4 L 451.8 276.4 L 452.4 271.0 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="420.0" y1="200.0" x2="458.5" y2="212.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 458.5 212.1 L 451.5 212.8 L 453.2 207.6 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="420.0" y1="130.0" x2="458.5" y2="149.8" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 458.5 149.8 L 451.5 149.3 L 454.0 144.4 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="420.0" y1="60.0" x2="458.5" y2="87.5" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 458.5 87.5 L 451.7 86.0 L 454.8 81.5 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="500.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">stretch along x₁: +2 each second</text>
+<text x="500.0" y="114.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">squash along x₂: −2 each second</text>
+<text x="500.0" y="138.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">div v = 2 − 2 = 0</text>
+<text x="500.0" y="162.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">after 0.2 s:</text>
+<text x="500.0" y="186.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1.492 × 0.670 = 1.000</text>
+</svg>
