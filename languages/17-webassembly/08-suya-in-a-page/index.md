@@ -13,7 +13,7 @@ You need three things:
 
 1. The `bill` folder from [[languages/17-webassembly/07-outside-the-browser/index|Outside the Browser]].
 2. The tools from [[languages/17-webassembly/05-a-module-from-rust/index|A Module from Rust]]: the Rust target `wasm32-unknown-unknown`, and `wasm-bindgen`.
-3. The finished Suya language from [[builds/dynamic-language-in-rust/05-a-full-stack-and-a-leak/index|A Full Stack and a Leak]]. If you didn't build it, you can still follow: take the folder `suya` from [this lesson's files](https://github.com/kingsleydaprime/knowledgebase/tree/main/languages/17-webassembly/08-suya-in-a-page/labs/webassembly).
+3. The finished Suya language from [[builds/dynamically-typed-programming-language-in-rust/05-a-full-stack-and-a-leak/index|A Full Stack and a Leak]]. If you didn't build it, you can still follow: take the folder `suya` from [this lesson's files](https://github.com/kingsleydaprime/knowledgebase/tree/main/languages/17-webassembly/08-suya-in-a-page/labs/webassembly).
 
 After this lesson you will be able to:
 
@@ -817,7 +817,7 @@ That's the end of WebAssembly. You typed 41 bytes by hand, and now a language of
 ## Related
 <!-- bite: 363e9cbe-b607-4264-84e7-01c73fd41218 -->
 
-- [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]]: how Suya was made, step by step.
+- [[builds/dynamically-typed-programming-language-in-rust/index|A Dynamically Typed Programming Language in Rust]]: how Suya was made, step by step.
 - [[languages/17-webassembly/06-in-a-page/index|In a Page, and When It's Slower]]: loading a module well, and measuring it.
 - [[languages/17-webassembly/index|WebAssembly]]: all the lessons of this subject.
 

@@ -1,0 +1,25 @@
+{
+  "lesson": "builds/statically-typed-programming-language-in-rust/04-a-function-is-a-type-too/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "orders.suya"
+    ]
+  ],
+  "embedded": [
+    "orders.suya",
+    "trap.suya"
+  ]
+}

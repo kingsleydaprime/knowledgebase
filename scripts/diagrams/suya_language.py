@@ -1,4 +1,4 @@
-"""Draw the pictures for the dynamic-language builds (builds/dynamic-language-in-go and -rust).
+"""Draw the pictures for the dynamic-language builds (builds/dynamically-typed-programming-language-in-go and -rust).
 
     python3 scripts/diagrams/suya_language.py      # run from the vault root; needs Go
 
@@ -16,7 +16,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, PIX2, TRUE, Svg, flowchart, save_dot  # noqa: E402
 
-GO = os.path.join('builds', 'dynamic-language-in-go')
+GO = os.path.join('builds', 'dynamically-typed-programming-language-in-go')
 OUT = os.path.join('builds', 'images')
 LAB = {2: '02-building-the-tree', 3: '03-running-programs', 4: '04-functions-that-remember'}
 HEAD = (f'bgcolor="white"; pad=0.25; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '

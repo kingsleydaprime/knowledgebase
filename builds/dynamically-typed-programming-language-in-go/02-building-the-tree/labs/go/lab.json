@@ -1,0 +1,32 @@
+{
+  "lesson": "builds/dynamically-typed-programming-language-in-go/02-building-the-tree/index.md",
+  "run": [
+    [
+      "go",
+      "vet",
+      "./..."
+    ],
+    [
+      "sh",
+      "-c",
+      "test -z \"$(gofmt -l .)\""
+    ],
+    [
+      "go",
+      "test",
+      "./..."
+    ],
+    [
+      "go",
+      "run",
+      ".",
+      "price.suya"
+    ]
+  ],
+  "embedded": [
+    "ast.go",
+    "parser.go",
+    "main.go",
+    "parser_test.go"
+  ]
+}

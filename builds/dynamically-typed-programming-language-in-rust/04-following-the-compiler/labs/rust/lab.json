@@ -1,0 +1,27 @@
+{
+  "lesson": "builds/dynamically-typed-programming-language-in-rust/04-following-the-compiler/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "orders.suya"
+    ]
+  ],
+  "embedded": [
+    "orders.suya",
+    "src/value.rs",
+    "src/interp.rs",
+    "src/tests.rs"
+  ]
+}

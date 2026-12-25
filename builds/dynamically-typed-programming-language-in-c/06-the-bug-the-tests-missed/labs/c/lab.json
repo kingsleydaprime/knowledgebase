@@ -1,0 +1,26 @@
+{
+  "lesson": "builds/dynamically-typed-programming-language-in-c/06-the-bug-the-tests-missed/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "stress"
+    ],
+    [
+      "./suya",
+      "lost.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "chain.suya",
+    "lost.suya",
+    "memory.c"
+  ]
+}

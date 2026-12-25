@@ -1,0 +1,25 @@
+{
+  "lesson": "builds/statically-typed-programming-language-in-rust/03-a-promise-on-every-path/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "bill.suya"
+    ]
+  ],
+  "embedded": [
+    "bill.suya",
+    "src/types.rs"
+  ]
+}

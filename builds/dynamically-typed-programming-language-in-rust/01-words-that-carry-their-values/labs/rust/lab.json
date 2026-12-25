@@ -1,0 +1,29 @@
+{
+  "lesson": "builds/dynamically-typed-programming-language-in-rust/01-words-that-carry-their-values/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "price.suya"
+    ]
+  ],
+  "embedded": [
+    "src/token.rs",
+    "src/error.rs",
+    "src/lexer.rs",
+    "src/main.rs",
+    "price.suya",
+    "src/tests.rs"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "lesson": "builds/dynamically-typed-programming-language-in-go/01-cutting-code-into-words/index.md",
+  "run": [
+    [
+      "go",
+      "vet",
+      "./..."
+    ],
+    [
+      "sh",
+      "-c",
+      "test -z \"$(gofmt -l .)\""
+    ],
+    [
+      "go",
+      "test",
+      "./..."
+    ],
+    [
+      "go",
+      "run",
+      ".",
+      "price.suya"
+    ]
+  ],
+  "embedded": [
+    "token.go",
+    "errors.go",
+    "lexer.go",
+    "main.go",
+    "price.suya",
+    "lexer_test.go"
+  ]
+}

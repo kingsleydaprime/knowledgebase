@@ -21,21 +21,21 @@ Use either one first, or both side by side.
 
 ## The builds
 
-**A dynamic language** (guide: [[build-your-own-shit/04-your-own-language|Programming Language]])
+**A dynamically typed programming language** (guide: [[build-your-own-shit/04-your-own-language|Programming Language]])
 
-You build a small language called Suya, with variables, choices, loops and functions that remember things. It is **dynamic**: a mistake such as `"rice" * 2` is found while the program runs. A **static** language finds it before the program starts.
+You build a small language called Suya, with variables, choices, loops and functions that remember things. It is **dynamically typed**: a mistake such as `"rice" * 2` is found while the program runs. A **statically typed** language finds it before the program starts.
 
-- [[builds/dynamic-language-in-go/index|A Dynamic Language in Go]]: 4 lessons. The quickest way in, because Go looks after memory for you.
-- [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]]: 5 lessons. The same language, where the compiler checks your work and memory is your business.
-- [[builds/dynamic-language-in-c/index|A Dynamic Language in C]]: 6 lessons. The same language, where nobody looks after memory, so you write the garbage collector yourself.
-- [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]]: 5 lessons. The same language, where things are freed at the closing brace, until a function needs one of them later.
-- [[builds/dynamic-language-in-python/index|A Dynamic Language in Python]]: 5 lessons. The same language with the least code, where Python frees everything for you and takes its price in speed.
+- [[builds/dynamically-typed-programming-language-in-go/index|A Dynamically Typed Programming Language in Go]]: 4 lessons. The quickest way in, because Go looks after memory for you.
+- [[builds/dynamically-typed-programming-language-in-rust/index|A Dynamically Typed Programming Language in Rust]]: 5 lessons. The same language, where the compiler checks your work and memory is your business.
+- [[builds/dynamically-typed-programming-language-in-c/index|A Dynamically Typed Programming Language in C]]: 6 lessons. The same language, where nobody looks after memory, so you write the garbage collector yourself.
+- [[builds/dynamically-typed-programming-language-in-cpp/index|A Dynamically Typed Programming Language in C++]]: 5 lessons. The same language, where things are freed at the closing brace, until a function needs one of them later.
+- [[builds/dynamically-typed-programming-language-in-python/index|A Dynamically Typed Programming Language in Python]]: 5 lessons. The same language with the least code, where Python frees everything for you and takes its price in speed.
 
-**A static language** (theory: [[compilers/05-type-systems-and-checking|Type Systems and Checking]])
+**A statically typed programming language** (theory: [[compilers/05-type-systems-and-checking|Type Systems and Checking]])
 
-You give Suya types, such as `let price: number = 1500;`, and a checker that refuses a wrong program before its first line runs. It starts from a finished dynamic Suya.
+You give Suya types, such as `let price: number = 1500;`, and a checker that refuses a wrong program before its first line runs. It starts from a finished dynamically typed Suya.
 
-- [[builds/static-language-in-rust/index|A Static Language in Rust]]: 5 lessons. Do the dynamic one in Rust first, because this one continues its code.
+- [[builds/statically-typed-programming-language-in-rust/index|A Statically Typed Programming Language in Rust]]: 5 lessons. Do the dynamically typed one in Rust first, because this one continues its code.
 
 **Your own CPU** (guide: [[build-your-own-shit/17-your-own-cpu|Your Own CPU]])
 

@@ -1,0 +1,31 @@
+{
+  "lesson": "builds/dynamically-typed-programming-language-in-python/05-who-finds-the-circle/index.md",
+  "run": [
+    [
+      "sh",
+      "test.sh",
+      "./suya.py"
+    ],
+    [
+      "./suya.py",
+      "--memory",
+      "leak.suya"
+    ],
+    [
+      "./suya.py",
+      "--memory",
+      "cycle.suya"
+    ],
+    [
+      "./suya.py",
+      "--memory",
+      "--no-gc",
+      "cycle.suya"
+    ]
+  ],
+  "embedded": [
+    "cycle.suya",
+    "leak.suya",
+    "suya.py"
+  ]
+}

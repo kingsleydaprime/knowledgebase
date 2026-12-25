@@ -1,4 +1,4 @@
-"""Draw the pictures for the C++ build of the Suya language (builds/dynamic-language-in-cpp).
+"""Draw the pictures for the C++ build of the Suya language (builds/dynamically-typed-programming-language-in-cpp).
 
     python3 scripts/diagrams/suya_cpp.py    # run from the vault root; needs g++, make and libasan (about 20 s)
 
@@ -44,7 +44,7 @@ NAIVE = {
 
 
 def copy_of(lesson, name):
-    lab, = glob.glob(f'builds/dynamic-language-in-cpp/{lesson:02d}-*/labs/cpp')
+    lab, = glob.glob(f'builds/dynamically-typed-programming-language-in-cpp/{lesson:02d}-*/labs/cpp')
     return shutil.copytree(lab, os.path.join(TMP, name), ignore=shutil.ignore_patterns('*.o', 'suya', 'suya-check'))
 
 
@@ -66,7 +66,7 @@ def build_all():
     for lesson in (1, 2, 3, 5):
         copy_of(lesson, str(lesson))
     naive = copy_of(4, 'naive')
-    lesson, = glob.glob('builds/dynamic-language-in-cpp/04-*/index.md')
+    lesson, = glob.glob('builds/dynamically-typed-programming-language-in-cpp/04-*/index.md')
     with open(lesson) as f:
         lesson = f.read()
     for name, edits in NAIVE.items():

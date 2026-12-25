@@ -1,4 +1,4 @@
-"""Draw the pictures for the static Rust build of the Suya language (builds/static-language-in-rust).
+"""Draw the pictures for the static Rust build of the Suya language (builds/statically-typed-programming-language-in-rust).
 
     python3 scripts/diagrams/suya_static_rust.py    # run from the vault root (a few seconds once the labs are built)
 
@@ -21,7 +21,7 @@ HEAD = (f'bgcolor="white"; pad=0.25; fontname="{FONT}"; fontsize=13; color="{GRE
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=12, color="{INK}", arrowsize=0.8];')
 
 
-def suya(lesson, source, build='static-language-in-rust'):
+def suya(lesson, source, build='statically-typed-programming-language-in-rust'):
     """Run one stage on some Suya source and return all it prints."""
     lab, = glob.glob(f'builds/{build}/{lesson:02d}-*/labs/rust')
     with tempfile.NamedTemporaryFile('w', suffix='.suya') as f:
@@ -32,7 +32,7 @@ def suya(lesson, source, build='static-language-in-rust'):
 
 
 def dynamic(source):
-    return suya(5, source, 'dynamic-language-in-rust')
+    return suya(5, source, 'dynamically-typed-programming-language-in-rust')
 
 
 def gate():

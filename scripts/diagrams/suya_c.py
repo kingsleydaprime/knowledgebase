@@ -1,4 +1,4 @@
-"""Draw the pictures for the C build of the Suya language (builds/dynamic-language-in-c).
+"""Draw the pictures for the C build of the Suya language (builds/dynamically-typed-programming-language-in-c).
 
     python3 scripts/diagrams/suya_c.py      # run from the vault root; needs gcc and make
 
@@ -24,7 +24,7 @@ TMP = tempfile.mkdtemp()
 
 
 def build(lesson):
-    lab, = glob.glob(f'builds/dynamic-language-in-c/{lesson:02d}-*/labs/c')
+    lab, = glob.glob(f'builds/dynamically-typed-programming-language-in-c/{lesson:02d}-*/labs/c')
     copy = os.path.join(TMP, str(lesson))
     if not os.path.exists(copy):
         shutil.copytree(lab, copy)

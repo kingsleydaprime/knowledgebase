@@ -99,12 +99,12 @@ C++'s remaining unassailable ground: existing codebases (which are vast), game e
 ## About this subject
 
 - **Level:** intermediate to advanced. Read the [[languages/04-c/index|C course]] first.
-- **Sources:** cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp). A full project after these lessons: [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]], in five lessons.
+- **Sources:** cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp). A full project after these lessons: [[builds/dynamically-typed-programming-language-in-cpp/index|A Dynamically Typed Programming Language in C++]], in five lessons.
 - **Not covered yet:** coroutines in depth (only a section so far); Boost beyond a mention; embedded C++ (`-fno-exceptions`, `-fno-rtti`, freestanding; next to [[hardware/index|hardware/]]); the ABI and linkage details (`inline`, ODR violations, vague linkage); C++-specific performance costs (virtual calls, allocation, template bloat).
 
 ## Related
 - [[languages/04-c/index|C]] — read this first
 - [[languages/03-rust/index|Rust]] — the same niche, with the guarantees checked
 - [[languages/index|Languages]] — the language/framework split rule
-- [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]] — use C++ to build a small programming language, in five lessons
+- [[builds/dynamically-typed-programming-language-in-cpp/index|A Dynamically Typed Programming Language in C++]] — use C++ to build a small programming language, in five lessons
 - [[backend/frameworks/drogon/index|C++ Backends]] — Drogon and the other C++ web frameworks

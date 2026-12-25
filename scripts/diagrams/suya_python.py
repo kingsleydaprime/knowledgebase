@@ -1,4 +1,4 @@
-"""Draw the pictures for the Python build of the Suya language (builds/dynamic-language-in-python).
+"""Draw the pictures for the Python build of the Suya language (builds/dynamically-typed-programming-language-in-python).
 
     python3 scripts/diagrams/suya_python.py    # run from the vault root (about 5 s)
 
@@ -22,7 +22,7 @@ HEAD = (f'bgcolor="white"; pad=0.25; fontname="{FONT}"; fontsize=13; color="{GRE
 
 
 def lab(lesson):
-    path, = glob.glob(f'builds/dynamic-language-in-python/{lesson:02d}-*/labs/python')
+    path, = glob.glob(f'builds/dynamically-typed-programming-language-in-python/{lesson:02d}-*/labs/python')
     return path
 
 
