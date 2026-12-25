@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" width="440" height="230" role="img">
+<title>Beans on a plate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="110.0" width="200.0" height="14.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="190.0" y1="124.0" x2="190.0" y2="200.0" stroke="#1f2933" stroke-width="6"/>
+<circle cx="115.0" cy="103.0" r="7" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="145.0" cy="103.0" r="7" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="172.0" cy="103.0" r="7" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="205.0" cy="103.0" r="7" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="235.0" cy="103.0" r="7" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="262.0" cy="103.0" r="7" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<line x1="340.0" y1="60.0" x2="340.0" y2="150.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 335.7 139.9 L 340.0 150.0 L 344.3 139.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="340.0" y="170.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ω²A</text>
+<line x1="60.0" y1="60.0" x2="60.0" y2="130.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 55.7 119.9 L 60.0 130.0 L 64.3 119.9" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="60.0" y="150.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">g</text>
+<text x="190.0" y="50.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the top of the swing</text>
+</svg>

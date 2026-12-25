@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" width="500" height="330" role="img">
+<title>Three lengths of one string</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="30.0" x2="470.0" y2="30.0" stroke="#1f2933" stroke-width="4"/>
+<path d="M 90.0 30.0 L 97.0 37.5 L 83.0 45.0 L 97.0 52.5 L 83.0 60.0 L 97.0 67.5 L 83.0 75.0 L 97.0 82.5 L 83.0 90.0 L 97.0 97.5 L 83.0 105.0 L 97.0 112.5 L 83.0 120.0 L 97.0 127.5 L 83.0 135.0 L 97.0 142.5 L 90.0 150.0" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="90.0" y="322.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no load</text>
+<path d="M 240.0 30.0 L 247.0 40.6 L 233.0 51.2 L 247.0 61.9 L 233.0 72.5 L 247.0 83.1 L 233.0 93.8 L 247.0 104.4 L 233.0 115.0 L 247.0 125.6 L 233.0 136.2 L 247.0 146.9 L 233.0 157.5 L 247.0 168.1 L 233.0 178.8 L 247.0 189.4 L 240.0 200.0" stroke="#1f2933" stroke-width="2" fill="none"/>
+<path d="M 220.0 200.0 L 260.0 200.0 L 260.0 236.0 L 220.0 236.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="240.0" y="223.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="240.0" y="322.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at rest</text>
+<path d="M 390.0 30.0 L 397.0 44.4 L 383.0 58.8 L 397.0 73.1 L 383.0 87.5 L 397.0 101.9 L 383.0 116.2 L 397.0 130.6 L 383.0 145.0 L 397.0 159.4 L 383.0 173.8 L 397.0 188.1 L 383.0 202.5 L 397.0 216.9 L 383.0 231.2 L 397.0 245.6 L 390.0 260.0" stroke="#1f2933" stroke-width="2" fill="none"/>
+<path d="M 370.0 260.0 L 410.0 260.0 L 410.0 296.0 L 370.0 296.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="390.0" y="283.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="390.0" y="322.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pulled down</text>
+<line x1="60.0" y1="150.0" x2="450.0" y2="150.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="200.0" y1="200.0" x2="450.0" y2="200.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="30.0" y1="30.0" x2="30.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="35.0" y1="30.0" x2="25.0" y2="30.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="35.0" y1="150.0" x2="25.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44.0" y="95.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">l</text>
+<line x1="185.0" y1="150.0" x2="185.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="190.0" y1="150.0" x2="180.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="190.0" y1="200.0" x2="180.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="171.0" y="180.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<line x1="440.0" y1="200.0" x2="440.0" y2="260.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="445.0" y1="200.0" x2="435.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="445.0" y1="260.0" x2="435.0" y2="260.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="454.0" y="235.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">x</text>
+</svg>

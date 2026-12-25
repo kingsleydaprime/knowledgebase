@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<title>A zip line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="250.0" x2="450.0" y2="250.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="50.0" y1="250.0" x2="40.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="64.0" y1="250.0" x2="54.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="78.0" y1="250.0" x2="68.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="92.0" y1="250.0" x2="82.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="106.0" y1="250.0" x2="96.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="120.0" y1="250.0" x2="110.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="134.0" y1="250.0" x2="124.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="148.0" y1="250.0" x2="138.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="162.0" y1="250.0" x2="152.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="176.0" y1="250.0" x2="166.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="190.0" y1="250.0" x2="180.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="204.0" y1="250.0" x2="194.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="218.0" y1="250.0" x2="208.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="232.0" y1="250.0" x2="222.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="246.0" y1="250.0" x2="236.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="260.0" y1="250.0" x2="250.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="274.0" y1="250.0" x2="264.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="288.0" y1="250.0" x2="278.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="302.0" y1="250.0" x2="292.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="316.0" y1="250.0" x2="306.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="330.0" y1="250.0" x2="320.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="344.0" y1="250.0" x2="334.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="358.0" y1="250.0" x2="348.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="372.0" y1="250.0" x2="362.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="386.0" y1="250.0" x2="376.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="400.0" y1="250.0" x2="390.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="414.0" y1="250.0" x2="404.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="428.0" y1="250.0" x2="418.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="442.0" y1="250.0" x2="432.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="40.0" stroke="#1f2933" stroke-width="8"/>
+<line x1="70.0" y1="40.0" x2="350.0" y2="250.0" stroke="#dc2626" stroke-width="3"/>
+<circle cx="350.0" cy="250.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="84.0" y="34.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="362.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="230.0" y="140.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">25 m</text>
+<text x="210.0" y="280.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20 m along the ground</text>
+<text x="56.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">15 m</text>
+<path d="M 302.0 214.0 L 301.4 214.8 L 300.9 215.6 L 300.3 216.4 L 299.8 217.2 L 299.3 218.0 L 298.8 218.8 L 298.3 219.6 L 297.8 220.5 L 297.3 221.3 L 296.9 222.2 L 296.4 223.0 L 296.0 223.9 L 295.6 224.7 L 295.2 225.6 L 294.8 226.5 L 294.4 227.4 L 294.1 228.3 L 293.7 229.2 L 293.4 230.1 L 293.1 231.0 L 292.8 231.9 L 292.5 232.9 L 292.2 233.8 L 292.0 234.7 L 291.7 235.7 L 291.5 236.6 L 291.3 237.5 L 291.1 238.5 L 290.9 239.4 L 290.8 240.4 L 290.6 241.3 L 290.5 242.3 L 290.4 243.3 L 290.3 244.2 L 290.2 245.2 L 290.1 246.1 L 290.1 247.1 L 290.0 248.1 L 290.0 249.0 L 290.0 250.0" stroke="#059669" stroke-width="1.8" fill="none"/>
+<text x="268.0" y="240.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">36.9°</text>
+</svg>

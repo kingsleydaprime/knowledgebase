@@ -26,7 +26,9 @@ The dependencies are real. The angle-sum proof needs parallel lines; the circle 
 ### 03 — Coordinate geometry *(SS2 Term 3)*
 
 6. [[03-coordinate-geometry/01-coordinate-geometry|06 — Coordinate Geometry]] — Descartes' bridge: geometry becomes algebra, and a theorem proved earlier by congruent triangles falls out of a gradient product
-7. [[03-coordinate-geometry/02-conic-sections|07 — Conic Sections]] — the parabola, ellipse and hyperbola, with their tangents and normals. *Coming soon.*
+7. [[03-coordinate-geometry/02-conic-sections/01-conic-sections-1|07.1 — Conic Sections 1: The Parabola]] — cutting a cone, eccentricity, the focus and directrix, tangents and normals
+8. [[03-coordinate-geometry/02-conic-sections/02-conic-sections-2|07.2 — Conic Sections 2: The Ellipse]] — two pins and a string, the foci, moved ellipses, tangents and normals
+9. [[03-coordinate-geometry/02-conic-sections/03-conic-sections-3|07.3 — Conic Sections 3: The Hyperbola]] — asymptotes, finding a sound, $xy = k$, and naming a conic from its equation
 
 ### 04 — Trigonometry *(SS1 T3 → SS2 T3 → university)*
 

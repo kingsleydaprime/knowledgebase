@@ -33,7 +33,7 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ### Part 4: oscillations
 
-- [[physics/13-simple-harmonic-motion|13 — Simple Harmonic Motion]]: springs and pendulums, and the energy in a vibrating system. *Coming soon.*
+- [[physics/13-simple-harmonic-motion|13 — Simple Harmonic Motion]]: springs and pendulums, and the energy in a vibrating system.
 - [[physics/14-damping-resonance-and-transients|14 — Damping, Resonance and Transients]]: how vibrations die away, and what happens when you push at the right frequency. *Coming soon.*
 - [[physics/15-coupled-oscillators-and-normal-modes|15 — Coupled Oscillators and Normal Modes]]: two vibrating things joined together, and their normal modes. *Coming soon.*
 
@@ -65,4 +65,4 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Written so far: lesson 03 and the lab lessons 24 to 27. The rest are still stubs.
+Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Written so far: lessons 03 and 13, and the lab lessons 24 to 27. The rest are still stubs.

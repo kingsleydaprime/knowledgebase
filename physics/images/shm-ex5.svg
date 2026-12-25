@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img">
+<title>Where the energy is</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="55.0" y="35.0" width="130.0" height="180.0" fill="#dc2626" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.5"/>
+<text x="120.0" y="130.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">spring 1 J</text>
+<text x="120.0" y="240.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at the end</text>
+<rect x="225.0" y="170.0" width="130.0" height="45.0" fill="#dc2626" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.5"/>
+<text x="290.0" y="197.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">spring 0.25 J</text>
+<rect x="225.0" y="35.0" width="130.0" height="135.0" fill="#059669" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.5"/>
+<text x="290.0" y="107.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">motion 0.75 J</text>
+<text x="290.0" y="240.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">halfway</text>
+</svg>
