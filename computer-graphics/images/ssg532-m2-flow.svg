@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img">
+<title>Pre-processor, solver, post-processor</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="44.0" width="188.0" height="66.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="106.0" y="72.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Pre-processor</text>
+<text x="106.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">draw the part, make the mesh</text>
+<rect x="266.0" y="44.0" width="188.0" height="66.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="72.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Solver</text>
+<text x="360.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">NASTRAN</text>
+<line x1="202.0" y1="77.0" x2="263.0" y2="77.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 252.9 81.3 L 263.0 77.0 L 252.9 72.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="233.0" y="34.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">deck</text>
+<line x1="233.0" y1="40.0" x2="233.0" y2="70.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="520.0" y="44.0" width="188.0" height="66.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="614.0" y="72.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Post-processor</text>
+<text x="614.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">coloured pictures</text>
+<line x1="456.0" y1="77.0" x2="517.0" y2="77.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 506.9 81.3 L 517.0 77.0 L 506.9 72.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="487.0" y="34.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">results</text>
+<line x1="487.0" y1="40.0" x2="487.0" y2="70.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+</svg>

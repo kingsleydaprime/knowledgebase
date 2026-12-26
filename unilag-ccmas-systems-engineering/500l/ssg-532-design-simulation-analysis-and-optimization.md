@@ -47,6 +47,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/21-cad-packages#Worked example 2: a gate at 1:20|Worked examples]] (2)
    - [[engineering-design-and-prototyping/21-cad-packages#Do it now: one bracket, any package|Do it now: one bracket, any package]]
 3. **[[computer-graphics/48-graphics-api-programming|API graphics programming in Python or C++]]**
+   - [[computer-graphics/48-graphics-api-programming#What a graphics API is|What a graphics API is]]
+   - [[computer-graphics/48-graphics-api-programming#The whole job on one page|The whole job on one page]]
+   - [[computer-graphics/48-graphics-api-programming#OpenGL's screen goes from −1 to 1|OpenGL's screen goes from −1 to 1]]
+   - [[computer-graphics/48-graphics-api-programming#Worked example 1: which pixel is the corner?|Worked example 1: which pixel is the corner?]]
+   - [[computer-graphics/48-graphics-api-programming#One long row of numbers|One long row of numbers]]
+   - [[computer-graphics/48-graphics-api-programming#Worked example 2: the layout of the sign|Worked example 2: the layout of the sign]]
+   - [[computer-graphics/48-graphics-api-programming#Two small programs for the graphics card|Two small programs for the graphics card]]
+   - [[computer-graphics/48-graphics-api-programming#The whole program|The whole program]]
+   - [[computer-graphics/48-graphics-api-programming#Run it, then guess|Run it, then guess]]
+   - [[computer-graphics/48-graphics-api-programming#The same calls in C++|The same calls in C++]]
+   - [[computer-graphics/48-graphics-api-programming#Worked example 3: a flag with shared corners|Worked example 3: a flag with shared corners]]
+   - [[computer-graphics/48-graphics-api-programming#Make it turn|Make it turn]]
+   - [[computer-graphics/48-graphics-api-programming#Worked example 4: the same speed on every laptop|Worked examples]] (2)
 4. **[[finite-element-method/01-what-the-finite-element-method-is|Finite element design applications]]**
    - [[finite-element-method/01-what-the-finite-element-method-is#What the finite element method is|What the finite element method is]]
    - [[finite-element-method/01-what-the-finite-element-method-is#The rule for one spring|The rule for one spring]]
@@ -102,6 +115,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Your turn: change the weights|Your turn: change the weights]]
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 4: when one goal should be high|Worked examples]] (2)
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#How the computer does it|How the computer does it]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/ssg-532-mock-exam-1|Mock Exam 1: a pump that spins, a gas bottle that falls, and a stand for a tank]]
+- [[unilag-ccmas-systems-engineering/500l/ssg-532-mock-exam-2|Mock Exam 2: a roof sheet, a gate for the estate, and the screen of a CAD package]]
+- [[unilag-ccmas-systems-engineering/500l/ssg-532-mock-exam-3|Mock Exam 3: a bridge that shakes, a stop sign, and a solar lamp]]
 
 ## About this page
 

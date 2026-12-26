@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+<title>The six steps of a drawing program</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="14.0" y="26.0" font-size="15" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Once</text>
+<rect x="14.0" y="38.0" width="152.0" height="46.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="66.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 Window</text>
+<rect x="192.0" y="38.0" width="152.0" height="46.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="268.0" y="66.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 Vertex buffer</text>
+<line x1="166.0" y1="61.0" x2="190.0" y2="61.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 179.9 65.3 L 190.0 61.0 L 179.9 56.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="370.0" y="38.0" width="152.0" height="46.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="446.0" y="66.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 Layout</text>
+<line x1="344.0" y1="61.0" x2="368.0" y2="61.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 357.9 65.3 L 368.0 61.0 L 357.9 56.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="548.0" y="38.0" width="152.0" height="46.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="624.0" y="66.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 Shaders</text>
+<line x1="522.0" y1="61.0" x2="546.0" y2="61.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 535.9 65.3 L 546.0 61.0 L 535.9 56.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="14.0" y="124.0" width="686.0" height="92.0" fill="#fff7ed" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="118.0" y="146.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5 Loop, 60 times a second</text>
+<line x1="624.0" y1="84.0" x2="624.0" y2="104.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="624.0" y1="104.0" x2="100.0" y2="104.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="100.0" y1="104.0" x2="100.0" y2="156.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 95.7 145.9 L 100.0 156.0 L 104.3 145.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="34.0" y="158.0" width="134.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="101.0" y="183.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">clear</text>
+<rect x="202.0" y="158.0" width="134.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="269.0" y="183.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bind</text>
+<line x1="168.0" y1="178.0" x2="200.0" y2="178.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 189.9 182.3 L 200.0 178.0 L 189.9 173.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="370.0" y="158.0" width="134.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="437.0" y="183.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">draw</text>
+<line x1="336.0" y1="178.0" x2="368.0" y2="178.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 357.9 182.3 L 368.0 178.0 L 357.9 173.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="538.0" y="158.0" width="134.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="605.0" y="183.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">swap</text>
+<line x1="504.0" y1="178.0" x2="536.0" y2="178.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 525.9 182.3 L 536.0 178.0 L 525.9 173.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="605.0" y1="198.0" x2="605.0" y2="208.0" stroke="#d97706" stroke-width="2.2"/>
+<line x1="605.0" y1="208.0" x2="130.0" y2="208.0" stroke="#d97706" stroke-width="2.2"/>
+<line x1="130.0" y1="208.0" x2="130.0" y2="200.0" stroke="#d97706" stroke-width="2.2"/>
+<path d="M 134.3 210.1 L 130.0 200.0 L 125.7 210.1" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<line x1="357.0" y1="216.0" x2="357.0" y2="240.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 352.7 229.9 L 357.0 240.0 L 361.3 229.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="281.0" y="242.0" width="152.0" height="44.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="357.0" y="269.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 Close</text>
+</svg>

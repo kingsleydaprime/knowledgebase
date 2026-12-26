@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" role="img">
+<title>The sign after one second</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="14.0" width="200.0" height="200.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 70.0 164.0 L 170.0 164.0 L 120.0 64.0 Z" fill="none" stroke="#6b7280" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 170.0 164.0 L 170.0 64.0 L 70.0 114.0 Z" fill="#ef4444" stroke="#dc2626" stroke-width="2" fill-opacity="0.85"/>
+<text x="120.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">90°</text>
+<text x="120.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">worked from time</text>
+<text x="120.0" y="256.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both laptops</text>
+<rect x="248.0" y="14.0" width="200.0" height="200.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 298.0 164.0 L 398.0 164.0 L 348.0 64.0 Z" fill="none" stroke="#6b7280" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 398.0 164.0 L 398.0 64.0 L 298.0 114.0 Z" fill="#ef4444" stroke="#dc2626" stroke-width="2" fill-opacity="0.85"/>
+<text x="348.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">90°</text>
+<text x="348.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.5° in each frame</text>
+<text x="348.0" y="256.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">new laptop, 60 frames</text>
+<rect x="476.0" y="14.0" width="200.0" height="200.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 526.0 164.0 L 626.0 164.0 L 576.0 64.0 Z" fill="none" stroke="#6b7280" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 576.0 184.7 L 646.7 114.0 L 540.6 78.6 Z" fill="#ef4444" stroke="#dc2626" stroke-width="2" fill-opacity="0.85"/>
+<text x="576.0" y="34.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">45°</text>
+<text x="576.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.5° in each frame</text>
+<text x="576.0" y="256.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">old laptop, 30 frames</text>
+</svg>

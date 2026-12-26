@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img">
+<title>From your program to the window</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="40.0" width="122.0" height="66.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="75.0" y="69.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Your program</text>
+<text x="75.0" y="91.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Python or C++</text>
+<rect x="156.0" y="40.0" width="122.0" height="66.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="217.0" y="69.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Graphics API</text>
+<text x="217.0" y="91.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">OpenGL</text>
+<line x1="136.0" y1="73.0" x2="154.0" y2="73.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 143.9 77.3 L 154.0 73.0 L 143.9 68.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="298.0" y="40.0" width="122.0" height="66.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="359.0" y="69.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Driver</text>
+<text x="359.0" y="91.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">from the card maker</text>
+<line x1="278.0" y1="73.0" x2="296.0" y2="73.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 285.9 77.3 L 296.0 73.0 L 285.9 68.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="440.0" y="40.0" width="122.0" height="66.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="501.0" y="69.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">GPU</text>
+<text x="501.0" y="91.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fills the pixels</text>
+<line x1="420.0" y1="73.0" x2="438.0" y2="73.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 427.9 77.3 L 438.0 73.0 L 427.9 68.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="582.0" y="40.0" width="122.0" height="66.0" fill="#fee2e2" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="643.0" y="69.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Window</text>
+<text x="643.0" y="91.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">what you see</text>
+<line x1="562.0" y1="73.0" x2="580.0" y2="73.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 569.9 77.3 L 580.0 73.0 L 569.9 68.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="85.0" y="134.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you write this</text>
+<text x="217.0" y="134.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you call this</text>
+</svg>

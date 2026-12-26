@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" width="600" height="130" role="img">
+<title>A colour scale from 25 to 75 degrees</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="50.0" width="8.8" height="30.0" fill="#0200fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="58.3" y="50.0" width="8.8" height="30.0" fill="#0600f9" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="66.7" y="50.0" width="8.8" height="30.0" fill="#0b00f4" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="75.0" y="50.0" width="8.8" height="30.0" fill="#0f00f0" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="83.3" y="50.0" width="8.8" height="30.0" fill="#1300ec" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="91.7" y="50.0" width="8.8" height="30.0" fill="#1700e8" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="100.0" y="50.0" width="8.8" height="30.0" fill="#1c00e3" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="108.3" y="50.0" width="8.8" height="30.0" fill="#2000df" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="116.7" y="50.0" width="8.8" height="30.0" fill="#2400db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="125.0" y="50.0" width="8.8" height="30.0" fill="#2800d7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="133.3" y="50.0" width="8.8" height="30.0" fill="#2d00d2" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="141.7" y="50.0" width="8.8" height="30.0" fill="#3100ce" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="150.0" y="50.0" width="8.8" height="30.0" fill="#3500ca" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="158.3" y="50.0" width="8.8" height="30.0" fill="#3900c6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="166.7" y="50.0" width="8.8" height="30.0" fill="#3e00c1" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="175.0" y="50.0" width="8.8" height="30.0" fill="#4200bd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="183.3" y="50.0" width="8.8" height="30.0" fill="#4600b9" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="191.7" y="50.0" width="8.8" height="30.0" fill="#4a00b5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="200.0" y="50.0" width="8.8" height="30.0" fill="#4f00b0" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="208.3" y="50.0" width="8.8" height="30.0" fill="#5300ac" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="216.7" y="50.0" width="8.8" height="30.0" fill="#5700a8" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="225.0" y="50.0" width="8.8" height="30.0" fill="#5b00a4" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="233.3" y="50.0" width="8.8" height="30.0" fill="#60009f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="241.7" y="50.0" width="8.8" height="30.0" fill="#64009b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="250.0" y="50.0" width="8.8" height="30.0" fill="#680097" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="258.3" y="50.0" width="8.8" height="30.0" fill="#6c0093" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="266.7" y="50.0" width="8.8" height="30.0" fill="#71008e" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="275.0" y="50.0" width="8.8" height="30.0" fill="#75008a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="283.3" y="50.0" width="8.8" height="30.0" fill="#790086" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="291.7" y="50.0" width="8.8" height="30.0" fill="#7d0082" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="300.0" y="50.0" width="8.8" height="30.0" fill="#82007d" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="308.3" y="50.0" width="8.8" height="30.0" fill="#860079" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="316.7" y="50.0" width="8.8" height="30.0" fill="#8a0075" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="325.0" y="50.0" width="8.8" height="30.0" fill="#8e0071" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="333.3" y="50.0" width="8.8" height="30.0" fill="#93006c" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="341.7" y="50.0" width="8.8" height="30.0" fill="#970068" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="350.0" y="50.0" width="8.8" height="30.0" fill="#9b0064" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="358.3" y="50.0" width="8.8" height="30.0" fill="#9f0060" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="366.7" y="50.0" width="8.8" height="30.0" fill="#a4005b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="375.0" y="50.0" width="8.8" height="30.0" fill="#a80057" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="383.3" y="50.0" width="8.8" height="30.0" fill="#ac0053" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="391.7" y="50.0" width="8.8" height="30.0" fill="#b0004f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="400.0" y="50.0" width="8.8" height="30.0" fill="#b5004a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="408.3" y="50.0" width="8.8" height="30.0" fill="#b90046" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="416.7" y="50.0" width="8.8" height="30.0" fill="#bd0042" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="425.0" y="50.0" width="8.8" height="30.0" fill="#c1003e" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="433.3" y="50.0" width="8.8" height="30.0" fill="#c60039" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="441.7" y="50.0" width="8.8" height="30.0" fill="#ca0035" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="450.0" y="50.0" width="8.8" height="30.0" fill="#ce0031" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="458.3" y="50.0" width="8.8" height="30.0" fill="#d2002d" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="466.7" y="50.0" width="8.8" height="30.0" fill="#d70028" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="475.0" y="50.0" width="8.8" height="30.0" fill="#db0024" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="483.3" y="50.0" width="8.8" height="30.0" fill="#df0020" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="491.7" y="50.0" width="8.8" height="30.0" fill="#e3001c" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="500.0" y="50.0" width="8.8" height="30.0" fill="#e80017" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="508.3" y="50.0" width="8.8" height="30.0" fill="#ec0013" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="516.7" y="50.0" width="8.8" height="30.0" fill="#f0000f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="525.0" y="50.0" width="8.8" height="30.0" fill="#f4000b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="533.3" y="50.0" width="8.8" height="30.0" fill="#f90006" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="541.7" y="50.0" width="8.8" height="30.0" fill="#fd0002" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="50.0" width="500.0" height="30.0" fill="none" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<line x1="50.0" y1="80.0" x2="50.0" y2="86.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="50.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25 °C</text>
+<line x1="150.0" y1="80.0" x2="150.0" y2="86.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="150.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">35 °C</text>
+<line x1="250.0" y1="80.0" x2="250.0" y2="86.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="250.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">45 °C</text>
+<line x1="350.0" y1="80.0" x2="350.0" y2="86.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">55 °C</text>
+<line x1="450.0" y1="80.0" x2="450.0" y2="86.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="450.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">65 °C</text>
+<line x1="550.0" y1="80.0" x2="550.0" y2="86.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="550.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">75 °C</text>
+<line x1="250.0" y1="24.0" x2="250.0" y2="48.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 245.7 37.9 L 250.0 48.0 L 254.3 37.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="262.0" y="30.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">t = 0.4</text>
+</svg>
