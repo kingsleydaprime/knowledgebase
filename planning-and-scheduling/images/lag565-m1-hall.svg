@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280" width="740" height="280" role="img">
+<title>The hall as a critical resource diagram</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="151.0" y1="130.0" x2="207.0" y2="60.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 204.0 70.6 L 207.0 60.0 L 197.3 65.2" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="151.0" y1="130.0" x2="207.0" y2="200.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 197.3 194.8 L 207.0 200.0 L 204.0 189.4" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="331.0" y1="200.0" x2="397.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 393.2 140.3 L 397.0 130.0 L 386.9 134.4" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="331.0" y1="60.0" x2="383.8" y2="116.0" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+<line x1="383.8" y1="116.0" x2="397.0" y2="130.0" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 386.9 125.6 L 397.0 130.0 L 393.2 119.7" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="521.0" y1="130.0" x2="587.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 576.9 134.3 L 587.0 130.0 L 576.9 125.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="29.0" y="101.0" width="122.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="123.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Kemi</text>
+<text x="90.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sweep hall: 1</text>
+<rect x="209.0" y="31.0" width="122.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="270.0" y="53.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Uche</text>
+<text x="270.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Carry chairs: 3</text>
+<rect x="209.0" y="171.0" width="122.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="270.0" y="193.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Kemi</text>
+<text x="270.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Hang lights: 2</text>
+<rect x="399.0" y="101.0" width="122.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="460.0" y="123.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Uche</text>
+<text x="460.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Set sound: 2</text>
+<rect x="589.0" y="101.0" width="122.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="650.0" y="123.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Tola</text>
+<text x="650.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Test sound: 1</text>
+<line x1="20.0" y1="264.0" x2="62.0" y2="264.0" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="70.0" y="269.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">same worker: one job at a time (numbers are hours)</text>
+</svg>

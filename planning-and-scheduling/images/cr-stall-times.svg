@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>The food stall with its times and its critical resources</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="151.0" y1="70.0" x2="217.0" y2="70.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 206.9 74.3 L 217.0 70.0 L 206.9 65.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="151.0" y1="210.0" x2="203.8" y2="98.0" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7 5"/>
+<line x1="203.8" y1="98.0" x2="217.0" y2="70.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 216.6 81.0 L 217.0 70.0 L 208.8 77.3" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<line x1="341.0" y1="70.0" x2="407.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 396.9 74.3 L 407.0 70.0 L 396.9 65.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="151.0" y1="210.0" x2="597.0" y2="210.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 586.9 214.3 L 597.0 210.0 L 586.9 205.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="531.0" y1="70.0" x2="597.0" y2="210.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 588.8 202.7 L 597.0 210.0 L 596.6 199.0" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<rect x="29.0" y="26.0" width="122.0" height="88.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Bayo</text>
+<text x="90.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Weld frame: 2</text>
+<text x="90.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 0   EF 2</text>
+<text x="90.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 1   LF 3</text>
+<rect x="29.0" y="166.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<text x="90.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Make counter: 3</text>
+<text x="90.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 0   EF 3</text>
+<text x="90.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 0   LF 3</text>
+<rect x="219.0" y="26.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<text x="280.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Fix roof: 2</text>
+<text x="280.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 3   EF 5</text>
+<text x="280.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 3   LF 5</text>
+<rect x="409.0" y="26.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="470.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Chidi</text>
+<text x="470.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Wire lights: 1</text>
+<text x="470.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 5   EF 6</text>
+<text x="470.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 5   LF 6</text>
+<rect x="599.0" y="166.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="660.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Dele</text>
+<text x="660.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Paint: 2</text>
+<text x="660.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 6   EF 8</text>
+<text x="660.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 6   LF 8</text>
+<line x1="20.0" y1="284.0" x2="62.0" y2="284.0" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="70.0" y="289.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">same worker: one job at a time (numbers are days)</text>
+</svg>

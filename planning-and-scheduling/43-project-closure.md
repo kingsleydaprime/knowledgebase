@@ -191,7 +191,7 @@ Judge each situation on its own facts, then compare your answer.
 ## Before moving on
 <!-- bite: 2de1abc3-c816-4387-9949-bba2eb7521b5 -->
 
-You can inspect against the specification, clear a signed snag list, settle the final account, and turn the project into lessons the next team will use. This is the last lesson of the subject: from defining a project ([[planning-and-scheduling/01-what-a-project-is|lesson 01]]), through networks, CPM and PERT, crashing, resources, priority rules and Brooks scheduling, to tools, earned value, leadership, teams, partnering and now closure — the fence is handed over, and so is the subject. Test yourself on the [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]], where every past-paper question points back to the lesson that teaches it; checkpoint and mock papers form the testing wave that follows this lesson batch.
+You can inspect against the specification, clear a signed snag list, settle the final account, and turn the project into lessons the next team will use. From defining a project ([[planning-and-scheduling/01-what-a-project-is|lesson 01]]), through networks, CPM and PERT, crashing, resources, priority rules and Brooks scheduling, to tools, earned value, leadership, teams, partnering and now closure, the fence is handed over. **Next:** [[planning-and-scheduling/44-critical-resource-diagramming|Critical Resource Diagramming]], for when one person or one machine is wanted everywhere at once. You can also test yourself on the [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]], where every past-paper question points back to the lesson that teaches it.
 
 ## Related
 <!-- bite: fae32248-c554-464d-bda3-cf5ecb32ba40 -->
@@ -203,8 +203,8 @@ You can inspect against the specification, clear a signed snag list, settle the 
 ## About this lesson
 <!-- bite: f4a1fa30-f855-4131-821e-55a22735ddd0 -->
 
-**Level:** Intermediate. **Covers:** finishing a project — final inspection, snag list, handover and acceptance, the final account, and lessons learned — traced on the fence, and closing the subject.
+**Level:** Intermediate. **Covers:** finishing a project — final inspection, snag list, handover and acceptance, the final account, and lessons learned — traced on the fence.
 
-**Where it sits:** in part 8 (other planning tools). The last lesson of the subject.
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *finishing a project: handover, review and lessons learned*. Written 2026-12-13 from that brief as traced closure steps on the fence, with the closure flowchart drawn by `scripts/diagrams/planning_scheduling.py` and its final-account sum asserted there.

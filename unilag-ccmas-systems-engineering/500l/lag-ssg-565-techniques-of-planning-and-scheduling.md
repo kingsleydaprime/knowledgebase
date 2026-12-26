@@ -87,6 +87,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/29-smoothing-and-levelling#Worked example 3: levelling when float runs out|Worked examples]] (2)
    - [[planning-and-scheduling/29-smoothing-and-levelling#Sharing resources across projects|Sharing resources across projects]]
 9. **[[planning-and-scheduling/44-critical-resource-diagramming|Critical resource diagramming]]**
+   - [[planning-and-scheduling/44-critical-resource-diagramming#What critical resource diagramming is|What critical resource diagramming is]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#The food stall|The food stall]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Reading the arrows|Reading the arrows]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Worked example 1: the times of the stall|Worked example 1: the times of the stall]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Who is critical?|Who is critical?]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#One row for each person|One row for each person]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#The method on one page|The method on one page]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Worked example 2: turn the arrow round|Worked example 2: turn the arrow round]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Your turn: food packs for a party|Your turn: food packs for a party]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Worked example 3: two houses, one mixer|Worked example 3: two houses, one mixer]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#The mixer's diagram|The mixer's diagram]]
+   - [[planning-and-scheduling/44-critical-resource-diagramming#Worked example 4: should we hire a second carpenter?|Worked example 4: should we hire a second carpenter?]]
 10. **[[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts|Bar charts and line balancing]]**
    - [[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts#What these charts are for|What these charts are for]]
    - [[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts#Worked example 1: the fence as a bar chart|Worked example 1: the fence as a bar chart]]
@@ -110,6 +122,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/37-ms-project#What MS Project is|What MS Project is]]
    - [[planning-and-scheduling/37-ms-project#Step 1 and 2: enter tasks, then link them|Step 1 and 2: enter tasks, then link them]]
    - [[planning-and-scheduling/37-ms-project#Worked example 1: the fence entered and scheduled|Worked examples]] (5)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-565-mock-exam-1|Mock Exam 1: forty gowns, faculty Wi-Fi, and a hall for an event]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-565-mock-exam-2|Mock Exam 2: a free clinic, one ultrasound machine, and a mural]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-565-mock-exam-3|Mock Exam 3: a small shop, a ferry jetty, and four farm workers]]
 
 ## About this page
 

@@ -94,7 +94,7 @@ If you're revising for the SSG 513 exam, the [[planning-and-scheduling/ssg-513-q
 41. [[planning-and-scheduling/41-managing-project-teams|41 — Managing Project Teams]]: building a team and keeping it working.
 42. [[planning-and-scheduling/42-partnering|42 — Partnering]]: working with contractors and other organisations as partners.
 43. [[planning-and-scheduling/43-project-closure|43 — Project Closure]]: finishing a project: handover, review and lessons learned.
-44. [[planning-and-scheduling/44-critical-resource-diagramming|44 — Critical Resource Diagramming]]: drawing which resources each activity needs, and scheduling around them. *Coming soon.*
+44. [[planning-and-scheduling/44-critical-resource-diagramming|44 — Critical Resource Diagramming]]: putting people and machines in the boxes, to see who the project is waiting for.
 
 ### Exam support (SSG 513)
 
@@ -105,7 +105,7 @@ If you're revising for the SSG 513 exam, the [[planning-and-scheduling/ssg-513-q
 - [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]]: every question from the 2019/20, 2020/21, 2023/24, 2024/25 and 2025/26 papers, unsolved, plus new practice questions for each part. No timer, no points.
 - **Checkpoint exams**: 1-hour papers after lessons 11, 23 and 33, each covering everything so far. Each sits in the lesson list above at its point: [[planning-and-scheduling/checkpoint-1|Checkpoint 1]], [[planning-and-scheduling/checkpoint-2|Checkpoint 2]] and [[planning-and-scheduling/checkpoint-3|Checkpoint 3]].
 
-The 5 mock exams, three of them real past papers, are on the course page, [[old-unilag-systems-engineering/500l/ssg-513-techniques-of-planning-and-scheduling|SSG 513 Techniques of Planning and Scheduling]], because they follow that course's paper. Three more, on whole projects, are on the page of [[old-unilag-systems-engineering/500l/ssg-521-engineering-project-handling|SSG 521 Engineering Project Handling]].
+The 5 mock exams, three of them real past papers, are on the course page, [[old-unilag-systems-engineering/500l/ssg-513-techniques-of-planning-and-scheduling|SSG 513 Techniques of Planning and Scheduling]], because they follow that course's paper. Three more, from work breakdown to critical resource diagrams, are on the page of [[unilag-ccmas-systems-engineering/500l/lag-ssg-565-techniques-of-planning-and-scheduling|LAG-SSG 565 Techniques of Planning and Scheduling]]. Three more, on whole projects, are on the page of [[old-unilag-systems-engineering/500l/ssg-521-engineering-project-handling|SSG 521 Engineering Project Handling]].
 
 ## Key ideas to remember
 
@@ -131,9 +131,9 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 
 ## About this course
 
-- **Size:** 43 lessons and a question bank.
+- **Size:** 44 lessons and a question bank.
 - **History:** written in November 2026 from the author's own study notes for SSG 513 (Techniques of Planning and Scheduling), which merge the lecture slides (including the SIMS, Makwana and MGMT 4135 sets), class exercises, assignments, and the 2019/20, 2020/21, 2023/24 and 2024/25 papers and marking schemes.
 - **Corrections:** the 2020/21 PERT marking scheme gives the critical-path variance as 15.03, but its own five numbers add to 10.53; the question bank uses 10.53. The 2020/21 Brooks' table ends at 31.34 weeks; rerunning it with the question's figures gives 29.33 (lesson 33). The notes stop at the normal cost for the 2019/20 crash table; lesson 25 finishes the crashing (10 days, N63,333).
 - **Readings to confirm:** "slack or free float" is a common name for LS − ES, which is strictly total float (lesson 15); the 2023/24 fixed cost is read as per day (lesson 26); the 2024/25 e-library columns are read by size (lesson 21).
 - **Not in the slides:** the ten knowledge-area outlines, rolling wave planning, the two reserves, bar charts, line of balance, time-location charts and earned value are written from general project-management knowledge. The fence's worker numbers, its smoothing, the four-contract scoring example and the small Brooks example are added for teaching.
-- **Diagrams** come from `scripts/diagrams/planning_scheduling.py`, which also checks the worked numbers in the lessons.
+- **Diagrams** come from `scripts/diagrams/planning_scheduling.py`, which also checks the worked numbers in the lessons. Lesson 44 (2026-12-26) has its own, `scripts/diagrams/critical_resource.py`.

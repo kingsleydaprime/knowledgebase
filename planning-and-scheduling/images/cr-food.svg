@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>Food packs for a party</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="151.0" y1="70.0" x2="237.0" y2="210.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 228.0 203.6 L 237.0 210.0 L 235.3 199.1" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="151.0" y1="210.0" x2="219.8" y2="210.0" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+<line x1="219.8" y1="210.0" x2="237.0" y2="210.0" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 226.9 214.3 L 237.0 210.0 L 226.9 205.7" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="151.0" y1="70.0" x2="237.0" y2="70.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 226.9 74.3 L 237.0 70.0 L 226.9 65.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="361.0" y1="210.0" x2="457.0" y2="140.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 451.3 149.4 L 457.0 140.0 L 446.3 142.5" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="361.0" y1="70.0" x2="457.0" y2="140.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 446.3 137.5 L 457.0 140.0 L 451.3 130.6" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="29.0" y="26.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sade</text>
+<text x="90.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Buy food: 2</text>
+<text x="90.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 0   EF 2</text>
+<text x="90.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 0   LF 2</text>
+<rect x="29.0" y="166.0" width="122.0" height="88.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Funke</text>
+<text x="90.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Wash pots: 1</text>
+<text x="90.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 0   EF 1</text>
+<text x="90.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 1   LF 2</text>
+<rect x="239.0" y="166.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="300.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Funke</text>
+<text x="300.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Cook rice: 3</text>
+<text x="300.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 2   EF 5</text>
+<text x="300.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 2   LF 5</text>
+<rect x="239.0" y="26.0" width="122.0" height="88.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="300.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Bola</text>
+<text x="300.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Fry meat: 2</text>
+<text x="300.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 2   EF 4</text>
+<text x="300.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 3   LF 5</text>
+<rect x="459.0" y="96.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="520.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sade</text>
+<text x="520.0" y="139.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Pack: 1</text>
+<text x="520.0" y="158.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 5   EF 6</text>
+<text x="520.0" y="175.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 5   LF 6</text>
+<line x1="20.0" y1="284.0" x2="62.0" y2="284.0" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="70.0" y="289.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">same worker: one job at a time (numbers are hours)</text>
+</svg>

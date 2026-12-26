@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Two houses and one mixer, with house Y poured first</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="151.0" y1="210.0" x2="267.0" y2="210.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 256.9 214.3 L 267.0 210.0 L 256.9 205.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="151.0" y1="70.0" x2="267.0" y2="70.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 256.9 74.3 L 267.0 70.0 L 256.9 65.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="330.0" y1="166.0" x2="330.0" y2="126.0" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7 5"/>
+<line x1="330.0" y1="126.0" x2="330.0" y2="116.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 334.3 126.1 L 330.0 116.0 L 325.7 126.1" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<line x1="391.0" y1="70.0" x2="527.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 516.9 74.3 L 527.0 70.0 L 516.9 65.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="391.0" y1="210.0" x2="527.0" y2="210.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 516.9 214.3 L 527.0 210.0 L 516.9 205.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="29.0" y="26.0" width="122.0" height="88.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Crew X</text>
+<text x="90.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Dig X: 2</text>
+<text x="90.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 0   EF 2</text>
+<text x="90.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 3   LF 5</text>
+<rect x="29.0" y="166.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Crew Y</text>
+<text x="90.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Dig Y: 3</text>
+<text x="90.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 0   EF 3</text>
+<text x="90.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 0   LF 3</text>
+<rect x="269.0" y="26.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="330.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mixer</text>
+<text x="330.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Pour X: 3</text>
+<text x="330.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 5   EF 8</text>
+<text x="330.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 5   LF 8</text>
+<rect x="269.0" y="166.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="330.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mixer</text>
+<text x="330.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Pour Y: 2</text>
+<text x="330.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 3   EF 5</text>
+<text x="330.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 3   LF 5</text>
+<rect x="529.0" y="26.0" width="122.0" height="88.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="590.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Crew X</text>
+<text x="590.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Walls X: 4</text>
+<text x="590.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 8   EF 12</text>
+<text x="590.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 8   LF 12</text>
+<rect x="529.0" y="166.0" width="122.0" height="88.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="590.0" y="188.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Crew Y</text>
+<text x="590.0" y="209.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Walls Y: 6</text>
+<text x="590.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ES 5   EF 11</text>
+<text x="590.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">LS 6   LF 12</text>
+<line x1="20.0" y1="284.0" x2="62.0" y2="284.0" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="70.0" y="289.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">same worker: one job at a time (numbers are days)</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" role="img">
+<title>A bottleneck node and a burst node</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Bottleneck node: arrows meet</text>
+<text x="510.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Burst node: arrows spread</text>
+<rect x="40.0" y="52.0" width="80.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="120.0" y1="70.0" x2="208.0" y2="115.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 197.0 114.2 L 208.0 115.0 L 200.9 106.6" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="560.0" y="52.0" width="80.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="470.0" y1="115.0" x2="558.0" y2="70.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 550.9 78.4 L 558.0 70.0 L 547.0 70.8" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="40.0" y="112.0" width="80.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="120.0" y1="130.0" x2="208.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 197.9 134.3 L 208.0 130.0 L 197.9 125.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="560.0" y="112.0" width="80.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="470.0" y1="130.0" x2="558.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 547.9 134.3 L 558.0 130.0 L 547.9 125.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="40.0" y="172.0" width="80.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="120.0" y1="190.0" x2="208.0" y2="145.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 200.9 153.4 L 208.0 145.0 L 197.0 145.8" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="560.0" y="172.0" width="80.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="470.0" y1="145.0" x2="558.0" y2="190.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 547.0 189.2 L 558.0 190.0 L 550.9 181.6" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="210.0" y="105.0" width="90.0" height="50.0" fill="#ffedd5" stroke="#d97706" stroke-width="2.8" fill-opacity="1"/>
+<text x="255.0" y="135.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<rect x="380.0" y="105.0" width="90.0" height="50.0" fill="#ffedd5" stroke="#d97706" stroke-width="2.8" fill-opacity="1"/>
+<text x="425.0" y="135.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+</svg>
