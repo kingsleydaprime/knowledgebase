@@ -55,6 +55,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Worked example 4: tea that cools|Worked examples]] (4)
    - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#One curve behind them all|One curve behind them all]]
 3. **[[mathematics/06-calculus/05-ode/05-higher-order-linear-equations|Second-order differential equations]]**
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#What a higher-order linear equation is|What a higher-order linear equation is]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#A machine that eats functions|A machine that eats functions]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#Worked example 1: feed the machine|Worked example 1: feed the machine]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#Why the machine is called linear|Why the machine is called linear]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#Worked example 2: mix two solutions|Worked example 2: mix two solutions]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#When are two solutions really different?|When are two solutions really different?]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#The Wronskian|The Wronskian]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#Worked example 3: two different solutions|Worked examples]] (3)
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#The general solution|The general solution]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#Worked example 6: find both constants|Worked example 6: find both constants]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#When somebody pushes from outside|When somebody pushes from outside]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#Worked example 7: a constant push|Worked example 7: a constant push]]
+   - [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations#The theory on one page|The theory on one page]]
 4. **[[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Solving ODEs numerically]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]

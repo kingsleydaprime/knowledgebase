@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="600" height="210" role="img">
+<title>The machine and the two parts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="195.0" y="24.0" width="110.0" height="68.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="250.0" y="66.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">L</text>
+<line x1="115.0" y1="58.0" x2="191.0" y2="58.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 180.9 62.3 L 191.0 58.0 L 180.9 53.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="309.0" y1="58.0" x2="385.0" y2="58.0" stroke="#059669" stroke-width="3"/>
+<path d="M 374.9 62.3 L 385.0 58.0 L 374.9 53.7" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="107.0" y="64.0" font-size="18" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">yₕ</text>
+<text x="393.0" y="64.0" font-size="18" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0</text>
+<rect x="195.0" y="118.0" width="110.0" height="68.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="250.0" y="160.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">L</text>
+<line x1="115.0" y1="152.0" x2="191.0" y2="152.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 180.9 156.3 L 191.0 152.0 L 180.9 147.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="309.0" y1="152.0" x2="385.0" y2="152.0" stroke="#059669" stroke-width="3"/>
+<path d="M 374.9 156.3 L 385.0 152.0 L 374.9 147.7" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="107.0" y="158.0" font-size="18" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">yₚ</text>
+<text x="393.0" y="158.0" font-size="18" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">g</text>
+<line x1="455.0" y1="36.0" x2="470.0" y2="36.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="470.0" y1="36.0" x2="470.0" y2="172.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="455.0" y1="172.0" x2="470.0" y2="172.0" stroke="#1f2933" stroke-width="2"/>
+<text x="482.0" y="110.0" font-size="17" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">together: g</text>
+</svg>

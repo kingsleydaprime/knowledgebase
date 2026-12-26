@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" role="img">
+<title>A signal flow graph with two loops</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="53.0" y1="105.0" x2="226.0" y2="105.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 215.9 109.3 L 226.0 105.0 L 215.9 100.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="140.0" y="93.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="243.0" y1="105.0" x2="416.0" y2="105.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 405.9 109.3 L 416.0 105.0 L 405.9 100.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="330.0" y="93.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="433.0" y1="105.0" x2="606.0" y2="105.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 595.9 109.3 L 606.0 105.0 L 595.9 100.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="520.0" y="93.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<path d="M 425 114 Q 330 209 235 116" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<path d="M 246 119 L 235 116 L 240 128" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="330.0" y="179.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−3</text>
+<path d="M 418 96 C 380 35 470 35 432 94" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<path d="M 430 80 L 432 94 L 444 86" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="425.0" y="41.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.5</text>
+<circle cx="45.0" cy="105.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="45.0" y="137.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<circle cx="235.0" cy="105.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="221.0" y="137.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x₁</text>
+<circle cx="425.0" cy="105.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="439.0" y="137.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x₂</text>
+<circle cx="615.0" cy="105.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="615.0" y="137.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+</svg>

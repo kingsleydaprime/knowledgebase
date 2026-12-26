@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" width="600" height="150" role="img">
+<title>An operator takes a function and gives a function</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="180.0" y="41.0" width="130.0" height="68.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="245.0" y="83.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">L</text>
+<line x1="100.0" y1="75.0" x2="176.0" y2="75.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 165.9 79.3 L 176.0 75.0 L 165.9 70.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="314.0" y1="75.0" x2="390.0" y2="75.0" stroke="#059669" stroke-width="3"/>
+<path d="M 379.9 79.3 L 390.0 75.0 L 379.9 70.7" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="92.0" y="81.0" font-size="18" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">y</text>
+<text x="398.0" y="81.0" font-size="18" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">y'' + 3y' + 2y</text>
+<text x="245.0" y="134.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D² + 3D + 2</text>
+</svg>

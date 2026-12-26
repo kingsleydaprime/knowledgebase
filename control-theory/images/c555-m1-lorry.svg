@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img">
+<title>The network of a lorry and its trailer</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="95.0" x2="230.0" y2="95.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="410.0" y1="95.0" x2="590.0" y2="95.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="30.0" y1="235.0" x2="610.0" y2="235.0" stroke="#1f2933" stroke-width="5"/>
+<text x="140.0" y="79.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x₁</text>
+<text x="500.0" y="79.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x₂</text>
+<text x="320.0" y="265.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the road (it does not move)</text>
+<line x1="95.0" y1="231.0" x2="95.0" y2="101.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 99.3 111.1 L 95.0 101.0 L 90.7 111.1" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="109.0" y="170.0" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="185.0" y1="95.0" x2="185.0" y2="235.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="161.0" y="145.0" width="48.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="185.0" y="171.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">M₁</text>
+<line x1="455.0" y1="95.0" x2="455.0" y2="235.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="431.0" y="145.0" width="48.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="455.0" y="171.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">M₂</text>
+<line x1="545.0" y1="95.0" x2="545.0" y2="235.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="521.0" y="145.0" width="48.0" height="40.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="545.0" y="171.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">f₂</text>
+<line x1="244.0" y1="95.0" x2="244.0" y2="69.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="396.0" y1="95.0" x2="396.0" y2="69.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="244.0" y1="69.0" x2="396.0" y2="69.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="294.0" y="51.0" width="52.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="320.0" y="75.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">K</text>
+<line x1="244.0" y1="95.0" x2="244.0" y2="121.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="396.0" y1="95.0" x2="396.0" y2="121.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="244.0" y1="121.0" x2="396.0" y2="121.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="294.0" y="103.0" width="52.0" height="36.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="320.0" y="127.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">f₁</text>
+<line x1="230.0" y1="95.0" x2="244.0" y2="95.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="396.0" y1="95.0" x2="410.0" y2="95.0" stroke="#1f2933" stroke-width="2.4"/>
+</svg>

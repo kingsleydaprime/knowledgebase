@@ -24,6 +24,31 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/01-what-systems-engineering-is#Where the cost is committed|Where the cost is committed]]
    - [[systems-engineering/01-what-systems-engineering-is#Why it isn't just senior software engineering|Why it isn't just senior software engineering]]
    - [[systems-engineering/01-what-systems-engineering-is#Where it shows up in this vault|Where it shows up in this vault]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#What the postulates are|What the postulates are]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#The system, its components and its boundary|The system, its components and its boundary]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Two things to measure|Two things to measure]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Postulate 1: the component postulate|Postulate 1: the component postulate]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 1: test it on the table, use it in the fountain|Worked example 1: test it on the table, use it in the fountain]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Postulate 2: the continuity postulate|Postulate 2: the continuity postulate]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 2: where the pipe splits|Worked example 2: where the pipe splits]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Postulate 3: the compatibility postulate|Postulate 3: the compatibility postulate]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 3: once around the loop|Worked example 3: once around the loop]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#The whole method on one page|The whole method on one page]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 4: the whole fountain|Worked example 4: the whole fountain]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Your turn: a smaller fountain|Your turn: a smaller fountain]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 5: two spouts side by side|Worked examples]] (2)
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Four assumptions that keep the sums easy|Four assumptions that keep the sums easy]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 7: is this pipe linear?|Worked example 7: is this pipe linear?]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Mistakes to avoid|Mistakes to avoid]]
+   - [[control-theory/56-state-space-1#What state space is|What state space is]]
+   - [[control-theory/56-state-space-1#What "state" really means|What "state" really means]]
+   - [[control-theory/56-state-space-1#The suspension in state space|The suspension in state space]]
+   - [[control-theory/56-state-space-1#Watching the state move|Watching the state move]]
+   - [[control-theory/56-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
+   - [[control-theory/56-state-space-1#Why bother|Why bother]]
+   - [[control-theory/56-state-space-1#Many inputs and outputs|Many inputs and outputs]]
+   - [[control-theory/56-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
+   - [[control-theory/56-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
 2. **[[systems-engineering/02-the-postulates-of-systems-analysis|The fundamental postulates of systems analysis]]**
    - [[systems-engineering/02-the-postulates-of-systems-analysis#What the postulates are|What the postulates are]]
    - [[systems-engineering/02-the-postulates-of-systems-analysis#The system, its components and its boundary|The system, its components and its boundary]]
@@ -49,13 +74,42 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[information-theory/01-what-information-is#Why "entropy"|Why "entropy"]]
    - [[information-theory/01-what-information-is#What entropy is not|What entropy is not]]
    - [[information-theory/01-what-information-is#Where this goes|Where this goes]]
+   - [[digital-signal-processing/01-signals-and-systems#What signals and systems are|What signals and systems are]]
+   - [[digital-signal-processing/01-signals-and-systems#What a signal is, precisely|What a signal is, precisely]]
+   - [[digital-signal-processing/01-signals-and-systems#The building-block signals|The building-block signals]]
+   - [[digital-signal-processing/01-signals-and-systems#What a system does|What a system does]]
+   - [[digital-signal-processing/01-signals-and-systems#LTI — the abstraction that makes DSP tractable|LTI — the abstraction that makes DSP tractable]]
+   - [[digital-signal-processing/01-signals-and-systems#Why DSP is everywhere|Why DSP is everywhere]]
+   - [[digital-signal-processing/01-signals-and-systems#Key insight|Key insight]]
+   - [[control-theory/01-what-control-theory-is-1#What control theory is|What control theory is]]
+   - [[control-theory/01-what-control-theory-is-1#Open loop: decide, apply, hope|Open loop: decide, apply, hope]]
+   - [[control-theory/01-what-control-theory-is-1#Closed loop: measure, compare, correct|Closed loop: measure, compare, correct]]
+   - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: the setup|The cruise control on a hill: the setup]]
+   - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: what happens|The cruise control on a hill: what happens]]
+   - [[control-theory/01-what-control-theory-is-1#What feedback buys you: disturbances and a wrong model|What feedback buys you: disturbances and a wrong model]]
+   - [[control-theory/01-what-control-theory-is-1#What feedback buys you: unstable plants and faster ones|What feedback buys you: unstable plants and faster ones]]
+   - [[control-theory/01-what-control-theory-is-1#Worked example 1: a boat, open loop against closed loop on a current|Worked examples]] (6)
 4. **[[control-theory/03-modelling-1|Representing system models and relating their variables]]**
    - [[control-theory/03-modelling-1#What a model is|What a model is]]
    - [[control-theory/03-modelling-1#The same equation in different clothes|The same equation in different clothes]]
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
-5. **[[control-theory/16-signal-flow-graphs-1|Formulating equations for dynamic model networks]]**
+5. **[[mechatronics/14-translational-systems|Formulating equations for dynamic model networks]]**
+   - [[mechatronics/14-translational-systems#What we are building|What we are building]]
+   - [[mechatronics/14-translational-systems#Two tools: the free-body diagram and the network|Two tools: the free-body diagram and the network]]
+   - [[mechatronics/14-translational-systems#The running example|The running example]]
+   - [[mechatronics/14-translational-systems#Step 1: the free-body diagram|Step 1: the free-body diagram]]
+   - [[mechatronics/14-translational-systems#Step 2: the equation of motion|Step 2: the equation of motion]]
+   - [[mechatronics/14-translational-systems#Worked example 1: the equation of motion, with numbers in|Worked example 1: the equation of motion, with numbers in]]
+   - [[mechatronics/14-translational-systems#Step 3: the mechanical network|Step 3: the mechanical network]]
+   - [[mechatronics/14-translational-systems#Reading equations off a network|Reading equations off a network]]
+   - [[mechatronics/14-translational-systems#Worked example 2: two nodes, writing both equations|Worked example 2: two nodes, writing both equations]]
+   - [[mechatronics/14-translational-systems#A three-mass system|A three-mass system]]
+   - [[mechatronics/14-translational-systems#The three-mass network|The three-mass network]]
+   - [[mechatronics/14-translational-systems#The three-mass equations|The three-mass equations]]
+   - [[mechatronics/14-translational-systems#Checking the equations|Checking the equations]]
+   - [[mechatronics/14-translational-systems#Worked example 3: the massless node, fresh topology|Worked example 3: the massless node, fresh topology]]
    - [[control-theory/16-signal-flow-graphs-1#What a signal flow graph is|What a signal flow graph is]]
    - [[control-theory/16-signal-flow-graphs-1#From equations to a graph|From equations to a graph]]
    - [[control-theory/16-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2)
@@ -64,6 +118,22 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/16-signal-flow-graphs-1#Its paths and loops|Its paths and loops]]
    - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4)
 6. **[[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations|Solving the free and forced response of linear systems]]**
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#What a second-order model is|What a second-order model is]]
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#The equation of a trolley|The equation of a trolley]]
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#The equation of a circuit|The equation of a circuit]]
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#Free, forced and total response|Free, forced and total response]]
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#Two ways to cut the same answer|Two ways to cut the same answer]]
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#The method on one page|The method on one page]]
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#Worked example 1: pulled and let go|Worked examples]] (6)
+   - [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations#Read the behaviour from the roots|Read the behaviour from the roots]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-555-mock-exam-1|Mock Exam 1: a filter with no label, a cold night for an incubator, and a lorry with a trailer]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-555-mock-exam-2|Mock Exam 2: a battery with a long wire, one wheel of a bus, and a canoe on the lagoon]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-555-mock-exam-3|Mock Exam 3: a door pulled through a damper, a drone that holds its height, and a shower that answers late]]
 
 ## About this page
 

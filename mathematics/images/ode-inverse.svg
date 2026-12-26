@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img">
+<title>The road back</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="60.0" width="130.0" height="62.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="125.0" y="98.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yₚ</text>
+<rect x="410.0" y="60.0" width="130.0" height="62.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="475.0" y="98.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">g</text>
+<line x1="196.0" y1="76.0" x2="404.0" y2="76.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 393.9 80.3 L 404.0 76.0 L 393.9 71.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="404.0" y1="108.0" x2="196.0" y2="108.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 206.1 103.7 L 196.0 108.0 L 206.1 112.3" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="300.0" y="62.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F(D): differentiate and add</text>
+<text x="300.0" y="134.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1/F(D): which function was it?</text>
+</svg>

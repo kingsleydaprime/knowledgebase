@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" role="img">
+<title>Two experiments and their sum</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="10.0" y1="135.0" x2="188.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="20.0" y1="135.0" x2="10.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="34.0" y1="135.0" x2="24.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="48.0" y1="135.0" x2="38.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="62.0" y1="135.0" x2="52.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="135.0" x2="66.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="135.0" x2="80.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="104.0" y1="135.0" x2="94.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="118.0" y1="135.0" x2="108.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="132.0" y1="135.0" x2="122.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="146.0" y1="135.0" x2="136.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="160.0" y1="135.0" x2="150.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="174.0" y1="135.0" x2="164.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="18.0" y1="70.0" x2="18.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="18.0" y1="70.0" x2="9.0" y2="80.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="18.0" y1="84.0" x2="9.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="18.0" y1="98.0" x2="9.0" y2="108.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="18.0" y1="112.0" x2="9.0" y2="122.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 18.0 100.0 L 28.0 100.0 L 31.6 89.0 L 38.7 111.0 L 45.8 89.0 L 52.9 111.0 L 60.0 89.0 L 67.1 111.0 L 74.2 89.0 L 81.3 111.0 L 88.4 89.0 L 92.0 100.0 L 102.0 100.0" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="102.0" y="83.0" width="54.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<circle cx="122.0" cy="128.0" r="8" fill="#1f2933" stroke="none"/>
+<circle cx="136.0" cy="128.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="129.0" y="109.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="98.0" y="35.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">free</text>
+<text x="98.0" y="172.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pulled out,</text>
+<text x="98.0" y="192.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no push</text>
+<line x1="210.0" y1="135.0" x2="388.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="220.0" y1="135.0" x2="210.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="234.0" y1="135.0" x2="224.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="248.0" y1="135.0" x2="238.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="262.0" y1="135.0" x2="252.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="276.0" y1="135.0" x2="266.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="290.0" y1="135.0" x2="280.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="304.0" y1="135.0" x2="294.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="318.0" y1="135.0" x2="308.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="332.0" y1="135.0" x2="322.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="346.0" y1="135.0" x2="336.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="135.0" x2="350.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="374.0" y1="135.0" x2="364.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="218.0" y1="70.0" x2="218.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="218.0" y1="70.0" x2="209.0" y2="80.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="218.0" y1="84.0" x2="209.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="218.0" y1="98.0" x2="209.0" y2="108.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="218.0" y1="112.0" x2="209.0" y2="122.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 218.0 100.0 L 228.0 100.0 L 229.9 89.0 L 233.7 111.0 L 237.4 89.0 L 241.2 111.0 L 245.0 89.0 L 248.8 111.0 L 252.6 89.0 L 256.3 111.0 L 260.1 89.0 L 262.0 100.0 L 272.0 100.0" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="272.0" y="83.0" width="54.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<circle cx="292.0" cy="128.0" r="8" fill="#1f2933" stroke="none"/>
+<circle cx="306.0" cy="128.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="299.0" y="109.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="298.0" y="35.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">forced</text>
+<line x1="328.0" y1="100.0" x2="360.0" y2="100.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 349.9 104.3 L 360.0 100.0 L 349.9 95.7" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="298.0" y="172.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at rest,</text>
+<text x="298.0" y="192.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pushed</text>
+<line x1="410.0" y1="135.0" x2="588.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="420.0" y1="135.0" x2="410.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="434.0" y1="135.0" x2="424.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="448.0" y1="135.0" x2="438.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="462.0" y1="135.0" x2="452.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="476.0" y1="135.0" x2="466.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="490.0" y1="135.0" x2="480.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="504.0" y1="135.0" x2="494.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="518.0" y1="135.0" x2="508.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="532.0" y1="135.0" x2="522.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="546.0" y1="135.0" x2="536.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="560.0" y1="135.0" x2="550.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="574.0" y1="135.0" x2="564.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="70.0" x2="418.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="418.0" y1="70.0" x2="409.0" y2="80.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="84.0" x2="409.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="98.0" x2="409.0" y2="108.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="112.0" x2="409.0" y2="122.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 418.0 100.0 L 428.0 100.0 L 431.6 89.0 L 438.7 111.0 L 445.8 89.0 L 452.9 111.0 L 460.0 89.0 L 467.1 111.0 L 474.2 89.0 L 481.3 111.0 L 488.4 89.0 L 492.0 100.0 L 502.0 100.0" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="502.0" y="83.0" width="54.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<circle cx="522.0" cy="128.0" r="8" fill="#1f2933" stroke="none"/>
+<circle cx="536.0" cy="128.0" r="8" fill="#1f2933" stroke="none"/>
+<text x="529.0" y="109.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="498.0" y="35.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">total</text>
+<line x1="558.0" y1="100.0" x2="590.0" y2="100.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 579.9 104.3 L 590.0 100.0 L 579.9 95.7" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="498.0" y="172.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pulled out</text>
+<text x="498.0" y="192.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and pushed</text>
+<text x="199.0" y="108.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+</text>
+<text x="399.0" y="108.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">=</text>
+</svg>

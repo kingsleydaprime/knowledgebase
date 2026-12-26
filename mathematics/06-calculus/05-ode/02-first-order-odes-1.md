@@ -250,7 +250,7 @@ x\,\dfrac{dv}{dx} &= 1 &&\text{divide both sides by } x \\
 v &= \ln x + C
 \end{aligned}$$
 
-At the start $v = \dfrac{y}{x} = \dfrac{2}{1} = 2$, and $\ln 1 = 0$, so $C = 2$:
+At the start $x = 1$ and $y = 2$, so $v = 2$. Since $\ln 1 = 0$, that makes $C = 2$:
 
 $$\begin{aligned}
 v &= \ln x + 2 &&\text{put } v = \dfrac{y}{x} \text{ back} \\

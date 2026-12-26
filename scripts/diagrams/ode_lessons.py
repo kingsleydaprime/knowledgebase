@@ -2,8 +2,8 @@
 
     python3 scripts/diagrams/ode_lessons.py
 
-Lessons: mathematics/06-calculus/05-ode/01 to 04 (what ODEs are; separable and homogeneous; linear and exact; Picard and
-applications). Each solution is put back into its equation numerically. Output: mathematics/images/ode-*.svg.
+Lessons: mathematics/06-calculus/05-ode/01 to 08 (what ODEs are; separable and homogeneous; linear and exact; Picard and
+applications; higher-order theory; constant coefficients 1 and 2; free and forced response). Each solution is put back into its equation numerically. Output: mathematics/images/ode-*.svg.
 Run from the vault root.
 """
 import glob
@@ -16,7 +16,7 @@ from calculus_117 import arrow
 from mechanics_kit import BLUE, GREEN, GREY, INK, ORANGE, RED, SAND, SKY, WOOD, Pic
 
 OUT = 'mathematics/images'
-LESSONS = sorted(glob.glob('mathematics/06-calculus/05-ode/0[1-4]-*.md'))
+LESSONS = sorted(glob.glob('mathematics/06-calculus/05-ode/0[1-8]-*.md'))
 MINT, ROSE = '#dcfce7', '#fee2e2'
 
 
@@ -38,6 +38,23 @@ def rk4(f, x, y, end, n=10000):
         a = f(x, y); b = f(x + h / 2, y + h * a / 2); c = f(x + h / 2, y + h * b / 2); d = f(x + h, y + h * c)  # noqa: E702
         x, y = x + h, y + h * (a + 2 * b + 2 * c + d) / 6
     return y
+
+
+def assert_(x):
+    assert x
+
+
+def solves2(y, abc, g=lambda x: 0, start=None, xs=(.2, .5, .8, 1.3)):
+    """a y'' + b y' + c y = g(x) at each x in xs; start = (y(0), y'(0))."""
+    a, b, c = abc
+    for x in xs:
+        near(a * d2(y, x) + b * d1(y, x) + c * y(x), g(x), 1e-4)
+    if start:
+        near(y(0), start[0]), near(d1(y, 0), start[1], 1e-5)
+
+
+def wron(f, g, x):
+    return f(x) * d1(g, x) - d1(f, x) * g(x)
 
 
 # polynomials as lists of coefficients, lowest power first
@@ -88,6 +105,24 @@ tea = lambda t: 30 + 60 * .5 ** (t / 10)  # noqa: E731
 salt = lambda t: 300 - 300 * exp(-.1 * t)  # noqa: E731
 volt = lambda t: 12 - 12 * exp(-.5 * t)  # noqa: E731
 town = lambda t: 5000 * exp(.03 * t)  # noqa: E731
+# higher order
+q2 = lambda C, D, k=0: lambda x: C * exp(2 * x) + D * exp(-2 * x) + k  # noqa: E731
+s61 = lambda x: 2 * exp(-2 * x) + exp(-3 * x)  # noqa: E731
+s62 = lambda x: (1 + 5 * x) * exp(-2 * x)  # noqa: E731
+s63 = lambda x: exp(-x) * (2 * cos(2 * x) + sin(2 * x))  # noqa: E731
+s65 = lambda x: 2 * exp(-x) + exp(-2 * x) + 2 * exp(x)  # noqa: E731
+s66 = lambda x: -3 * cos(x) + sin(x)  # noqa: E731
+s67 = lambda x: 5 * x * exp(-x)  # noqa: E731
+s72 = lambda x: cos(x) * log(cos(x)) + x * sin(x)  # noqa: E731
+s73 = lambda x: 1.5 * x * x * exp(-2 * x)  # noqa: E731
+s76 = lambda x: sin(2 * x) - 4 * cos(2 * x)  # noqa: E731
+free = lambda t: .5 * exp(-t) - .1 * exp(-5 * t)  # noqa: E731
+forced = lambda t: .8 - exp(-t) + .2 * exp(-5 * t)  # noqa: E731
+total = lambda t: .8 - .5 * exp(-t) + .1 * exp(-5 * t)  # noqa: E731
+charge = lambda t: .4 - exp(-3 * t) * (.4 * cos(4 * t) + .3 * sin(4 * t))  # noqa: E731
+steady = lambda t: 2 * cos(t) + 4 * sin(t)  # noqa: E731
+stand = lambda t: -5 * exp(-t) + 3 * exp(-3 * t) + steady(t)  # noqa: E731
+blood = lambda t: 40 * t * exp(-.5 * t)  # noqa: E731
 P1 = picard(lambda y: y, 1, 3)
 P2 = picard(lambda y: add([0, 1], y), 1, 2)
 P3 = picard(lambda y: add([0, 1], mul(y, y)), 0, 2)
@@ -142,11 +177,49 @@ def check():
     near(log(2) / .03, 23.1, 1e-3), near(town(2 * log(2) / .03), 20000)
     for n, v in ((1, 63.2), (2, 86.5), (3, 95.0), (5, 99.3)):
         assert round(100 * (1 - exp(-n)), 1) == v
+    # 05
+    L = lambda y, p, q: lambda x: d2(y, x) + p * d1(y, x) + q * y(x)  # noqa: E731
+    for x in XS:
+        near(L(lambda x: x * x, -3, 2)(x), 2 - 6 * x + 2 * x * x, 1e-5), near(L(exp, -3, 2)(x), 0, 1e-5)
+        near(wron(lambda x: exp(2 * x), lambda x: exp(-2 * x), x), -4), near(wron(lambda x: sin(2 * x), lambda x: sin(x) * cos(x), x), 0)
+        near(wron(lambda x: exp(3 * x), lambda x: x * exp(3 * x), x), exp(6 * x))
+        near(wron(lambda x: cos(3 * x), lambda x: sin(3 * x), x), 3)
+    solves2(q2(3, 5), (1, 0, -4)), solves2(q2(4, 2), (1, 0, -4), start=(6, 4)), solves2(q2(4, 2, 2), (1, 0, -4), lambda x: -8, (8, 4))
+    # 06
+    solves2(s61, (1, 5, 6), start=(3, -7)), near(s61(1), .321, 2e-3), solves2(s62, (1, 4, 4), start=(1, 3)), near(d1(s62, .3), 0), near(s62(.3), 1.372, 1e-3)
+    solves2(s63, (1, 2, 5), start=(2, 0)), solves2(lambda x: 2 * x + 1, (1, 3, 2), lambda x: 4 * x + 8)
+    solves2(s65, (1, 3, 2), lambda x: 12 * exp(x), (5, -2)), solves2(s66, (1, 3, 2), lambda x: 10 * sin(x)), solves2(s67, (1, 3, 2), lambda x: 5 * exp(-x))
+    near(d1(s67, 1), 0), near(s67(1), 1.839, 1e-3)
+    assert all(r ** 3 - 2 * r * r - r + 2 == 0 for r in (1, -1, 2))
+    solves2(lambda x: (2 + 8 * x) * exp(-3 * x), (1, 6, 9), start=(2, 2)), solves2(lambda x: 3 * x - 7, (1, 2, 1), lambda x: 3 * x - 1)
+    solves2(lambda x: 4 * exp(x), (1, 1, 4), lambda x: 24 * exp(x)), solves2(lambda x: 2 * x * exp(4 * x), (1, -5, 4), lambda x: 6 * exp(4 * x))
+    # 07
+    solves2(lambda x: exp(3 * x) / 2, (1, -3, 2), lambda x: exp(3 * x)), solves2(s72, (1, 0, 1), lambda x: 1 / cos(x), xs=XS), near(s72(1), .509, 1e-3)
+    near(cos(1) * log(cos(1)), -.333, 1e-3), near(sin(1), .841, 1e-3), solves2(s73, (2, 8, 8), lambda x: 6 * exp(-2 * x)), near(d1(s73, 1), 0), near(s73(1), .203, 1e-3)
+    solves2(lambda x: 2 * exp(2 * x), (1, 2, 3), lambda x: 22 * exp(2 * x)), solves2(lambda x: -4 * x * exp(2 * x), (1, -5, 6), lambda x: 4 * exp(2 * x))
+    solves2(s76, (1, 2, 5), lambda x: 17 * sin(2 * x)), near(hypot(1, 4), 4.12, 1e-3), solves2(lambda x: x * x - 2 * x, (1, 1, 1), lambda x: x * x)
+    solves2(lambda x: 5 * exp(2 * x), (1, 1, 4), lambda x: 50 * exp(2 * x)), solves2(lambda x: 2 * x * exp(3 * x), (1, -4, 3), lambda x: 4 * exp(3 * x))
+    solves2(lambda x: 4 * cos(2 * x), (1, 0, 9), lambda x: 20 * cos(2 * x)), solves2(lambda x: x * x - 1, (1, 0, 1), lambda x: x * x + 1)
+    solves2(lambda x: x ** 3 * exp(x), (1, -2, 1), lambda x: 6 * x * exp(x))             # u1 = -2x^3, u2 = 3x^2
+    # 08
+    solves2(free, (2, 12, 10), start=(.4, 0)), solves2(forced, (2, 12, 10), lambda t: 8, (0, 0)), solves2(total, (2, 12, 10), lambda t: 8, (.4, 0))
+    assert [round(f(1), 3) for f in (free, forced, total)] == [.183, .433, .617]
+    for x in XS:
+        near(free(x) + forced(x), total(x)), near(free(x) + forced(x) / 2, .4)
+    solves2(charge, (1, 6, 25), lambda t: 10, (0, 0)), near(d1(charge, pi / 4), 0), near(charge(pi / 4), .438, 1e-3), near(pi / 4, .79, 1e-2)
+    solves2(stand, (1, 4, 3), lambda t: 20 * cos(t), (0, 0)), near(hypot(2, 4), 4.47, 1e-3), assert_(round(abs(stand(5) - steady(5)), 2) == .03)
+    solves2(blood, (1, 1, .25), start=(0, 40)), near(d1(blood, 2), 0), near(blood(2), 29.4, 2e-3), near(80 * .3679, 29.4, 2e-3)
+    solves2(lambda t: t * sin(2 * t), (1, 0, 4), lambda t: 4 * cos(2 * t))
+    solves2(lambda t: .5 * exp(-2 * t) - .2 * exp(-5 * t), (1, 7, 10), start=(.3, 0)), solves2(lambda t: 60 * t * exp(-t), (1, 2, 1), start=(0, 60))
     # the typed answers, in the order they stand in the lessons
     mine = [[3, 3, 2 * 9 + 1, -4],
             [5, 2 * exp(2), .25, 3 * (log(3) + 4), 3],
             [5 - 5 * exp(-2), (2 * 8 + 6) / 2, 5, 2],
-            [1 + 2 + 2, 40, 250, 9 - 9 / e, log(2) / .05]]
+            [1 + 2 + 2, 40, 250, 9 - 9 / e, log(2) / .05],
+            [2 + 4 - 3, 1 * 5 - 1, (5 + 9 / 3) / 2, 27 / 9],
+            [5, 2 + 3 * 2, sqrt(100 - 64) / 2, 24 / 6, -1 - 2 * 3, 6 / 3],
+            [50 / (4 + 2 + 4), 4 / 2, 20 / (9 - 4), 3, -1],
+            [.5, 20 / 50, -5, 60 / e, 2 + 2 / e]]
     solves(lambda x: 2 * exp(2 * x * x), lambda x, y: 4 * x * y, (0, 2), XS)
     solves(lambda x: 2 * x * x + 6 / x, lambda x, y: 6 * x - y / x, (1, 8), YS)
     assert [val(p, 1) for p in picard(lambda y: [2 * c for c in y], 1, 2)] == [3, 5]
@@ -203,14 +276,14 @@ def tank(s, x, y, w, h, level):
         s.line(*a, INK, 3)
 
 
-def ladder(s, rows, top=14, h=40):
+def ladder(s, rows, top=14, h=40, chain=True):
     """Questions on the left, what to do on the right."""
     for i, (q, a) in enumerate(rows):
         y = top + i * (h + 12)
         s.rect(20, y, 300, h, SKY, INK, 1.8), s.t(170, y + h / 2 + 5, q)
         if a:
             arrow(s, 322, y + h / 2, 358, y + h / 2, GREEN, 2.4), s.rect(360, y, 220, h, MINT, INK, 1.8), s.t(470, y + h / 2 + 5, a)
-        if i + 1 < len(rows):
+        if chain and i + 1 < len(rows):
             arrow(s, 170, y + h, 170, y + h + 11, INK, 2)
 
 
@@ -668,6 +741,450 @@ def tau(s):
     p.seg(0, 100, 5.4, 100, RED), p.curve(f)
     for n in (1, 2, 3, 5):
         p.dot(n, f(n), f'{f(n):.1f}%', dx=4, dy=20)
+
+
+# ------------------------------------------------------------------ 05
+def machine(s, x, y, inn, out, lab='L', w=110, fill=WOOD, col=INK, reach=80):
+    """A box that takes a function in on the left and gives one out on the right."""
+    s.rect(x - w / 2, y - 34, w, 68, fill, INK, 2.2), s.text(x, y + 8, lab, size=22, weight='600')
+    arrow(s, x - w / 2 - reach, y, x - w / 2 - 4, y, BLUE, 3), arrow(s, x + w / 2 + 4, y, x + w / 2 + reach, y, GREEN, 3)
+    s.t(x - w / 2 - reach - 8, y + 6, inn, BLUE, 18, 'end'), s.t(x + w / 2 + reach + 8, y + 6, out, GREEN if col == INK else col, 18, 'start')
+
+
+def spring(s, x1, x2, y, c=INK, n=9, h=11):
+    pts = [(x1, y), (x1 + 10, y)] + [(x1 + 10 + (x2 - x1 - 20) * (k + .5) / n, y + (h if k % 2 else -h)) for k in range(n)] + [(x2 - 10, y), (x2, y)]
+    s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), c, 2.2)
+
+
+def damper(s, x1, x2, y, c=INK):
+    m = (x1 + x2) / 2
+    s.line(x1, y, m - 22, y, c, 2.2), s.path(f'M {m + 22} {y - 13} L {m - 22} {y - 13} L {m - 22} {y + 13} L {m + 22} {y + 13}', c, 2.2)
+    s.line(m + 6, y - 10, m + 6, y + 10, c, 3.4), s.line(m + 6, y, x2, y, c, 2.2)
+
+
+@pic('A doorbell button on a spring', 600, 230)
+def button(s):
+    s.wall(430, 30, 200, left=False), spring(s, 270, 430, 75), damper(s, 270, 430, 160)
+    s.rect(200, 45, 70, 145, WOOD, INK, 2.2), s.t(235, 122, 'button', size=15)
+    arrow(s, 90, 118, 192, 118, RED, 4), s.t(92, 100, 'g: a finger', RED, 15, 'start')
+    s.t(350, 50, "the spring: q y", BLUE, 15), s.t(350, 200, "the oil: p y'", GREEN, 15)
+
+
+@pic('Two pots of paint', 600, 270)
+def paint(s):
+    def pot(x, y, c, w=46, h=50):
+        s.rect(x - w / 2, y - h, w, h, c, INK, 2), s.line(x - w / 2 - 5, y - h, x + w / 2 + 5, y - h, INK, 3)
+    pot(60, 105, '#2563eb'), pot(130, 105, '#facc15'), pot(60, 235, '#2563eb'), pot(132, 235, '#2563eb', 60, 68)
+    for i in range(6):
+        k = (i + .5) / 6
+        mix = lambda a, b: int(a + (b - a) * k)  # noqa: E731,B023
+        s.rect(260 + 52 * i, 58, 50, 46, f'#{mix(30, 230):02x}{mix(110, 215):02x}{mix(150, 30):02x}', INK, 1.4), s.rect(260 + 52 * i, 188, 50, 46, '#2563eb', INK, 1.4)
+    for y in (81, 211):
+        arrow(s, 182, y, 248, y, INK, 2.6)
+    s.t(415, 42, 'every green you want', GREEN, 15), s.t(415, 172, 'only blue', RED, 15)
+
+
+@pic('An operator takes a function and gives a function', 600, 150)
+def operator(s):
+    machine(s, 245, 75, 'y', "y'' + 3y' + 2y", w=130, lab='L'), s.t(245, 134, 'D² + 3D + 2', GREY, 15)
+
+
+@pic('Two functions go through the machine', 600, 222)
+def ex51(s):
+    machine(s, 250, 58, 'x²', '2 − 6x + 2x²'), machine(s, 250, 152, 'eˣ', '0: a solution!'), s.t(250, 208, 'L = D² − 3D + 2', GREY, 14)
+
+
+@pic('Two roads to the same answer', 600, 270)
+def super_(s):
+    for x, y, a, b, c in ((20, 100, 'y₁ and y₂', '', SKY), (215, 20, 'mix them:', 'C₁y₁ + C₂y₂', WOOD), (215, 180, 'machine first:', 'L[y₁] and L[y₂]', WOOD), (430, 100, 'the same', 'function', MINT)):
+        s.rect(x, y, 150, 64, c, INK, 2)
+        s.t(x + 75, y + (28 if b else 38), a, size=14.5), s.t(x + 75, y + 48, b, size=14.5)
+    arrow(s, 100, 97, 211, 58, INK, 2.6), arrow(s, 100, 167, 211, 210, INK, 2.6), arrow(s, 369, 58, 500, 96, INK, 2.6), arrow(s, 369, 210, 500, 168, INK, 2.6)
+    s.t(462, 62, 'machine', ORANGE), s.t(462, 208, 'mix', ORANGE)
+
+
+@pic('A mixture of two solutions')
+def ex52(s):
+    p = plot(s, (0, .8), (0, 16), (0, .2, .4, .6, .8), (0, 3, 5, 8, 12))
+    p.curve(lambda x: 3 * exp(2 * x), color=ORANGE), p.curve(lambda x: 5 * exp(-2 * x), color=GREEN), p.curve(q2(3, 5), width=3.6)
+    p.text(.6, 7.6, '3e²ˣ', ORANGE, 16), p.text(.65, 2.7, '5e⁻²ˣ', GREEN, 16), p.text(.45, 11.3, 'the sum', BLUE, 16)
+
+
+@pic('The quotient of two functions')
+def depend(s):
+    p = plot(s, (0, 1), (0, 9), (0, .5, 1), (0, 1, 7))
+    p.curve(lambda x: 7, color=RED, width=3.4), p.curve(lambda x: exp(-4 * x), width=3.4)
+    p.text(.6, 7.7, '7e²ˣ ÷ e²ˣ = 7: dependent', RED, 15), p.text(.62, 1.1, 'e⁻²ˣ ÷ e²ˣ = e⁻⁴ˣ: independent', BLUE, 15)
+
+
+@pic('The Wronskian is a cross', 600, 210)
+def wronskian(s):
+    for x, y, t, c in ((210, 55, 'y₁', SKY), (330, 55, 'y₂', SKY), (210, 150, "y₁'", WOOD), (330, 150, "y₂'", WOOD)):
+        s.rect(x - 34, y - 30, 68, 60, c, INK, 1.8), s.text(x, y + 9, t, size=25, weight='600')
+    arrow(s, 246, 86, 298, 124, GREEN, 4), arrow(s, 294, 86, 242, 124, RED, 4)
+    s.t(150, 60, 'functions', GREY, 14, 'end'), s.t(150, 155, 'slopes', GREY, 14, 'end')
+    s.t(400, 80, "+ y₁ y₂'", GREEN, 18, 'start'), s.t(400, 128, "− y₁' y₂", RED, 18, 'start'), s.line(160, 22, 160, 184, INK, 2.4), s.line(380, 22, 380, 184, INK, 2.4)
+
+
+@pic('The same height, two different slopes')
+def ex53(s):
+    p = plot(s, (-.6, .6), (-.3, 3.4), (-.5, .5), (1, 2, 3))
+    p.curve(lambda x: exp(2 * x), color=ORANGE), p.curve(lambda x: exp(-2 * x), color=GREEN)
+    p.seg(-.3, .4, .5, 2, ORANGE), p.seg(.3, .4, -.5, 2, GREEN), p.dot(0, 1, None, INK)
+    p.text(.36, 2.75, 'e²ˣ, slope 2', ORANGE, 14), p.text(-.36, 2.75, 'e⁻²ˣ, slope −2', GREEN, 14)
+
+
+@pic('Two waves that are copies')
+def ex54(s):
+    p = plot(s, (0, 6.3), (-1.3, 1.3), ((pi / 2, 'π/2'), (pi, 'π'), (3 * pi / 2, '3π/2'), (2 * pi, '2π')), (-1, -.5, .5, 1))
+    p.curve(lambda x: sin(2 * x), color=ORANGE), p.curve(lambda x: sin(x) * cos(x), width=3.2), p.text(1.55, 1.12, 'sin 2x', ORANGE, 15), p.text(1.95, .42, 'sin x cos x', BLUE, 15)
+
+
+@pic('An extra x makes a different function')
+def ex55(s):
+    p = plot(s, (0, 1.2), (0, 32), (0, .5, 1), (0, 10, 20, 30))
+    p.curve(lambda x: exp(3 * x), color=ORANGE), p.curve(lambda x: x * exp(3 * x)), p.dot(1, exp(3), '(1, 20.1)', INK, 10, 20)
+    p.dot(0, 1, None, ORANGE), p.dot(0, 0, None, BLUE), p.text(.7, 13.4, 'e³ˣ', ORANGE, 17), p.text(.78, 3.6, 'x e³ˣ', BLUE, 17)
+
+
+@pic('The place and the slope pick one curve')
+def pick(s):
+    p = plot(s, (0, 1), (0, 14), (0, .5, 1), (0, 6, 12))
+    for v in (-12, -6, 0, 4, 12):
+        p.curve(q2(3 + v / 4, 3 - v / 4), color=BLUE if v == 4 else '#93c5fd', width=4 if v == 4 else 2)
+    p.dot(0, 6, None, RED), p.text(.17, 12.6, 'one start, many slopes', INK, 14), p.text(.5, 3.7, "bold: y(0) = 6, y'(0) = 4", BLUE, 14, 'start')
+
+
+@pic('y = 4 e^(2x) + 2 e^(-2x)')
+def ex56(s):
+    p = plot(s, (0, .8), (0, 20), (0, .2, .4, .6, .8), (0, 6, 12, 18))
+    p.seg(0, 6, .4, 7.6, ORANGE, None, 2.4), p.curve(q2(4, 2), width=3.4), p.dot(0, 6, 'starts at 6, with slope 4', dx=14, dy=30)
+
+
+@pic('The machine and the two parts', 600, 210)
+def hp(s):
+    machine(s, 250, 58, 'yₕ', '0'), machine(s, 250, 152, 'yₚ', 'g')
+    s.line(455, 36, 470, 36, INK, 2), s.line(470, 36, 470, 172, INK, 2), s.line(455, 172, 470, 172, INK, 2), s.t(482, 110, 'together: g', GREEN, 17, 'start')
+
+
+@pic('The same curve lifted by 2')
+def ex57(s):
+    p = plot(s, (0, .8), (0, 22), (0, .2, .4, .6, .8), (0, 6, 8, 12, 18))
+    p.curve(q2(4, 2), color='#93c5fd'), p.curve(q2(4, 2, 2), width=3.4)
+    for x in (.2, .4, .6):
+        x0, y0 = p.P(x, q2(4, 2)(x))
+        arrow(s, x0, y0, x0, p.P(x, q2(4, 2, 2)(x))[1] + 2, ORANGE, 2.4)
+    p.dot(0, 8, None, BLUE), p.dot(0, 6, None, GREY), p.text(.3, 15, 'lifted by yₚ = 2', ORANGE, 15)
+
+
+@pic('The theory in five steps', 600, 180)
+def hlist(s):
+    boxes(s, [['1. two', 'solutions'], ['2. test:', 'W is not 0'], ['3. mix:', 'C₁y₁ + C₂y₂'], ['4. add one yₚ', 'if g is not 0'], ['5. the start', 'gives C₁, C₂']], 3, 14)
+
+
+# ------------------------------------------------------------------ 06
+@pic('A door with a closer, seen from above', 600, 260)
+def door(s):
+    s.line(40, 210, 150, 210, INK, 9), s.line(400, 210, 560, 210, INK, 9)
+    x, y = 150 + 230 * cos(.62), 210 - 230 * sin(.62)
+    s.line(150, 210, x, y, '#a16207', 11), s.circle(150, 210, 8, INK), s.arc(150, 210, 120, 0, 35, GREY, 2, 'y', True, 18)
+    s.t(360, 60, "the door's weight:  a y''", '#a16207', 16, 'start'), s.t(360, 96, "the oil:  b y'", GREEN, 16, 'start'), s.t(360, 132, 'the spring:  c y', BLUE, 16, 'start'), s.t(280, 242, 'closed: y = 0', GREY, 14)
+
+
+@pic('The shape is guessed and the numbers are measured', 600, 220)
+def tailor(s):
+    def shirt(x, c, w):
+        s.poly([(x - 28, 50), (x + 28, 50), (x + 72, 76), (x + 58, 104), (x + 38, 94), (x + 38, 165), (x - 38, 165), (x - 38, 94), (x - 58, 104), (x - 72, 76)], c, INK, w)
+    shirt(100, '#ffffff', 2), shirt(500, SKY, 2)
+    s.t(100, 122, 'A ?  B ?', RED, 16), s.t(500, 122, 'A = 2  B = 1', GREEN, 13), arrow(s, 185, 105, 225, 105, INK, 2.6), arrow(s, 375, 105, 415, 105, INK, 2.6)
+    s.rect(232, 88, 136, 34, WOOD, INK, 1.8)
+    for k in range(1, 12):
+        s.line(232 + 11.4 * k, 88, 232 + 11.4 * k, 98 if k % 3 else 105, INK, 1.3)
+    s.t(100, 200, 'guess the shape', size=15), s.t(300, 200, 'the equation measures', size=15), s.t(500, 200, 'finished', size=15)
+
+
+@pic('What the machine does to e to the rx', 600, 130)
+def char(s):
+    machine(s, 230, 58, 'eʳˣ', '(a r² + b r + c) eʳˣ', w=100, reach=50), s.t(470, 100, 'zero when r is a root', RED, 15)
+
+
+@pic('Three kinds of roots')
+def roots(s):
+    p = plot(s, (0, 5), (-.75, 1.15), range(6), (0, 1))
+    f = [lambda x: (4 * exp(-.5 * x) - .5 * exp(-4 * x)) / 3.5, lambda x: (1 + 2 * x) * exp(-2 * x), lambda x: exp(-.5 * x) * (cos(3 * x) + sin(3 * x) / 6)]
+    for g, c in zip(f, (ORANGE, GREEN, BLUE)):
+        near(g(0), 1), near(d1(g, 0), 0, 1e-4), p.curve(g, color=c, width=3)
+    p.text(2.9, .5, 'two real roots', ORANGE, 15), p.text(1.55, .72, 'repeated root', GREEN, 15), p.text(2.1, -.5, 'complex roots', BLUE, 15)
+
+
+@pic('y = 2 e^(-2x) + e^(-3x)')
+def ex61(s):
+    p = plot(s, (0, 2), (0, 3.4), (0, .5, 1, 1.5, 2), (0, 1, 2, 3))
+    p.curve(s61, width=3.4), p.dot(0, 3, '(0, 3)', GREEN, 12, 2), p.dot(1, s61(1), '(1, 0.321)', dx=4, dy=-14)
+
+
+@pic('A parabola that only touches the axis')
+def extrax(s):
+    p = plot(s, (-4.5, .8), (-.8, 5), (-4, -3, -2, -1), (2, 4), xl='r')
+    p.curve(lambda r: r * r + 4 * r + 4, width=3.2), p.seg(-3, 0, -1, 0, ORANGE, None, 4.5), p.dot(-2, 0, None, RED), p.text(-2.1, 2.4, 'height 0', RED, 15), p.text(-2.1, 1.7, 'slope 0', ORANGE, 15)
+
+
+@pic('y = (1 + 5x) e^(-2x)')
+def ex62(s):
+    p = plot(s, (0, 2.5), (0, 1.8), (0, .5, 1, 1.5, 2, 2.5), (0, 1))
+    p.curve(s62, width=3.4), p.dot(0, 1, '(0, 1)', GREEN, 12, 18), p.dot(.3, s62(.3), '(0.3, 1.372)', dx=6, dy=-12)
+
+
+@pic("Euler's circle", 600, 300)
+def euler(s):
+    cx, cy, r, a = 200, 150, 112, .75
+    s.line(60, cy, 345, cy, INK, 1.8), s.line(cx, 20, cx, 285, INK, 1.8), s.circle(cx, cy, r, 'none', GREY)
+    x, y = cx + r * cos(a), cy - r * sin(a)
+    s.line(cx, cy, x, y, INK, 3), s.line(cx, cy, x, cy, ORANGE, 5), s.line(x, cy, x, y, BLUE, 5), s.circle(x, y, 7, RED), s.arc(cx, cy, 34, 0, 43, INK, 2, 'θ', size=16)
+    s.t((cx + x) / 2, cy + 22, 'cos θ', ORANGE, 16), s.t(x + 10, (cy + y) / 2 + 5, 'sin θ', BLUE, 16, 'start'), s.t(x + 12, y - 8, 'e to the iθ', RED, 16, 'start'), s.t(358, 155, 'real', GREY, 14, 'start'), s.t(cx + 10, 30, 'imaginary', GREY, 14, 'start')
+    s.t(430, 235, 'walk round the circle:', INK, 15), s.t(430, 258, 'both shadows swing', INK, 15)
+
+
+def envelope(s, f, E, xr, yr, xt, yt, lab, xl='x'):
+    p = plot(s, xr, yr, xt, yt, xl=xl)
+    p.curve(E, color='#fdba74', width=2), p.curve(lambda x: -E(x), color='#fdba74', width=2), p.curve(f, width=3.4), p.text(*lab, ORANGE, 14)
+    return p
+
+
+@pic('y = e^(-x) (2 cos 2x + sin 2x)')
+def ex63(s):
+    envelope(s, s63, lambda x: sqrt(5) * exp(-x), (0, 4), (-2.4, 2.4), range(5), (-2, -1, 1, 2), (1.35, 1.35, 'shrinks like e⁻ˣ')).dot(0, 2, None, GREEN)
+
+
+@pic('A guess for each right side', 600, 220)
+def guess(s):
+    ladder(s, [('4x + 8', 'A x + B'), ('5 e³ˣ', 'A e³ˣ'), ('10 sin x', 'A cos x + B sin x'), ('e⁻ˣ, but it is already in yₕ', 'A x e⁻ˣ')], chain=False)
+
+
+@pic('Every solution comes down to one line')
+def ex64(s):
+    p = plot(s, (0, 4), (0, 10), range(5), (0, 1, 5, 9))
+    for a, b in ((6, 2), (3, -1), (-1, .5), (-4, 3.5)):
+        p.curve(lambda x: a * exp(-x) + b * exp(-2 * x) + 2 * x + 1, color='#93c5fd', width=2.4)
+    p.curve(lambda x: 2 * x + 1, color=ORANGE, width=3.6), p.text(2.9, 5, 'yₚ = 2x + 1', ORANGE, 16)
+
+
+@pic('y = 2 e^(-x) + e^(-2x) + 2 e^x')
+def ex65(s):
+    p = plot(s, (0, 2), (0, 16), (0, .5, 1, 1.5, 2), (0, 5, 10, 15))
+    p.curve(lambda x: 2 * exp(x), color=ORANGE, width=2.4), p.curve(s65, width=3.4), p.dot(0, 5, '(0, 5)', GREEN, 10, -10), p.text(1.0, 2.9, 'yₚ = 2eˣ', ORANGE, 16)
+
+
+@pic('A sine goes in and a later, smaller one comes out')
+def ex66(s):
+    p = plot(s, (0, 4 * pi), (-11, 11), ((pi, 'π'), (2 * pi, '2π'), (3 * pi, '3π'), (4 * pi, '4π')), (-10, 10))
+    p.curve(lambda x: 10 * sin(x), color='#fdba74'), p.curve(s66, width=3.4), p.text(2.75, 9.6, 'the push', ORANGE, 15), p.text(4.6, 5, 'the answer yₚ', BLUE, 15)
+
+
+@pic('y = 5x e^(-x)')
+def ex67(s):
+    p = plot(s, (0, 5), (0, 2.4), range(6), (0, 1, 2))
+    p.curve(s67, width=3.4), p.dot(1, s67(1), '(1, 1.839)', dx=0, dy=-12)
+
+
+@pic('A cubic with three roots')
+def ex68(s):
+    p = plot(s, (-1.6, 2.6), (-3.5, 4.5), (), (-2, 2, 4), xl='r')
+    p.curve(lambda r: (r - 1) * (r + 1) * (r - 2), width=3)
+    for r, t, dx, dy in ((-1, 'e⁻ˣ', -12, -12), (1, 'eˣ', 12, -10), (2, 'e²ˣ', -22, -14)):
+        p.dot(r, 0, t, dx=dx, dy=dy, anchor='middle'), p.text(r, -.62, str(r).replace('-', '−'), INK, 14)
+
+
+# ------------------------------------------------------------------ 07
+@pic('Three roads to the same particular solution', 600, 230)
+def roads(s):
+    s.rect(20, 88, 110, 54, SKY, INK, 2), s.t(75, 120, 'g', size=20), s.rect(470, 88, 110, 54, MINT, INK, 2), s.t(525, 121, 'yₚ', size=20)
+    for y, a, b, c in ((35, 'guess the shape', 'short table', WOOD), (115, 'turn the constants', 'always works', '#fed7aa'), (195, 'the D-operator', 'short table, quick', WOOD)):
+        s.rect(195, y - 27, 210, 54, c, INK, 2), s.t(300, y - 3, a, size=15.5), s.t(300, y + 17, b, GREY, 13)
+        arrow(s, 132, 115, 191, y, INK, 2.2), arrow(s, 407, y, 466, 115, INK, 2.2)
+
+
+@pic('Two knobs, set once or turned all the time', 600, 260)
+def knobs(s):
+    for y, labs, turn, head in ((70, ('C₁', 'C₂'), False, 'set once'), (190, ('u₁(x)', 'u₂(x)'), True, 'turned while it plays')):
+        for x, l in zip((130, 290), labs):
+            s.ball(x, y, 34, None, SKY if not turn else '#fed7aa'), s.line(x, y, x + 18, y - 26, INK, 4), s.t(x, y + 54, l, size=17)
+            if turn:
+                s.arc(x, y, 46, 150, 20, RED, 3, head=True)
+        s.t(390, y + 6, head, RED if turn else INK, 17, 'start')
+
+
+@pic('Two conditions for the two speeds', 600, 190)
+def twocond(s):
+    for y, a, b, r, c in ((60, "u₁' y₁", "u₂' y₂", '0', SKY), (140, "u₁' y₁'", "u₂' y₂'", 'g', WOOD)):
+        for x, t in ((190, a), (330, b)):
+            s.rect(x - 55, y - 28, 110, 56, c, INK, 1.8), s.text(x, y + 8, t, size=21, weight='600')
+        s.text(260, y + 8, '+', size=22), s.text(410, y + 8, '=', size=22), s.t(450, y + 9, r, RED, 24)
+    s.t(118, 65, 'functions', GREY, 14, 'end'), s.t(118, 145, 'slopes', GREY, 14, 'end')
+
+
+@pic('Variation of parameters in six steps', 600, 180)
+def varlist(s):
+    boxes(s, [['1. standard form,', 'read g'], '2. y₁ and y₂', '3. W', ["4. u₁' (minus!)", "and u₂'"], '5. integrate both', ['6. yₚ =', 'u₁y₁ + u₂y₂']], 3, 14)
+
+
+@pic('The two parts and their sum')
+def ex71(s):
+    p = plot(s, (0, 1), (-11, 21), (0, .5, 1), (-10, 10, 20))
+    p.curve(lambda x: exp(3 * x), color=ORANGE, width=2.2), p.curve(lambda x: -.5 * exp(3 * x), color=GREEN, width=2.2), p.curve(lambda x: .5 * exp(3 * x), width=3.6)
+    p.text(.76, 16.5, 'u₂y₂', ORANGE, 16), p.text(.74, -7.6, 'u₁y₁', GREEN, 16), p.text(.93, 5, 'yₚ', BLUE, 18)
+
+
+@pic('y = cos x ln(cos x) + x sin x')
+def ex72(s):
+    p = plot(s, (0, 1.6), (0, 1.8), (0, .5, 1, (pi / 2, 'π/2')), (0, .5, 1, 1.5))
+    p.curve(s72, 0, pi / 2 - 1e-6, width=3.4), p.dot(1, s72(1), '(1, 0.509)', dx=10, dy=18), p.dot(0, 0, None, GREEN)
+
+
+@pic('y = 1.5 x squared e^(-2x)')
+def ex73(s):
+    p = plot(s, (0, 4), (0, .28), range(5), (0, .1, .2))
+    p.curve(s73, width=3.4), p.dot(1, s73(1), '(1, 0.203)', dx=6, dy=-10)
+
+
+@pic('The road back', 600, 180)
+def inverse(s):
+    s.rect(60, 60, 130, 62, SKY, INK, 2), s.t(125, 98, 'yₚ', size=22), s.rect(410, 60, 130, 62, MINT, INK, 2), s.t(475, 98, 'g', size=22)
+    arrow(s, 196, 76, 404, 76, INK, 3), arrow(s, 404, 108, 196, 108, RED, 3), s.t(300, 62, 'F(D): differentiate and add', INK, 14), s.t(300, 134, '1/F(D): which function was it?', RED, 14)
+
+
+@pic('The four rules', 600, 220)
+def drules(s):
+    ladder(s, [('k eᵃˣ', 'put a for D'), ('eᵃˣ V, or F(a) = 0', 'pull eᵃˣ out, D + a'), ('sin kx, cos kx', 'put −k² for D²'), ('a polynomial', '1 − □ + □² − …')], chain=False)
+
+
+@pic('Backwards through the machine', 600, 150)
+def ex74(s):
+    machine(s, 255, 65, '22e²ˣ', '2e²ˣ', '÷ F(2)', 130), s.t(255, 130, 'F(2) = 4 + 4 + 3 = 11', GREY, 15)
+
+
+@pic('The answer to a clash')
+def ex75(s):
+    p = plot(s, (0, 1), (-30, 10), (.5, 1), (-20, -10, 5))
+    p.curve(lambda x: exp(2 * x), color=ORANGE), p.curve(lambda x: -4 * x * exp(2 * x), width=3.4), p.text(.5, 5.4, 'e²ˣ, already in yₕ', ORANGE, 15), p.text(.55, -14, '−4x e²ˣ', BLUE, 16)
+
+
+@pic('The push 17 sin 2x and the answer')
+def ex76(s):
+    p = plot(s, (0, 2 * pi), (-19, 19), ((pi / 2, 'π/2'), (pi, 'π'), (3 * pi / 2, '3π/2'), (2 * pi, '2π')), (-17, 17))
+    p.curve(lambda x: 17 * sin(2 * x), color='#fdba74'), p.curve(s76, width=3.4), p.text(1.5, 15, 'the push', ORANGE, 15), p.text(2.25, 6.4, 'yₚ, 4.12 high', BLUE, 15)
+
+
+@pic('x squared and x squared - 2x')
+def ex77(s):
+    p = plot(s, (-1, 3), (-1.5, 5), (-1, 1, 2, 3), (1, 2, 4))
+    p.curve(lambda x: x * x, color=ORANGE), p.curve(lambda x: x * x - 2 * x, width=3.4), p.text(1.45, 3.6, 'x²', ORANGE, 16), p.text(2.85, .8, 'x² − 2x', BLUE, 15), p.dot(1, -1, None, BLUE)
+
+
+@pic('Choosing a method', 600, 170)
+def method(s):
+    ladder(s, [('g is in the guess table?', 'guess, or D-operator'), ('you can do the integrals?', 'variation'), ('neither?', 'a computer')])
+
+
+# ------------------------------------------------------------------ 08
+def trolley(s, x, y, w=90, h=60, lab='m', fill=WOOD):
+    s.rect(x, y - h - 12, w, h, fill, INK, 2.2), s.circle(x + 20, y - 7, 8, INK), s.circle(x + w - 20, y - 7, 8, INK), s.t(x + w / 2, y - h / 2 - 6, lab, size=17)
+
+
+@pic('Two stores of energy', 600, 220)
+def stores(s):
+    for x0, gap, head, c in ((20, 70, 'in the spring: stretched far', BLUE), (320, 20, 'in the movement: fast', RED)):
+        s.ground(x0, x0 + 260, 170), s.wall(x0 + 8, 90, 170), spring(s, x0 + 8, x0 + 70 + gap, 128, c if gap == 70 else INK), trolley(s, x0 + 70 + gap, 170, 76, 52), s.t(x0 + 130, 40, head, c, 15)
+    arrow(s, 495, 124, 560, 124, RED, 4), s.t(300, 205, 'the energy runs from one to the other', GREY, 14)
+
+
+@pic('Old money and new money', 600, 210)
+def money(s):
+    for x, a, b, c in ((20, 'left from last month', 'gets smaller', SKY), (225, 'came in this month', 'grows', WOOD), (430, 'what you have today', 'the two added', MINT)):
+        s.rect(x, 60, 150, 90, c, INK, 2), s.t(x + 75, 98, a, size=13.5), s.t(x + 75, 124, b, GREY, 13.5)
+    s.text(197, 114, '+', size=30), s.text(402, 114, '=', size=30), s.t(95, 180, 'how it started', BLUE, 15), s.t(300, 180, 'what pushes it', ORANGE, 15), s.t(505, 180, 'the total', GREEN, 15)
+
+
+@pic('A trolley with a spring and a damper', 600, 250)
+def trolley_(s):
+    s.ground(40, 560, 200), s.wall(60, 60, 200), spring(s, 60, 260, 118), damper(s, 60, 260, 165), trolley(s, 260, 200, 130, 100)
+    s.t(160, 98, 'k', BLUE, 17), s.t(160, 146, 'b', GREEN, 17), arrow(s, 392, 138, 500, 138, RED, 4.5), s.t(510, 144, 'F', RED, 19, 'start')
+    arrow(s, 260, 70, 205, 70, BLUE, 3.4), s.t(198, 75, 'k x', BLUE, 16, 'end'), arrow(s, 260, 45, 205, 45, GREEN, 3.4), s.t(198, 50, 'b ẋ', GREEN, 16, 'end'), s.line(260, 35, 260, 90, GREY, 1.4, '4 4')
+    arrow(s, 325, 58, 400, 58, INK, 2.6), s.line(325, 48, 325, 68, INK, 2.6), s.t(410, 63, 'x', INK, 18, 'start')
+
+
+@pic('A battery, a coil, a resistor and a capacitor in one loop', 600, 260)
+def rlc(s):
+    coil = ' '.join('a 11 11 0 0 1 22 0' for _ in range(4))
+    s.path(f'M 120 60 L 170 60 {coil} L 330 60', INK, 2.6), s.rect(330, 46, 80, 28, WOOD, INK, 2.2), s.path('M 410 60 L 480 60 L 480 128', INK, 2.6)
+    s.line(455, 128, 505, 128, INK, 4.5), s.line(455, 142, 505, 142, INK, 4.5), s.path('M 480 142 L 480 215 L 120 215 L 120 146', INK, 2.6), s.line(104, 146, 136, 146, INK, 6), s.line(90, 130, 150, 130, INK, 2.6), s.line(120, 130, 120, 60, INK, 2.6)
+    s.t(214, 34, 'coil L', BLUE, 16), s.t(370, 34, 'resistor R', ORANGE, 16), s.t(445, 140, 'capacitor C', GREEN, 16, 'end'), s.t(160, 145, 'battery E', RED, 16, 'start')
+    arrow(s, 260, 215, 230, 215, RED, 4), s.t(250, 240, 'the current i', RED, 15), s.t(516, 124, '+q', GREEN, 15, 'start'), s.t(516, 156, '−q', GREEN, 15, 'start')
+
+
+@pic('Two experiments and their sum', 600, 220)
+def fft(s):
+    for x0, head, a, b, F, off in ((10, 'free', 'pulled out,', 'no push', 0, 30), (210, 'forced', 'at rest,', 'pushed', 1, 0), (410, 'total', 'pulled out', 'and pushed', 1, 30)):
+        s.ground(x0, x0 + 178, 135), s.wall(x0 + 8, 70, 135), spring(s, x0 + 8, x0 + 62 + off, 100), trolley(s, x0 + 62 + off, 135, 54, 40), s.t(x0 + 88, 35, head, BLUE, 18)
+        if F:
+            arrow(s, x0 + 118 + off, 100, x0 + 150 + off, 100, RED, 4)
+        s.t(x0 + 88, 172, a, size=14.5), s.t(x0 + 88, 192, b, size=14.5)
+    s.text(199, 108, '+', size=26), s.text(399, 108, '=', size=26)
+
+
+@pic('One curve cut in two ways', 600, 290)
+def twocuts(s):
+    xh, xp = (lambda t: -.5 * exp(-t) + .1 * exp(-5 * t)), (lambda t: .8)  # noqa: E731
+    for x0, head, f, g, a, b in ((55, 'by cause', free, forced, 'free', 'forced'), (345, 'by shape', xh, xp, 'xₕ', 'xₚ')):
+        p = Plot(s, (x0, 40, 210, 200), (0, 4), (-.5, 1), range(1, 5), (-.4, .4, .8), 't', head)
+        p.curve(f, color=GREEN, width=2.4), p.curve(g, color=ORANGE, width=2.4), p.curve(total, width=3.6)
+        p.text(2.9, .11 if x0 < 99 else -.17, a, GREEN, 15), p.text(2.4 if x0 < 99 else 3.5, .5 if x0 < 99 else .88, b, ORANGE, 15), p.text(.75 if x0 < 99 else 2.6, .68 if x0 < 99 else .64, 'total', BLUE, 14)
+
+
+@pic('Free and forced response in six steps', 600, 180)
+def applist(s):
+    boxes(s, [['1. write the', 'equation'], ['2. roots', 'and xₕ'], ['3. free:', 'F = 0, real start'], ['4. forced:', 'xₚ, zero start'], '5. add the two', ['6. check the start', 'and the end']], 3, 14)
+
+
+@pic('The free response of a trolley')
+def ex81(s):
+    p = plot(s, (0, 5), (0, .5), range(6), (0, .2, .4), xl='s')
+    p.curve(free, color=GREEN, width=3.4), p.dot(0, .4, '0.4 m', GREEN, 14, -6), p.dot(1, free(1), '0.183 m', dx=10, dy=-6)
+
+
+@pic('The forced response of a trolley')
+def ex82(s):
+    settle(s, forced, (0, 6), (0, 1), range(7), (0, .4, .8), .8, [(1, '0.433 m', 10, 14, 'start')], 's', lab=(1, .87, 'rests at 0.8 m'))
+
+
+@pic('Free, forced and total')
+def ex83(s):
+    p = plot(s, (0, 6), (0, 1), range(7), (0, .4, .8), xl='s')
+    p.seg(0, .8, 6, .8, RED), p.curve(free, color=GREEN), p.curve(forced, color=ORANGE), p.curve(total, width=3.8), p.dot(0, .4, None, BLUE)
+    p.text(2.7, .11, 'free', GREEN, 16), p.text(1.75, .49, 'forced', ORANGE, 16), p.text(1.1, .72, 'total', BLUE, 16)
+
+
+@pic('The charge on the capacitor')
+def ex84(s):
+    settle(s, charge, (0, 2), (0, .52), (0, .5, 1, 1.5, 2), (0, .2, .4), .4, [(pi / 4, '0.438 C at 0.79 s', -10, -12, 'start')], 's')
+
+
+@pic('The transient and the steady state')
+def ex85(s):
+    p = plot(s, (0, 15), (-5.5, 6), (0, 3, 6, 9, 12, 15), (-4, 4), xl='s')
+    p.curve(steady, color='#fdba74', width=5), p.curve(stand, width=2.6), p.text(1.6, 5.3, 'steady part', ORANGE, 14), p.text(7.35, -2.4, 'the whole motion', BLUE, 14), p.seg(3, -5.5, 3, 6)
+
+
+@pic('A tablet in the stomach and in the blood')
+def ex86(s):
+    p = plot(s, (0, 12), (0, 88), (0, 2, 4, 6, 8, 10, 12), (0, 20, 40, 60, 80), xl='h')
+    p.curve(lambda t: 80 * exp(-.5 * t), color=ORANGE), p.curve(blood, width=3.4), p.dot(2, blood(2), None), p.text(3.9, 34, '29.4 mg at 2 hours', ORANGE, 14, 'middle'), p.text(1.7, 62, 'stomach', ORANGE, 15), p.text(7.2, 14, 'blood', BLUE, 15)
+
+
+@pic('A swing that grows and grows')
+def clash(s):
+    p = plot(s, (0, 12), (-12, 12), (0, 3, 6, 9, 12), (-10, 10), xl='t')
+    p.seg(0, 0, 12, 12, ORANGE), p.seg(0, 0, 12, -12, ORANGE), p.curve(lambda t: t * sin(2 * t), width=3), p.text(3, 8, 't sin 2t', BLUE, 16)
 
 
 if __name__ == '__main__':

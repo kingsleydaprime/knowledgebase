@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<title>A door with a closer, seen from above</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="210.0" x2="150.0" y2="210.0" stroke="#1f2933" stroke-width="9"/>
+<line x1="400.0" y1="210.0" x2="560.0" y2="210.0" stroke="#1f2933" stroke-width="9"/>
+<line x1="150.0" y1="210.0" x2="337.2" y2="76.4" stroke="#a16207" stroke-width="11"/>
+<circle cx="150.0" cy="210.0" r="8" fill="#1f2933" stroke="none"/>
+<path d="M 270.0 210.0 L 270.0 208.2 L 269.9 206.3 L 269.9 204.5 L 269.8 202.7 L 269.7 200.8 L 269.5 199.0 L 269.3 197.2 L 269.1 195.4 L 268.9 193.6 L 268.6 191.7 L 268.3 189.9 L 268.0 188.1 L 267.6 186.3 L 267.3 184.5 L 266.9 182.8 L 266.4 181.0 L 266.0 179.2 L 265.5 177.4 L 265.0 175.7 L 264.4 173.9 L 263.9 172.2 L 263.3 170.4 L 262.7 168.7 L 262.0 167.0 L 261.4 165.3 L 260.7 163.6 L 259.9 161.9 L 259.2 160.2 L 258.4 158.6 L 257.6 156.9 L 256.8 155.3 L 256.0 153.7 L 255.1 152.1 L 254.2 150.5 L 253.3 148.9 L 252.3 147.3 L 251.3 145.7 L 250.4 144.2 L 249.3 142.7 L 248.3 141.2" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="250.4" y1="144.2" x2="248.3" y2="141.2" stroke="#6b7280" stroke-width="2"/>
+<path d="M 257.5 147.2 L 248.3 141.2 L 250.4 152.0" stroke="#6b7280" stroke-width="2" fill="none"/>
+<text x="278.8" y="174.4" font-size="18" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">y</text>
+<text x="360.0" y="60.0" font-size="16" fill="#a16207" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the door's weight:  a y''</text>
+<text x="360.0" y="96.0" font-size="16" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the oil:  b y'</text>
+<text x="360.0" y="132.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the spring:  c y</text>
+<text x="280.0" y="242.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">closed: y = 0</text>
+</svg>

@@ -128,10 +128,10 @@ Read in order; each lesson names what it needs.
 39. [[mathematics/06-calculus/05-ode/02-first-order-odes-1|First-Order ODEs 1: Separating the Variables]]: separable equations, and homogeneous ones that become separable.
 40. [[mathematics/06-calculus/05-ode/03-first-order-odes-2|First-Order ODEs 2: Linear and Exact Equations]]: the integrating factor, and equations that hide one function.
 41. [[mathematics/06-calculus/05-ode/04-first-order-odes-3|First-Order ODEs 3: Picard's Method and Applications]]: Picard's iteration, then cooling, mixing, charging and growing.
-42. [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations|Higher-Order Linear Equations]]: coming soon — the theory: linear operators, linear dependence and the Wronskian.
-43. [[mathematics/06-calculus/05-ode/06-constant-coefficients-1|Constant Coefficients 1: Undetermined Coefficients]]: coming soon — the characteristic equation and guessing the particular solution.
-44. [[mathematics/06-calculus/05-ode/07-constant-coefficients-2|Constant Coefficients 2: Variation of Parameters and the D-Operator]]: coming soon — two more ways to find a particular solution.
-45. [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations|Applications of Higher-Order Equations]]: coming soon — springs, circuits and other systems modelled by second-order ODEs.
+42. [[mathematics/06-calculus/05-ode/05-higher-order-linear-equations|Higher-Order Linear Equations]]: linear operators, superposition, the Wronskian, and building the general solution.
+43. [[mathematics/06-calculus/05-ode/06-constant-coefficients-1|Constant Coefficients 1: Undetermined Coefficients]]: the characteristic equation, its three kinds of roots, and guessing the particular solution.
+44. [[mathematics/06-calculus/05-ode/07-constant-coefficients-2|Constant Coefficients 2: Variation of Parameters and the D-Operator]]: two more ways to find a particular solution, and how to choose.
+45. [[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations|Applications of Higher-Order Equations]]: a trolley, a circuit and a tablet, with their free, forced and total response.
 46. [[mathematics/06-calculus/05-ode/09-variable-coefficients-and-cauchy-euler-equations|Variable Coefficients and Cauchy–Euler Equations]]: coming soon — linear equations whose coefficients change, and the Cauchy–Euler case.
 47. [[mathematics/06-calculus/05-ode/10-systems-of-linear-odes|Systems of Linear ODEs]]: coming soon — several coupled equations solved together.
 48. [[mathematics/06-calculus/05-ode/11-power-series-methods|Series Solutions]]: coming soon — solving an ODE as a power series.
