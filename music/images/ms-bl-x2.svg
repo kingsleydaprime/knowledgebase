@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 185" width="640" height="185" role="img">
+<title>Example 2: C, then D and E, which lead to F</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="45.0" width="60.0" height="125.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="50.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="80.0" y="45.0" width="60.0" height="125.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="110.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<rect x="140.0" y="45.0" width="60.0" height="125.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="170.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="200.0" y="45.0" width="60.0" height="125.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="230.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<rect x="260.0" y="45.0" width="60.0" height="125.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="290.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="320.0" y="45.0" width="60.0" height="125.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="350.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="380.0" y="45.0" width="60.0" height="125.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="410.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="440.0" y="45.0" width="60.0" height="125.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="470.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="500.0" y="45.0" width="60.0" height="125.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="530.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<rect x="560.0" y="45.0" width="60.0" height="125.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="590.0" y="156.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="62.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="122.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="242.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="302.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="362.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="482.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="542.0" y="45.0" width="36.0" height="75.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="50.0" y="34.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1, 2</text>
+<text x="110.0" y="34.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="170.0" y="34.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="230.0" y="34.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">next: 1</text>
+</svg>

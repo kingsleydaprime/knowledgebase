@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" width="640" height="218" role="img">
+<title>A frame for eight bars: bar 1 is home, bar 4 is the gate, bar 7 is the gate and bar 8 is home. The others are free</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="36.0" width="144.0" height="48.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="92.0" y="68.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">home</text>
+<text x="26.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="92.0" y="28.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I</text>
+<rect x="172.0" y="36.0" width="144.0" height="48.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="244.0" y="68.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+<text x="178.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="324.0" y="36.0" width="144.0" height="48.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="396.0" y="68.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+<text x="330.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<rect x="476.0" y="36.0" width="144.0" height="48.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="548.0" y="68.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gate</text>
+<text x="482.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="548.0" y="28.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<rect x="20.0" y="128.0" width="144.0" height="48.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="92.0" y="160.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+<text x="26.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<rect x="172.0" y="128.0" width="144.0" height="48.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="244.0" y="160.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+<text x="178.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<rect x="324.0" y="128.0" width="144.0" height="48.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="396.0" y="160.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gate</text>
+<text x="330.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="396.0" y="120.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<rect x="476.0" y="128.0" width="144.0" height="48.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="548.0" y="160.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">home</text>
+<text x="482.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<text x="548.0" y="120.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I</text>
+</svg>

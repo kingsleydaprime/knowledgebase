@@ -1838,3 +1838,450 @@ for k, (bar, ch) in enumerate(zip(TUNE, CHORDS)):
 s.t(340, 224, 'orange: this note is in the chord', ORANGE, 14)
 print('tune notes that are in the chord of their bar:', IN, 'of', len(ALL))
 save(s, 'ms-ch-song.svg')
+
+
+# ==== lesson 13: chord progressions. A chord gets the number of its root in the scale: capitals for major, small letters for minor
+ROMAN = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii']
+
+
+def key_chords(home, flat=False):
+    """The names of the first six chords of a major key, built only from the notes of its scale."""
+    sc, out = scale(home)[:7], []
+    for k in range(6):
+        a, b, c = (sc[(k + i) % 7] + 12 * ((k + i) // 7) for i in (0, 2, 4))
+        out.append(spell([a], flat)[0] + {(4, 3): '', (3, 4): 'm'}[b - a, c - b])
+    return out
+
+
+KEYS13 = {'C': (0, False), 'G': (7, False), 'D': (2, False), 'F': (5, True), 'A': (9, False), 'B♭': (10, True)}
+for k, want in (('C', 'C Dm Em F G Am'), ('G', 'G Am Bm C D Em'), ('D', 'D Em F♯m G A Bm'), ('F', 'F Gm Am B♭ C Dm'), ('A', 'A Bm C♯m D E F♯m'), ('B♭', 'B♭ Cm Dm E♭ F Gm')):
+    assert key_chords(*KEYS13[k]) == want.split(), k
+in_key = lambda key, nums: [key_chords(*KEYS13[key])[ROMAN.index(n)] for n in nums]  # noqa: E731
+numbers = lambda key, chords: [ROMAN[key_chords(*KEYS13[key]).index(c)] for c in chords]  # noqa: E731
+assert numbers('C', CHORDS) == ['I', 'V', 'vi', 'IV', 'I', 'V', 'IV', 'I'] and numbers('C', LOOP) == ['I', 'IV', 'V', 'I']
+assert in_key('D', ['I', 'V', 'vi', 'IV']) == ['D', 'A', 'Bm', 'G'] and in_key('G', ['I', 'IV', 'V', 'I']) == ['G', 'C', 'D', 'G'] and in_key('G', ['I', 'V', 'vi', 'IV']) == ['G', 'D', 'Em', 'C']
+assert in_key('F', ['I', 'V', 'vi', 'IV']) == ['F', 'C', 'Dm', 'B♭'] and numbers('F', ['F', 'B♭', 'C', 'F']) == ['I', 'IV', 'V', 'I'] and in_key('D', ['I', 'IV', 'V', 'I']) == ['D', 'G', 'A', 'D']
+assert numbers('G', ['G', 'Em', 'C', 'D']) == ['I', 'vi', 'IV', 'V'] and in_key('A', ['I', 'IV', 'V']) == ['A', 'D', 'E'] and in_key('F', ['I', 'vi', 'IV', 'V']) == ['F', 'Dm', 'B♭', 'C']
+PLANS = {'a': 'C F C G C F G C'.split(), 'b': 'C Am F G C Am G C'.split(), 'c': 'C Em F G Am F G C'.split()}
+for p in PLANS.values():
+    assert len(p) == 8 and p[0] == p[7] == 'C' and p[3] == p[6] == 'G'
+MYST_R = ['C F G C'.split(), 'C G F G'.split(), 'C F C G'.split(), 'C G F C'.split()]
+tri = lambda ch, o=4: triad(ch.rstrip('m') + str(o), 'minor' if ch.endswith('m') else 'major')  # noqa: E731
+assert len({n[:-1] for n in tri('C')} & {n[:-1] for n in tri('Am')}) == 2 and len(set(bare(tri('C'))) & set(bare(tri('F')))) == len(set(bare(tri('C'))) & set(bare(tri('G')))) == 1
+
+
+def shapes(chords):
+    """Each chord turned round so that the hand moves as little as possible, as MIDI numbers near middle C."""
+    out = []
+    for ch in chords:
+        pc = [pitch(n) % 12 for n in tri(ch)]
+        opts = [sorted(m for m in range(b, b + 12) if m % 12 in pc) for b in range(55, 63)]
+        last = out[-1] if out else [60, 64, 67]
+        out.append(min(opts, key=lambda o: (sum(abs(a - b) for a, b in zip(o, last)), abs(sum(o) / 3 - 63))))
+    return out
+
+
+assert shapes(['C', 'G', 'C']) == [[60, 64, 67], [59, 62, 67], [60, 64, 67]] and shapes(['C', 'F']) == [[60, 64, 67], [60, 65, 69]]
+LOWB = ((1, 1), (2, .7), (3, .4), (4, .2))                                                            # the bass of lesson 03
+low = lambda ch: 36 + pitch(tri(ch)[0]) % 12  # noqa: E731                                              the root, in the octave from C2
+
+
+def arrange(name, chords, tune_=None, bass=None, kit=True, every=2, bpm=BPM, vol=.14, tails=1.6, count=False, kicks=(0, 2)):
+    """Chords, one a bar, over the drums. tune_ and bass are lists of (note, beats), and None is a silence. Without a bass the root is held."""
+    b, t = 60 / bpm, Track(((len(chords) + count) * PER_BAR) * 60 / bpm + tails)
+    z = PER_BAR * b * count
+    for i in range(PER_BAR * count):
+        t.put(i * b, [v * .5 for v in click(i == 0)])
+    for k, (ch, sh) in enumerate(zip(chords, shapes(chords))):
+        t0 = z + k * PER_BAR * b
+        for i in range(PER_BAR if kit else 0):
+            if i % 2:
+                t.put(t0 + i * b, snare(.4))
+            for h in (0, .5):
+                t.put(t0 + (i + h) * b, shaker(.25))
+        for i in kicks if kit else ():
+            t.put(t0 + i * b, drum(.9))
+        for i in range(0, PER_BAR, every):
+            for m in sh:
+                t.put(t0 + i * b, tone(hz(m), every * b * .97, vol))
+        if bass is None:
+            t.put(t0, tone(hz(low(ch)), 3.8 * b, .35, LOWB, 1))
+    for seq, v, parts, f in ((bass, .5, LOWB, 1), (tune_, .5, ((1, 1), (2, .4), (3, .15)), 1.8)):
+        at = z
+        for n, d in seq or []:
+            if n:
+                t.put(at, tone(hz(pitch(n)), d * b * .95, v, parts, f))
+            at += d * b
+    if kit:
+        t.put(z + len(chords) * PER_BAR * b, drum(.9))
+    t.save(name)
+
+
+def slow_chords(chords, d=1.6, last=None):
+    """The same chords for notes(): the shape in the middle, and the root below."""
+    sh = shapes(chords)
+    return [([hz(m) for m in s_] + [hz(low(c) + 12)], last if last and i == len(sh) - 1 else d, .3) for i, (c, s_) in enumerate(zip(chords, sh))]
+
+
+OPEN = slow_chords(['C', 'F', 'G', 'C'], 1.6, 2.6)
+sounds('13', [(notes, 'pr-open', OPEN[:3] + gap(3) + OPEN[3:]),
+              (notes, 'pr-pulls', slow_chords(['C', 'F', 'C'], 1.6, 2.2) + gap(1) + slow_chords(['C', 'G', 'C'], 1.6, 2.2)),
+              (notes, 'pr-halves', slow_chords(CHORDS[:4], 1.6, 2.4) + gap(2) + slow_chords(CHORDS[4:], 1.6, 2.6)),
+              (notes, 'pr-keys', [x for k in 'CGD' for x in slow_chords(in_key(k, ['I', 'V', 'vi', 'IV', 'I']), 1.3, 2) + gap(1)]),
+              *[(arrange, f'pr-plan-{k}', p) for k, p in PLANS.items()],
+              (notes, 'mystery-r', [x for r in MYST_R for x in slow_chords(r, 1.5, 2.2) + gap(2)])])
+
+JOBC = {'I': '#bfdbfe', 'IV': '#fde68a', 'V': '#fca5a5', 'vi': '#ddd6fe'}                               # home, the road, the gate, the neighbour
+
+
+def scale_row(s, y, key, chords=True, picks=ROMAN[:6], names=True, x=20):
+    """The seven notes of a key in boxes, the number of each chord above, and the name of the chord below."""
+    ns, ch = spell(scale(KEYS13[key][0]), KEYS13[key][1])[:7], key_chords(*KEYS13[key])
+    for i, n in enumerate(ns):
+        on = i < 6 and ROMAN[i] in picks
+        s.rect(x + 86 * i, y, 78, 42, (JOBC.get(ROMAN[i], '#e2e8f0') if on else '#f8fafc'), INK if on else '#cbd5e1', 1.6)
+        s.t(x + 39 + 86 * i, y + 28, n, INK if on else LIGHT_, 20)
+        if on:
+            s.t(x + 39 + 86 * i, y - 10, ROMAN[i], INK, 19)
+            if chords:
+                s.t(x + 39 + 86 * i, y + 66, ch[i], GREEN if names is True else INK, 19)
+
+
+s = Pic(640, 175, 'The seven notes of C major with the numbers and names of their chords: I is C, ii is D minor, iii is E minor, IV is F, V is G, vi is A minor')
+scale_row(s, 45, 'C')
+s.t(320, 155, 'above: the number of the chord. Below: its name', GREY, 14)
+save(s, 'ms-pr-numbers.svg')
+
+
+def house(s, x, y, color, lab, k=1.0):
+    s.poly([(x - 34 * k, y - 34 * k), (x, y - 66 * k), (x + 34 * k, y - 34 * k)], '#fdba74', INK, 2)
+    s.rect(x - 27 * k, y - 34 * k, 54 * k, 34 * k, color, INK, 2), s.t(x, y - 9 * k, lab, INK, 20)
+
+
+s = Pic(640, 190, 'C, F, G and C as a trip: at home, out on the road, back at the gate, at home again')
+s.line(30, 130, 610, 130, GREY, 8)
+house(s, 80, 126, JOBC['I'], 'C'), house(s, 560, 126, JOBC['I'], 'C')
+s.circle(240, 100, 25, JOBC['IV'], INK), s.t(240, 107, 'F', INK, 20)
+for x in (378, 422):
+    s.rect(x - 5, 62, 10, 64, '#a16207', INK, 1.4)
+s.rect(383, 78, 34, 34, JOBC['V'], INK, 2), s.t(400, 103, 'G', INK, 20)
+for x, a in ((80, 'home'), (240, 'out on the road'), (400, 'at the gate'), (560, 'home')):
+    s.t(x, 165, a, INK, 15)
+save(s, 'ms-pr-trip.svg')
+
+s = Pic(640, 290, 'How the notes move home. From G to C: G stays, B goes up one half step, D goes up two. From F to C: C stays, F goes down one half step, A goes down two')
+for x0, a in ((60, 'G'), (370, 'F')):
+    A, B = shapes(['C', a, 'C'])[1:]
+    Y = lambda m: 235 - 16 * (m - 59)  # noqa: E731
+    for p, q in zip(A, B):
+        s.line(x0 + 44, Y(p), x0 + 166, Y(q), ORANGE if abs(p - q) == 1 else GREY, 4 if abs(p - q) == 1 else 2.4)
+        s.t(x0 + 105, (Y(p) + Y(q)) / 2 - 13, {0: 'stays', 1: '1 half step', 2: '2 half steps'}[abs(p - q)], ORANGE if abs(p - q) == 1 else GREY, 13)
+    for x, sh, c, ch in ((x0 + 22, A, JOBC['V' if a == 'G' else 'IV'], a), (x0 + 188, B, JOBC['I'], 'C')):
+        for m in sh:
+            s.rect(x - 22, Y(m) - 13, 44, 26, c, INK, 1.6), s.t(x, Y(m) + 6, spell([m])[0], INK, 17)
+        s.t(x, 270, ch, INK, 20)
+    assert sorted(abs(p - q) for p, q in zip(A, B)) == [0, 1, 2]
+save(s, 'ms-pr-pull.svg')
+
+
+def eight(name, title, chords, nums=None, note=None, h=None):
+    """Bars in rows of four, coloured by their job, with the numbers above."""
+    rows = (len(chords) + 3) // 4
+    s = Pic(640, 34 + 92 * rows + (22 if note else 0), title)
+    for k, ch in enumerate(chords):
+        x, y, n = 20 + 152 * (k % 4), 36 + 92 * (k // 4), nums[k] if nums else None
+        s.rect(x, y, 144, 48, JOBC.get(n, '#f1f5f9'), INK, 1.8), s.t(x + 72, y + 32, ch, INK, 22)
+        s.t(x + 6, y - 8, str(k + 1), GREY, 13, 'start')
+        if n:
+            s.t(x + 72, y - 8, n, INK, 17)
+    if note:
+        s.t(320, 34 + 92 * rows + 6, note, GREY, 14)
+    save(s, name)
+
+
+eight('ms-pr-song.svg', 'The eight chords of the song with their numbers: I, V, vi, IV, then I, V, IV, I', CHORDS, numbers('C', CHORDS), 'blue: home. red: the gate. yellow: the road. purple: the neighbour')
+eight('ms-pr-frame.svg', 'A frame for eight bars: bar 1 is home, bar 4 is the gate, bar 7 is the gate and bar 8 is home. The others are free', ['home', '?', '?', 'gate', '?', '?', 'gate', 'home'], ['I', None, None, 'V', None, None, 'V', 'I'])
+
+s = Pic(640, 400, 'The chords I, IV, V and vi in the keys of C, G, D and F')
+for i, n in enumerate(('I', 'IV', 'V', 'vi')):
+    s.t(210 + 122 * i, 32, n, INK, 21)
+for j, k in enumerate(('C', 'G', 'D', 'F')):
+    y = 50 + 84 * j
+    s.t(30, y + 42, f'key of {k}', INK, 17, 'start')
+    for i, (n, c) in enumerate(zip(('I', 'IV', 'V', 'vi'), in_key(k, ['I', 'IV', 'V', 'vi']))):
+        s.rect(155 + 122 * i, y, 110, 68, JOBC[n], INK, 1.6), s.t(210 + 122 * i, y + 30, c, INK, 22), s.t(210 + 122 * i, y + 55, ' '.join(bare(tri(c))), GREY, 14)
+save(s, 'ms-pr-keys.svg')
+
+
+def one_row(name, title, key, picks, note=None, chords=True):
+    s = Pic(640, 150 if note else 128, title)
+    scale_row(s, 40, key, chords, picks)
+    if note:
+        s.t(320, 140, note, GREY, 14)
+    save(s, name)
+
+
+one_row('ms-pr-x1.svg', 'Example 1: in C major, C is I, A minor is vi, F is IV and G is V', 'C', ['I', 'IV', 'V', 'vi'])
+one_row('ms-pr-x2.svg', 'Example 2: in G major, G is I, C is IV and D is V', 'G', ['I', 'IV', 'V'])
+one_row('ms-pr-x4.svg', 'Example 4: in F major, F is I, B flat is IV and C is V', 'F', ['I', 'IV', 'V'])
+one_row('ms-pr-q1.svg', 'The scale of A major. The first, fourth and fifth notes are coloured: A, D and E', 'A', ['I', 'IV', 'V'], chords=False)
+s = Pic(640, 275, 'Example 3: I, V, vi and IV in C are C, G, A minor and F, and in D they are D, A, B minor and G')
+scale_row(s, 40, 'C', picks=['I', 'IV', 'V', 'vi']), scale_row(s, 175, 'D', picks=['I', 'IV', 'V', 'vi'])
+save(s, 'ms-pr-x3.svg')
+eight('ms-pr-ans.svg', 'Answer: F, D minor, B flat and C, numbered I, vi, IV and V', in_key('F', ['I', 'vi', 'IV', 'V']), ['I', 'vi', 'IV', 'V'])
+
+
+# ==== lesson 14: bass lines, from C2 (two octaves below middle C) up to D3
+assert pitch('C4') - pitch('C2') == 24
+LO = {'C': 'C2', 'F': 'F2', 'G': 'G2', 'Am': 'A2', 'Dm': 'D2', 'Em': 'E2'}
+HI = {'C': 'G2', 'F': 'C3', 'G': 'D3', 'Am': 'E3', 'Dm': 'A2', 'Em': 'B2'}                               # the fifth of each chord
+for c in LO:
+    assert interval(LO[c], HI[c]) == 'perfect fifth' and HI[c][0] in bare(tri(c)) and LO[c][0] == c[0]
+
+
+def walk(a, b, below=True, high=None):
+    """One bar: the root twice, and then the two scale notes that lead to the next root, from below or from above."""
+    q = place(high or LO[b])
+    two = [f'{"CDEFGAB"[p % 7]}{p // 7}' for p in ((q - 2, q - 1) if below else (q + 2, q + 1))]
+    return [(LO[a], 1), (LO[a], 1), (two[0], 1), (two[1], 1)]
+
+
+only = lambda bar: [n for n, _ in bar]  # noqa: E731
+assert only(walk('C', 'F')) == ['C2', 'C2', 'D2', 'E2'] and only(walk('G', 'C', high='C3')) == ['G2', 'G2', 'A2', 'B2'] and only(walk('F', 'G')) == ['F2', 'F2', 'E2', 'F2']
+assert only(walk('F', 'C', False)) == ['F2', 'F2', 'E2', 'D2'] and only(walk('Dm', 'G')) == ['D2', 'D2', 'E2', 'F2']
+B_ROOT = [x for c in LOOP for x in ((LO[c], 2), (LO[c], 2))]
+B_FIFTH = [x for c in LOOP for x in ((LO[c], 2), (HI[c], 2))]
+B_WALK = walk('C', 'F') + walk('F', 'G') + walk('G', 'C', high='C3') + [('C3', 1), ('C3', 1), ('G2', 2)]
+B_OFF = [x for c in LOOP for x in ((None, .5), (LO[c], 1.5), (None, .5), (LO[c], 1.5))]                 # beside the kick
+B_KICK = [x for c in LOOP for x in ((LO[c], 1.5), (LO[c], .5), (LO[c], 2))]                            # the kick on 1, "2 and" and 3
+B_SONG = [walk('C', 'G'), [('G2', 1), ('G2', 1), ('F2', 1), ('G2', 1)], [('A2', 1), ('A2', 1), ('A2', 1), ('G2', 1)], walk('F', 'C', False), walk('C', 'G'), [('G2', 1), ('G2', 1), ('A2', 1), ('G2', 1)], walk('F', 'C', False), [('C2', 1), ('G2', 1), ('C2', 2)]]
+assert only(B_SONG[0]) == ['C2', 'C2', 'E2', 'F2'] and only(B_SONG[3]) == ['F2', 'F2', 'E2', 'D2']
+for b_ in (B_ROOT, B_FIFTH, B_WALK, B_OFF, B_KICK, [x for b in B_SONG for x in b]):
+    assert sum(d for _, d in b_) in (16, 32)
+for bar, ch, nxt in zip(B_SONG, CHORDS, CHORDS[1:] + ['C']):
+    assert bar[0][0] == LO[ch] and sum(d for _, d in bar) == 4                                         # every bar starts on its root
+    assert ch == nxt or abs(place(bar[-1][0]) - place(LO[nxt])) == 1                                    # and its last note is a neighbour of the next root
+near(1.5 + .5 + 2, 4), near(2 + 1.5 + .5, 4)                                                        # example 5
+near(pitch('E3') - pitch('A2'), 7), near(round(hz(pitch('C2'))), 65)
+
+sounds('14', [(arrange, 'bl-with', LOOP * 2, None, [(None, 16)] + B_ROOT), (arrange, 'bl-lock', LOOP * 2, None, B_OFF + B_ROOT), (arrange, 'bl-fifth', LOOP * 2, None, B_FIFTH * 2),
+              (arrange, 'bl-walk', LOOP * 2, None, B_WALK * 2), (arrange, 'bl-kick', LOOP * 2, None, B_KICK * 2, True, 2, BPM, .14, 1.6, False, (0, 1.5, 2)),
+              (arrange, 'bl-song', CHORDS, [x for bar in TUNE for x in bar], [x for b in B_SONG for x in b]),
+              (arrange, 'mystery-s', LOOP * 3, None, B_FIFTH + B_WALK + B_ROOT)])
+
+
+def low_keys(name, title, marks, h=195, note=None):
+    """The keys from C2 to E3. marks: note -> (colour, number or word above it)."""
+    s = Pic(640, h, title)
+    mid = keys(s, 20, 45, 1, 60, 125, {pitch(n) - 36: c for n, (c, _) in marks.items()}, {k: n for k, n in NAMES.items() if k <= 16}, extra=3)
+    for n, (c, lab) in marks.items():
+        s.t(mid[pitch(n) - 36][0], 34, lab, INK, 16)
+    if note:
+        s.t(320, h - 8, note, GREY, 14)
+    save(s, name)
+
+
+low_keys('ms-bl-low.svg', 'The low keys from C, two octaves below middle C. The roots C, F, G and A are orange', {LO[c]: (RD, c) for c in ('C', 'F', 'G', 'Am')}, 200, 'the first C here is two octaves below middle C')
+low_keys('ms-bl-x2.svg', 'Example 2: C, then D and E, which lead to F', {'C2': (RD, '1, 2'), 'D2': (TH, '3'), 'E2': (TH, '4'), 'F2': ('#f1f5f9', 'next: 1')}, 185)
+low_keys('ms-bl-x3.svg', 'Example 3: G, then A and B, which lead to the higher C', {'G2': (RD, '1, 2'), 'A2': (TH, '3'), 'B2': (TH, '4'), 'C3': ('#f1f5f9', 'next: 1')}, 185)
+s = Pic(640, 130, 'Example 1: five letters from A: A, B, C, D and E')
+for i, n in enumerate('ABCDE'):
+    c = RD if i == 0 else FI if i == 4 else '#f8fafc'
+    s.rect(110 + 88 * i, 45, 76, 46, c, INK if i in (0, 4) else '#cbd5e1', 1.6), s.t(148 + 88 * i, 76, n, INK if i in (0, 4) else LIGHT_, 21), s.t(148 + 88 * i, 34, str(i + 1), GREY, 15)
+s.t(148, 116, 'root', ORANGE, 15), s.t(148 + 352, 116, 'fifth', BLUE, 15)
+save(s, 'ms-bl-x1.svg')
+
+
+def rows(s, y, items, x=110, w=125, lines=True):
+    """Drum and bass rows on one bar of beats. items: (label, [(start, length)], colour)."""
+    n = len(items)
+    for k in range(9):
+        s.line(x + w * k / 2, y, x + w * k / 2, y + 40 * n, INK if k in (0, 8) else '#cbd2d9' if k % 2 == 0 else '#eceff3', 2 if k in (0, 8) else 1.3)
+    for j, (lab, ev, c) in enumerate(items):
+        s.t(x - 12, y + 40 * j + 26, lab, INK, 15, 'end')
+        for a, d in ev:
+            s.rect(x + w * a + 2, y + 40 * j + 7, w * d - 5, 26, c, INK, 1.3)
+    for k in range(4):
+        s.t(x + w * k + 8, y + 40 * n + 20, str(k + 1), INK, 16), s.t(x + w * (k + .5) + 8, y + 40 * n + 20, 'and', GREY, 13)
+
+
+ev = lambda seq: [(sum(abs(d) for d in seq[:i]), d) for i, d in enumerate(seq) if d > 0]  # noqa: E731
+KICK, KB, SN = [(0, .3), (2, .3)], '#fdba74', [(1, .3), (3, .3)]
+s = Pic(640, 215, 'One bar: the chord is held, the bass plays on 1 and 3, and the kick drum plays on 1 and 3 too')
+rows(s, 20, [('chord', [(0, 2), (2, 2)], '#bbf7d0'), ('bass', ev([2, 2]), '#93c5fd'), ('kick', KICK, KB), ('snare', SN, '#e2e8f0')])
+save(s, 'ms-bl-layers.svg')
+s = Pic(640, 265, 'Above, the bass starts beside the kick. Below, every bass note starts together with a kick')
+rows(s, 15, [('bass', ev([-.5, 1.5, -.5, 1.5]), '#fca5a5'), ('kick', KICK, KB)]), rows(s, 145, [('bass', ev([2, 2]), '#86efac'), ('kick', KICK, KB)])
+save(s, 'ms-bl-lock.svg')
+s = Pic(640, 135, 'Example 5: the kick plays on 1, on 2 and, and on 3. The bass plays 1.5, 0.5 and 2 beats')
+rows(s, 15, [('bass', ev([1.5, .5, 2]), '#86efac'), ('kick', [(0, .3), (1.5, .3), (2, .3)], KB)])
+save(s, 'ms-bl-x5.svg')
+s = Pic(640, 135, 'The kick plays on 1, on 3 and on 4 and. The bass row is empty')
+rows(s, 15, [('bass', [], KB), ('kick', [(0, .3), (2, .3), (3.5, .3)], KB)])
+save(s, 'ms-bl-x5b.svg')
+s = Pic(640, 135, 'Three bass notes start on 1, on 2 and, and on 4. The kick plays on 1 and 3')
+rows(s, 15, [('bass', ev([1.5, 1.5, 1]), '#93c5fd'), ('kick', KICK, KB)])
+save(s, 'ms-bl-q.svg')
+
+
+def stairs(name, title, seq, chords, foot=None):
+    """A bass line as steps: one box a beat, as high as its note, with the chord above each bar."""
+    s = Pic(660, 262 if foot else 240, title)
+    at, w = 0, 600 / sum(d for _, d in seq)
+    for k in range(len(chords) + 1):
+        s.line(30 + 4 * w * k, 30, 30 + 4 * w * k, 225, INK if k in (0, len(chords)) else '#cbd2d9', 1.8)
+    for k, c in enumerate(chords):
+        s.t(30 + 4 * w * (k + .5), 22, c, GREEN, 18)
+    for n, d in seq:
+        bar = int(at // 4)
+        y = 200 - 10 * (pitch(n) - 36)
+        root = n[0] == chords[bar][0]
+        s.rect(30 + w * at + 1.5, y, w * d - 3, 24, RD if root else FI if n == HI[chords[bar]] and at % 2 == 0 and d == 2 else TH, INK, 1.3), s.t(30 + w * (at + d / 2), y + 18, n[0], INK, 15)
+        at += d
+    if foot:
+        s.t(330, 252, foot, GREY, 14)
+    save(s, name)
+
+
+stairs('ms-bl-fifth.svg', 'Root and fifth under C, F, G and C: C G, F C, G D, C G', B_FIFTH, LOOP, 'orange: root. blue: fifth')
+stairs('ms-bl-walk.svg', 'A walking bass: C C D E, F F E F, G G A B, C C G', B_WALK[:-1] + [('G2', 2)], LOOP, 'orange: root. green: the way to the next one')
+
+s = Pic(680, 215, 'The bass of the song: C C E F, G G F G, A A A G, F F E D, C C E F, G G A G, F F E D, C G C')
+for k, (bar, ch) in enumerate(zip(B_SONG, CHORDS)):
+    x, y = 20 + 162 * (k % 4), 30 + 90 * (k // 4)
+    s.rect(x, y, 154, 36, '#dcfce7', INK, 1.5), s.t(x + 77, y + 25, ch, INK, 19), s.t(x + 4, y - 6, str(k + 1), GREY, 12, 'start')
+    a = 0
+    for n, d in bar:
+        s.t(x + 20 + 38 * a, y + 60, n[0], ORANGE if n[0] == ch[0] else GREEN, 20)
+        a += d
+s.t(340, 206, 'orange: the root of the chord. green: the other notes', GREY, 14)
+save(s, 'ms-bl-song.svg')
+
+
+def bass_bar(name, title, ns, labels=None, d=1, w=460):
+    line_of(name, title, 'bass', ns, labels, None, d, 175 if not labels else 195, w)
+
+
+bass_bar('ms-bl-x4.svg', 'Four notes on the bass staff: F, F, C and C', ['F2', 'F2', 'C3', 'C3'])
+bass_bar('ms-bl-x4b.svg', 'Four notes on the bass staff: G, G, A and B', ['G2', 'G2', 'A2', 'B2'])
+bass_bar('ms-bl-ans.svg', 'Answer: A, A, G and F on the bass staff', ['A2', 'A2', 'G2', 'F2'], ['A', 'A', 'G', 'F'])
+
+
+# ==== lesson 15: writing a melody. The facts about our song first
+def placed(bars):
+    """Each note of a tune as (bar, start in the bar, note, length)."""
+    return [(k, sum(d for _, d in bar[:i]), n, d) for k, bar in enumerate(bars) for i, (n, d) in enumerate(bar)]
+
+
+def report(bars, chords):
+    """Chord notes, chord notes that start on beat 1 or 3, how many notes start there, and the sizes of the moves in steps of the scale."""
+    ev_, ns = placed(bars), [n for b in bars for n, _ in b]
+    in_ = lambda k, n: n[0] in {q[0] for q in tri(chords[k])}  # noqa: E731
+    strong = [(k, n) for k, a, n, _ in ev_ if a in (0, 2)]
+    mv = [abs(place(a) - place(b)) for a, b in zip(ns, ns[1:])]
+    return sum(in_(k, n) for k, _, n, _ in ev_), len(ev_), sum(in_(k, n) for k, n in strong), len(strong), mv.count(0), mv.count(1), sum(m > 1 for m in mv)
+
+
+print('our song', report(TUNE, CHORDS))
+RAIN = [[('E4', 1), ('D4', .5), ('E4', .5), ('G4', 2)], [('A4', 1), ('G4', .5), ('A4', .5), ('E4', 2)], [('F4', 1), ('E4', .5), ('F4', .5), ('A4', 2)], [('G4', 1), ('F4', .5), ('E4', .5), ('D4', 2)],
+        [('E4', 1), ('D4', .5), ('E4', .5), ('G4', 2)], [('A4', 1), ('B4', .5), ('C5', .5), ('C5', 2)], [('B4', 1), ('A4', .5), ('B4', .5), ('G4', 1), ('D4', 1)], [('C4', 4)]]
+print('new tune', report(RAIN, PLANS['b']), [n for b in RAIN for n, _ in b].count('C5'))
+assert report(TUNE, CHORDS) == (23, 32, 16, 16, 3, 19, 9) and report(RAIN, PLANS['b']) == (22, 30, 15, 15, 1, 22, 6)
+assert max((pitch(n), -k) for k, _, n, _ in placed(TUNE)) == (72, -4) and max((pitch(n), -k) for k, _, n, _ in placed(RAIN)) == (72, -5)      # the highest note: bar 5, and bar 6
+for bar in RAIN:
+    assert sum(d for _, d in bar) == 4
+flat15 = lambda bars: [x for b in bars for x in b]  # noqa: E731
+BONES = [[(n, 2) for k, a, n, _ in placed(RAIN) if k == b and a in (0, 2)] for b in range(4)]
+assert BONES == [[('E4', 2), ('G4', 2)], [('A4', 2), ('E4', 2)], [('F4', 2), ('A4', 2)], [('G4', 2), ('D4', 2)]]
+up_one = lambda ns: [f'{"CDEFGAB"[(place(n) + 1) % 7]}{(place(n) + 1) // 7}' for n in ns]  # noqa: E731
+assert up_one(only(RAIN[0])) == only(RAIN[2]) == ['F4', 'E4', 'F4', 'A4'] and up_one(['C4', 'D4', 'E4', 'C4']) == ['D4', 'E4', 'F4', 'D4'] and up_one(['G4', 'E4', 'G4', 'C5']) == ['A4', 'F4', 'A4', 'D5']
+R15 = random.Random(8)
+DICE = [[(R15.choice(['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5']), d) for _, d in bar] for bar in RAIN[:4]]
+print('dice tune', [only(b) for b in DICE])
+MYST_T = [[('E4', 1), ('D4', .5), ('E4', .5), ('G4', 2), ('E4', 1), ('D4', .5), ('E4', .5), ('G4', 2)], [('C4', 1), ('D4', .5), ('E4', .5), ('C4', 2), ('D4', 1), ('E4', .5), ('F4', .5), ('D4', 2)],
+          [('G4', 1), ('A4', .5), ('G4', .5), ('E4', 2), ('E4', .5), ('D4', .5), ('D4', 1), ('C4', 2)], [('G4', 1), ('E4', .5), ('G4', .5), ('A4', 2), ('G4', 1), ('E4', .5), ('G4', .5), ('C4', 2)]]
+assert up_one(only(MYST_T[1][:4])) == only(MYST_T[1][4:]) and MYST_T[0][:4] == MYST_T[0][4:] and MYST_T[3][:3] == MYST_T[3][4:7]
+PB = PLANS['b']
+sounds('15', [(arrange, 'me-dice', PB[:4] * 2, flat15(DICE) + flat15(RAIN[:4])), (arrange, 'me-clash', ['C', 'C'], [('F4', 4), ('E4', 4)], None, False),
+              (arrange, 'me-bones', PB[:4] * 2, flat15(BONES) + flat15(RAIN[:4])), (arrange, 'me-tune', PB, flat15(RAIN)), (arrange, 'me-band', PB, None, None, True, 2, 88, .14, 1.6, True),
+              (notes, 'mystery-t', [x for m in MYST_T for x in [together(['C3', 'E3', 'G3', 'C4'], 1.5)] + gap(.5) + [(hz(pitch(n)), d * .6, .5) for n, d in m] + gap(2.4)])])
+
+
+def roll(name, title, bars, chords, mark=lambda k, a, n: ORANGE, foot=None, w=640, labels=None, peak=False):
+    """A tune as blocks, as high as their notes, with the chord above each bar."""
+    ev_ = placed(bars)
+    lo = min(pitch(n) for _, _, n, _ in ev_)
+    top = max(pitch(n) for _, _, n, _ in ev_)
+    y0, u = 62 + (20 if peak else 0), (w - 50) / (4 * len(bars))
+    base = y0 + 13 * (top - lo) + 22
+    s = Pic(w, base + 14 + (26 if foot else 0) + (22 if labels else 0), title)
+    for k in range(len(bars) + 1):
+        s.line(25 + 4 * u * k, 34, 25 + 4 * u * k, base + 4, INK if k in (0, len(bars)) else '#cbd2d9', 1.8)
+    for k, c in enumerate(chords):
+        s.t(25 + 4 * u * (k + .5), 24, c, GREEN, 18)
+        if labels:
+            s.t(25 + 4 * u * (k + .5), base + 22, labels[k], INK, 13)
+    for k, a, n, d in ev_:
+        c = mark(k, a, n)
+        x, y = 25 + u * (4 * k + a), y0 + 13 * (top - pitch(n))
+        s.rect(x + 1.5, y, u * d - 3, 21, c, INK, 1.2)
+        if u * d > 11:
+            s.t(x + u * d / 2, y + 16, n[0], INK, 14)
+    if peak:
+        k, a, n, d = max(ev_, key=lambda e: pitch(e[2]))
+        s.t(25 + u * (4 * k + a) + 8, y0 - 10, 'the highest note', RED, 14)
+    if foot:
+        s.t(w / 2, base + 36 + (14 if labels else 0) - (0 if labels else 4), foot, GREY, 14)
+    save(s, name)
+
+
+sb = lambda k, a, n: RD if a in (0, 2) else '#bfdbfe'  # noqa: E731
+roll('ms-me-song.svg', 'Bars 1 to 4 of our song. Every note on beat 1 and beat 3 is orange, and every one of them is in its chord', TUNE[:4], CHORDS[:4], sb, 'orange: starts on beat 1 or 3')
+roll('ms-me-bones.svg', 'The bones of the new tune: E G over C, A E over A minor, F A over F, G D over G', BONES, PB[:4], lambda *_: RD, 'only beats 1 and 3, only notes of the chord')
+roll('ms-me-fill.svg', 'The same four bars with the gaps filled by neighbour notes', RAIN[:4], PB[:4], sb, 'orange: the bones. blue: the notes between them')
+roll('ms-me-x1.svg', 'Example 1: over C the notes E and G, over A minor the notes A and E', BONES[:2], PB[:2], lambda *_: RD, w=520)
+roll('ms-me-x2.svg', 'Example 2: E, D, E, G over C, and A, G, A, E over A minor', RAIN[:2], PB[:2], sb, w=520)
+roll('ms-me-plan.svg', 'The new tune, eight bars. The highest note, C, comes in bar 6, and the last note is C, home', RAIN, PB, lambda k, a, n: {0: RD, 1: RD, 2: RD, 4: RD}.get(k, '#fca5a5' if k == 5 else '#bbf7d0' if k == 7 else '#bfdbfe'), 'orange: the idea and its changes', labels=['idea', 'changed', 'one step up', 'stop, open', 'idea again', 'climb', 'way back', 'home'], peak=True)
+roll('ms-me-q1.svg', 'A tune over C, F, G and C', [[('E4', 2), ('C4', 2)], [('F4', 2), ('A4', 2)], [('A4', 2), ('G4', 2)], [('E4', 2), ('C4', 2)]], ['C', 'F', 'G', 'C'], lambda *_: '#e2e8f0')
+roll('ms-me-ans.svg', 'Answer: C on beat 1 and A on beat 3 over F, then B and G over G, with neighbours between them', [[('C5', 1), ('B4', 1), ('A4', 2)], [('B4', 1), ('A4', 1), ('G4', 2)]], ['F', 'G'], sb, w=520)
+
+s = Pic(640, 265, 'The idea E D E G, and below it the same shape one step higher: F E F A')
+for y, seq, ch, lab in ((90, RAIN[0], 'C', 'the idea'), (215, RAIN[2], 'F', 'one step up')):
+    st = Staff(s, 20, y, 480)
+    st.note(120, seq[0][0], 1, ORANGE), st.pair(210, seq[1][0], 260, seq[2][0]), st.note(370, seq[3][0], 2, ORANGE)
+    for x, (n, _) in zip((120, 210, 260, 370), seq):
+        s.t(x, y + 38, n[0], INK, 17)
+    s.t(512, y - 36, lab, INK, 16, 'start'), s.t(512, y - 10, f'over {ch}', GREEN, 16, 'start')
+save(s, 'ms-me-x3.svg')
+s = Pic(640, 165, 'Example 4: over the chord G, the notes C and A. One step down from them are B and G, which are in the chord')
+for x, seq, c, lab in ((20, ['C5', 'A4'], RED, 'before'), (340, ['B4', 'G4'], GREEN, 'after')):
+    st = Staff(s, x, 95, 280)
+    for i, n in enumerate(seq):
+        st.note(x + 120 + 90 * i, n, 2, c), s.t(x + 120 + 90 * i, 146, n[0], c, 18)
+    s.t(x + 20, 146, lab, GREY, 15, 'start')
+save(s, 'ms-me-x4.svg')
+s = Pic(640, 170, 'Three roads across a river: only stones to step on, only long jumps, and mostly steps with one jump')
+for j, (h, c, lab) in enumerate((([0, 1, 2, 3, 4, 5, 6], '#bfdbfe', 'only steps'), ([0, 5, 1, 6, 0, 4, 2], '#fca5a5', 'only jumps'), ([2, 3, 4, 3, 7, 6, 5], '#86efac', 'steps and one jump'))):
+    for i, v in enumerate(h):
+        s.rect(20 + 210 * j + 27 * i, 118 - 12 * v, 24, 13, c, INK, 1.2)
+    s.t(20 + 210 * j + 94, 155, lab, INK, 15)
+save(s, 'ms-me-moves.svg')
+s = Pic(640, 500, 'The new tune on the staff, two bars in each row, with its chords above: C, A minor, F, G, and C, A minor, G, C')
+for r in range(4):
+    y = 92 + 121 * r
+    st = Staff(s, 15, y, 610, bars=(355,))
+    s.t(24, y - 62, str(2 * r + 1), GREY, 13)
+    for k in (0, 1):
+        bar, x0 = RAIN[2 * r + k], 105 + 270 * k
+        s.t(x0 + 218, y - 62, PB[2 * r + k], GREEN, 18)
+        a, i = 0, 0
+        while i < len(bar):
+            n, d = bar[i]
+            x = x0 + 64 * a
+            if d == .5 and bar[i + 1][1] == .5 and max(place(n), place(bar[i + 1][0])) < place('B4'):
+                st.pair(x, n, x + 32, bar[i + 1][0])
+                a, i = a + 1, i + 2
+                continue
+            st.note(x if d < 4 else x0 + 84, n, d)
+            a, i = a + d, i + 1
+save(s, 'ms-me-staff.svg')

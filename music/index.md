@@ -32,12 +32,12 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 ### Part 3: harmony
 
 - [[music/12-chords|12 — Chords]]: three notes that sound good together, major and minor.
-- [[music/13-chord-progressions|13 — Chord Progressions]]: putting chords in an order that feels like going out and coming home. *Coming soon.*
-- [[music/14-bass-lines|14 — Bass Lines]]: the low notes that join the drums to the chords. *Coming soon.*
+- [[music/13-chord-progressions|13 — Chord Progressions]]: putting chords in an order that feels like going out and coming home.
+- [[music/14-bass-lines|14 — Bass Lines]]: the low notes that join the drums to the chords.
 
 ### Part 4: making a song
 
-- [[music/15-writing-a-melody|15 — Writing a Melody]]: a tune that fits its chords and stays in the head. *Coming soon.*
+- [[music/15-writing-a-melody|15 — Writing a Melody]]: a tune that fits its chords and stays in the head.
 - [[music/16-words-and-music|16 — Words and Music]]: fitting words to a tune, including languages where pitch changes the meaning. *Coming soon.*
 - [[music/17-song-form|17 — Song Form]]: verse, chorus, and call and response. *Coming soon.*
 - [[music/18-arranging|18 — Arranging]]: deciding who plays what, and when to leave space. *Coming soon.*
@@ -54,4 +54,4 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 to 12. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.
+Started on 2026-12-26 with lessons 00 to 15. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.

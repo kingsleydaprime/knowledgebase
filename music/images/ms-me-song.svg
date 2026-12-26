@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 241" width="640" height="241" role="img">
+<title>Bars 1 to 4 of our song. Every note on beat 1 and beat 3 is orange, and every one of them is in its chord</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="25.0" y1="34.0" x2="25.0" y2="205.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="172.5" y1="34.0" x2="172.5" y2="205.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="320.0" y1="34.0" x2="320.0" y2="205.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="467.5" y1="34.0" x2="467.5" y2="205.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="615.0" y1="34.0" x2="615.0" y2="205.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="98.8" y="24.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="246.2" y="24.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="393.8" y="24.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Am</text>
+<text x="541.2" y="24.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<rect x="26.5" y="127.0" width="33.9" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="43.4" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="63.4" y="88.0" width="33.9" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="80.3" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="100.2" y="88.0" width="15.4" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="108.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="118.7" y="62.0" width="15.4" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="126.4" y="78.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="137.1" y="88.0" width="33.9" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="154.1" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="174.0" y="153.0" width="52.3" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="200.2" y="169.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<rect x="229.3" y="127.0" width="15.4" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="237.0" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="247.8" y="153.0" width="70.8" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="283.1" y="169.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<rect x="321.5" y="179.0" width="33.9" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="338.4" y="195.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="358.4" y="127.0" width="33.9" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="375.3" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="395.2" y="62.0" width="15.4" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="403.0" y="78.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="413.7" y="88.0" width="15.4" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="421.4" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="432.1" y="127.0" width="33.9" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="449.1" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="469.0" y="114.0" width="52.3" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="495.2" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<rect x="524.3" y="88.0" width="15.4" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="532.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="542.8" y="62.0" width="70.8" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="578.1" y="78.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="320.0" y="233.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">orange: starts on beat 1 or 3</text>
+</svg>

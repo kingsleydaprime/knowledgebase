@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>C, F, G and C as a trip: at home, out on the road, back at the gate, at home again</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="130.0" x2="610.0" y2="130.0" stroke="#6b7280" stroke-width="8"/>
+<path d="M 46.0 92.0 L 80.0 60.0 L 114.0 92.0 Z" fill="#fdba74" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="53.0" y="92.0" width="54.0" height="34.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="80.0" y="117.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<path d="M 526.0 92.0 L 560.0 60.0 L 594.0 92.0 Z" fill="#fdba74" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="533.0" y="92.0" width="54.0" height="34.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="560.0" y="117.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<circle cx="240.0" cy="100.0" r="25" fill="#fde68a" stroke="#1f2933"/>
+<text x="240.0" y="107.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<rect x="373.0" y="62.0" width="10.0" height="64.0" fill="#a16207" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="417.0" y="62.0" width="10.0" height="64.0" fill="#a16207" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="383.0" y="78.0" width="34.0" height="34.0" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="400.0" y="103.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="80.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">home</text>
+<text x="240.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">out on the road</text>
+<text x="400.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at the gate</text>
+<text x="560.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">home</text>
+</svg>

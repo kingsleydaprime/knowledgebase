@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 163" width="520" height="163" role="img">
+<title>Answer: C on beat 1 and A on beat 3 over F, then B and G over G, with neighbours between them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="25.0" y1="34.0" x2="25.0" y2="153.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="260.0" y1="34.0" x2="260.0" y2="153.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="495.0" y1="34.0" x2="495.0" y2="153.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="142.5" y="24.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="377.5" y="24.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="26.5" y="62.0" width="55.8" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="54.4" y="78.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="85.2" y="75.0" width="55.8" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="113.1" y="91.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="144.0" y="101.0" width="114.5" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="201.2" y="117.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="261.5" y="75.0" width="55.8" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="289.4" y="91.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="320.2" y="101.0" width="55.8" height="21.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="348.1" y="117.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="379.0" y="127.0" width="114.5" height="21.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="436.2" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+</svg>

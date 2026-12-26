@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img">
+<title>How the notes move home. From G to C: G stays, B goes up one half step, D goes up two. From F to C: C stays, F goes down one half step, A goes down two</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="104.0" y1="235.0" x2="226.0" y2="219.0" stroke="#d97706" stroke-width="4"/>
+<text x="165.0" y="214.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 half step</text>
+<line x1="104.0" y1="187.0" x2="226.0" y2="155.0" stroke="#6b7280" stroke-width="2.4"/>
+<text x="165.0" y="158.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 half steps</text>
+<line x1="104.0" y1="107.0" x2="226.0" y2="107.0" stroke="#6b7280" stroke-width="2.4"/>
+<text x="165.0" y="94.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stays</text>
+<rect x="60.0" y="222.0" width="44.0" height="26.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="82.0" y="241.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="60.0" y="174.0" width="44.0" height="26.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="82.0" y="193.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<rect x="60.0" y="94.0" width="44.0" height="26.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="82.0" y="113.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="82.0" y="270.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="226.0" y="206.0" width="44.0" height="26.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="248.0" y="225.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="226.0" y="142.0" width="44.0" height="26.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="248.0" y="161.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="226.0" y="94.0" width="44.0" height="26.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="248.0" y="113.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="248.0" y="270.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="414.0" y1="219.0" x2="536.0" y2="219.0" stroke="#6b7280" stroke-width="2.4"/>
+<text x="475.0" y="206.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stays</text>
+<line x1="414.0" y1="139.0" x2="536.0" y2="155.0" stroke="#d97706" stroke-width="4"/>
+<text x="475.0" y="134.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 half step</text>
+<line x1="414.0" y1="75.0" x2="536.0" y2="107.0" stroke="#6b7280" stroke-width="2.4"/>
+<text x="475.0" y="78.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 half steps</text>
+<rect x="370.0" y="206.0" width="44.0" height="26.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="392.0" y="225.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="370.0" y="126.0" width="44.0" height="26.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="392.0" y="145.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<rect x="370.0" y="62.0" width="44.0" height="26.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="392.0" y="81.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="392.0" y="270.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<rect x="536.0" y="206.0" width="44.0" height="26.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="558.0" y="225.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="536.0" y="142.0" width="44.0" height="26.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="558.0" y="161.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<rect x="536.0" y="94.0" width="44.0" height="26.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="558.0" y="113.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="558.0" y="270.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+</svg>
