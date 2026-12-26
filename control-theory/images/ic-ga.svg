@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The loop of a genetic algorithm</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="120.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="80.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start</text>
+<text x="80.0" y="85.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">random gains</text>
+<rect x="190.0" y="40.0" width="140.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="260.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">test</text>
+<text x="260.0" y="85.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cost, fitness</text>
+<rect x="500.0" y="40.0" width="140.0" height="58.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="570.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">select</text>
+<text x="570.0" y="85.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the fitter ones</text>
+<rect x="500.0" y="160.0" width="140.0" height="58.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="570.0" y="185.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cross over</text>
+<text x="570.0" y="205.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mix two parents</text>
+<rect x="190.0" y="160.0" width="140.0" height="58.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="260.0" y="185.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mutate</text>
+<text x="260.0" y="205.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a small change</text>
+<line x1="140.0" y1="69.0" x2="187.0" y2="69.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 176.9 73.3 L 187.0 69.0 L 176.9 64.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="330.0" y1="69.0" x2="497.0" y2="69.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 486.9 73.3 L 497.0 69.0 L 486.9 64.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="570.0" y1="98.0" x2="570.0" y2="157.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 565.7 146.9 L 570.0 157.0 L 574.3 146.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="500.0" y1="189.0" x2="333.0" y2="189.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 343.1 184.7 L 333.0 189.0 L 343.1 193.3" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="260.0" y1="160.0" x2="260.0" y2="101.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 264.3 111.1 L 260.0 101.0 L 255.7 111.1" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="414.0" y="134.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">again and again</text>
+</svg>

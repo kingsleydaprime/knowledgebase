@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 130" width="960" height="130" role="img">
+<title>The three steps of a fuzzy controller</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="35.0" width="152.0" height="60.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="96.0" y="61.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">168 °C</text>
+<text x="96.0" y="81.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a number</text>
+<rect x="212.0" y="35.0" width="152.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="288.0" y="61.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fuzzify</text>
+<text x="288.0" y="81.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cold 0.6, right 0.4</text>
+<line x1="173.0" y1="65.0" x2="209.0" y2="65.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 198.9 69.3 L 209.0 65.0 L 198.9 60.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="404.0" y="35.0" width="152.0" height="60.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="480.0" y="61.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fire the rules</text>
+<text x="480.0" y="81.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">high 0.6, medium 0.4</text>
+<line x1="365.0" y1="65.0" x2="401.0" y2="65.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 390.9 69.3 L 401.0 65.0 L 390.9 60.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="596.0" y="35.0" width="152.0" height="60.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="672.0" y="61.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">defuzzify</text>
+<text x="672.0" y="81.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one average</text>
+<line x1="557.0" y1="65.0" x2="593.0" y2="65.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 582.9 69.3 L 593.0 65.0 L 582.9 60.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="788.0" y="35.0" width="152.0" height="60.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="864.0" y="61.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">74% gas</text>
+<text x="864.0" y="81.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a number</text>
+<line x1="749.0" y1="65.0" x2="785.0" y2="65.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 774.9 69.3 L 785.0 65.0 L 774.9 60.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+</svg>

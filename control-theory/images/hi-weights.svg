@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>The loop with its two weights</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="70" cy="130" r="15" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="70.0" y="135.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="56.0" y="164.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<line x1="10.0" y1="130.0" x2="53.0" y2="130.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 42.9 134.3 L 53.0 130.0 L 42.9 125.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="85.0" y1="130.0" x2="238.0" y2="130.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 227.9 134.3 L 238.0 130.0 L 227.9 125.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="240.0" y="102.0" width="200.0" height="56.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="340.0" y="127.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">controller and plant</text>
+<text x="340.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L(s)</text>
+<line x1="440.0" y1="130.0" x2="690.0" y2="130.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="570.0" y1="130.0" x2="570.0" y2="205.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="570.0" y1="205.0" x2="70.0" y2="205.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="70.0" y1="205.0" x2="70.0" y2="147.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 74.3 157.1 L 70.0 147.0 L 65.7 157.1" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="150.0" y1="130.0" x2="150.0" y2="45.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="150.0" y1="45.0" x2="178.0" y2="45.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 167.9 49.3 L 178.0 45.0 L 167.9 40.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<rect x="180.0" y="20.0" width="80.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="220.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">W1</text>
+<line x1="260.0" y1="45.0" x2="330.0" y2="45.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 319.9 49.3 L 330.0 45.0 L 319.9 40.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<text x="338.0" y="50.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">W1 S</text>
+<line x1="480.0" y1="130.0" x2="480.0" y2="45.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="480.0" y1="45.0" x2="508.0" y2="45.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 497.9 49.3 L 508.0 45.0 L 497.9 40.7" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<rect x="510.0" y="20.0" width="80.0" height="50.0" fill="#ffedd5" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="550.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">W2</text>
+<line x1="590.0" y1="45.0" x2="634.0" y2="45.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 623.9 49.3 L 634.0 45.0 L 623.9 40.7" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="640.0" y="50.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">W2 T</text>
+<text x="118.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">error</text>
+<text x="650.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">output</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" role="img">
+<title>One neuron learning from an expert</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="80.0" cy="60.0" r="26" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="80.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x1</text>
+<text x="80.0" y="104.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">how cold</text>
+<line x1="106.0" y1="60.0" x2="262.0" y2="96.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 251.2 97.9 L 262.0 96.0 L 253.1 89.5" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="178.0" y="54.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">w1</text>
+<circle cx="80.0" cy="160.0" r="26" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="80.0" y="165.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x2</text>
+<text x="80.0" y="204.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">how full</text>
+<line x1="106.0" y1="160.0" x2="262.0" y2="124.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 253.1 130.5 L 262.0 124.0 L 251.2 122.1" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="178.0" y="176.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">w2</text>
+<circle cx="300.0" cy="110.0" r="36" fill="#ffedd5" stroke="#1f2933" stroke-width="2"/>
+<text x="300.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Σ + b</text>
+<line x1="336.0" y1="110.0" x2="478.0" y2="110.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 467.9 114.3 L 478.0 110.0 L 467.9 105.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="406.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">output u</text>
+<circle cx="495" cy="110" r="16" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="495.0" y="115.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<rect x="570.0" y="82.0" width="110.0" height="56.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="625.0" y="106.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the expert</text>
+<text x="625.0" y="126.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">75%</text>
+<line x1="570.0" y1="110.0" x2="513.0" y2="110.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 523.1 105.7 L 513.0 110.0 L 523.1 114.3" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="495.0" y1="126.0" x2="495.0" y2="225.0" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="495.0" y1="225.0" x2="300.0" y2="225.0" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="300.0" y1="225.0" x2="300.0" y2="149.0" stroke="#dc2626" stroke-width="2.2"/>
+<path d="M 304.3 159.1 L 300.0 149.0 L 295.7 159.1" stroke="#dc2626" stroke-width="2.2" fill="none"/>
+<text x="398.0" y="247.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the error changes w1, w2 and b</text>
+</svg>

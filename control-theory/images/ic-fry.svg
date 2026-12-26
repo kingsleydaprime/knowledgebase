@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>The oil against time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="258.0" x2="60.0" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="128.8" y1="258.0" x2="128.8" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="128.8" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="197.5" y1="258.0" x2="197.5" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="197.5" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="266.2" y1="258.0" x2="266.2" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="266.2" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="335.0" y1="258.0" x2="335.0" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="335.0" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="403.8" y1="258.0" x2="403.8" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="403.8" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="472.5" y1="258.0" x2="472.5" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="472.5" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="541.2" y1="258.0" x2="541.2" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="541.2" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">35</text>
+<line x1="610.0" y1="258.0" x2="610.0" y2="53.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="610.0" y="275.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="258.0" x2="610.0" y2="258.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="262.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="220.7" x2="610.0" y2="220.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="224.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="183.5" x2="610.0" y2="183.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="187.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="60.0" y1="146.2" x2="610.0" y2="146.2" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="150.2" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="60.0" y1="108.9" x2="610.0" y2="108.9" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="112.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">160</text>
+<line x1="60.0" y1="71.6" x2="610.0" y2="71.6" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="75.6" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="60.0" y1="258.0" x2="610.0" y2="258.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="258.0" x2="60.0" y2="53.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="335.0" y="294.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">time (minutes)</text>
+<text x="54.0" y="41.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">oil (°C)</text>
+<line x1="60.0" y1="90.3" x2="610.0" y2="90.3" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="335.0" y1="258.0" x2="335.0" y2="67.0" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M 60.0 230.0 L 62.8 220.1 L 65.5 210.5 L 68.2 201.3 L 71.0 192.5 L 73.8 184.0 L 76.5 175.9 L 79.2 168.1 L 82.0 160.6 L 84.8 153.3 L 87.5 146.4 L 90.2 139.8 L 93.0 133.4 L 95.8 127.2 L 98.5 121.4 L 101.2 115.7 L 104.0 110.3 L 106.8 105.2 L 109.5 101.3 L 112.2 98.4 L 115.0 96.3 L 117.8 94.7 L 120.5 93.6 L 123.2 92.7 L 126.0 92.1 L 128.8 91.6 L 131.5 91.3 L 134.2 91.0 L 137.0 90.8 L 139.8 90.7 L 142.5 90.6 L 145.2 90.5 L 148.0 90.4 L 150.8 90.4 L 153.5 90.4 L 156.2 90.3 L 159.0 90.3 L 161.8 90.3 L 164.5 90.3 L 167.2 90.3 L 170.0 90.3 L 172.8 90.3 L 175.5 90.3 L 178.2 90.3 L 181.0 90.3 L 183.8 90.3 L 186.5 90.3 L 189.2 90.3 L 192.0 90.3 L 194.8 90.3 L 197.5 90.3 L 200.2 90.3 L 203.0 90.3 L 205.8 90.3 L 208.5 90.3 L 211.2 90.3 L 214.0 90.3 L 216.8 90.3 L 219.5 90.3 L 222.3 90.3 L 225.0 90.3 L 227.8 90.3 L 230.5 90.3 L 233.3 90.3 L 236.0 90.3 L 238.8 90.3 L 241.5 90.3 L 244.2 90.3 L 247.0 90.3 L 249.8 90.3 L 252.5 90.3 L 255.3 90.3 L 258.0 90.3 L 260.8 90.3 L 263.5 90.3 L 266.2 90.3 L 269.0 90.3 L 271.8 90.3 L 274.5 90.3 L 277.2 90.3 L 280.0 90.3 L 282.8 90.3 L 285.5 90.3 L 288.2 90.3 L 291.0 90.3 L 293.8 90.3 L 296.5 90.3 L 299.2 90.3 L 302.0 90.3 L 304.8 90.3 L 307.5 90.3 L 310.2 90.3 L 313.0 90.3 L 315.8 90.3 L 318.5 90.3 L 321.2 90.3 L 324.0 90.3 L 326.8 90.3 L 329.5 90.3 L 332.2 90.3 L 335.0 90.3 L 337.8 92.0 L 340.5 93.3 L 343.2 94.2 L 346.0 94.9 L 348.8 95.5 L 351.5 95.8 L 354.2 96.1 L 357.0 96.3 L 359.8 96.5 L 362.5 96.6 L 365.2 96.7 L 368.0 96.8 L 370.8 96.8 L 373.5 96.8 L 376.2 96.9 L 379.0 96.9 L 381.8 96.9 L 384.5 96.9 L 387.2 96.9 L 390.0 96.9 L 392.8 96.9 L 395.5 96.9 L 398.2 96.9 L 401.0 96.9 L 403.8 96.9 L 406.5 96.9 L 409.2 96.9 L 412.0 96.9 L 414.8 96.9 L 417.5 96.9 L 420.2 96.9 L 423.0 96.9 L 425.8 96.9 L 428.5 96.9 L 431.2 96.9 L 434.0 96.9 L 436.8 96.9 L 439.5 96.9 L 442.3 96.9 L 445.0 96.9 L 447.8 96.9 L 450.5 96.9 L 453.3 96.9 L 456.0 96.9 L 458.8 96.9 L 461.5 96.9 L 464.3 96.9 L 467.0 96.9 L 469.8 96.9 L 472.5 96.9 L 475.3 96.9 L 478.0 96.9 L 480.8 96.9 L 483.5 96.9 L 486.2 96.9 L 489.0 96.9 L 491.8 96.9 L 494.5 96.9 L 497.2 96.9 L 500.0 96.9 L 502.8 96.9 L 505.5 96.9 L 508.3 96.9 L 511.0 96.9 L 513.8 96.9 L 516.5 96.9 L 519.2 96.9 L 522.0 96.9 L 524.8 96.9 L 527.5 96.9 L 530.2 96.9 L 533.0 96.9 L 535.8 96.9 L 538.5 96.9 L 541.2 96.9 L 544.0 96.9 L 546.8 96.9 L 549.5 96.9 L 552.2 96.9 L 555.0 96.9 L 557.8 96.9 L 560.5 96.9 L 563.2 96.9 L 566.0 96.9 L 568.8 96.9 L 571.5 96.9 L 574.2 96.9 L 577.0 96.9 L 579.8 96.9 L 582.5 96.9 L 585.2 96.9 L 588.0 96.9 L 590.8 96.9 L 593.5 96.9 L 596.2 96.9 L 599.0 96.9 L 601.8 96.9 L 604.5 96.9 L 607.3 96.9 L 610.0 96.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="343.2" y="202.1" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">a big batch goes in</text>
+<text x="486.2" y="120.1" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">settles at 173</text>
+<text x="211.2" y="82.8" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">target 180</text>
+</svg>

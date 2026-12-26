@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
+<title>The four rules with two inputs</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="150.0" y="50.0" width="200.0" height="95.0" fill="#fecaca" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="250.0" y="88.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">high, 90%</text>
+<text x="250.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fires at 0.4</text>
+<rect x="360.0" y="50.0" width="200.0" height="95.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="460.0" y="88.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">medium, 50%</text>
+<text x="460.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fires at 0.25</text>
+<rect x="150.0" y="155.0" width="200.0" height="95.0" fill="#fef3c7" stroke="#1f2933" stroke-width="4" fill-opacity="1"/>
+<text x="250.0" y="193.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">medium, 50%</text>
+<text x="250.0" y="223.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fires at 0.6</text>
+<rect x="360.0" y="155.0" width="200.0" height="95.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="460.0" y="193.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">low, 10%</text>
+<text x="460.0" y="223.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fires at 0.25</text>
+<text x="250.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">much batter (0.75)</text>
+<text x="460.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">little batter (0.25)</text>
+<text x="140.0" y="102.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">cold (0.4)</text>
+<text x="140.0" y="207.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">right (0.6)</text>
+<text x="355.0" y="278.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">average, weighted: 54%</text>
+</svg>

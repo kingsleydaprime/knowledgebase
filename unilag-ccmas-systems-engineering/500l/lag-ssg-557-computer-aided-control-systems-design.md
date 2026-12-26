@@ -52,6 +52,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/80-lqg-and-mpc-1#What MPC costs|What MPC costs]]
    - [[control-theory/80-lqg-and-mpc-1#Practical guidance|Practical guidance]]
 5. **[[control-theory/118-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
+   - [[control-theory/118-h2-and-h-infinity-control#What H2 and H-infinity control are|What H2 and H-infinity control are]]
+   - [[control-theory/118-h2-and-h-infinity-control#The panel in the wind|The panel in the wind]]
+   - [[control-theory/118-h2-and-h-infinity-control#Two sizes of one curve|Two sizes of one curve]]
+   - [[control-theory/118-h2-and-h-infinity-control#The two norms on one page|The two norms on one page]]
+   - [[control-theory/118-h2-and-h-infinity-control#Worked example 1: a system with one state|Worked examples]] (2)
+   - [[control-theory/118-h2-and-h-infinity-control#What each norm promises|What each norm promises]]
+   - [[control-theory/118-h2-and-h-infinity-control#The cold room: what we pay for|The cold room: what we pay for]]
+   - [[control-theory/118-h2-and-h-infinity-control#Worked example 3: the best K for H2|Worked examples]] (2)
+   - [[control-theory/118-h2-and-h-infinity-control#Two designers, one cold room|Two designers, one cold room]]
+   - [[control-theory/118-h2-and-h-infinity-control#How the computer finds the best peak|How the computer finds the best peak]]
+   - [[control-theory/118-h2-and-h-infinity-control#Performance tests on one page|Performance tests on one page]]
+   - [[control-theory/118-h2-and-h-infinity-control#Worked example 5: is this loop good enough?|Worked example 5: is this loop good enough?]]
 6. **[[control-theory/30-sensitivity-to-parameter-changes-1|Sensitivity and robust stability]]**
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
@@ -76,6 +88,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/49-nyquist-1#Margins can lie|Margins can lie]]
    - [[control-theory/49-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
 9. **[[control-theory/119-intelligent-controllers|Intelligent controllers]]**
+   - [[control-theory/119-intelligent-controllers#What an intelligent controller is|What an intelligent controller is]]
+   - [[control-theory/119-intelligent-controllers#Words that overlap|Words that overlap]]
+   - [[control-theory/119-intelligent-controllers#Fuzzy control on one page|Fuzzy control on one page]]
+   - [[control-theory/119-intelligent-controllers#Worked example 1: the oil is at 168 °C|Worked example 1: the oil is at 168 °C]]
+   - [[control-theory/119-intelligent-controllers#What did we really build?|What did we really build?]]
+   - [[control-theory/119-intelligent-controllers#Worked example 2: two inputs|Worked examples]] (2)
+   - [[control-theory/119-intelligent-controllers#The fryer in code|The fryer in code]]
+   - [[control-theory/119-intelligent-controllers#Neural control: copying her hand|Neural control: copying her hand]]
+   - [[control-theory/119-intelligent-controllers#Worked example 4: one step of learning|Worked example 4: one step of learning]]
+   - [[control-theory/119-intelligent-controllers#Genetic algorithms: breeding a good controller|Genetic algorithms: breeding a good controller]]
+   - [[control-theory/119-intelligent-controllers#Worked example 5: who becomes a parent?|Worked example 5: who becomes a parent?]]
+   - [[control-theory/119-intelligent-controllers#The rest of the family|The rest of the family]]
+   - [[control-theory/119-intelligent-controllers#When to use one, and how to keep it safe|When to use one, and how to keep it safe]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-557-mock-exam-1|Mock Exam 1: a tank on a roof, a balloon that runs away, and a fan that understands warm]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-557-mock-exam-2|Mock Exam 2: a window left open, a footbridge in the wind, and water for the farm]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-557-mock-exam-3|Mock Exam 3: two taps in a shower, a slow network, and breeding gains]]
 
 ## About this page
 

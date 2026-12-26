@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 310" width="580" height="310" role="img">
+<title>The wind on the footbridge</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="70.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="166.0" y1="250.0" x2="166.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="166.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="262.0" y1="250.0" x2="262.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="262.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="358.0" y1="250.0" x2="358.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="358.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="454.0" y1="250.0" x2="454.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="454.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="550.0" y1="250.0" x2="550.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="550.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="70.0" y1="250.0" x2="550.0" y2="250.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="254.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="180.4" x2="550.0" y2="180.4" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="184.4" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.05</text>
+<line x1="70.0" y1="110.7" x2="550.0" y2="110.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="114.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="70.0" y1="250.0" x2="550.0" y2="250.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="55.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="310.0" y="286.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">frequency (rad/s)</text>
+<text x="64.0" y="43.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">gain</text>
+<path d="M 70.0 168.1 L 74.0 168.0 L 78.0 167.9 L 82.0 167.8 L 86.0 167.6 L 90.0 167.3 L 94.0 167.0 L 98.0 166.6 L 102.0 166.1 L 106.0 165.6 L 110.0 165.0 L 114.0 164.4 L 118.0 163.6 L 122.0 162.8 L 126.0 161.9 L 130.0 160.9 L 134.0 159.9 L 138.0 158.7 L 142.0 157.5 L 146.0 156.1 L 150.0 154.6 L 154.0 153.1 L 158.0 151.4 L 162.0 149.6 L 166.0 147.6 L 170.0 145.5 L 174.0 143.2 L 178.0 140.8 L 182.0 138.2 L 186.0 135.5 L 190.0 132.5 L 194.0 129.4 L 198.0 126.0 L 202.0 122.5 L 206.0 118.7 L 210.0 114.8 L 214.0 110.7 L 218.0 106.5 L 222.0 102.1 L 226.0 97.7 L 230.0 93.4 L 234.0 89.2 L 238.0 85.3 L 242.0 81.9 L 246.0 79.1 L 250.0 77.1 L 254.0 76.0 L 258.0 76.1 L 262.0 77.2 L 266.0 79.6 L 270.0 83.0 L 274.0 87.4 L 278.0 92.6 L 282.0 98.3 L 286.0 104.4 L 290.0 110.8 L 294.0 117.2 L 298.0 123.5 L 302.0 129.6 L 306.0 135.6 L 310.0 141.2 L 314.0 146.6 L 318.0 151.7 L 322.0 156.5 L 326.0 161.0 L 330.0 165.2 L 334.0 169.1 L 338.0 172.8 L 342.0 176.3 L 346.0 179.5 L 350.0 182.5 L 354.0 185.4 L 358.0 188.0 L 362.0 190.5 L 366.0 192.9 L 370.0 195.1 L 374.0 197.1 L 378.0 199.1 L 382.0 201.0 L 386.0 202.7 L 390.0 204.4 L 394.0 205.9 L 398.0 207.4 L 402.0 208.8 L 406.0 210.1 L 410.0 211.4 L 414.0 212.6 L 418.0 213.7 L 422.0 214.8 L 426.0 215.9 L 430.0 216.9 L 434.0 217.8 L 438.0 218.7 L 442.0 219.6 L 446.0 220.4 L 450.0 221.2 L 454.0 221.9 L 458.0 222.7 L 462.0 223.4 L 466.0 224.0 L 470.0 224.7 L 474.0 225.3 L 478.0 225.9 L 482.0 226.5 L 486.0 227.0 L 490.0 227.6 L 494.0 228.1 L 498.0 228.6 L 502.0 229.0 L 506.0 229.5 L 510.0 230.0 L 514.0 230.4 L 518.0 230.8 L 522.0 231.2 L 526.0 231.6 L 530.0 232.0 L 534.0 232.3 L 538.0 232.7 L 542.0 233.0 L 546.0 233.4 L 550.0 233.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="255.8" cy="75.9" r="6" fill="#dc2626" stroke="none"/>
+<text x="276.4" y="73.1" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">top 0.125</text>
+<text x="82.0" y="187.3" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">steady 0.059</text>
+</svg>
