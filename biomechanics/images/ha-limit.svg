@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" width="640" height="130" role="img">
+<title>What the elbow muscles can turn</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="40.0" width="28.1" height="44.0" fill="#d97706" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="78.1" y="40.0" width="511.9" height="44.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="331.2" y="68.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">left for the load: 45.5 N·m</text>
+<text x="50.0" y="108.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the forearm: 2.5</text>
+<text x="590.0" y="28.0" font-size="15" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">48 N·m in all</text>
+</svg>

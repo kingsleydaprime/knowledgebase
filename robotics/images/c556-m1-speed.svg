@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>Speed of a joint against time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="240.0" x2="60.0" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="257.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="164.5" y1="240.0" x2="164.5" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="164.5" y="257.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="269.1" y1="240.0" x2="269.1" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="269.1" y="257.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="373.6" y1="240.0" x2="373.6" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="373.6" y="257.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="478.2" y1="240.0" x2="478.2" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="478.2" y="257.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="240.0" x2="520.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="244.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="188.6" x2="520.0" y2="188.6" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="192.6" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="137.1" x2="520.0" y2="137.1" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="141.1" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="85.7" x2="520.0" y2="85.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="89.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="60.0" y1="240.0" x2="520.0" y2="240.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="240.0" x2="60.0" y2="60.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="290.0" y="276.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">time (s)</text>
+<text x="54.0" y="48.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">speed (degrees a second)</text>
+<path d="M 60.0 240.0 L 164.5 85.7 L 373.6 85.7 L 478.2 240.0 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3" fill-opacity="0.8"/>
+<text x="269.1" y="168.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">area = 90°</text>
+</svg>

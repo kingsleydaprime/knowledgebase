@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img">
+<title>Seven freedoms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="110.0" y1="80.0" x2="300.0" y2="60.0" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="300.0" y1="60.0" x2="450.0" y2="170.0" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="330.0" y="48.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">elbow moved, hand still</text>
+<line x1="110.0" y1="80.0" x2="260.0" y2="230.0" stroke="#2563eb" stroke-width="9"/>
+<line x1="260.0" y1="230.0" x2="450.0" y2="170.0" stroke="#2563eb" stroke-width="9"/>
+<line x1="450.0" y1="170.0" x2="520.0" y2="150.0" stroke="#059669" stroke-width="9"/>
+<circle cx="110.0" cy="80.0" r="17" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="110.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="104.0" y="46.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shoulder</text>
+<circle cx="260.0" cy="230.0" r="17" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="260.0" y="235.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="260.0" y="274.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">elbow</text>
+<circle cx="355.0" cy="200.0" r="17" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="355.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="355.0" y="242.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">forearm</text>
+<circle cx="450.0" cy="170.0" r="17" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="450.0" y="175.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="472.0" y="210.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wrist</text>
+<path d="M 78.1 91.6 L 78.8 93.4 L 79.6 95.2 L 80.5 96.9 L 81.5 98.5 L 82.6 100.1 L 83.8 101.6 L 85.0 103.1 L 86.4 104.5 L 87.8 105.8 L 89.3 107.0 L 90.9 108.1 L 92.5 109.1 L 94.2 110.1 L 95.9 110.9 L 97.7 111.7 L 99.5 112.3 L 101.3 112.9 L 103.2 113.3 L 105.1 113.6 L 107.0 113.9 L 109.0 114.0 L 110.9 114.0 L 112.8 113.9 L 114.7 113.7 L 116.6 113.3 L 118.5 112.9 L 120.4 112.4 L 122.2 111.7 L 124.0 111.0 L 125.7 110.2 L 127.4 109.2 L 129.0 108.2 L 130.6 107.1 L 132.1 105.9 L 133.5 104.6 L 134.9 103.2 L 136.1 101.7 L 137.3 100.2 L 138.4 98.6 L 139.4 97.0" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="137.3" y1="100.2" x2="139.4" y2="97.0" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 137.5 107.8 L 139.4 97.0 L 130.3 103.1" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<path d="M 284.5 209.4 L 283.7 208.5 L 282.8 207.6 L 281.9 206.7 L 281.0 205.8 L 280.0 205.0 L 279.0 204.3 L 278.0 203.5 L 277.0 202.9 L 275.9 202.2 L 274.8 201.6 L 273.7 201.1 L 272.5 200.5 L 271.3 200.1 L 270.2 199.7 L 269.0 199.3 L 267.7 199.0 L 266.5 198.7 L 265.3 198.4 L 264.0 198.3 L 262.8 198.1 L 261.5 198.0 L 260.3 198.0 L 259.0 198.0 L 257.8 198.1 L 256.5 198.2 L 255.3 198.4 L 254.0 198.6 L 252.8 198.8 L 251.6 199.1 L 250.4 199.5 L 249.2 199.9 L 248.0 200.3 L 246.9 200.8 L 245.7 201.4 L 244.6 201.9 L 243.5 202.6 L 242.5 203.2 L 241.4 203.9 L 240.4 204.7 L 239.4 205.5" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="241.4" y1="203.9" x2="239.4" y2="205.5" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 244.8 195.9 L 239.4 205.5 L 250.1 202.7" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<path d="M 369.0 175.8 L 368.0 175.2 L 367.1 174.7 L 366.1 174.3 L 365.0 173.9 L 364.0 173.5 L 363.0 173.2 L 361.9 172.9 L 360.8 172.6 L 359.7 172.4 L 358.7 172.2 L 357.6 172.1 L 356.5 172.0 L 355.4 172.0 L 354.3 172.0 L 353.2 172.1 L 352.1 172.2 L 351.0 172.3 L 349.9 172.5 L 348.8 172.7 L 347.8 173.0 L 346.7 173.3 L 345.7 173.6 L 344.6 174.0 L 343.6 174.4 L 342.6 174.9 L 341.6 175.4 L 340.7 175.9 L 339.8 176.5 L 338.8 177.1 L 338.0 177.8 L 337.1 178.5 L 336.3 179.2 L 335.5 179.9 L 334.7 180.7 L 333.9 181.5 L 333.2 182.4 L 332.6 183.2 L 331.9 184.1 L 331.3 185.1 L 330.8 186.0" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="331.9" y1="184.1" x2="330.8" y2="186.0" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 332.5 175.1 L 330.8 186.0 L 339.8 179.7" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<path d="M 473.0 150.7 L 472.1 149.7 L 471.2 148.8 L 470.3 147.9 L 469.3 147.0 L 468.3 146.2 L 467.2 145.4 L 466.1 144.7 L 465.0 144.0 L 463.9 143.4 L 462.7 142.8 L 461.5 142.3 L 460.3 141.8 L 459.0 141.4 L 457.8 141.0 L 456.5 140.7 L 455.2 140.5 L 453.9 140.3 L 452.6 140.1 L 451.3 140.0 L 450.0 140.0 L 448.7 140.0 L 447.4 140.1 L 446.1 140.3 L 444.8 140.5 L 443.5 140.7 L 442.2 141.0 L 441.0 141.4 L 439.7 141.8 L 438.5 142.3 L 437.3 142.8 L 436.1 143.4 L 435.0 144.0 L 433.9 144.7 L 432.8 145.4 L 431.7 146.2 L 430.7 147.0 L 429.7 147.9 L 428.8 148.8 L 427.9 149.7 L 427.0 150.7" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="428.8" y1="148.8" x2="427.0" y2="150.7" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 430.7 140.4 L 427.0 150.7 L 437.0 146.1" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<text x="545.0" y="148.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">hand</text>
+<text x="320.0" y="316.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 + 1 + 1 + 2 = 7</text>
+</svg>

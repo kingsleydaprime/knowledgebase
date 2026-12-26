@@ -183,6 +183,7 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[control-theory/119-intelligent-controllers\|Intelligent Controllers]] | save `fry.py` from the lesson, then `python3 fry.py`; compare with the printed output, then remove its Not run yet line | only Python |
 | [[robotics/10-kinematic-calibration\|Kinematic Calibration]] | save `calib.py` from the lesson, then `python3 calib.py`; look for `l1 = 401.0 mm, l2 = 302.1 mm`, then remove its Not run yet line | only Python |
 | [[robotics/12-human-operator-dynamics\|Human Operator Dynamics]] | save `steer.py` from the lesson, then `python3 steer.py`; look for 13%, 102% and 29%; try a delay of 0.55 s, then remove its Not run yet line | only Python |
+| [[robotics/21-robot-vision-and-visual-servoing\|Robot Vision and Visual Servoing]] | save `servo.py` from the lesson, then `python3 servo.py`; compare the five lines with the lesson (the last two are the late camera), then remove its Not run yet line | only Python |
 
 ## Live runs still to do
 

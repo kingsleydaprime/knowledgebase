@@ -1303,6 +1303,7 @@
   "TBRL": "top, bottom, right, left: the bit order of a Cohen-Sutherland region code",
   "TC": "total cost, fixed cost plus variable cost",
   "TCL": "transaction control language, the SQL statements that group operations into transactions, such as COMMIT, ROLLBACK and BEGIN",
+  "TCO": "total cost of ownership: everything a thing costs, including power, repairs and people's time",
   "TCP": "transmission control protocol",
   "TDD": "test-driven development, writing a failing test before the code",
   "TDZ": "temporal dead zone, the span before a let or const declaration runs where reading the binding throws",

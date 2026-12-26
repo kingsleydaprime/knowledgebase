@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" role="img">
+<title>The angle of an elbow from three dots</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="280.0" x2="60.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="160.0" y1="280.0" x2="160.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="160.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="260.0" y1="280.0" x2="260.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="260.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="360.0" y1="280.0" x2="360.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="360.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="60.0" y1="280.0" x2="440.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="284.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="60.0" y1="230.0" x2="440.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="234.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">110</text>
+<line x1="60.0" y1="180.0" x2="440.0" y2="180.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="184.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="60.0" y1="130.0" x2="440.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="134.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">130</text>
+<line x1="60.0" y1="80.0" x2="440.0" y2="80.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="84.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">140</text>
+<line x1="60.0" y1="280.0" x2="440.0" y2="280.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="280.0" x2="60.0" y2="40.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="250.0" y="316.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cm</text>
+<text x="54.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">height (cm)</text>
+<line x1="160.0" y1="230.0" x2="160.0" y2="80.0" stroke="#059669" stroke-width="4"/>
+<path d="M 164.3 90.1 L 160.0 80.0 L 155.7 90.1" stroke="#059669" stroke-width="4" fill="none"/>
+<line x1="160.0" y1="230.0" x2="280.0" y2="140.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 274.5 149.5 L 280.0 140.0 L 269.3 142.7" stroke="#2563eb" stroke-width="4" fill="none"/>
+<circle cx="160.0" cy="80.0" r="8" fill="#dc2626" stroke="none"/>
+<text x="174.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">shoulder (20, 140)</text>
+<circle cx="160.0" cy="230.0" r="8" fill="#dc2626" stroke="none"/>
+<text x="174.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">elbow (20, 110)</text>
+<circle cx="280.0" cy="140.0" r="8" fill="#dc2626" stroke="none"/>
+<text x="292.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">wrist (44, 128)</text>
+<path d="M 192.0 206.0 L 191.4 205.2 L 190.8 204.5 L 190.2 203.8 L 189.6 203.1 L 189.0 202.4 L 188.4 201.8 L 187.7 201.1 L 187.0 200.5 L 186.3 199.9 L 185.6 199.3 L 184.9 198.7 L 184.2 198.1 L 183.4 197.6 L 182.7 197.0 L 181.9 196.5 L 181.1 196.0 L 180.3 195.5 L 179.5 195.1 L 178.7 194.6 L 177.9 194.2 L 177.0 193.8 L 176.2 193.4 L 175.4 193.1 L 174.5 192.7 L 173.6 192.4 L 172.7 192.1 L 171.9 191.8 L 171.0 191.5 L 170.1 191.3 L 169.2 191.1 L 168.3 190.9 L 167.4 190.7 L 166.5 190.5 L 165.5 190.4 L 164.6 190.3 L 163.7 190.2 L 162.8 190.1 L 161.9 190.0 L 160.9 190.0 L 160.0 190.0" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<text x="186.0" y="178.0" font-size="16" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">53.1°</text>
+<text x="148.0" y="155.0" font-size="17" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="232.0" y="203.0" font-size="17" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">b</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" role="img">
+<title>A virtual wall</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="150.0" y="40.0" width="130.0" height="190.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" fill-opacity="1"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="230.0" stroke="#dc2626" stroke-width="3"/>
+<text x="225.0" y="215.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">virtual</text>
+<text x="100.0" y="70.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">free air</text>
+<line x1="60.0" y1="175.0" x2="195.0" y2="120.0" stroke="#1f2933" stroke-width="7"/>
+<circle cx="195.0" cy="120.0" r="6" fill="#2563eb" stroke="none"/>
+<line x1="150.0" y1="150.0" x2="195.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="150.0" y1="145.0" x2="150.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="195.0" y1="145.0" x2="195.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="172.5" y="170.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<line x1="195.0" y1="96.0" x2="118.0" y2="96.0" stroke="#dc2626" stroke-width="3.4"/>
+<path d="M 128.1 91.7 L 118.0 96.0 L 128.1 100.3" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<text x="108.0" y="101.0" font-size="17" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="400.0" y1="220.0" x2="400.0" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="400.0" y="237.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="486.7" y1="220.0" x2="486.7" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="486.7" y="237.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="573.3" y1="220.0" x2="573.3" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="573.3" y="237.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="660.0" y1="220.0" x2="660.0" y2="60.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="660.0" y="237.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="400.0" y1="220.0" x2="660.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="392.0" y="224.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="400.0" y1="146.2" x2="660.0" y2="146.2" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="392.0" y="150.2" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="400.0" y1="72.3" x2="660.0" y2="72.3" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="392.0" y="76.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="400.0" y1="220.0" x2="660.0" y2="220.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="400.0" y1="220.0" x2="400.0" y2="60.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="530.0" y="256.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">depth of the tip (mm)</text>
+<text x="394.0" y="48.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">force (N)</text>
+<line x1="400.0" y1="220.0" x2="486.7" y2="220.0" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="486.7" y1="220.0" x2="660.0" y2="72.3" stroke="#dc2626" stroke-width="3.4"/>
+<circle cx="573.3" cy="146.2" r="6" fill="#2563eb" stroke="none"/>
+<text x="585.3" y="164.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2 mm, 3 N</text>
+</svg>

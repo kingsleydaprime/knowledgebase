@@ -63,11 +63,11 @@ Read in order. Notes 01–03 need little maths. Notes 05–09 are the mathematic
 18. [[robotics/18-trajectories-1-polynomial-and-trigonometric|Trajectories 1: Polynomial and Trigonometric]]: smooth paths through points with polynomials and trigonometric functions. *Coming soon.*
 19. [[robotics/19-trajectories-2-blended-paths-and-double-s-profiles|Trajectories 2: Blended Paths and Double-S Profiles]]: blended trajectories, and double-S velocity profiles. *Coming soon.*
 20. [[robotics/20-trajectory-optimisation|Trajectory Optimisation]]: choosing the best path for time, energy or smoothness. *Coming soon.*
-21. [[robotics/21-robot-vision-and-visual-servoing|Robot Vision and Visual Servoing]]: seeing with cameras and steering by what the camera sees. *Coming soon.*
+21. [[robotics/21-robot-vision-and-visual-servoing|Robot Vision and Visual Servoing]]: how a pixel becomes a place in metres, how two cameras give the distance, and how an arm steers by what its camera sees.
 22. [[robotics/22-mobile-manipulation|Mobile Manipulation]]: a robot arm on a moving base. *Coming soon.*
 23. [[robotics/23-unmanned-aerial-vehicles|Unmanned Aerial Vehicles]]: how drones fly and are controlled. *Coming soon.*
 24. [[robotics/24-swarm-robotics|Swarm Robotics]]: many simple robots working together. *Coming soon.*
-25. [[robotics/25-human-robot-interaction|Human-Robot Interaction]]: shared control, haptic feedback and motion capture. *Coming soon.*
+25. [[robotics/25-human-robot-interaction|Human-Robot Interaction]]: how far a robot must stay from people, how to share the steering, walls that you can feel but not see, and joint angles from a camera.
 26. [[robotics/26-machine-learning-in-robotics|Machine Learning in Robotics]]: AI, machine learning and optimisation for manipulation and advanced robots. *Coming soon.*
 
 

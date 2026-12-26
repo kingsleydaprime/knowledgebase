@@ -22,7 +22,7 @@ It builds on [[statics/index|Statics]] and [[continuum-mechanics/index|Continuum
 - [[biomechanics/05-musculoskeletal-anatomy|05 — Musculoskeletal Anatomy]]: the bones, muscles and joints that move the body. *Coming soon.*
 - [[biomechanics/06-muscle-and-joint-loads|06 — Muscle and Joint Loads]]: working out the forces in a joint. *Coming soon.*
 - [[biomechanics/07-muscle-mechanics|07 — Muscle Mechanics]]: how muscles produce force. *Coming soon.*
-- [[biomechanics/08-the-human-arm|08 — The Human Arm]]: the arm's anatomy, joints, biomechanics and muscles. *Coming soon.*
+- [[biomechanics/08-the-human-arm|08 — The Human Arm]]: its bones, joints and muscles, and how hard they work when the arm holds, pushes and reaches.
 
 ### Part 3: repair
 
@@ -35,4 +35,4 @@ It builds on [[statics/index|Statics]] and [[continuum-mechanics/index|Continuum
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from LAG-SSG 455, LAG-SSG 451 and LAG-SSG 556 that nothing in the vault taught yet. Every lesson is still a stub.
+Planned on 2026-12-17 to cover topics from LAG-SSG 455, LAG-SSG 451 and LAG-SSG 556 that nothing in the vault taught yet. Lesson 08 was written first, on 2026-12-26, because a robotics course needs it. It explains every body word that it uses. The other lessons are still stubs.

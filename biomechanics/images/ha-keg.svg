@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>The forces on the forearm that holds a keg</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="130.0" y="147.0" width="499.5" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="130.0" cy="160.0" r="9" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<line x1="184.0" y1="146.0" x2="184.0" y2="35.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 188.3 45.1 L 184.0 35.0 L 179.7 45.1" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="196.0" y="48.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">muscle 492.5 N</text>
+<line x1="130.0" y1="55.0" x2="130.0" y2="147.0" stroke="#2563eb" stroke-width="5"/>
+<path d="M 125.7 136.9 L 130.0 147.0 L 134.3 136.9" stroke="#2563eb" stroke-width="5" fill="none"/>
+<text x="118.0" y="80.0" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">joint 428.7 N</text>
+<line x1="359.5" y1="173.0" x2="359.5" y2="210.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 355.2 199.9 L 359.5 210.0 L 363.8 199.9" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="369.5" y="206.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">forearm 14.7 N</text>
+<line x1="602.5" y1="173.0" x2="602.5" y2="230.0" stroke="#1f2933" stroke-width="3.6"/>
+<path d="M 598.2 219.9 L 602.5 230.0 L 606.8 219.9" stroke="#1f2933" stroke-width="3.6" fill="none"/>
+<text x="612.5" y="206.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">keg</text>
+<text x="612.5" y="224.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">49.1 N</text>
+<line x1="130.0" y1="252.0" x2="184.0" y2="252.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="130.0" y1="247.0" x2="130.0" y2="257.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="184.0" y1="247.0" x2="184.0" y2="257.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="157.0" y="271.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="120.0" y="257.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">4 cm</text>
+<line x1="130.0" y1="280.0" x2="359.5" y2="280.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="130.0" y1="275.0" x2="130.0" y2="285.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="359.5" y1="275.0" x2="359.5" y2="285.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="244.8" y="275.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">17 cm</text>
+<line x1="130.0" y1="312.0" x2="602.5" y2="312.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="130.0" y1="307.0" x2="130.0" y2="317.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="602.5" y1="307.0" x2="602.5" y2="317.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="366.2" y="307.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35 cm</text>
+</svg>

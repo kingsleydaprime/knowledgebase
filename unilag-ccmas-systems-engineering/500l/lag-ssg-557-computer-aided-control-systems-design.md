@@ -64,6 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/118-h2-and-h-infinity-control#How the computer finds the best peak|How the computer finds the best peak]]
    - [[control-theory/118-h2-and-h-infinity-control#Performance tests on one page|Performance tests on one page]]
    - [[control-theory/118-h2-and-h-infinity-control#Worked example 5: is this loop good enough?|Worked example 5: is this loop good enough?]]
+   - [[control-theory/118-h2-and-h-infinity-control#The same loop at other frequencies|The same loop at other frequencies]]
 6. **[[control-theory/30-sensitivity-to-parameter-changes-1|Sensitivity and robust stability]]**
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]

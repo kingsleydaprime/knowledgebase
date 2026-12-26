@@ -60,6 +60,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/02-sensors-and-perception#GPS and absolute positioning|GPS and absolute positioning]]
    - [[robotics/02-sensors-and-perception#The rules|The rules]]
 8. **[[robotics/21-robot-vision-and-visual-servoing|Vision and visual servoing]]**
+   - [[robotics/21-robot-vision-and-visual-servoing#What robot vision is|What robot vision is]]
+   - [[robotics/21-robot-vision-and-visual-servoing#From the world to a pixel|From the world to a pixel]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 1: where does the mango appear?|Worked examples]] (2)
+   - [[robotics/21-robot-vision-and-visual-servoing#How far away is it?|How far away is it?]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 3: depth from two cameras|Worked example 3: depth from two cameras]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Finding the mango in the picture|Finding the mango in the picture]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 4: the middle of a blob|Worked example 4: the middle of a blob]]
+   - [[robotics/21-robot-vision-and-visual-servoing#When colour is not enough: learning to see|When colour is not enough: learning to see]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Look once, or keep looking?|Look once, or keep looking?]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Servoing on one page|Servoing on one page]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 5: one step of the loop|Worked examples]] (2)
+   - [[robotics/21-robot-vision-and-visual-servoing#The same loop in code|The same loop in code]]
+   - [[robotics/21-robot-vision-and-visual-servoing#What goes wrong|What goes wrong]]
 9. **[[robotics/26-machine-learning-in-robotics|AI, machine learning and optimisation in advanced robotics]]**
 
 ## About this page

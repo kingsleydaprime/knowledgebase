@@ -48,6 +48,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/09-dynamics#Identification|Identification]]
    - [[robotics/09-dynamics#Practical notes|Practical notes]]
 4. **[[robotics/10-kinematic-calibration|Kinematic calibration and inertial parameter estimation]]**
+   - [[robotics/10-kinematic-calibration#What kinematic calibration is|What kinematic calibration is]]
+   - [[robotics/10-kinematic-calibration#Accurate or only repeatable?|Accurate or only repeatable?]]
+   - [[robotics/10-kinematic-calibration#Worked example 1: what can calibration fix?|Worked example 1: what can calibration fix?]]
+   - [[robotics/10-kinematic-calibration#Where do the errors come from?|Where do the errors come from?]]
+   - [[robotics/10-kinematic-calibration#Calibration on one page|Calibration on one page]]
+   - [[robotics/10-kinematic-calibration#How do we measure the hand?|How do we measure the hand?]]
+   - [[robotics/10-kinematic-calibration#Worked example 2: one link, two unknowns|Worked examples]] (2)
+   - [[robotics/10-kinematic-calibration#Listening to every measurement|Listening to every measurement]]
+   - [[robotics/10-kinematic-calibration#Worked example 4: a shoulder that isn't at zero|Worked examples]] (2)
+   - [[robotics/10-kinematic-calibration#Did it work?|Did it work?]]
+   - [[robotics/10-kinematic-calibration#Which poses should we measure?|Which poses should we measure?]]
+   - [[robotics/10-kinematic-calibration#The same sums in code|The same sums in code]]
 5. **[[robotics/11-robot-control|Model-based position and force control; joint space against Cartesian space]]**
    - [[robotics/11-robot-control#What robot control is|What robot control is]]
    - [[robotics/11-robot-control#The cascade|The cascade]]
@@ -70,9 +82,66 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/13-motion-planning#Task and behaviour layers|Task and behaviour layers]]
    - [[robotics/13-motion-planning#Practical notes|Practical notes]]
 7. **[[robotics/12-human-operator-dynamics|Human operator dynamics and teleoperation]]**
+   - [[robotics/12-human-operator-dynamics#What human operator dynamics is|What human operator dynamics is]]
+   - [[robotics/12-human-operator-dynamics#What is inside the person?|What is inside the person?]]
+   - [[robotics/12-human-operator-dynamics#People change to suit the machine|People change to suit the machine]]
+   - [[robotics/12-human-operator-dynamics#The margin on one page|The margin on one page]]
+   - [[robotics/12-human-operator-dynamics#Worked example 1: Ngozi beside the robot|Worked examples]] (3)
+   - [[robotics/12-human-operator-dynamics#The same loop in code|The same loop in code]]
+   - [[robotics/12-human-operator-dynamics#The arm that holds the stick|The arm that holds the stick]]
+   - [[robotics/12-human-operator-dynamics#Worked example 4: a relaxed grip and a tight one|Worked example 4: a relaxed grip and a tight one]]
+   - [[robotics/12-human-operator-dynamics#How long does a reach take?|How long does a reach take?]]
+   - [[robotics/12-human-operator-dynamics#Worked example 5: a valve and a small switch|Worked example 5: a valve and a small switch]]
+   - [[robotics/12-human-operator-dynamics#Helping the operator|Helping the operator]]
+   - [[robotics/12-human-operator-dynamics#What the model leaves out|What the model leaves out]]
 8. **[[biomechanics/08-the-human-arm|The human arm: anatomy, joints, biomechanics and muscles]]**
+   - [[biomechanics/08-the-human-arm#What the human arm is|What the human arm is]]
+   - [[biomechanics/08-the-human-arm#The bones are the links|The bones are the links]]
+   - [[biomechanics/08-the-human-arm#The joints and their seven freedoms|The joints and their seven freedoms]]
+   - [[biomechanics/08-the-human-arm#The spare freedom|The spare freedom]]
+   - [[biomechanics/08-the-human-arm#Muscles come in pairs|Muscles come in pairs]]
+   - [[biomechanics/08-the-human-arm#How hard can a muscle pull?|How hard can a muscle pull?]]
+   - [[biomechanics/08-the-human-arm#Forces in the arm on one page|Forces in the arm on one page]]
+   - [[biomechanics/08-the-human-arm#Worked example 1: Musa holds a keg|Worked examples]] (5)
+   - [[biomechanics/08-the-human-arm#The human arm against a robot arm|The human arm against a robot arm]]
+   - [[biomechanics/08-the-human-arm#What the model leaves out|What the model leaves out]]
 9. **[[robotics/25-human-robot-interaction|Human-robot interaction: shared control, haptic feedback and motion capture]]**
+   - [[robotics/25-human-robot-interaction#What human-robot interaction is|What human-robot interaction is]]
+   - [[robotics/25-human-robot-interaction#How close is close?|How close is close?]]
+   - [[robotics/25-human-robot-interaction#Keeping apart: the protective distance|Keeping apart: the protective distance]]
+   - [[robotics/25-human-robot-interaction#Worked example 1: how far must they stay apart?|Worked example 1: how far must they stay apart?]]
+   - [[robotics/25-human-robot-interaction#When they touch: the force of a knock|When they touch: the force of a knock]]
+   - [[robotics/25-human-robot-interaction#Worked example 2: how fast may it move?|Worked example 2: how fast may it move?]]
+   - [[robotics/25-human-robot-interaction#Sharing the control|Sharing the control]]
+   - [[robotics/25-human-robot-interaction#Worked example 3: a wheelchair at a door|Worked examples]] (2)
+   - [[robotics/25-human-robot-interaction#Haptics: feeling what isn't there|Haptics: feeling what isn't there]]
+   - [[robotics/25-human-robot-interaction#Worked example 5: why a virtual wall can buzz|Worked example 5: why a virtual wall can buzz]]
+   - [[robotics/25-human-robot-interaction#Motion capture: how the robot knows what you do|Motion capture: how the robot knows what you do]]
+   - [[robotics/25-human-robot-interaction#Worked example 6: three dots make an angle|Worked example 6: three dots make an angle]]
+   - [[robotics/25-human-robot-interaction#From your arm to the robot's arm|From your arm to the robot's arm]]
+   - [[robotics/25-human-robot-interaction#What people need from a robot|What people need from a robot]]
 10. **[[robotics/21-robot-vision-and-visual-servoing|Robot vision, machine learning and manipulation]]**
+   - [[robotics/21-robot-vision-and-visual-servoing#What robot vision is|What robot vision is]]
+   - [[robotics/21-robot-vision-and-visual-servoing#From the world to a pixel|From the world to a pixel]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 1: where does the mango appear?|Worked examples]] (2)
+   - [[robotics/21-robot-vision-and-visual-servoing#How far away is it?|How far away is it?]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 3: depth from two cameras|Worked example 3: depth from two cameras]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Finding the mango in the picture|Finding the mango in the picture]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 4: the middle of a blob|Worked example 4: the middle of a blob]]
+   - [[robotics/21-robot-vision-and-visual-servoing#When colour is not enough: learning to see|When colour is not enough: learning to see]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Look once, or keep looking?|Look once, or keep looking?]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Servoing on one page|Servoing on one page]]
+   - [[robotics/21-robot-vision-and-visual-servoing#Worked example 5: one step of the loop|Worked examples]] (2)
+   - [[robotics/21-robot-vision-and-visual-servoing#The same loop in code|The same loop in code]]
+   - [[robotics/21-robot-vision-and-visual-servoing#What goes wrong|What goes wrong]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-556-mock-exam-1|Mock Exam 1: a car battery, two eyes on a drone, and a robot in a corridor]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-556-mock-exam-2|Mock Exam 2: a new forearm, a bakery robot with a knife, and a tree that finds a gap]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-556-mock-exam-3|Mock Exam 3: an arm that slides, a stop button, and a drill held out to the side]]
 
 ## About this page
 

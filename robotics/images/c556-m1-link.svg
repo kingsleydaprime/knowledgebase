@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img">
+<title>One link with a mass at its end</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="120.0" y1="230.0" x2="460.0" y2="230.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="230.0" x2="324.9" y2="69.9" stroke="#2563eb" stroke-width="8"/>
+<circle cx="120.0" cy="230.0" r="10" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="324.9" cy="69.9" r="18" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="324.9" y="74.9" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<path d="M 190.0 230.0 L 190.0 228.8 L 190.0 227.7 L 189.9 226.5 L 189.8 225.4 L 189.8 224.2 L 189.7 223.0 L 189.5 221.9 L 189.4 220.7 L 189.2 219.6 L 189.0 218.4 L 188.8 217.3 L 188.6 216.2 L 188.4 215.0 L 188.1 213.9 L 187.8 212.8 L 187.6 211.6 L 187.2 210.5 L 186.9 209.4 L 186.6 208.3 L 186.2 207.2 L 185.8 206.1 L 185.4 205.0 L 185.0 203.9 L 184.5 202.9 L 184.1 201.8 L 183.6 200.7 L 183.1 199.7 L 182.6 198.7 L 182.1 197.6 L 181.5 196.6 L 181.0 195.6 L 180.4 194.6 L 179.8 193.6 L 179.2 192.6 L 178.5 191.6 L 177.9 190.7 L 177.2 189.7 L 176.6 188.8 L 175.9 187.8 L 175.2 186.9" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="204.0" y="208.0" font-size="18" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<text x="208.4" y="138.0" font-size="18" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">l</text>
+<line x1="324.9" y1="230.0" x2="324.9" y2="91.9" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="319.9" y1="230.0" x2="329.9" y2="230.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="319.9" y1="91.9" x2="329.9" y2="91.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="338.9" y="166.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="338.9" y="164.0" font-size="16" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">l sin θ</text>
+<path d="M 114.1 196.5 L 112.6 196.8 L 111.2 197.2 L 109.8 197.6 L 108.4 198.1 L 107.0 198.6 L 105.6 199.2 L 104.3 199.8 L 103.0 200.6 L 101.7 201.3 L 100.5 202.1 L 99.3 203.0 L 98.1 204.0 L 97.0 204.9 L 96.0 206.0 L 94.9 207.0 L 94.0 208.1 L 93.0 209.3 L 92.1 210.5 L 91.3 211.7 L 90.6 213.0 L 89.8 214.3 L 89.2 215.6 L 88.6 217.0 L 88.1 218.4 L 87.6 219.8 L 87.2 221.2 L 86.8 222.6 L 86.5 224.1 L 86.3 225.6 L 86.1 227.0 L 86.0 228.5 L 86.0 230.0 L 86.0 231.5 L 86.1 233.0 L 86.3 234.4 L 86.5 235.9 L 86.8 237.4 L 87.2 238.8 L 87.6 240.2 L 88.1 241.6" stroke="#dc2626" stroke-width="3" fill="none"/>
+<line x1="87.2" y1="238.8" x2="88.1" y2="241.6" stroke="#dc2626" stroke-width="3"/>
+<path d="M 80.9 233.3 L 88.1 241.6 L 89.1 230.7" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="74.0" y="206.0" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">τ</text>
+</svg>

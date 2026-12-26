@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" role="img">
+<title>An arm knocks a hand</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="70.0" width="170.0" height="70.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" fill-opacity="1"/>
+<text x="135.0" y="102.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">robot arm</text>
+<text x="135.0" y="124.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 kg</text>
+<line x1="90.0" y1="48.0" x2="200.0" y2="48.0" stroke="#dc2626" stroke-width="3.4"/>
+<path d="M 189.9 52.3 L 200.0 48.0 L 189.9 43.7" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<text x="76.0" y="53.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">v</text>
+<path d="M 225.0 105.0 L 240.0 105.0 L 251.8 115.0 L 275.4 95.0 L 298.9 115.0 L 322.5 95.0 L 346.1 115.0 L 369.6 95.0 L 393.2 115.0 L 405.0 105.0 L 420.0 105.0" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="322.0" y="78.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flesh: k = 75,000 N/m</text>
+<rect x="425.0" y="75.0" width="120.0" height="60.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<text x="485.0" y="102.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hand</text>
+<text x="485.0" y="124.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.6 kg</text>
+<text x="320.0" y="185.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">together: μ = 0.5 kg</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>The two muscles of the elbow</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 144.0 58.0 Q 114.3 126.2 163.6 182.0 Q 193.3 113.8 144.0 58.0 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+<path d="M 116.0 58.0 Q 100.0 132.6 112.0 208.0 Q 128.0 133.4 116.0 58.0 Z" fill="#dbeafe" stroke="#6b7280" stroke-width="2"/>
+<line x1="130.0" y1="50.0" x2="130.0" y2="200.0" stroke="#1f2933" stroke-width="17"/>
+<circle cx="130.0" cy="50.0" r="11.75" fill="#1f2933" stroke="none"/>
+<circle cx="130.0" cy="200.0" r="11.75" fill="#1f2933" stroke="none"/>
+<line x1="130.0" y1="50.0" x2="130.0" y2="200.0" stroke="#fef3c7" stroke-width="13"/>
+<circle cx="130.0" cy="50.0" r="9.75" fill="#fef3c7" stroke="none"/>
+<circle cx="130.0" cy="200.0" r="9.75" fill="#fef3c7" stroke="none"/>
+<line x1="130.0" y1="200.0" x2="270.0" y2="150.0" stroke="#1f2933" stroke-width="15"/>
+<circle cx="130.0" cy="200.0" r="10.25" fill="#1f2933" stroke="none"/>
+<circle cx="270.0" cy="150.0" r="10.25" fill="#1f2933" stroke="none"/>
+<line x1="130.0" y1="200.0" x2="270.0" y2="150.0" stroke="#fef3c7" stroke-width="11"/>
+<circle cx="130.0" cy="200.0" r="8.25" fill="#fef3c7" stroke="none"/>
+<circle cx="270.0" cy="150.0" r="8.25" fill="#fef3c7" stroke="none"/>
+<circle cx="270.0" cy="150.0" r="13" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="185.0" y="290.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bending: the biceps pulls</text>
+<text x="192.0" y="110.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">biceps</text>
+<text x="102.0" y="130.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">triceps</text>
+<path d="M 484.0 58.0 Q 473.0 134.5 494.0 208.9 Q 505.0 132.4 484.0 58.0 Z" fill="#dbeafe" stroke="#6b7280" stroke-width="2"/>
+<path d="M 456.0 58.0 Q 415.0 123.3 450.0 192.0 Q 491.0 126.7 456.0 58.0 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+<line x1="470.0" y1="50.0" x2="470.0" y2="200.0" stroke="#1f2933" stroke-width="17"/>
+<circle cx="470.0" cy="50.0" r="11.75" fill="#1f2933" stroke="none"/>
+<circle cx="470.0" cy="200.0" r="11.75" fill="#1f2933" stroke="none"/>
+<line x1="470.0" y1="50.0" x2="470.0" y2="200.0" stroke="#fef3c7" stroke-width="13"/>
+<circle cx="470.0" cy="50.0" r="9.75" fill="#fef3c7" stroke="none"/>
+<circle cx="470.0" cy="200.0" r="9.75" fill="#fef3c7" stroke="none"/>
+<line x1="470.0" y1="200.0" x2="570.0" y2="262.0" stroke="#1f2933" stroke-width="15"/>
+<circle cx="470.0" cy="200.0" r="10.25" fill="#1f2933" stroke="none"/>
+<circle cx="570.0" cy="262.0" r="10.25" fill="#1f2933" stroke="none"/>
+<line x1="470.0" y1="200.0" x2="570.0" y2="262.0" stroke="#fef3c7" stroke-width="11"/>
+<circle cx="470.0" cy="200.0" r="8.25" fill="#fef3c7" stroke="none"/>
+<circle cx="570.0" cy="262.0" r="8.25" fill="#fef3c7" stroke="none"/>
+<circle cx="570.0" cy="262.0" r="13" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="525.0" y="290.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">straightening: the triceps pulls</text>
+<text x="508.0" y="110.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">biceps</text>
+<text x="428.0" y="130.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">triceps</text>
+</svg>
