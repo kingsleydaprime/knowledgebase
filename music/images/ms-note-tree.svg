@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img">
+<title>Whole, half, quarter and eighth notes: each row fills the same bar</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="65.0" y="67.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">whole</text>
+<text x="65.0" y="87.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 beats</text>
+<line x1="130.0" y1="75.0" x2="610.0" y2="75.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<rect x="132.0" y="91.0" width="476.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="152.0" cy="75.0" rx="11" ry="6.8" fill="#ffffff" stroke="#1f2933" stroke-width="3.4"/>
+<text x="65.0" y="157.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">half</text>
+<text x="65.0" y="177.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 beats</text>
+<line x1="130.0" y1="165.0" x2="610.0" y2="165.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<rect x="132.0" y="181.0" width="236.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="152.0" cy="165.0" rx="9" ry="6.3" fill="#ffffff" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 152.0 165.0)"/>
+<line x1="160.6" y1="162.0" x2="160.6" y2="121.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="372.0" y="181.0" width="236.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="392.0" cy="165.0" rx="9" ry="6.3" fill="#ffffff" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 392.0 165.0)"/>
+<line x1="400.6" y1="162.0" x2="400.6" y2="121.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="65.0" y="247.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">quarter</text>
+<text x="65.0" y="267.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 beat</text>
+<line x1="130.0" y1="255.0" x2="610.0" y2="255.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<rect x="132.0" y="271.0" width="116.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="152.0" cy="255.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 152.0 255.0)"/>
+<line x1="160.6" y1="252.0" x2="160.6" y2="211.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="252.0" y="271.0" width="116.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="272.0" cy="255.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 272.0 255.0)"/>
+<line x1="280.6" y1="252.0" x2="280.6" y2="211.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="372.0" y="271.0" width="116.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="392.0" cy="255.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 392.0 255.0)"/>
+<line x1="400.6" y1="252.0" x2="400.6" y2="211.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="492.0" y="271.0" width="116.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="512.0" cy="255.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 512.0 255.0)"/>
+<line x1="520.6" y1="252.0" x2="520.6" y2="211.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="65.0" y="337.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eighth</text>
+<text x="65.0" y="357.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">half a beat</text>
+<line x1="130.0" y1="345.0" x2="610.0" y2="345.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<rect x="132.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="152.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 152.0 345.0)"/>
+<line x1="160.6" y1="342.0" x2="160.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 160.6 301.0 C 162.0 315.0 177.0 317.0 169.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="192.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="212.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 212.0 345.0)"/>
+<line x1="220.6" y1="342.0" x2="220.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 220.6 301.0 C 222.0 315.0 237.0 317.0 229.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="252.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="272.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 272.0 345.0)"/>
+<line x1="280.6" y1="342.0" x2="280.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 280.6 301.0 C 282.0 315.0 297.0 317.0 289.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="312.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="332.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 332.0 345.0)"/>
+<line x1="340.6" y1="342.0" x2="340.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 340.6 301.0 C 342.0 315.0 357.0 317.0 349.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="372.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="392.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 392.0 345.0)"/>
+<line x1="400.6" y1="342.0" x2="400.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 400.6 301.0 C 402.0 315.0 417.0 317.0 409.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="432.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="452.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 452.0 345.0)"/>
+<line x1="460.6" y1="342.0" x2="460.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 460.6 301.0 C 462.0 315.0 477.0 317.0 469.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="492.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="512.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 512.0 345.0)"/>
+<line x1="520.6" y1="342.0" x2="520.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 520.6 301.0 C 522.0 315.0 537.0 317.0 529.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="552.0" y="361.0" width="56.0" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<ellipse cx="572.0" cy="345.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 572.0 345.0)"/>
+<line x1="580.6" y1="342.0" x2="580.6" y2="301.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 580.6 301.0 C 582.0 315.0 597.0 317.0 589.0 335.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" role="img">
+<title>The four notes and the rest that is as long as each of them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="150.0" cy="72.0" rx="11" ry="6.8" fill="#ffffff" stroke="#1f2933" stroke-width="3.4"/>
+<line x1="133.0" y1="138.0" x2="167.0" y2="138.0" stroke="#dc2626" stroke-width="2"/>
+<rect x="140.0" y="138.0" width="20.0" height="8.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="150.0" y="190.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 beats</text>
+<ellipse cx="280.0" cy="72.0" rx="9" ry="6.3" fill="#ffffff" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 280.0 72.0)"/>
+<line x1="288.6" y1="69.0" x2="288.6" y2="28.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="263.0" y1="138.0" x2="297.0" y2="138.0" stroke="#dc2626" stroke-width="2"/>
+<rect x="270.0" y="130.0" width="20.0" height="8.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="280.0" y="190.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 beats</text>
+<ellipse cx="410.0" cy="72.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 410.0 72.0)"/>
+<line x1="418.6" y1="69.0" x2="418.6" y2="28.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 405 118 L 415 130 Q 405 136 416 147 Q 401 143 411 158" stroke="#dc2626" stroke-width="3.6" fill="none"/>
+<text x="410.0" y="190.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 beat</text>
+<ellipse cx="540.0" cy="72.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 540.0 72.0)"/>
+<line x1="548.6" y1="69.0" x2="548.6" y2="28.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 548.6 28.0 C 550.0 42.0 565.0 44.0 557.0 62.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<circle cx="535.0" cy="130.0" r="4" fill="#dc2626" stroke="none"/>
+<path d="M 535 133 Q 543 135 548 127 L 540 153" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="540.0" y="190.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">half a beat</text>
+<text x="55.0" y="76.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sound</text>
+<text x="55.0" y="142.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">silence</text>
+</svg>

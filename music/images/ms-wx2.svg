@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" role="img">
+<title>Example 2: a dotted quarter, an eighth and a half note fill the bar</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="75.0" x2="500.0" y2="75.0" stroke="#cbd2d9" stroke-width="1.6"/>
+<line x1="60.0" y1="51.0" x2="60.0" y2="99.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="500.0" y1="51.0" x2="500.0" y2="99.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="77.0" cy="75.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 77.0 75.0)"/>
+<line x1="85.6" y1="72.0" x2="85.6" y2="31.0" stroke="#1f2933" stroke-width="2.4"/>
+<circle cx="96.0" cy="71.0" r="3" fill="#1f2933" stroke="none"/>
+<ellipse cx="242.0" cy="75.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 242.0 75.0)"/>
+<line x1="250.6" y1="72.0" x2="250.6" y2="31.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 250.6 31.0 C 252.0 45.0 267.0 47.0 259.0 65.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<ellipse cx="297.0" cy="75.0" rx="9" ry="6.3" fill="#ffffff" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 297.0 75.0)"/>
+<line x1="305.6" y1="72.0" x2="305.6" y2="31.0" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="63.0" y="112.0" width="159.0" height="30.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="142.5" y="132.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.5</text>
+<rect x="228.0" y="112.0" width="49.0" height="30.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="252.5" y="132.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.5</text>
+<rect x="283.0" y="112.0" width="214.0" height="30.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="390.0" y="132.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="77.0" y="170.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="132.0" y="170.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="187.0" y="170.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="242.0" y="170.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="297.0" y="170.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="352.0" y="170.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="407.0" y="170.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="462.0" y="170.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+</svg>

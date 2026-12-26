@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="560" height="130" role="img">
+<title>Answer: quarter, quarter rest, two eighths, quarter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="70.0" x2="500.0" y2="70.0" stroke="#cbd2d9" stroke-width="1.6"/>
+<line x1="60.0" y1="46.0" x2="60.0" y2="94.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="500.0" y1="46.0" x2="500.0" y2="94.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="77.0" cy="70.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 77.0 70.0)"/>
+<line x1="85.6" y1="67.0" x2="85.6" y2="26.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 182 50 L 192 62 Q 182 68 193 79 Q 178 75 188 90" stroke="#1f2933" stroke-width="3.6" fill="none"/>
+<ellipse cx="297.0" cy="70.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 297.0 70.0)"/>
+<line x1="305.6" y1="67.0" x2="305.6" y2="26.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="352.0" cy="70.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 352.0 70.0)"/>
+<line x1="360.6" y1="67.0" x2="360.6" y2="26.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="304.4" y1="26.0" x2="361.8" y2="26.0" stroke="#1f2933" stroke-width="6"/>
+<ellipse cx="407.0" cy="70.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 407.0 70.0)"/>
+<line x1="415.6" y1="67.0" x2="415.6" y2="26.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="77.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="132.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="187.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="242.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="297.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="352.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="407.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="462.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+</svg>

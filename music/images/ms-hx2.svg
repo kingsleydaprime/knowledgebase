@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120" role="img">
+<title>Example 2: one octave above middle C</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="128.0" y="50.0" width="104.0" height="42.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="180.0" y="77.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">261.63 Hz</text>
+<rect x="408.0" y="50.0" width="104.0" height="42.0" fill="#dcfce7" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="460.0" y="77.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">523.26 Hz</text>
+<line x1="238.0" y1="71.0" x2="402.0" y2="71.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 391.9 75.3 L 402.0 71.0 L 391.9 66.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="320.0" y="40.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">times 2</text>
+</svg>

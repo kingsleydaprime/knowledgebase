@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<title>The question of the example song, straight and pushed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="48.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<line x1="100.0" y1="65.0" x2="540.0" y2="65.0" stroke="#cbd2d9" stroke-width="1.6"/>
+<line x1="100.0" y1="41.0" x2="100.0" y2="89.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="540.0" y1="41.0" x2="540.0" y2="89.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="117.0" cy="65.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 117.0 65.0)"/>
+<line x1="125.6" y1="62.0" x2="125.6" y2="21.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="227.0" cy="65.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 227.0 65.0)"/>
+<line x1="235.6" y1="62.0" x2="235.6" y2="21.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="337.0" cy="65.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 337.0 65.0)"/>
+<line x1="345.6" y1="62.0" x2="345.6" y2="21.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="392.0" cy="65.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 392.0 65.0)"/>
+<line x1="400.6" y1="62.0" x2="400.6" y2="21.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="344.4" y1="21.0" x2="401.8" y2="21.0" stroke="#1f2933" stroke-width="6"/>
+<ellipse cx="447.0" cy="65.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 447.0 65.0)"/>
+<line x1="455.6" y1="62.0" x2="455.6" y2="21.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="117.0" y="111.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="172.0" y="111.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="227.0" y="111.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="282.0" y="111.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="337.0" y="111.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="392.0" y="111.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="447.0" y="111.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="502.0" y="111.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="48.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pushed</text>
+<line x1="100.0" y1="175.0" x2="540.0" y2="175.0" stroke="#cbd2d9" stroke-width="1.6"/>
+<line x1="100.0" y1="151.0" x2="100.0" y2="199.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="540.0" y1="151.0" x2="540.0" y2="199.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="117.0" cy="175.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 117.0 175.0)"/>
+<line x1="125.6" y1="172.0" x2="125.6" y2="131.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="227.0" cy="175.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 227.0 175.0)"/>
+<line x1="235.6" y1="172.0" x2="235.6" y2="131.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 235.6 131.0 C 237.0 145.0 252.0 147.0 244.0 165.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<ellipse cx="282.0" cy="175.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 282.0 175.0)"/>
+<line x1="290.6" y1="172.0" x2="290.6" y2="131.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="392.0" cy="175.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 392.0 175.0)"/>
+<line x1="400.6" y1="172.0" x2="400.6" y2="131.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 400.6 131.0 C 402.0 145.0 417.0 147.0 409.0 165.0" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<ellipse cx="447.0" cy="175.0" rx="9" ry="6.3" fill="#1f2933" stroke="#1f2933" stroke-width="2.6" transform="rotate(-20 447.0 175.0)"/>
+<line x1="455.6" y1="172.0" x2="455.6" y2="131.0" stroke="#1f2933" stroke-width="2.4"/>
+<text x="117.0" y="221.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="172.0" y="221.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="227.0" y="221.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="282.0" y="221.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="337.0" y="221.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="392.0" y="221.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="447.0" y="221.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="502.0" y="221.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<rect x="267.0" y="128.0" width="32.0" height="66.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="0.2"/>
+</svg>

@@ -1,7 +1,9 @@
-"""Pictures and sounds for the music subject, lessons 00 to 02. Every sound is made here, with no recordings.
-Run from the vault root: python3 scripts/diagrams/music_subject.py   (needs ffmpeg; add --pictures to skip the sounds)"""
+"""Pictures and sounds for the music subject. Every sound is made here, with no recordings.
+Run from the vault root: python3 scripts/diagrams/music_subject.py   (needs ffmpeg)
+Add --pictures to skip the sounds, or --lesson 04 to make only that lesson's sounds (from lesson 03 on)."""
 import array
 import math
+import multiprocessing
 import os
 import random
 import subprocess
@@ -115,8 +117,14 @@ RHYTHMS = {
     'rest-without': [1, 1, 1, 1], 'rest-with': [1, 1, -1, 1],
     'jollof': [.5, .5, 1, .5, .5, -1],
     'mystery-c': [2, 1, 1], 'mystery-d': [.5, .5, 1, -1, 1],
+    # lesson 03
+    'dot': [1.5, .5, 2], 'fruit': [1, .5, .5, 1 / 3, 1 / 3, 1 / 3, 1],
+    'mystery-e': [1, .5, .5, 2], 'mystery-f': [1.5, .5, 1 / 3, 1 / 3, 1 / 3, -1],
+    # lesson 04
+    'offbeats': [-.5, .5] * 4, 'straight': [1, 1, 1, 1], 'pushed': [.5, 1, 1, 1, .5],
+    'mystery-g': [.5, 1, .5, 1, 1], 'mystery-h': [-.5, .5, 1, -.5, .5, 1],
 }
-total = lambda r: sum(abs(d) for d in r)  # noqa: E731
+total = lambda r: round(sum(abs(d) for d in r), 6)  # noqa: E731  (rounded, because thirds of a beat don't add up exactly)
 for r in RHYTHMS.values():
     assert total(r) % PER_BAR == 0
 SONG_RHYTHM = [[d for _, d in bar] for bar in TUNE]
@@ -173,7 +181,7 @@ def flat_tune(name):
     t.save(name)
 
 
-if '--pictures' not in sys.argv:
+if len(sys.argv) == 1:
     song('song-1-beat', {'beat'})
     song('song-2-tune', {'beat', 'tune'})
     song('song-3-full', {'beat', 'tune', 'chords'})
@@ -378,3 +386,620 @@ for k, r in enumerate(SONG_RHYTHM):
     grid(s, x, y, counts=False, w=66, h=34), blocks(s, x, y, r, h=34, w=66, num=False)
     s.t(x - 20, y + 23, str(k + 1), GREY, 15)
 save(s, 'ms-song-rhythm.svg')
+
+
+# ==== lesson 03: writing rhythm down
+near(2 + 2 / 2, 3), near(1 + 1 / 2, 1.5), near(4 + 4 / 2, 6)                                       # dots
+near(1.5 + .5 + 2, 4), near(1 + .5 + .5 + 1 + 1, 4)                                                # example 2
+near(2 * 1 / 3, 2 / 3), near(2 / 3 * .6, .4), near(3 * 2 / 3, 2), near(2 * .5 / 3, 1 / 3)          # example 4
+near(4 - (1.5 + .5 + 1), 1), near(3 * 60 / 120, 1.5), near(2 * 2 / 3 * 60 / 80, 1)                 # the quiz
+
+LOOP = ['C', 'F', 'G', 'C']
+ROOT = {'C': ('C2', 'E2', 'G2'), 'F': ('F2', 'A2', 'C3'), 'G': ('G2', 'B2', 'D3')}
+
+
+def snare(vol=.5, r=random.Random(2)):
+    return [vol * math.exp(-i / SR * 24) * (.7 * r.uniform(-1, 1) + .4 * math.sin(2 * math.pi * 190 * i / SR)) for i in range(int(.16 * SR))]
+
+
+def band(name, chord=1, bass=False, hats=(0, .5), kit=True, times=2, bpm=BPM):
+    """The C, F, G, C loop: kick on 1 and 3, snare on 2 and 4, hi-hat at the given places in each beat, and a chord every `chord` beats."""
+    b, t = 60 / bpm, Track(16 * times * 60 / bpm + 1)
+    for k in range(4 * times):
+        ch, t0 = LOOP[k % 4], k * PER_BAR * b
+        for i in range(PER_BAR):
+            if kit:
+                t.put(t0 + i * b, snare() if i % 2 else drum(.9))
+            for h in hats:
+                t.put(t0 + (i + h) * b, shaker(.3))
+        for i in range(0, PER_BAR, chord or 9):
+            if chord:
+                for n in TRIAD[ch]:
+                    t.put(t0 + i * b, tone(2 * hz(midi(n)), chord * b * .95, .13 if bass else .2))
+        if bass:
+            low = ((1, 1), (2, .7), (3, .4), (4, .2))          # strong overtones, so that a phone speaker can carry it
+            t.put(t0, tone(hz(midi(ROOT[ch][0])), 2 * b * .95, .5, low, 1))
+            for j, n in enumerate(ROOT[ch]):
+                t.put(t0 + (2 + j * 2 / 3) * b, tone(hz(midi(n)), 2 / 3 * b * .95, .5, low, 1))
+    t.save(name)
+
+
+def job(j):
+    shaker.__defaults__[1].seed(1), snare.__defaults__[1].seed(2)       # the same noise in every run
+    j[0](*j[1:])
+
+
+def sounds(lesson, jobs):
+    """Make one lesson's sounds, three at a time."""
+    if len(sys.argv) == 1 or lesson in sys.argv:
+        with multiprocessing.get_context('fork').Pool(3) as pool:
+            pool.map(job, jobs, 1)
+
+
+sounds('03', [(band, 'loop-quarters', 1), (band, 'loop-halves', 2), (band, 'loop-bass', 2, True),
+              (rhythm, 'dot', 90, 4), (rhythm, 'fruit', 75, 4), (rhythm, 'mystery-e', 90, 4), (rhythm, 'mystery-f', 75, 4)])
+
+
+class Sheet:
+    """Notes and rests drawn on one line, from the same lists of lengths as the sounds."""
+
+    def __init__(self, s, color=INK):
+        self.s, self.c = s, color
+
+    def head(self, x, y, full, stem=True):
+        f = self.c if full else '#ffffff'
+        if stem:
+            self.s.add(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="9" ry="6.3" fill="{f}" stroke="{self.c}" stroke-width="2.6" transform="rotate(-20 {x:.1f} {y:.1f})"/>')
+            self.s.line(x + 8.6, y - 3, x + 8.6, y - 44, self.c, 2.4)
+        else:
+            self.s.add(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="11" ry="6.8" fill="{f}" stroke="{self.c}" stroke-width="3.4"/>')
+
+    def note(self, x, y, d, tail=True):
+        base = {4: 4, 6: 4, 3: 2, 2: 2, 1.5: 1, 1: 1, .5: .5}[d]
+        self.head(x, y, base <= 1, base < 4)
+        if base == .5 and tail:
+            self.s.path(f'M {x + 8.6:.1f} {y - 44:.1f} C {x + 10:.1f} {y - 30:.1f} {x + 25:.1f} {y - 28:.1f} {x + 17:.1f} {y - 10:.1f}', self.c, 2.8)
+        if d != base:
+            self.s.circle(x + 19, y - 4, 3, self.c)
+
+    def rest(self, x, y, d):
+        if d in (4, 2):                                    # the whole rest hangs below its line, the half rest sits on it
+            self.s.line(x - 17, y, x + 17, y, self.c, 2), self.s.rect(x - 10, y if d == 4 else y - 8, 20, 8, self.c)
+        elif d == 1:
+            self.s.path(f'M {x - 5} {y - 20} L {x + 5} {y - 8} Q {x - 5} {y - 2} {x + 6} {y + 9} Q {x - 9} {y + 5} {x + 1} {y + 20}', self.c, 3.6)
+        else:
+            assert d == .5
+            self.s.circle(x - 5, y - 8, 4, self.c), self.s.path(f'M {x - 5} {y - 5} Q {x + 3} {y - 3} {x + 8} {y - 11} L {x} {y + 15}', self.c, 2.6)
+
+    def beam(self, xs, y, three=False):
+        self.s.line(xs[0] + 7.4, y - 44, xs[-1] + 9.8, y - 44, self.c, 6)
+        if three:
+            self.s.t((xs[0] + xs[-1]) / 2 + 8.6, y - 54, '3', self.c, 14)
+
+    def bar(self, x, y, r, w=BEAT, first=True, ties=()):
+        """One bar. Returns the x of every note and rest."""
+        end, at, xs, i = x + w * total(r), 0, [], 0
+        self.s.line(x, y, end, y, '#cbd2d9', 1.6)
+        for e in ((x, end) if first else (end,)):
+            self.s.line(e, y - 24, e, y + 24, INK, 2.4)
+        px = lambda a: x + w * a + 17  # noqa: E731
+        while i < len(r):
+            d = r[i]
+            for part, base in ((1 / 3, .5), (2 / 3, 1)):
+                if abs(d - part) < 1e-6:                    # a triplet
+                    g = [px(at + k * part) for k in range(3)]
+                    for u in g:
+                        self.note(u, y, base, False)
+                    if base == .5:
+                        self.beam(g, y, True)
+                    else:
+                        a, b, h = g[0], g[2] + 14, y - 56
+                        m = (a + b) / 2
+                        self.s.path(f'M {a} {h + 7} L {a} {h} L {m - 11} {h} M {m + 11} {h} L {b} {h} L {b} {h + 7}', self.c, 1.8), self.s.t(m, h + 5, '3', self.c, 14)
+                    xs += g
+                    at, i = round(at + 3 * part, 6), i + 3
+                    break
+            else:
+                if d == .5 and at % 1 == 0 and i + 1 < len(r) and r[i + 1] == .5:
+                    g = [px(at), px(at + .5)]
+                    for u in g:
+                        self.note(u, y, .5, False)
+                    self.beam(g, y)
+                    xs, at, i = xs + g, at + 1, i + 2
+                    continue
+                (self.note if d > 0 else self.rest)(px(at), y, abs(d))
+                xs.append(px(at))
+                at, i = at + abs(d), i + 1
+        for k in ties:
+            a, b = xs[k], xs[k + 1]
+            self.s.path(f'M {a:.1f} {y + 13} Q {(a + b) / 2:.1f} {y + 29} {b:.1f} {y + 13}', ORANGE, 2.8)
+        return xs
+
+
+def counts(s, x, y, beats=4, w=BEAT, ands=True):
+    for k in range(beats):
+        s.t(x + w * k + 17, y, str(k + 1), INK, 16)
+        if ands:
+            s.t(x + w * (k + .5) + 17, y, 'and', GREY, 14)
+
+
+def written(name, title, r, ands=True, lab=None):
+    """A bar as signs, with the same bar as blocks under it."""
+    s = Pic(560, 200, title)
+    Sheet(s).bar(60, 75, r), blocks(s, 60, 112, r, lab, h=30), counts(s, 60, 170, ands=ands)
+    save(s, name)
+
+
+s = Pic(620, 190, 'The parts of a note: head, stem and tail')
+Sheet(s).note(110, 120, .5)
+s.t(48, 125, 'head', ORANGE), s.t(80, 90, 'stem', BLUE), s.t(162, 92, 'tail', GREEN)
+for x, d, lab in ((260, 4, 'head only'), (350, 2, '+ stem'), (445, 1, '+ filled in'), (545, .5, '+ tail')):
+    Sheet(s).note(x, 120, d), s.t(x + 4, 162, lab, GREY, 13)
+save(s, 'ms-note-parts.svg')
+
+s = Pic(640, 420, 'Whole, half, quarter and eighth notes: each row fills the same bar')
+for j, (d, lab, lab2) in enumerate(((4, 'whole', '4 beats'), (2, 'half', '2 beats'), (1, 'quarter', '1 beat'), (.5, 'eighth', 'half a beat'))):
+    y = 75 + 90 * j
+    s.t(65, y - 8, lab, size=16), s.t(65, y + 12, lab2, GREY, 13)
+    s.line(130, y, 130 + 4 * BEAT + 40, y, '#cbd2d9', 1.4)
+    for k in range(int(4 / d)):
+        s.rect(130 + 120 * d * k + 2, y + 16, 120 * d - 4, 12, '#93c5fd', BLUE, 1.2)
+        Sheet(s).note(130 + 120 * d * k + 22, y, d)
+save(s, 'ms-note-tree.svg')
+
+s = Pic(600, 170, 'Two eighth notes with tails, and the same two joined by a beam')
+Sheet(s).note(80, 100, .5), Sheet(s).note(150, 100, .5)
+s.t(238, 90, '=', size=26)
+Sheet(s).note(310, 100, .5, False), Sheet(s).note(380, 100, .5, False), Sheet(s).beam([310, 380], 100)
+s.t(120, 145, 'two tails', GREY), s.t(352, 145, 'one beam', GREY), s.t(500, 90, 'same sound', GREEN)
+save(s, 'ms-beam.svg')
+
+s = Pic(640, 210, 'The four notes and the rest that is as long as each of them')
+for x, d, lab in ((150, 4, '4 beats'), (280, 2, '2 beats'), (410, 1, '1 beat'), (540, .5, 'half a beat')):
+    Sheet(s).note(x, 72, d), Sheet(s, RED).rest(x, 138, d), s.t(x, 190, lab, GREY, 14)
+s.t(55, 76, 'sound'), s.t(55, 142, 'silence', RED)
+save(s, 'ms-rests.svg')
+
+s = Pic(640, 250, 'A dot adds half of the length')
+for j, (d, a, b) in enumerate(((2, '2 beats', '1 more'), (1, '1 beat', 'half a beat more'))):
+    y = 75 + 105 * j
+    Sheet(s).note(60, y, d), s.t(105, y - 5, '+ dot =', size=14, anchor='start'), Sheet(s).note(190, y, d * 1.5)
+    s.rect(260, y - 28, 110 * d, 34, '#93c5fd', BLUE, 1.8), s.rect(260 + 110 * d, y - 28, 55 * d, 34, '#ffedd5', ORANGE, 1.8)
+    s.t(260 + 55 * d, y - 6, a), s.t(260 + 110 * d + 27.5 * d, y - 6, b if d == 2 else '+ half', ORANGE, 13)
+    s.t(260, y + 28, f'{d * 1.5:g} beats altogether', GREY, 14, 'start')
+save(s, 'ms-dot.svg')
+
+s = Pic(560, 120, 'Example 1: a dotted half note is 3 beats long')
+Sheet(s).note(70, 72, 3)
+for k in range(3):
+    s.rect(140 + 120 * k + 2, 42, 116, 36, '#93c5fd' if k < 2 else '#ffedd5', BLUE if k < 2 else ORANGE, 1.8), s.t(200 + 120 * k, 65, ('1', '2', 'the dot: 3')[k])
+save(s, 'ms-wx1.svg')
+written('ms-wx2.svg', 'Example 2: a dotted quarter, an eighth and a half note fill the bar', [1.5, .5, 2])
+written('ms-wx3.svg', 'Example 3: the jollof rhythm in signs', RHYTHMS['jollof'], lab=['jol', 'lof', 'rice', 'chick', 'en', 'rest'])
+
+s = Pic(560, 200, 'Yam, mango, banana, yam: one, two, three and one sounds in a beat')
+Sheet(s).bar(60, 85, RHYTHMS['fruit'])
+blocks(s, 60, 122, RHYTHMS['fruit'], ['yam', 'man', 'go', 'ba', 'na', 'na', 'yam'], h=30), counts(s, 60, 180, ands=False)
+save(s, 'ms-triplet.svg')
+
+s = Pic(560, 200, 'Example 4: a half note, and then three notes across two beats')
+Sheet(s).bar(60, 85, [2] + [2 / 3] * 3)
+blocks(s, 60, 122, [2] + [2 / 3] * 3, ['2 beats', '2/3', '2/3', '2/3'], h=30), counts(s, 60, 180, ands=False)
+save(s, 'ms-wx4.svg')
+
+s = Pic(620, 170, 'The two numbers at the front of a line of music')
+s.text(50, 82, '4', size=34, weight='700'), s.text(50, 112, '4', size=34, weight='700')
+Sheet(s).bar(85, 85, [1, 1, 1, 1], 60), Sheet(s).bar(325, 85, [2, 1, 1], 60, False)
+s.t(205, 145, 'bar 1', GREY), s.t(445, 145, 'bar 2', GREY)
+save(s, 'ms-time-signature.svg')
+
+s = Pic(640, 420, 'The rhythm of the example song in signs')
+for k, r in enumerate(SONG_RHYTHM):
+    Sheet(s).bar(45 + 290 * (k % 2), 75 + 95 * (k // 2), r, 68), s.t(28 + 290 * (k % 2), 45 + 95 * (k // 2), str(k + 1), GREY, 14)
+save(s, 'ms-song-signs.svg')
+written('ms-mystery-e.svg', 'Mystery E', RHYTHMS['mystery-e'])
+s = Pic(560, 130, 'Mystery F')
+Sheet(s).bar(60, 70, RHYTHMS['mystery-f']), counts(s, 60, 118)
+save(s, 'ms-mystery-f.svg')
+s = Pic(560, 130, 'Answer: quarter, quarter rest, two eighths, quarter')
+Sheet(s).bar(60, 70, [1, -1, .5, .5, 1]), counts(s, 60, 118)
+save(s, 'ms-ans-signs.svg')
+s = Pic(560, 110, 'A bar to read: dotted quarter, eighth, quarter, and a gap')
+Sheet(s).bar(60, 70, [1.5, .5, 1]), s.line(390, 46, 390, 94, '#ffffff', 5), s.line(390, 70, 500, 70, '#cbd2d9', 1.6), s.line(500, 46, 500, 94, INK, 2.4), s.t(445, 64, '?', ORANGE, 26)
+save(s, 'ms-q-gap.svg')
+
+
+# ==== lesson 04: off-beats, syncopation and bell patterns
+assert starts(RHYTHMS['offbeats']) == [1.5, 2.5, 3.5, 4.5]
+assert starts(RHYTHMS['pushed']) == [1, 1.5, 2.5, 3.5, 4.5]                                        # example 2
+assert starts(RHYTHMS['mystery-g']) == [1, 1.5, 2.5, 3, 4] and starts(RHYTHMS['mystery-h']) == [1.5, 2, 3.5, 4]
+near(.5 + 1, 1.5), near(.5 + 2, 2.5), near(1 + .5, 1.5)                                            # example 1
+BELL_32, BELL_12 = [1.5, 1.5, 2, 1, 2], [2, 2, 1, 2, 2, 2, 1]
+assert sum(BELL_32) == 8 and sum(BELL_12) == 12
+hits_32 = [1 + sum(BELL_32[:k]) for k in range(5)]
+hits_12 = [1 + sum(BELL_12[:k]) for k in range(7)]
+assert hits_32 == [1, 2.5, 4, 6, 7] and hits_12 == [1, 3, 5, 6, 8, 10, 12]                         # example 3: 6 and 7 are 2 and 3 of the second bar
+assert sorted(set(hits_12) & {1, 4, 7, 10}) == [1, 10]                                             # example 4
+assert starts([1, .5, 1, .5, 1]) == [1, 2, 2.5, 3.5, 4]                                            # the pushed question of the song
+assert starts([1.5, 1, 1, .5]) == [1, 2.5, 3.5, 4.5] and [1 + sum((3, 3, 2, 2, 2)[:k]) for k in range(5)] == [1, 4, 7, 9, 11]      # the quiz
+assert {1, 4, 7, 9, 11} & {1, 4, 7, 10} == {1, 4, 7}
+
+
+def bell(vol=.6, f=830):
+    return tone(f, .35, vol, ((1, 1), (1.51, .6), (2.63, .35), (3.9, .2)), 11)
+
+
+def bell_track(name, gaps, unit, foot, times):
+    """A bell pattern over a low drum. `unit` is the seconds of one unit of the gaps, and the foot comes every `foot` units."""
+    n = sum(gaps)
+    t = Track((n * times + n / 2) * unit + .6)
+    lead = n / 2 * unit                                    # the foot alone first
+    for i in range(int(n * (times + .5) / foot)):
+        t.put(i * foot * unit, drum(.9)), t.put(i * foot * unit, [v * .25 for v in click(False)])
+    for k in range(times):
+        at = lead + k * n * unit
+        for j, g in enumerate(gaps):
+            t.put(at, bell(.7 if j == 0 else .5))
+            at += g * unit
+    t.save(name)
+
+
+def pushed_song(name):
+    """The tune with the third note of bars 1, 3 and 5 half a beat early."""
+    keep = [TUNE[k] for k in (0, 2, 4)]
+    for k in (0, 2, 4):
+        TUNE[k] = [(n, d) for (n, _), d in zip(TUNE[k], (1, .5, 1, .5, 1))]
+    song(name, {'beat', 'tune'})
+    TUNE[0], TUNE[2], TUNE[4] = keep
+
+
+sounds('04', [(rhythm, 'offbeats', 75, 4), (band, 'hats-on', 2, False, (0,)), (band, 'hats-off', 2, False, (.5,)),
+              (rhythm, 'straight', 90, 4), (rhythm, 'pushed', 90, 4), (pushed_song, 'song-pushed'),
+              (bell_track, 'bell-32-slow', BELL_32, .7, 1, 3), (bell_track, 'bell-32', BELL_32, .36, 1, 4),
+              (bell_track, 'bell-12-slow', BELL_12, .36, 3, 3), (bell_track, 'bell-12', BELL_12, .19, 3, 5),
+              (rhythm, 'mystery-g', 80, 4), (rhythm, 'mystery-h', 80, 4)])
+
+s = Pic(600, 150, 'The off-beats are the places halfway between the beats')
+for k in range(4):
+    s.circle(75 + 130 * k, 60, 17, '#cbd2d9'), s.t(75 + 130 * k, 66, str(k + 1), INK, 17)
+    s.circle(140 + 130 * k, 60, 17, ORANGE), s.t(140 + 130 * k, 65, 'and', '#ffffff', 13)
+s.t(75, 115, 'beat', GREY), s.t(140, 115, 'off-beat', ORANGE)
+save(s, 'ms-offbeats.svg')
+
+s = Pic(640, 210, 'A seesaw: one child is down on the beat, the other on the and')
+for x, up, lab, c in ((165, 1, 'on "one"', BLUE), (475, -1, 'on "and"', ORANGE)):
+    s.poly([(x - 18, 150), (x + 18, 150), (x, 112)], '#cbd2d9')
+    s.line(x - 110, 112 + 32 * up, x + 110, 112 - 32 * up, INK, 6)
+    for side, col in ((-1, BLUE), (1, ORANGE)):
+        cx, cy = x + 92 * side, 112 - 27 * up * side
+        s.rect(cx - 11, cy - 34, 22, 30, col), s.circle(cx, cy - 46, 11, col)
+    s.line(x - 130, 150, x + 130, 150, GREY, 1.5), s.t(x, 188, lab, c, 16)
+save(s, 'ms-seesaw.svg')
+
+s = Pic(620, 230, 'The hi-hat on the beats, and the hi-hat between them')
+for j, (off, lab) in enumerate(((0, 'on the beat'), (.5, 'off the beat'))):
+    y = 25 + 85 * j
+    s.t(62, y + 26, lab, size=14), grid(s, 130, y, counts=j == 1, ands=True)
+    for k in range(4):
+        s.circle(130 + BEAT * (k + off) + 14, y + 20, 11, ORANGE if off else BLUE)
+save(s, 'ms-hats.svg')
+
+
+def tie_pic(name, title, parts, lab, w=BEAT):
+    s = Pic(560, 170, title)
+    r = [-abs(p) if p < 0 else p for p in parts]
+    sh, at = Sheet(s), 0
+    s.line(60, 75, 500, 75, '#cbd2d9', 1.6)
+    xs = []
+    for d in r:
+        x = 60 + w * at + 17
+        sh.note(x, 75, d), xs.append(x)
+        at += d
+    s.path(f'M {xs[0]} 88 Q {(xs[0] + xs[1]) / 2} 106 {xs[1]} 88', ORANGE, 2.8)
+    blocks(s, 60, 112, [sum(parts)], [lab], h=32)
+    save(s, name)
+
+
+tie_pic('ms-tie.svg', 'Example 1: an eighth tied to a quarter is one sound of 1.5 beats', [.5, 1], 'one sound: 1.5 beats')
+
+s = Pic(560, 280, 'Four sounds on the beat, and four of five pushed off it')
+for j, n in enumerate(('straight', 'pushed')):
+    y = 25 + 125 * j
+    grid(s, 60, y, ands=True, h=36), blocks(s, 60, y, RHYTHMS[n], h=36)
+    for c in starts(RHYTHMS[n]):
+        s.circle(60 + BEAT * (c - 1) + 14, y + 52 - 78 + 18, 5, ORANGE if c % 1 else BLUE)
+save(s, 'ms-pushed.svg')
+
+s = Pic(600, 260, 'The question of the example song, straight and pushed')
+for j, (r, lab) in enumerate((([1, 1, .5, .5, 1], 'before'), ([1, .5, 1, .5, 1], 'pushed'))):
+    y = 65 + 110 * j
+    s.t(48, y + 5, lab, size=14), Sheet(s).bar(100, y, r), counts(s, 100, y + 46)
+s.rect(100 + 1.5 * BEAT + 2, 128, 32, 66, ORANGE, opacity=.2)
+save(s, 'ms-song-pushed.svg')
+
+
+def pulses(s, x, y, n, hits, foot, w, group=None, num=True):
+    """A row of equal boxes. A hit is filled, and an orange dot below marks the foot."""
+    for k in range(n):
+        s.rect(x + w * k + 2, y, w - 4, 34, BLUE if k in hits else '#f1f5f9', '#94a3b8', 1.2)
+        if k % foot == 0:
+            s.circle(x + w * (k + .5), y + 50, 6, ORANGE)
+        if num:
+            s.t(x + w * (k + .5), y + 22, str(k + 1), '#ffffff' if k in hits else GREY, 13)
+    for g in range(0, n + 1, group or n + 1):
+        s.line(x + w * g, y - 8, x + w * g, y + 58, INK, 2.2)
+
+
+s = Pic(660, 170, 'The three-two bell over two bars')
+P32 = [int(2 * (h - 1)) for h in hits_32]
+assert P32 == [0, 3, 6, 10, 12]
+pulses(s, 26, 42, 16, P32, 2, 38, 8, False)
+for k in range(16):
+    s.t(26 + 38 * (k + .5), 122, str(k % 8 // 2 + 1) if k % 2 == 0 else 'and', INK if k % 2 == 0 else GREY, 14 if k % 2 == 0 else 11)
+s.t(178, 24, 'bar 1: three hits', BLUE), s.t(482, 24, 'bar 2: two hits', BLUE), s.t(330, 152, 'orange dots: your foot', ORANGE, 13)
+save(s, 'ms-bell-32.svg')
+
+s = Pic(560, 380, 'The twelve-pulse bell drawn as a clock')
+cx, cy, R = 280, 190, 138
+P = [(cx + R * math.sin(math.pi * k / 6), cy - R * math.cos(math.pi * k / 6)) for k in range(12)]
+s.add(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#cbd2d9" stroke-width="2"/>')
+s.poly([P[k] for k in (0, 3, 6, 9)], 'none', ORANGE, 2.2)
+for k, (x, y) in enumerate(P):
+    hit = k + 1 in hits_12
+    s.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="19" fill="{BLUE if hit else "#ffffff"}" stroke="{BLUE if hit else "#94a3b8"}" stroke-width="2"/>')
+    s.t(x, y + 6, str(k + 1), '#ffffff' if hit else GREY, 16)
+s.t(cx, cy - 4, 'blue: the bell', BLUE), s.t(cx, cy + 18, 'corners: your foot', ORANGE)
+save(s, 'ms-bell-12.svg')
+
+s = Pic(660, 120, 'Example 4: the bell and the foot meet on pulses 1 and 10')
+pulses(s, 30, 28, 12, [h - 1 for h in hits_12], 3, 50)
+for k in (1, 10):
+    s.rect(30 + 50 * (k - 1), 20, 50, 78, 'none', GREEN, 2.6)
+save(s, 'ms-bell-meet.svg')
+s = Pic(660, 110, 'A twelve-pulse pattern with hits on 1, 4, 7, 9 and 11')
+pulses(s, 30, 25, 12, [0, 3, 6, 8, 10], 3, 50)
+save(s, 'ms-q-bell.svg')
+one_bar('ms-q-syncopated.svg', 'Lengths 1.5, 1, 1 and half', [1.5, 1, 1, .5], ands=True)
+one_bar('ms-mystery-g.svg', 'Mystery G', RHYTHMS['mystery-g'], ands=True)
+one_bar('ms-mystery-h.svg', 'Mystery H', RHYTHMS['mystery-h'], ['rest', '0.5', '1', 'rest', '0.5', '1'], ands=True)
+
+
+# ==== lesson 05: high and low
+near(1320 / 3, 440), near(2 * 261.63, 523.26), near(440 / 2 / 2, 110), near(110 * 2 * 2 * 2, 880)  # examples 1 to 4
+near(750 / 3, 250), near(98 * 2, 196), near(880 / 2 / 2, 220)                                      # your turns
+near(500 / 2, 250), near(2 * 330, 660), near(784 / 2 / 2, 196), near(55 * 2 ** 3, 440)             # the quiz
+CEG = [('C4', 261.63), ('E4', 329.63), ('G4', 392.0)]
+for n, f in CEG:
+    near(round(hz(midi(n)), 2), f)
+near(hz(midi('A2')), 110), near(hz(midi('A5')), 880)
+
+
+def notes(name, seq):
+    """Notes one after another: (frequency or a list of them, seconds, loudness)."""
+    t, at = Track(sum(d for _, d, _ in seq) + .5), 0
+    for f, d, v in seq:
+        for g in f if isinstance(f, list) else [f]:
+            if g:
+                t.put(at, tone(g, d * .95, v, fade=1.2))
+        at += d
+    t.save(name)
+
+
+def tune_heights(name):
+    """Bars 1 and 2 of the song: low, then an octave higher, then both together."""
+    b, t = 60 / BPM, Track(24 * 60 / BPM + 1)
+    for k, shift in enumerate(((-12,), (0,), (-12, 0))):
+        at = k * 8 * b
+        for n, d in TUNE[0] + TUNE[1]:
+            for h in shift:
+                t.put(at, tone(hz(midi(n) + h), d * b * .97, .5, fade=1.8))
+            at += d * b
+    t.save(name)
+
+
+sounds('05', [(notes, 'low-loud-high-soft', [(147, 1.6, .9), (0, .3, 0), (880, 1.6, .12)]),
+              (notes, 'octave', [(220, 1.4, .5), (440, 1.4, .5), (0, .4, 0), ([220, 440], 2.4, .4)]),
+              (notes, 'not-octave', [(220, 1.4, .5), (233.08, 1.4, .5), (0, .4, 0), ([220, 233.08], 2.4, .4)]),
+              (notes, 'ladder-a', [(f, 1.3, .5) for f in (110, 220, 440, 880)]),
+              (notes, 'c-e-g', [(f, 1, .5) for _, f in CEG] + [(0, .3, 0), ([f for _, f in CEG], 3, .4)]),
+              (tune_heights, 'tune-heights'),
+              (notes, 'mystery-i', [(440, 1.2, .5), (330, 1.2, .5), (0, 1.2, 0), (262, 1.2, .5), (524, 1.2, .5), (0, 1.2, 0), (392, 1.2, .7), (440, 1.2, .15)])])
+
+
+def wave(s, x, y, w, cycles, h, color, sw=3):
+    n = int(cycles * 24)
+    s.path('M ' + ' L '.join(f'{x + w * i / n:.1f} {y - h * math.sin(2 * math.pi * cycles * i / n):.1f}' for i in range(n + 1)), color, sw)
+
+
+s = Pic(640, 240, 'A mosquito wing shakes fast, and a generator shakes slowly')
+s.t(85, 65, 'mosquito', BLUE, 16), s.t(85, 87, 'fast: high', GREY, 13), wave(s, 170, 70, 440, 24, 26, BLUE, 2.2)
+s.t(85, 165, 'generator', ORANGE, 16), s.t(85, 187, 'slow: low', GREY, 13), wave(s, 170, 170, 440, 4, 26, ORANGE)
+s.t(390, 228, 'the same short moment of time', GREY, 13)
+save(s, 'ms-fast-slow.svg')
+
+s = Pic(640, 290, 'High or low is one question, loud or soft is another')
+for i, (cyc, a) in enumerate(((3, 'low'), (9, 'high'))):
+    s.t(235 + 270 * i, 25, a, size=16)
+    for j, (h, b) in enumerate(((36, 'loud'), (11, 'soft'))):
+        s.rect(115 + 270 * i, 40 + 118 * j, 240, 105, '#f8fafc', '#cbd2d9', 1.4), wave(s, 130 + 270 * i, 92 + 118 * j, 210, cyc, h, (ORANGE, BLUE)[i], 2.6)
+        s.t(58, 97 + 118 * j, b, size=16)
+save(s, 'ms-loud-high.svg')
+
+s = Pic(640, 230, 'A ruler over the edge of a table: long shakes slowly, short shakes fast')
+for i, (out, lab, c) in enumerate(((170, 'long: slow, low', ORANGE), (70, 'short: fast, high', BLUE))):
+    x = 20 + 320 * i
+    s.rect(x, 90, 100, 14, '#cbd5e1', INK, 1.6), s.rect(x + 12, 104, 12, 85, '#cbd5e1', INK, 1.4)
+    s.rect(x + 40, 82, 60, 8, '#fde68a', INK, 1.4)
+    for d in (-1, 1):
+        s.path(f'M {x + 100} 86 Q {x + 100 + out * .55:.0f} 86 {x + 100 + out} {86 + d * out * .2:.0f}', '#cbd2d9' if d < 0 else c, 5)
+    s.t(x + 140, 215, lab, c, 15)
+save(s, 'ms-ruler.svg')
+
+s = Pic(640, 150, 'Example 1: 1320 shakes in 3 seconds are 440 in each second')
+for k in range(3):
+    s.rect(40 + 190 * k, 35, 184, 46, '#dbeafe', BLUE, 1.8), s.t(132 + 190 * k, 64, '440 shakes', BLUE), s.t(132 + 190 * k, 105, f'second {k + 1}', GREY, 13)
+s.t(320, 136, '1320 shakes altogether', size=15)
+save(s, 'ms-hx1.svg')
+
+s = Pic(640, 270, 'Two notes an octave apart line up again and again')
+for j, (cyc, c, lab) in enumerate(((4, ORANGE, '220 Hz'), (8, BLUE, '440 Hz'))):
+    y = 65 + 105 * j
+    s.t(60, y + 5, lab, c, 16), wave(s, 120, y, 480, cyc, 32, c)
+for k in range(5):
+    s.line(120 + 120 * k, 22, 120 + 120 * k, 212, GREEN, 1.8, '5 4')
+s.t(360, 245, 'each time the low one shakes once, the high one shakes twice', GREEN)
+save(s, 'ms-octave-waves.svg')
+
+s = Pic(640, 290, 'The ladder of As: 110, 220, 440, 880')
+for k, f in enumerate((110, 220, 440, 880)):
+    h = f / 880 * 190
+    s.rect(70 + 140 * k, 235 - h, 80, h, '#93c5fd', BLUE, 1.8), s.t(110 + 140 * k, 226 - h, f'{f} Hz', size=15)
+    if k:
+        s.t(40 + 140 * k, 262, 'times 2', ORANGE)
+s.line(50, 235, 600, 235, INK, 2), s.t(320, 284, 'each step is one octave', GREY, 13)
+save(s, 'ms-ladder.svg')
+
+
+def octaves(name, title, vals, up=True):
+    """Frequencies joined by arrows, one octave each."""
+    s = Pic(640, 120, title)
+    d = 560 / len(vals)
+    for k, v in enumerate(vals):
+        x = 40 + d * (k + .5)
+        s.rect(x - 52, 50, 104, 42, '#dbeafe' if k < len(vals) - 1 else '#dcfce7', BLUE if k < len(vals) - 1 else GREEN, 1.8), s.t(x, 77, f'{v} Hz', size=15)
+        if k:
+            s.arr(x - d + 58, 71, 0, d - 116, None, ORANGE), s.t(x - d / 2, 40, 'times 2' if up else 'halve', ORANGE, 13)
+    save(s, name)
+
+
+octaves('ms-hx2.svg', 'Example 2: one octave above middle C', ['261.63', '523.26'])
+octaves('ms-hx3.svg', 'Example 3: two octaves below 440', ['440', '220', '110'], False)
+octaves('ms-q-octaves.svg', 'Two octaves below 784', ['784', '392', '196'], False)
+octaves('ms-hx4.svg', 'Example 4: three octaves from 110 to 880', ['110', '220', '440', '880'])
+
+s = Pic(640, 200, 'Middle C, E and G by their frequencies')
+fx = lambda f: 60 + (f - 240) * 3.2  # noqa: E731
+s.line(50, 110, 600, 110, INK, 2)
+for n, f in CEG:
+    s.circle(fx(f), 110, 13, BLUE), s.t(fx(f), 80, 'middle C' if n == 'C4' else n[0], size=17), s.t(fx(f), 150, f'{f:.2f} Hz', GREY)
+s.t(75, 185, 'lower', GREY, 13), s.t(575, 185, 'higher', GREY, 13)
+save(s, 'ms-ceg.svg')
+
+
+# ==== lesson 06: the keyboard
+SHARPS = {1: ('C♯', 'D♭'), 3: ('D♯', 'E♭'), 6: ('F♯', 'G♭'), 8: ('G♯', 'A♭'), 10: ('A♯', 'B♭')}
+assert midi('G4') - midi('C4') == 7 and midi('G4') - midi('D4') == 5 and midi('C5') - midi('E4') == 8                       # examples 2 to 4
+assert midi('C5') - midi('C4') == 12 and midi('A4') - midi('E4') == 5 and midi('F4') - midi('C4') == 5 and midi('D5') - midi('B4') == 3
+assert midi('F4') - midi('E4') == 1 == midi('C5') - midi('B4') and midi('B4') - midi('G4') == 4 and midi('C5') - midi('A4') == 3
+assert SHARPS[midi('A4') + 1 - 60] == ('A♯', 'B♭') and SHARPS[midi('E4') - 1 - 60] == ('D♯', 'E♭')
+assert [n[0] for n, _ in TUNE[0] + TUNE[1]] == list('EGGAGDED')
+MYSTERY_K = ['C4', 'F4', 'A4', 'C5']                       # each after middle C: 5, 9 and 12 half steps up
+assert [midi(n) - 60 for n in MYSTERY_K] == [0, 5, 9, 12]
+
+
+def slow_bars(name):
+    """Bars 1 and 2 of the tune at half speed, with a click on each beat."""
+    b, at, t = 1.0, 4.0, Track(13)
+    for i in range(12):
+        t.put(i * b, [v * .3 for v in click(i % 4 == 0)])
+    for n, d in TUNE[0] + TUNE[1]:
+        t.put(at, tone(hz(midi(n)), d * b * .97, .5, fade=1.6))
+        at += d * b
+    t.save(name)
+
+
+sounds('06', [(notes, 'all-cs', [(hz(midi(n)), 1.2, .5) for n in ('C3', 'C4', 'C5', 'C6')]),
+              (notes, 'seven-letters', [(hz(midi(n)), .7, .5) for n in ('C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5')]),
+              (notes, 'half-steps', [(hz(m), .5, .5) for m in range(60, 73)]),
+              (slow_bars, 'song-slow'),
+              (notes, 'mystery-k', [x for n in MYSTERY_K[1:] for x in ((hz(60), 1.2, .5), (hz(midi(n)), 1.6, .5), (0, 1, 0))])])
+
+
+def keys(s, x, y, octaves=1, w=52, h=150, fill=None, label=None, black=None, extra=1):
+    """A keyboard from a C up. fill: colour for each half step from the first C. Returns the middle of each key."""
+    fill, label, black, mid = fill or {}, label or {}, black or {}, {}
+    white = [12 * o + k for o in range(octaves) for k in (0, 2, 4, 5, 7, 9, 11)] + [12 * octaves + k for k in (0, 2, 4)[:extra]]
+    for i, m in enumerate(white):
+        s.rect(x + w * i, y, w, h, fill.get(m, '#ffffff'), INK, 1.6)
+        mid[m] = (x + w * (i + .5), y + h - 16)
+        if m in label:
+            s.t(mid[m][0], y + h - 14, label[m], size=16 if len(label[m]) < 3 else 12)
+    for i, m in enumerate(white[:-1]):
+        if white[i + 1] - m == 2:
+            s.rect(x + w * (i + 1) - w * .3, y, w * .6, h * .6, fill.get(m + 1, INK), INK, 1.6)
+            mid[m + 1] = (x + w * (i + 1), y + h * .6 - 12)
+            if m + 1 in black:
+                for j, lab in enumerate(black[m + 1]):
+                    s.t(x + w * (i + 1), y + h * .6 - 30 + 18 * j, lab, '#ffffff' if m + 1 not in fill else INK, 13)
+    return mid
+
+
+NAMES = {0: 'C', 2: 'D', 4: 'E', 5: 'F', 7: 'G', 9: 'A', 11: 'B', 12: 'C', 14: 'D', 16: 'E', 17: 'F', 19: 'G', 21: 'A', 23: 'B', 24: 'C'}
+s = Pic(640, 230, 'The black keys come in groups of two and three')
+keys(s, 20, 55, 2, 40, 140)
+for o in (0, 1):
+    a = 20 + 280 * o
+    s.path(f'M {a + 26} 48 L {a + 26} 38 L {a + 94} 38 L {a + 94} 48', ORANGE, 2.6), s.t(a + 60, 28, 'two', ORANGE, 16)
+    s.path(f'M {a + 146} 48 L {a + 146} 38 L {a + 254} 38 L {a + 254} 48', BLUE, 2.6), s.t(a + 200, 28, 'three', BLUE, 16)
+s.t(60, 218, 'lower', GREY, 13), s.t(580, 218, 'higher', GREY, 13)
+save(s, 'ms-keys-groups.svg')
+
+s = Pic(640, 230, 'Every C is just left of a group of two black keys')
+keys(s, 20, 30, 2, 40, 140, {0: '#fdba74', 12: '#fdba74', 24: '#fdba74'}, {0: 'C', 12: 'C', 24: 'C'})
+s.path('M 40 185 Q 180 225 318 185', ORANGE, 2.4), s.path('M 322 185 Q 460 225 600 185', ORANGE, 2.4)
+s.t(180, 224, 'one octave', ORANGE), s.t(460, 224, 'one octave', ORANGE)
+save(s, 'ms-keys-c.svg')
+
+s = Pic(640, 210, 'The seven letters, and then C again')
+keys(s, 112, 20, 1, 52, 170, {0: '#fdba74', 12: '#fdba74'}, {k: v for k, v in NAMES.items() if k <= 12})
+save(s, 'ms-keys-letters.svg')
+
+s = Pic(640, 230, 'Middle C is C4, and the number goes up at every C')
+keys(s, 20, 30, 2, 40, 140, {12: '#fdba74'}, {k: v + str(3 + k // 12) for k, v in NAMES.items()})
+s.t(320, 205, 'middle C', ORANGE, 16)
+save(s, 'ms-keys-numbers.svg')
+
+
+def path_keys(name, title, a, b):
+    """One octave and a bit, with the small steps from a to b counted in order."""
+    s = Pic(640, 235, title)
+    fill = {a: '#fdba74', b: '#86efac'}
+    mid = keys(s, 60, 60, 1, 52, 150, fill, {k: v for k, v in NAMES.items() if k <= 16}, extra=3)
+    d = 1 if b > a else -1
+    for i, m in enumerate(range(a, b, d)):
+        x1, x2 = mid[m][0], mid[m + d][0]
+        s.path(f'M {x1:.0f} 52 Q {(x1 + x2) / 2:.0f} 22 {x2:.0f} 52', BLUE, 2.2), s.t((x1 + x2) / 2, 28, str(i + 1), BLUE, 13)
+    save(s, name)
+
+
+s = Pic(640, 235, 'Half steps: E to F, G to G sharp, and B to C. A whole step: C to D')
+mid = keys(s, 112, 60, 1, 52, 150, None, {k: v for k, v in NAMES.items() if k <= 12})
+for a, b, lab, c in ((0, 2, 'whole', ORANGE), (4, 5, 'half', BLUE), (7, 8, 'half', BLUE), (11, 12, 'half', BLUE)):
+    x1, x2 = mid[a][0], mid[b][0]
+    s.path(f'M {x1:.0f} 52 Q {(x1 + x2) / 2:.0f} 26 {x2:.0f} 52', c, 2.6), s.t((x1 + x2) / 2, 28, lab, c, 14)
+save(s, 'ms-keys-steps.svg')
+
+s = Pic(640, 260, 'Each black key has a sharp name and a flat name')
+keys(s, 40, 20, 1, 70, 220, None, {k: v for k, v in NAMES.items() if k <= 12}, SHARPS)
+save(s, 'ms-keys-sharps.svg')
+s = Pic(640, 260, 'Example 1: the black key to the right of F')
+keys(s, 40, 20, 1, 70, 220, {5: '#fdba74', 6: '#86efac', 7: '#fdba74'}, {k: v for k, v in NAMES.items() if k <= 12}, {6: SHARPS[6]})
+save(s, 'ms-kx1.svg')
+path_keys('ms-kx2.svg', 'Example 2: seven half steps from C to G', 0, 7)
+path_keys('ms-kx3.svg', 'Example 3: five half steps up from D is G', 2, 7)
+path_keys('ms-kx4.svg', 'Example 4: eight half steps from E to the next C', 4, 12)
+path_keys('ms-q-steps.svg', 'Four half steps from G to B', 7, 11)
+s = Pic(640, 210, 'Two keys to name: a white one and a black one')
+keys(s, 112, 20, 1, 52, 170, {5: '#fdba74', 10: '#86efac'}, {5: '?'}, {10: ('?',)})
+save(s, 'ms-q-name.svg')
+
+s = Pic(640, 300, 'The first two bars of the song on the keyboard')
+keys(s, 112, 20, 1, 52, 130, {2: '#bfdbfe', 4: '#bfdbfe', 7: '#bfdbfe', 9: '#bfdbfe'}, {k: v for k, v in NAMES.items() if k <= 12})
+x0 = 100
+for n, d in TUNE[0] + TUNE[1]:
+    s.rect(x0 + 2, 190, 55 * d - 4, 40, '#93c5fd', BLUE, 1.6), s.t(x0 + 55 * d / 2, 216, n[0], size=17)
+    x0 += 55 * d
+for k in range(8):
+    s.t(100 + 55 * (k + .5), 256, str(k % 4 + 1), GREY, 14)
+s.line(320, 180, 320, 264, INK, 2.2), s.t(210, 285, 'bar 1', GREY, 13), s.t(430, 285, 'bar 2', GREY, 13)
+save(s, 'ms-keys-song.svg')
