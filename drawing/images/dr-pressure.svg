@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img">
+<title>Light lines first, dark lines last</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="35.0" x2="350.0" y2="35.0" stroke="#b8c2cc" stroke-width="1.3"/>
+<text x="372.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">light: searching</text>
+<line x1="40.0" y1="75.0" x2="350.0" y2="75.0" stroke="#7b8794" stroke-width="2.2"/>
+<text x="372.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">middle: choosing</text>
+<line x1="40.0" y1="115.0" x2="350.0" y2="115.0" stroke="#1f2933" stroke-width="4"/>
+<text x="372.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">dark: sure</text>
+</svg>

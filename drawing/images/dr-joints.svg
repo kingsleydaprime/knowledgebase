@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 330" width="690" height="330" role="img">
+<title>The three joints and the curves they draw</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="190.0" y2="225.0" stroke="#a86b3c" stroke-width="26"/>
+<line x1="190.0" y1="225.0" x2="300.0" y2="200.0" stroke="#a86b3c" stroke-width="20"/>
+<line x1="300.0" y1="200.0" x2="345.0" y2="192.0" stroke="#a86b3c" stroke-width="13"/>
+<circle cx="70.0" cy="270.0" r="15" fill="#fde68a" stroke="#1f2933"/>
+<circle cx="190.0" cy="225.0" r="12" fill="#fde68a" stroke="#1f2933"/>
+<circle cx="300.0" cy="200.0" r="8" fill="#fde68a" stroke="#1f2933"/>
+<text x="70.0" y="312.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shoulder</text>
+<text x="190.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">elbow</text>
+<text x="296.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wrist</text>
+<path d="M 340.4 221.5 L 341.0 220.1 L 341.7 218.7 L 342.3 217.3 L 342.8 215.9 L 343.3 214.5 L 343.8 213.1 L 344.2 211.6 L 344.6 210.1 L 344.9 208.6 L 345.1 207.1 L 345.4 205.6 L 345.5 204.1 L 345.6 202.6 L 345.7 201.1 L 345.7 199.6 L 345.7 198.1 L 345.6 196.6 L 345.4 195.1 L 345.2 193.6 L 345.0 192.1 L 344.7 190.6 L 344.4 189.1 L 344.0 187.6 L 343.6 186.2 L 343.1 184.7 L 342.6 183.3 L 342.0 181.9 L 341.4 180.5 L 340.7 179.2 L 340.0 177.8 L 339.2 176.5 L 338.4 175.2 L 337.6 174.0 L 336.7 172.7 L 335.8 171.5 L 334.8 170.4 L 333.8 169.2 L 332.8 168.1 L 331.7 167.1 L 330.6 166.0" stroke="#dc2626" stroke-width="3.5" fill="none"/>
+<path d="M 343.8 263.3 L 344.6 259.8 L 345.3 256.3 L 346.0 252.8 L 346.6 249.2 L 347.1 245.7 L 347.5 242.1 L 347.9 238.5 L 348.2 235.0 L 348.3 231.4 L 348.4 227.8 L 348.5 224.2 L 348.4 220.6 L 348.3 217.0 L 348.0 213.4 L 347.7 209.8 L 347.4 206.2 L 346.9 202.7 L 346.3 199.1 L 345.7 195.6 L 345.0 192.1 L 344.2 188.5 L 343.4 185.1 L 342.4 181.6 L 341.4 178.1 L 340.3 174.7 L 339.1 171.3 L 337.8 167.9 L 336.5 164.6 L 335.1 161.3 L 333.6 158.0 L 332.1 154.8 L 330.4 151.6 L 328.7 148.4 L 327.0 145.3 L 325.1 142.2 L 323.2 139.2 L 321.2 136.2 L 319.2 133.2 L 317.1 130.3 L 314.9 127.4" stroke="#d97706" stroke-width="3.5" fill="none"/>
+<path d="M 355.8 270.0 L 355.8 265.3 L 355.7 260.5 L 355.5 255.8 L 355.2 251.1 L 354.9 246.3 L 354.4 241.6 L 353.9 236.9 L 353.3 232.2 L 352.7 227.5 L 351.9 222.8 L 351.1 218.2 L 350.2 213.5 L 349.2 208.9 L 348.2 204.2 L 347.1 199.6 L 345.8 195.1 L 344.6 190.5 L 343.2 185.9 L 341.8 181.4 L 340.3 176.9 L 338.7 172.5 L 337.0 168.0 L 335.3 163.6 L 333.5 159.2 L 331.6 154.9 L 329.7 150.6 L 327.7 146.3 L 325.6 142.0 L 323.4 137.8 L 321.2 133.6 L 318.9 129.5 L 316.5 125.4 L 314.1 121.3 L 311.6 117.3 L 309.1 113.3 L 306.4 109.3 L 303.7 105.4 L 301.0 101.6 L 298.1 97.8 L 295.3 94.0" stroke="#059669" stroke-width="3.5" fill="none"/>
+<line x1="385.0" y1="40.0" x2="410.0" y2="40.0" stroke="#dc2626" stroke-width="4"/>
+<text x="418.0" y="45.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">wrist: short, bent line</text>
+<line x1="385.0" y1="68.0" x2="410.0" y2="68.0" stroke="#d97706" stroke-width="4"/>
+<text x="418.0" y="73.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">elbow: longer line</text>
+<line x1="385.0" y1="96.0" x2="410.0" y2="96.0" stroke="#059669" stroke-width="4"/>
+<text x="418.0" y="101.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">shoulder: long, nearly straight line</text>
+</svg>

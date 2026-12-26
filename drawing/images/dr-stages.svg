@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img">
+<title>A cup growing from a box to a shaded drawing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="52.0" width="96.0" height="128.0" fill="none" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<line x1="78.0" y1="36.0" x2="78.0" y2="196.0" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="84.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. a light box</text>
+<rect x="198.0" y="52.0" width="96.0" height="128.0" fill="none" stroke="#9aa5b1" stroke-width="1.6" fill-opacity="1"/>
+<line x1="246.0" y1="36.0" x2="246.0" y2="196.0" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<ellipse cx="246.0" cy="52.0" rx="48.0" ry="12.0" fill="none" stroke="#9aa5b1" stroke-width="1.8"/>
+<ellipse cx="246.0" cy="180.0" rx="48.0" ry="15.2" fill="none" stroke="#9aa5b1" stroke-width="1.8"/>
+<path d="M 294.0 76.0 C 342.0 68.0 342.0 154.4 294.0 148" stroke="#d97706" stroke-width="1.8" fill="none"/>
+<path d="M 294.0 90.4 C 324.4 85.6 324.4 136.8 294.0 133.6" stroke="#d97706" stroke-width="1.8" fill="none"/>
+<text x="252.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. simple shapes</text>
+<rect x="366.0" y="52.0" width="96.0" height="128.0" fill="none" stroke="#9aa5b1" stroke-width="1.6" fill-opacity="1"/>
+<line x1="414.0" y1="36.0" x2="414.0" y2="196.0" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<ellipse cx="414.0" cy="52.0" rx="48.0" ry="12.0" fill="none" stroke="#9aa5b1" stroke-width="1.8"/>
+<ellipse cx="414.0" cy="180.0" rx="48.0" ry="15.2" fill="none" stroke="#9aa5b1" stroke-width="1.8"/>
+<path d="M 366.0 52 L 366.0 180 A 48.0 15.2 0 0 0 462.0 180 L 462.0 52" stroke="#1f2933" stroke-width="3" fill="none"/>
+<ellipse cx="414.0" cy="52.0" rx="48.0" ry="12.0" fill="none" stroke="#1f2933" stroke-width="3"/>
+<path d="M 462.0 76.0 C 510.0 68.0 510.0 154.4 462.0 148" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 462.0 90.4 C 492.4 85.6 492.4 136.8 462.0 133.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="420.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. the real edges</text>
+<path d="M 534.0 52 L 534.0 180 A 48.0 15.2 0 0 0 630.0 180 L 630.0 52 A 48.0 12.0 0 0 1 534.0 52 Z" stroke="none" stroke-width="0" fill="#f1f5f9"/>
+<line x1="589.2" y1="67.9" x2="589.2" y2="192.0" stroke="#52606d" stroke-width="1.1"/>
+<line x1="594.7" y1="67.6" x2="594.7" y2="191.7" stroke="#52606d" stroke-width="1.1"/>
+<line x1="598.5" y1="67.3" x2="598.5" y2="191.3" stroke="#52606d" stroke-width="1.1"/>
+<line x1="601.7" y1="66.9" x2="601.7" y2="190.9" stroke="#52606d" stroke-width="1.1"/>
+<line x1="604.8" y1="66.6" x2="604.8" y2="190.4" stroke="#52606d" stroke-width="1.1"/>
+<line x1="607.6" y1="66.1" x2="607.6" y2="189.9" stroke="#52606d" stroke-width="1.1"/>
+<line x1="610.3" y1="65.7" x2="610.3" y2="189.3" stroke="#52606d" stroke-width="1.1"/>
+<line x1="612.9" y1="65.2" x2="612.9" y2="188.6" stroke="#52606d" stroke-width="1.1"/>
+<line x1="615.4" y1="64.6" x2="615.4" y2="187.9" stroke="#52606d" stroke-width="1.1"/>
+<line x1="617.8" y1="64.0" x2="617.8" y2="187.1" stroke="#52606d" stroke-width="1.1"/>
+<line x1="620.2" y1="63.3" x2="620.2" y2="186.2" stroke="#52606d" stroke-width="1.1"/>
+<line x1="622.4" y1="62.5" x2="622.4" y2="185.2" stroke="#52606d" stroke-width="1.1"/>
+<line x1="624.7" y1="61.5" x2="624.7" y2="183.9" stroke="#52606d" stroke-width="1.1"/>
+<line x1="626.9" y1="60.3" x2="626.9" y2="182.4" stroke="#52606d" stroke-width="1.1"/>
+<line x1="629.0" y1="58.4" x2="629.0" y2="180.0" stroke="#52606d" stroke-width="1.1"/>
+<path d="M 534.0 52 A 48.0 12.0 0 0 1 630.0 52 A 48.0 12.0 0 0 1 534.0 52 Z" stroke="none" stroke-width="0" fill="#cbd5e1"/>
+<path d="M 534.0 52 L 534.0 180 A 48.0 15.2 0 0 0 630.0 180 L 630.0 52" stroke="#1f2933" stroke-width="3" fill="none"/>
+<ellipse cx="582.0" cy="52.0" rx="48.0" ry="12.0" fill="none" stroke="#1f2933" stroke-width="3"/>
+<path d="M 630.0 76.0 C 678.0 68.0 678.0 154.4 630.0 148" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 630.0 90.4 C 660.4 85.6 660.4 136.8 630.0 133.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="588.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. light and shade</text>
+</svg>

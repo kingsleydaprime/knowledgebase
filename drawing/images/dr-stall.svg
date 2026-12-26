@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" role="img">
+<title>The finished project: a roadside stall</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="660.0" height="262.0" fill="#f8fafc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="0.0" y="262.0" width="660.0" height="98.0" fill="#eef2f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="0.0" y1="262.0" x2="660.0" y2="262.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="300.0" y1="60.0" x2="300.0" y2="300.0" stroke="#1f2933" stroke-width="5"/>
+<path d="M 110 130 Q 300 -30 490 130 Q 459 112 427 130 Q 395 112 363 130 Q 332 112 300 130 Q 268 112 237 130 Q 205 112 173 130 Q 141 112 110 130 Z" stroke="#1f2933" stroke-width="2.6" fill="#e2e8f0"/>
+<path d="M 300 50 Q 209 72 173 130" stroke="#6b7280" stroke-width="1.5" fill="none"/>
+<path d="M 300 50 Q 255 72 237 130" stroke="#6b7280" stroke-width="1.5" fill="none"/>
+<path d="M 300 50 Q 345 72 363 130" stroke="#6b7280" stroke-width="1.5" fill="none"/>
+<path d="M 300 50 Q 391 72 427 130" stroke="#6b7280" stroke-width="1.5" fill="none"/>
+<path d="M 160.0 222.0 L 450.0 222.0 L 490.0 252.0 L 120.0 252.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<path d="M 120.0 252.0 L 490.0 252.0 L 490.0 264.0 L 120.0 264.0 Z" fill="#cbd5e1" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<rect x="132.0" y="264.0" width="9.0" height="74.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="470.0" y="264.0" width="9.0" height="74.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 185 190 C 172 238 268 238 255 190 Z" stroke="#1f2933" stroke-width="2.6" fill="#94a3b8"/>
+<ellipse cx="220.0" cy="190.0" rx="37.0" ry="8.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="2.6"/>
+<ellipse cx="180.0" cy="199.0" rx="6.0" ry="7.0" fill="none" stroke="#1f2933" stroke-width="2.2"/>
+<ellipse cx="260.0" cy="199.0" rx="6.0" ry="7.0" fill="none" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 330 214 Q 332 240 362 240 Q 392 240 394 214 Z" stroke="#1f2933" stroke-width="2.4" fill="#e2e8f0"/>
+<ellipse cx="362.0" cy="214.0" rx="32.0" ry="7.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 415.4 206 L 415.4 239.6 A 12.600000000000001 3.9899999999999998 0 0 0 440.6 239.6 L 440.6 206" stroke="#1f2933" stroke-width="3" fill="none"/>
+<ellipse cx="428.0" cy="206.0" rx="12.6" ry="3.2" fill="none" stroke="#1f2933" stroke-width="3"/>
+<path d="M 440.6 212.3 C 453.20000000000005 210.2 453.20000000000005 232.88 440.6 231.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 440.6 216.08 C 448.58000000000004 214.82 448.58000000000004 228.26 440.6 227.42" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 520.0 290.0 L 630.0 290.0 L 645.0 304.0 L 508.0 304.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<rect x="516.0" y="304.0" width="7.0" height="36.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="628.0" y="304.0" width="7.0" height="36.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="640" height="150" role="img">
+<title>An even beat and an uneven one</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="60.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="122.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="184.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="246.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="308.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="370.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="432.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<circle cx="494.0" cy="45.0" r="11" fill="#059669" stroke="none"/>
+<text x="575.0" y="50.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">even</text>
+<circle cx="60.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="100.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="185.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="230.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="330.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="365.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="455.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<circle cx="494.0" cy="105.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="575.0" y="110.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">uneven</text>
+</svg>

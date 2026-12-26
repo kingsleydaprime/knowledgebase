@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" role="img">
+<title>A nervous line and a confident line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 52.4 L 66.0 51.0 L 72.0 54.0 L 78.0 51.5 L 84.0 50.7 L 90.0 54.0 L 96.0 59.2 L 102.0 58.0 L 108.0 57.7 L 114.0 52.2 L 120.0 55.4 L 126.0 52.8 L 132.0 51.7 L 138.0 51.1 L 144.0 52.1 L 150.0 59.3 L 156.0 58.3 L 162.0 58.1 L 168.0 58.0 L 174.0 51.9 L 180.0 53.1 L 186.0 56.3 L 192.0 57.3 L 198.0 58.5 L 204.0 58.8 L 210.0 50.9 L 216.0 56.1 L 222.0 56.7 L 228.0 55.1 L 234.0 51.8 L 240.0 54.7 L 246.0 50.9 L 252.0 59.3 L 258.0 58.7 L 264.0 55.5 L 270.0 53.0 L 276.0 59.1 L 282.0 55.7 L 288.0 58.8 L 294.0 58.5 L 300.0 55.1 L 306.0 54.1 L 312.0 56.0 L 318.0 54.3 L 324.0 51.6 L 330.0 53.1 L 336.0 58.1 L 342.0 50.4 L 348.0 50.5 L 354.0 56.3 L 360.0 52.8 L 366.0 55.3 L 372.0 54.7 L 378.0 53.4 L 384.0 60.0 L 390.0 52.0 L 396.0 54.1 L 402.0 52.0 L 408.0 56.3 L 414.0 52.8 L 420.0 53.6 L 426.0 57.5 L 432.0 53.2 L 438.0 55.6 L 444.0 59.0 L 450.0 51.0" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+<path d="M 60 130 Q 255 124 450 131" stroke="#059669" stroke-width="3" fill="none"/>
+<circle cx="60.0" cy="55.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="450.0" cy="55.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="60.0" cy="130.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="450.0" cy="130.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="525.0" y="60.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slow, nervous</text>
+<text x="525.0" y="135.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one sweep</text>
+<text x="300.0" y="172.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dot to dot: both lines have the same job</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" role="img">
+<title>A good ellipse and a pointed one</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="130.0" cy="75.0" rx="90.0" ry="30.0" fill="none" stroke="#059669" stroke-width="4"/>
+<path d="M 330 75 Q 420 10 510 75 Q 420 140 330 75 Z" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="130.0" y="150.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">round at both ends</text>
+<text x="420.0" y="150.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pointed ends: a leaf, not a rim</text>
+</svg>

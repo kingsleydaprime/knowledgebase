@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img">
+<title>What we know and what we see</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90 70 L 90 190 L 190 190 L 190 70 Z" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 190 95 C 235 88 235 168 190 160" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="150.0" y="245.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what we know: "a cup is flat below"</text>
+<path d="M 362.0 66 L 362.0 194 A 48.0 15.2 0 0 0 458.0 194 L 458.0 66" stroke="#1f2933" stroke-width="3" fill="none"/>
+<ellipse cx="410.0" cy="66.0" rx="48.0" ry="12.0" fill="none" stroke="#1f2933" stroke-width="3"/>
+<path d="M 458.0 90.0 C 506.0 82.0 506.0 168.4 458.0 162" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 458.0 104.4 C 488.4 99.6 488.4 150.8 458.0 147.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="420.0" y="245.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what we see: curves</text>
+<line x1="280.0" y1="30.0" x2="280.0" y2="220.0" stroke="#cbd2d9" stroke-width="1.5"/>
+</svg>
