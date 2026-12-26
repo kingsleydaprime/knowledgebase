@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 245" width="600" height="245" role="img">
+<title>The two weights on a level arm</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="150.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="80.0" y1="30.0" x2="71.0" y2="40.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="44.0" x2="71.0" y2="54.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="58.0" x2="71.0" y2="68.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="72.0" x2="71.0" y2="82.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="86.0" x2="71.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="100.0" x2="71.0" y2="110.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="114.0" x2="71.0" y2="124.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="128.0" x2="71.0" y2="138.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="90.0" x2="480.0" y2="90.0" stroke="#2563eb" stroke-width="10"/>
+<circle cx="80.0" cy="90.0" r="11" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<rect x="440.0" y="62.0" width="80.0" height="22.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="280.0" y1="96.0" x2="280.0" y2="158.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 275.7 147.9 L 280.0 158.0 L 284.3 147.9" stroke="#dc2626" stroke-width="3" fill="none"/>
+<line x1="480.0" y1="96.0" x2="480.0" y2="158.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 475.7 147.9 L 480.0 158.0 L 484.3 147.9" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="292.0" y="150.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 kg</text>
+<text x="492.0" y="150.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2 kg tray</text>
+<line x1="80.0" y1="180.0" x2="280.0" y2="180.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="80.0" y1="175.0" x2="80.0" y2="185.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="280.0" y1="175.0" x2="280.0" y2="185.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="180.0" y="199.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.25 m</text>
+<line x1="80.0" y1="212.0" x2="480.0" y2="212.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="80.0" y1="207.0" x2="80.0" y2="217.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="480.0" y1="207.0" x2="480.0" y2="217.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="280.0" y="229.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.5 m</text>
+</svg>

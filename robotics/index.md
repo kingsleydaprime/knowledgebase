@@ -40,12 +40,12 @@ Read in order. Notes 01–03 need little maths. Notes 05–09 are the mathematic
 7. [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]: linking joint speeds to hand speed, and the positions where an arm loses the ability to move in some direction.
 8. [[robotics/08-inverse-kinematics|Inverse Kinematics]]: the hard direction: which joint angles put the hand at a given point. There may be no answer, one, or many.
 9. [[robotics/09-dynamics|Dynamics]]: the forces involved, not just the shapes: holding an arm up against gravity, and moving it accurately.
-10. [[robotics/10-kinematic-calibration|Kinematic Calibration]]: coming soon — measuring a real robot's link lengths and offsets so its kinematic model matches the hardware.
+10. [[robotics/10-kinematic-calibration|Kinematic Calibration]]: finding a real arm's true link lengths and joint zeros by measuring where its hand goes, so that it lands where you ask.
 
 ### Making it move
 
 11. [[robotics/11-robot-control|Robot Control]]: controlling motors in layers, planning smooth movements, and what goes wrong on real hardware.
-12. [[robotics/12-human-operator-dynamics|Human Operator Dynamics]]: coming soon — modelling the person in the loop when a human steers or teleoperates a robot.
+12. [[robotics/12-human-operator-dynamics|Human Operator Dynamics]]: the person who steers a robot as a part of the loop: reaction delay, slow networks, the arm that holds the stick, and how to help.
 13. [[robotics/13-motion-planning|Motion Planning]]: finding a path around obstacles, and turning it into a movement the robot can actually follow.
 
 ### Knowing where you are
@@ -82,6 +82,10 @@ These notes should only be trusted once something has actually been made to move
 5. **Simulate first** in MuJoCo, PyBullet or Gazebo. It's free and catches mistakes before they break hardware.
 
 - [[robotics/projects|Projects]]: hands-on tasks with a clear "done when".
+
+## Test yourself
+
+- [[old-unilag-systems-engineering/500l/ssg-527-control-of-robots-and-human-arms|SSG 527 mock exams]]: three timed papers on motors, dynamics, force control, calibration and steering a robot from far away, listed on the course page.
 
 ## Key ideas to remember
 

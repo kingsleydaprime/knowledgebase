@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img">
+<title>Distance, width and time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="70.0" cy="70.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<rect x="480.0" y="40.0" width="60.0" height="60.0" fill="#dcfce7" stroke="#059669" stroke-width="2.4" fill-opacity="1"/>
+<line x1="90.0" y1="70.0" x2="474.0" y2="70.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 463.9 74.3 L 474.0 70.0 L 463.9 65.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="70.0" y1="118.0" x2="510.0" y2="118.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="70.0" y1="113.0" x2="70.0" y2="123.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="510.0" y1="113.0" x2="510.0" y2="123.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="290.0" y="137.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<line x1="480.0" y1="24.0" x2="540.0" y2="24.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="480.0" y1="19.0" x2="480.0" y2="29.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="540.0" y1="19.0" x2="540.0" y2="29.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="510.0" y="19.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">W</text>
+<text x="70.0" y="46.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hand</text>
+<line x1="70.0" y1="325.0" x2="70.0" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="70.0" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="156.7" y1="325.0" x2="156.7" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="156.7" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="243.3" y1="325.0" x2="243.3" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="243.3" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="330.0" y1="325.0" x2="330.0" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="330.0" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="416.7" y1="325.0" x2="416.7" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="416.7" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="503.3" y1="325.0" x2="503.3" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="503.3" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="590.0" y1="325.0" x2="590.0" y2="195.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="590.0" y="342.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="325.0" x2="590.0" y2="325.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="329.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="270.8" x2="590.0" y2="270.8" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="274.8" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="70.0" y1="216.7" x2="590.0" y2="216.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="220.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="325.0" x2="590.0" y2="325.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="325.0" x2="70.0" y2="195.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="330.0" y="361.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">difficulty (bits)</text>
+<text x="64.0" y="183.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">time (s)</text>
+<path d="M 70.0 314.2 L 74.3 313.4 L 78.7 312.5 L 83.0 311.7 L 87.3 310.9 L 91.7 310.1 L 96.0 309.3 L 100.3 308.5 L 104.7 307.7 L 109.0 306.9 L 113.3 306.0 L 117.7 305.2 L 122.0 304.4 L 126.3 303.6 L 130.7 302.8 L 135.0 302.0 L 139.3 301.2 L 143.7 300.4 L 148.0 299.5 L 152.3 298.7 L 156.7 297.9 L 161.0 297.1 L 165.3 296.3 L 169.7 295.5 L 174.0 294.7 L 178.3 293.9 L 182.7 293.0 L 187.0 292.2 L 191.3 291.4 L 195.7 290.6 L 200.0 289.8 L 204.3 289.0 L 208.7 288.2 L 213.0 287.4 L 217.3 286.5 L 221.7 285.7 L 226.0 284.9 L 230.3 284.1 L 234.7 283.3 L 239.0 282.5 L 243.3 281.7 L 247.7 280.9 L 252.0 280.0 L 256.3 279.2 L 260.7 278.4 L 265.0 277.6 L 269.3 276.8 L 273.7 276.0 L 278.0 275.2 L 282.3 274.4 L 286.7 273.5 L 291.0 272.7 L 295.3 271.9 L 299.7 271.1 L 304.0 270.3 L 308.3 269.5 L 312.7 268.7 L 317.0 267.9 L 321.3 267.0 L 325.7 266.2 L 330.0 265.4 L 334.3 264.6 L 338.7 263.8 L 343.0 263.0 L 347.3 262.2 L 351.7 261.4 L 356.0 260.5 L 360.3 259.7 L 364.7 258.9 L 369.0 258.1 L 373.3 257.3 L 377.7 256.5 L 382.0 255.7 L 386.3 254.9 L 390.7 254.0 L 395.0 253.2 L 399.3 252.4 L 403.7 251.6 L 408.0 250.8 L 412.3 250.0 L 416.7 249.2 L 421.0 248.4 L 425.3 247.5 L 429.7 246.7 L 434.0 245.9 L 438.3 245.1 L 442.7 244.3 L 447.0 243.5 L 451.3 242.7 L 455.7 241.9 L 460.0 241.0 L 464.3 240.2 L 468.7 239.4 L 473.0 238.6 L 477.3 237.8 L 481.7 237.0 L 486.0 236.2 L 490.3 235.4 L 494.7 234.5 L 499.0 233.7 L 503.3 232.9 L 507.7 232.1 L 512.0 231.3 L 516.3 230.5 L 520.7 229.7 L 525.0 228.9 L 529.3 228.0 L 533.7 227.2 L 538.0 226.4 L 542.3 225.6 L 546.7 224.8 L 551.0 224.0 L 555.3 223.2 L 559.7 222.4 L 564.0 221.5 L 568.3 220.7 L 572.7 219.9 L 577.0 219.1 L 581.3 218.3 L 585.7 217.5 L 590.0 216.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="416.7" cy="249.2" r="6" fill="#dc2626" stroke="none"/>
+<text x="420.7" y="273.2" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">valve 0.7</text>
+<circle cx="503.3" cy="232.9" r="6" fill="#dc2626" stroke="none"/>
+<text x="507.3" y="256.9" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">switch 0.85</text>
+</svg>

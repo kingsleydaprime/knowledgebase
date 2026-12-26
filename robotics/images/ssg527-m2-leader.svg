@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img">
+<title>A leader and a follower</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="70.0" width="116.0" height="60.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="70.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">operator</text>
+<rect x="174.0" y="70.0" width="116.0" height="60.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="232.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leader</text>
+<line x1="130.0" y1="86.0" x2="171.0" y2="86.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 160.9 90.3 L 171.0 86.0 L 160.9 81.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<line x1="172.0" y1="114.0" x2="131.0" y2="114.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 141.1 109.7 L 131.0 114.0 L 141.1 118.3" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<rect x="336.0" y="70.0" width="116.0" height="60.0" fill="#ffffff" stroke="#6b7280" stroke-width="2.2" fill-opacity="1"/>
+<text x="394.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">network</text>
+<line x1="292.0" y1="86.0" x2="333.0" y2="86.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 322.9 90.3 L 333.0 86.0 L 322.9 81.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<line x1="334.0" y1="114.0" x2="293.0" y2="114.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 303.1 109.7 L 293.0 114.0 L 303.1 118.3" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<rect x="498.0" y="70.0" width="116.0" height="60.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="556.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">follower</text>
+<line x1="454.0" y1="86.0" x2="495.0" y2="86.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 484.9 90.3 L 495.0 86.0 L 484.9 81.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<line x1="496.0" y1="114.0" x2="455.0" y2="114.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 465.1 109.7 L 455.0 114.0 L 465.1 118.3" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<rect x="660.0" y="70.0" width="116.0" height="60.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="718.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">environment</text>
+<line x1="616.0" y1="86.0" x2="657.0" y2="86.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 646.9 90.3 L 657.0 86.0 L 646.9 81.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<line x1="658.0" y1="114.0" x2="617.0" y2="114.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 627.1 109.7 L 617.0 114.0 L 627.1 118.3" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="400.0" y="44.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">motion goes out</text>
+<text x="400.0" y="166.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">force and pictures come back</text>
+</svg>

@@ -73,6 +73,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/09-dynamics#Identification|Identification]]
    - [[robotics/09-dynamics#Practical notes|Practical notes]]
 8. **[[robotics/10-kinematic-calibration|Kinematic calibration]]**
+   - [[robotics/10-kinematic-calibration#What kinematic calibration is|What kinematic calibration is]]
+   - [[robotics/10-kinematic-calibration#Accurate or only repeatable?|Accurate or only repeatable?]]
+   - [[robotics/10-kinematic-calibration#Worked example 1: what can calibration fix?|Worked example 1: what can calibration fix?]]
+   - [[robotics/10-kinematic-calibration#Where do the errors come from?|Where do the errors come from?]]
+   - [[robotics/10-kinematic-calibration#Calibration on one page|Calibration on one page]]
+   - [[robotics/10-kinematic-calibration#How do we measure the hand?|How do we measure the hand?]]
+   - [[robotics/10-kinematic-calibration#Worked example 2: one link, two unknowns|Worked examples]] (2)
+   - [[robotics/10-kinematic-calibration#Listening to every measurement|Listening to every measurement]]
+   - [[robotics/10-kinematic-calibration#Worked example 4: a shoulder that isn't at zero|Worked examples]] (2)
+   - [[robotics/10-kinematic-calibration#Did it work?|Did it work?]]
+   - [[robotics/10-kinematic-calibration#Which poses should we measure?|Which poses should we measure?]]
+   - [[robotics/10-kinematic-calibration#The same sums in code|The same sums in code]]
 9. **[[robotics/11-robot-control|Teleoperation]]**
    - [[robotics/11-robot-control#The cascade|The control cascade]]
    - [[robotics/11-robot-control#Joint space vs Cartesian space|Joint space and Cartesian space]]
@@ -83,6 +95,26 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/11-robot-control#Visual servoing|Visual servoing]]
    - [[robotics/11-robot-control#What actually goes wrong|What actually goes wrong]]
 10. **[[robotics/12-human-operator-dynamics|Human operator dynamics]]**
+   - [[robotics/12-human-operator-dynamics#What human operator dynamics is|What human operator dynamics is]]
+   - [[robotics/12-human-operator-dynamics#What is inside the person?|What is inside the person?]]
+   - [[robotics/12-human-operator-dynamics#People change to suit the machine|People change to suit the machine]]
+   - [[robotics/12-human-operator-dynamics#The margin on one page|The margin on one page]]
+   - [[robotics/12-human-operator-dynamics#Worked example 1: Ngozi beside the robot|Worked examples]] (3)
+   - [[robotics/12-human-operator-dynamics#The same loop in code|The same loop in code]]
+   - [[robotics/12-human-operator-dynamics#The arm that holds the stick|The arm that holds the stick]]
+   - [[robotics/12-human-operator-dynamics#Worked example 4: a relaxed grip and a tight one|Worked example 4: a relaxed grip and a tight one]]
+   - [[robotics/12-human-operator-dynamics#How long does a reach take?|How long does a reach take?]]
+   - [[robotics/12-human-operator-dynamics#Worked example 5: a valve and a small switch|Worked example 5: a valve and a small switch]]
+   - [[robotics/12-human-operator-dynamics#Helping the operator|Helping the operator]]
+   - [[robotics/12-human-operator-dynamics#What the model leaves out|What the model leaves out]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-527-mock-exam-1|Mock Exam 1: holes in a board, a crane on a screen and a tray]]
+- [[old-unilag-systems-engineering/500l/ssg-527-mock-exam-2|Mock Exam 2: errors at the tip, a surgeon's hand and a robot in a mine]]
+- [[old-unilag-systems-engineering/500l/ssg-527-mock-exam-3|Mock Exam 3: weighing a link, an underwater robot and a polishing pad]]
 
 ## About this page
 

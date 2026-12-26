@@ -180,7 +180,7 @@ $Y$ is the **regressor** and $\boldsymbol\pi$ the parameter vector. **So it's a 
 
 **Check your units and your inertia tensor convention** — about the centre of mass or about the joint? Parallel-axis theorem exists precisely because people conflate them.
 
-**Next:** [[robotics/11-robot-control|Robot Control]]. Dynamics tells you what torque a motion needs; control is how a real joint delivers it, when the model is never exact. ([[robotics/10-kinematic-calibration|Lesson 10]], Kinematic Calibration, isn't written yet.)
+**Next:** [[robotics/10-kinematic-calibration|Kinematic Calibration]]. Here a test found the arm's weights and friction. The same kind of test finds its true lengths and joint zeros, so that the hand goes where the model says.
 
 ---
 

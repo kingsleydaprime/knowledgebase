@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 260" width="690" height="260" role="img">
+<title>Repeatable, accurate, or both</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="120" cy="115" r="90" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="120" cy="115" r="60" fill="#dbeafe" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="120" cy="115" r="30" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="114.0" y1="115.0" x2="126.0" y2="115.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="120.0" y1="109.0" x2="120.0" y2="121.0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="152.7" cy="88.4" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="149.2" cy="87.6" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="158.9" cy="88.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="163.4" cy="78.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="152.9" cy="80.2" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="146.9" cy="83.8" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="154.0" cy="88.1" r="5" fill="#dc2626" stroke="none"/>
+<text x="120.0" y="238.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">repeatable only</text>
+<circle cx="345" cy="115" r="90" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="345" cy="115" r="60" fill="#dbeafe" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="345" cy="115" r="30" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="339.0" y1="115.0" x2="351.0" y2="115.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="345.0" y1="109.0" x2="345.0" y2="121.0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="366.5" cy="219.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="381.4" cy="59.1" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="353.7" cy="99.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="323.5" cy="180.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="335.8" cy="44.1" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="358.2" cy="113.8" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="295.8" cy="87.4" r="5" fill="#dc2626" stroke="none"/>
+<text x="345.0" y="238.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">accurate on average</text>
+<circle cx="570" cy="115" r="90" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="570" cy="115" r="60" fill="#dbeafe" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="570" cy="115" r="30" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="564.0" y1="115.0" x2="576.0" y2="115.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="570.0" y1="109.0" x2="570.0" y2="121.0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="564.1" cy="117.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="565.5" cy="118.6" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="581.4" cy="112.5" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="562.9" cy="116.3" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="576.2" cy="113.1" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="578.6" cy="108.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="561.3" cy="117.7" r="5" fill="#dc2626" stroke="none"/>
+<text x="570.0" y="238.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">both</text>
+</svg>

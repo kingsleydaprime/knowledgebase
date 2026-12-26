@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img">
+<title>A loop with a person in it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="50.0" width="110.0" height="60.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="85.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">screen</text>
+<text x="85.0" y="96.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">target, robot</text>
+<rect x="220.0" y="50.0" width="140.0" height="60.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="290.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">operator</text>
+<text x="290.0" y="96.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eyes, brain, hand</text>
+<rect x="460.0" y="50.0" width="120.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="520.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">robot</text>
+<text x="520.0" y="96.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">follows the stick</text>
+<line x1="140.0" y1="80.0" x2="217.0" y2="80.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 206.9 84.3 L 217.0 80.0 L 206.9 75.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="360.0" y1="80.0" x2="457.0" y2="80.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 446.9 84.3 L 457.0 80.0 L 446.9 75.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="580.0" y1="80.0" x2="705.0" y2="80.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 694.9 84.3 L 705.0 80.0 L 694.9 75.7" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="640.0" y1="80.0" x2="640.0" y2="190.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="640.0" y1="190.0" x2="422.0" y2="190.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 432.1 185.7 L 422.0 190.0 L 432.1 194.3" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="300.0" y="162.0" width="120.0" height="56.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="360.0" y="195.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">camera</text>
+<line x1="300.0" y1="190.0" x2="85.0" y2="190.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="85.0" y1="190.0" x2="85.0" y2="113.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 89.3 123.1 L 85.0 113.0 L 80.7 123.1" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="178.0" y="68.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">error</text>
+<text x="408.0" y="68.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stick</text>
+<text x="668.0" y="68.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">place</text>
+<text x="530.0" y="212.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">late</text>
+<text x="290.0" y="34.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">late</text>
+</svg>

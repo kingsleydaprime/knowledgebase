@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" width="560" height="310" role="img">
+<title>The speed of the motor after 12 volts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="250.0" x2="60.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="154.0" y1="250.0" x2="154.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="154.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="248.0" y1="250.0" x2="248.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="248.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="342.0" y1="250.0" x2="342.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="342.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="436.0" y1="250.0" x2="436.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="436.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.4</text>
+<line x1="530.0" y1="250.0" x2="530.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="530.0" y="267.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="60.0" y1="250.0" x2="530.0" y2="250.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="254.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="192.9" x2="530.0" y2="192.9" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="196.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="135.7" x2="530.0" y2="135.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="139.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="78.6" x2="530.0" y2="78.6" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="82.6" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="60.0" y1="250.0" x2="530.0" y2="250.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="250.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="295.0" y="286.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">time (s)</text>
+<text x="54.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">speed (rad/s)</text>
+<line x1="60.0" y1="78.6" x2="530.0" y2="78.6" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M 60.0 250.0 L 63.9 243.0 L 67.8 236.3 L 71.8 229.9 L 75.7 223.7 L 79.6 217.8 L 83.5 212.1 L 87.4 206.6 L 91.3 201.4 L 95.2 196.4 L 99.2 191.6 L 103.1 187.0 L 107.0 182.5 L 110.9 178.3 L 114.8 174.2 L 118.8 170.3 L 122.7 166.6 L 126.6 163.0 L 130.5 159.5 L 134.4 156.2 L 138.3 153.1 L 142.2 150.0 L 146.2 147.1 L 150.1 144.3 L 154.0 141.6 L 157.9 139.1 L 161.8 136.6 L 165.8 134.2 L 169.7 132.0 L 173.6 129.8 L 177.5 127.7 L 181.4 125.7 L 185.3 123.8 L 189.2 121.9 L 193.2 120.1 L 197.1 118.4 L 201.0 116.8 L 204.9 115.3 L 208.8 113.8 L 212.8 112.3 L 216.7 111.0 L 220.6 109.6 L 224.5 108.4 L 228.4 107.1 L 232.3 106.0 L 236.2 104.9 L 240.2 103.8 L 244.1 102.8 L 248.0 101.8 L 251.9 100.8 L 255.8 99.9 L 259.8 99.0 L 263.7 98.2 L 267.6 97.4 L 271.5 96.6 L 275.4 95.9 L 279.3 95.2 L 283.2 94.5 L 287.2 93.9 L 291.1 93.2 L 295.0 92.6 L 298.9 92.1 L 302.8 91.5 L 306.8 91.0 L 310.7 90.5 L 314.6 90.0 L 318.5 89.5 L 322.4 89.1 L 326.3 88.7 L 330.2 88.2 L 334.2 87.8 L 338.1 87.5 L 342.0 87.1 L 345.9 86.8 L 349.8 86.4 L 353.8 86.1 L 357.7 85.8 L 361.6 85.5 L 365.5 85.2 L 369.4 84.9 L 373.3 84.7 L 377.2 84.4 L 381.2 84.2 L 385.1 84.0 L 389.0 83.7 L 392.9 83.5 L 396.8 83.3 L 400.8 83.1 L 404.7 83.0 L 408.6 82.8 L 412.5 82.6 L 416.4 82.4 L 420.3 82.3 L 424.2 82.1 L 428.2 82.0 L 432.1 81.8 L 436.0 81.7 L 439.9 81.6 L 443.8 81.5 L 447.8 81.3 L 451.7 81.2 L 455.6 81.1 L 459.5 81.0 L 463.4 80.9 L 467.3 80.8 L 471.2 80.7 L 475.2 80.6 L 479.1 80.6 L 483.0 80.5 L 486.9 80.4 L 490.8 80.3 L 494.8 80.3 L 498.7 80.2 L 502.6 80.1 L 506.5 80.1 L 510.4 80.0 L 514.3 79.9 L 518.2 79.9 L 522.2 79.8 L 526.1 79.8 L 530.0 79.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="154.0" y1="250.0" x2="154.0" y2="141.7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="154.0" cy="141.7" r="6" fill="#dc2626" stroke="none"/>
+<text x="166.0" y="155.7" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">63% at 0.1 s</text>
+</svg>
