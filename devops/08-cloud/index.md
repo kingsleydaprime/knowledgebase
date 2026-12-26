@@ -12,6 +12,9 @@ By the end of this section you will be able to:
 - explain the shared-responsibility model and how cloud billing works;
 - decide when serverless functions or managed containers are the right call;
 - upload files straight from a browser to S3-compatible storage with presigned URLs, and say why egress cost drives the provider choice;
+- choose a cloud database, and work out its downtime, its lost data and its replicas;
+- plan a move to the cloud, and cut the bill;
+- decide if work belongs near the user, in one cloud or in two;
 - find your way around the main AWS services: EC2, S3, IAM and VPC.
 
 ## Reading order
@@ -19,9 +22,9 @@ By the end of this section you will be able to:
 1. [[devops/08-cloud/01-cloud-fundamentals|01 — Cloud Fundamentals]] — what "the cloud" is, the AWS/Azure/GCP landscape, the core service categories (compute, storage, network, database), the shared-responsibility model, and how billing works
 2. [[devops/08-cloud/02-serverless|02 — Serverless]] — FaaS (Lambda, Azure/GCP Functions), managed containers, and when serverless is and isn't the right call
 3. [[devops/08-cloud/03-object-storage-and-direct-uploads|03 — Object Storage & Direct Uploads]] — S3-compatible storage, presigned browser uploads, CORS vs public access, and why egress drives the provider choice
-4. [[devops/08-cloud/04-cloud-databases|04 — Cloud Databases]]: managed databases in the cloud and choosing one. *Coming soon.*
-5. [[devops/08-cloud/05-cloud-migration-management-and-cost|05 — Cloud Migration, Management and Cost]]: moving to the cloud, the management tools, and keeping the bill down. *Coming soon.*
-6. [[devops/08-cloud/06-edge-computing-and-multi-cloud|06 — Edge Computing and Multi-Cloud]]: computing near the user, and using more than one cloud. *Coming soon.*
+4. [[devops/08-cloud/04-cloud-databases|04 — Cloud Databases]]: what the provider does for you, choosing a family, standby and backups, read replicas, shards, and paying by the hour or by the request
+5. [[devops/08-cloud/05-cloud-migration-management-and-cost|05 — Cloud Migration, Management and Cost]]: seven ways to move, how long the copy takes, moving a live database, the tools that keep an account in order, and cutting the bill
+6. [[devops/08-cloud/06-edge-computing-and-multi-cloud|06 — Edge Computing and Multi-Cloud]]: what distance costs, CDNs, working at the edge or in the cloud, and when two clouds are worth it
 7. [[devops/08-cloud/aws-cloud-reference|AWS Reference]] — the AWS-specific deep reference (EC2, S3, IAM, VPC, and friends)
 
 ## Related
@@ -33,4 +36,3 @@ By the end of this section you will be able to:
 
 - **Level:** beginner to intermediate.
 - **Sources:** written from the [roadmap.sh DevOps roadmap](https://roadmap.sh/devops) and the tools' official documentation, not from running them in production.
-- **Not covered yet:** Cloud Databases; Cloud Migration, Management and Cost; Edge Computing and Multi-Cloud.

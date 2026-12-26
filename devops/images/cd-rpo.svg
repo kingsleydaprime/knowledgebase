@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" width="680" height="200" role="img">
+<title>RPO and RTO</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="110.0" x2="655.0" y2="110.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 644.9 114.3 L 655.0 110.0 L 644.9 105.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<circle cx="130.0" cy="110.0" r="9" fill="#059669" stroke="#1f2933" stroke-width="2"/>
+<text x="130.0" y="144.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">last backup</text>
+<circle cx="360.0" cy="110.0" r="9" fill="#dc2626" stroke="#1f2933" stroke-width="2"/>
+<text x="360.0" y="144.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">accident</text>
+<circle cx="560.0" cy="110.0" r="9" fill="#2563eb" stroke="#1f2933" stroke-width="2"/>
+<text x="560.0" y="144.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">working again</text>
+<line x1="130.0" y1="72.0" x2="360.0" y2="72.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="130.0" y1="67.0" x2="130.0" y2="77.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="360.0" y1="67.0" x2="360.0" y2="77.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="245.0" y="91.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="245.0" y="58.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lost data: RPO</text>
+<line x1="360.0" y1="72.0" x2="560.0" y2="72.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="360.0" y1="67.0" x2="360.0" y2="77.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="560.0" y1="67.0" x2="560.0" y2="77.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="460.0" y="91.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="460.0" y="58.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down: RTO</text>
+<text x="640.0" y="144.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">time</text>
+</svg>

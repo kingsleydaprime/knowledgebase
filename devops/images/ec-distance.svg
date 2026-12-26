@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>Near and far</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="80.0" width="110.0" height="60.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="85.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">phone</text>
+<text x="85.0" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Lagos</text>
+<rect x="230.0" y="20.0" width="140.0" height="60.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="300.0" y="47.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">near store</text>
+<text x="300.0" y="66.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Lagos</text>
+<rect x="550.0" y="140.0" width="130.0" height="60.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="615.0" y="167.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">origin</text>
+<text x="615.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">London</text>
+<line x1="140.0" y1="98.0" x2="227.0" y2="58.0" stroke="#d97706" stroke-width="3"/>
+<text x="200.0" y="96.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">20 km</text>
+<line x1="140.0" y1="122.0" x2="547.0" y2="172.0" stroke="#2563eb" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="330.0" y="170.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5,000 km</text>
+<text x="330.0" y="192.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at least 50 ms there and back</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img">
+<title>Who does what</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="130.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">your own machine</text>
+<rect x="40.0" y="40.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">access</text>
+<rect x="40.0" y="80.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="103.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tables and queries</text>
+<rect x="40.0" y="120.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">machine size</text>
+<rect x="40.0" y="160.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="183.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">backups, failover</text>
+<rect x="40.0" y="200.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="223.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">patching</text>
+<rect x="40.0" y="240.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hardware</text>
+<text x="340.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">managed</text>
+<rect x="250.0" y="40.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="340.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">access</text>
+<rect x="250.0" y="80.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="340.0" y="103.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tables and queries</text>
+<rect x="250.0" y="120.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="340.0" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">machine size</text>
+<rect x="250.0" y="160.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="340.0" y="183.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">backups, failover</text>
+<rect x="250.0" y="200.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="340.0" y="223.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">patching</text>
+<rect x="250.0" y="240.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="340.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hardware</text>
+<text x="550.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">serverless</text>
+<rect x="460.0" y="40.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">access</text>
+<rect x="460.0" y="80.0" width="180.0" height="36.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="103.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tables and queries</text>
+<rect x="460.0" y="120.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">machine size</text>
+<rect x="460.0" y="160.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="183.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">backups, failover</text>
+<rect x="460.0" y="200.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="223.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">patching</text>
+<rect x="460.0" y="240.0" width="180.0" height="36.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hardware</text>
+<rect x="200.0" y="296.0" width="18.0" height="18.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="226.0" y="310.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">you</text>
+<rect x="320.0" y="296.0" width="18.0" height="18.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="346.0" y="310.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the provider</text>
+</svg>

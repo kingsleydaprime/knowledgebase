@@ -54,7 +54,36 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#Management & monitoring patterns|Management & monitoring patterns]]
    - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#The through-line|The through-line]]
 7. **[[devops/08-cloud/04-cloud-databases|Cloud databases]]**
+   - [[devops/08-cloud/04-cloud-databases#What a cloud database is|What a cloud database is]]
+   - [[devops/08-cloud/04-cloud-databases#Who does what?|Who does what?]]
+   - [[devops/08-cloud/04-cloud-databases#The families|The families]]
+   - [[devops/08-cloud/04-cloud-databases#Choosing one on one page|Choosing one on one page]]
+   - [[devops/08-cloud/04-cloud-databases#When the machine dies: a standby|When the machine dies: a standby]]
+   - [[devops/08-cloud/04-cloud-databases#Worked example 1: one copy or two?|Worked example 1: one copy or two?]]
+   - [[devops/08-cloud/04-cloud-databases#A copy is not a backup|A copy is not a backup]]
+   - [[devops/08-cloud/04-cloud-databases#Worked example 2: what do we lose?|Worked example 2: what do we lose?]]
+   - [[devops/08-cloud/04-cloud-databases#Many readers: read replicas|Many readers: read replicas]]
+   - [[devops/08-cloud/04-cloud-databases#Worked example 3: how many copies?|Worked example 3: how many copies?]]
+   - [[devops/08-cloud/04-cloud-databases#Too many writes: sharding|Too many writes: sharding]]
+   - [[devops/08-cloud/04-cloud-databases#Worked example 4: one more shard|Worked example 4: one more shard]]
+   - [[devops/08-cloud/04-cloud-databases#When the line between two copies is cut|When the line between two copies is cut]]
+   - [[devops/08-cloud/04-cloud-databases#Worked example 5: pay by the hour, or by the request?|Worked example 5: pay by the hour, or by the request?]]
+   - [[devops/08-cloud/04-cloud-databases#Keeping it safe|Keeping it safe]]
 8. **[[devops/08-cloud/05-cloud-migration-management-and-cost|Cloud migration, management tools and cost management]]**
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#What cloud migration is|What cloud migration is]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Seven ways to move|Seven ways to move]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#The plan, step by step|The plan, step by step]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#How long will the copy take?|How long will the copy take?]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Worked example 1: 900 GB of receipts|Worked example 1: 900 GB of receipts]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Moving a live database|Moving a live database]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Tools that keep the account in order|Tools that keep the account in order]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Where the money goes|Where the money goes]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Worked example 2: is the cloud cheaper for PayFees?|Worked example 2: is the cloud cheaper for PayFees?]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Right-sizing|Right-sizing]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Worked example 3: a machine that yawns|Worked example 3: a machine that yawns]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Promise, or pay by the hour?|Promise, or pay by the hour?]]
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Worked example 4: the test machine|Worked examples]] (2)
+   - [[devops/08-cloud/05-cloud-migration-management-and-cost#Cost on one page|Cost on one page]]
 9. **[[devops/05-ci-cd/index|Cloud DevOps]]**
    - [[devops/05-ci-cd/index#What you'll be able to do|What you'll be able to do]]
    - [[devops/05-ci-cd/index#Reading order|Reading order]]
@@ -72,6 +101,29 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/08-cloud/02-serverless#The cold-start tradeoff|The cold-start tradeoff]]
    - [[devops/08-cloud/02-serverless#When serverless fits — and when it doesn't|When serverless fits — and when it doesn't]]
 12. **[[devops/08-cloud/06-edge-computing-and-multi-cloud|Edge computing and multi-cloud strategies]]**
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#What edge computing is|What edge computing is]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Distance is time|Distance is time]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Worked example 1: Lagos to London|Worked example 1: Lagos to London]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#A CDN: the kiosk on the street|A CDN: the kiosk on the street]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Worked example 2: nine in ten|Worked example 2: nine in ten]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#The steps between you and the cloud|The steps between you and the cloud]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Why else? Four good reasons|Why else? Four good reasons]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Worked example 3: twenty cameras at a toll gate|Worked example 3: twenty cameras at a toll gate]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Near and slow, or far and fast?|Near and slow, or far and fast?]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Worked example 4: is that a cracked bottle?|Worked example 4: is that a cracked bottle?]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Hybrid and multi-cloud|Hybrid and multi-cloud]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Worked example 5: does a second cloud help?|Worked example 5: does a second cloud help?]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#The price of two clouds|The price of two clouds]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Staying free to leave, without paying for two|Staying free to leave, without paying for two]]
+   - [[devops/08-cloud/06-edge-computing-and-multi-cloud#Deciding on one page|Deciding on one page]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-559-mock-exam-1|Mock Exam 1: a bakery's bill, 24 sleepy servers, and marks that the wrong student saw]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-559-mock-exam-2|Mock Exam 2: a guest book that forgot, a password on the internet, and result day]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-559-mock-exam-3|Mock Exam 3: a clinic's reminders, a queue at lunch time, and a tomato on a belt]]
 
 ## About this page
 

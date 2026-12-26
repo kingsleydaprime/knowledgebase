@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>Upload with a presigned address</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="120.0" width="130.0" height="64.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="95.0" y="157.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">browser</text>
+<rect x="480.0" y="20.0" width="160.0" height="64.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="560.0" y="49.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">server</text>
+<text x="560.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">signs, checks</text>
+<rect x="480.0" y="220.0" width="160.0" height="64.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="560.0" y="257.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">storage</text>
+<line x1="110.0" y1="118.0" x2="477.0" y2="34.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 468.1 40.4 L 477.0 34.0 L 466.2 32.1" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="480.0" y1="56.0" x2="150.0" y2="130.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 158.9 123.6 L 150.0 130.0 L 160.8 132.0" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="270.0" y="62.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">1. may I? a signed address</text>
+<line x1="160.0" y1="172.0" x2="477.0" y2="252.0" stroke="#2563eb" stroke-width="5"/>
+<path d="M 466.1 253.7 L 477.0 252.0 L 468.2 245.4" stroke="#2563eb" stroke-width="5" fill="none"/>
+<text x="290.0" y="232.0" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">2. the video</text>
+<line x1="160.0" y1="150.0" x2="500.0" y2="87.0" stroke="#059669" stroke-width="2.4"/>
+<path d="M 490.8 93.1 L 500.0 87.0 L 489.3 84.6" stroke="#059669" stroke-width="2.4" fill="none"/>
+<text x="380.0" y="132.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3. done</text>
+<line x1="590.0" y1="84.0" x2="590.0" y2="217.0" stroke="#059669" stroke-width="2.4"/>
+<path d="M 585.7 206.9 L 590.0 217.0 L 594.3 206.9" stroke="#059669" stroke-width="2.4" fill="none"/>
+<text x="602.0" y="156.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">there?</text>
+</svg>

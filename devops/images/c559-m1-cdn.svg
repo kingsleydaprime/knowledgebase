@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>A miss and a hit</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="22.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">first time: a miss</text>
+<rect x="20.0" y="40.0" width="120.0" height="70.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="80.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">student</text>
+<rect x="290.0" y="40.0" width="130.0" height="70.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="355.0" y="72.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">near store</text>
+<text x="355.0" y="91.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">keeps a copy</text>
+<rect x="560.0" y="40.0" width="120.0" height="70.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="620.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">origin</text>
+<line x1="140.0" y1="60.0" x2="287.0" y2="60.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 276.9 64.3 L 287.0 60.0 L 276.9 55.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="290.0" y1="92.0" x2="143.0" y2="92.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 153.1 87.7 L 143.0 92.0 L 153.1 96.3" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="214.0" y="52.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="214.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<line x1="420.0" y1="60.0" x2="557.0" y2="60.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 546.9 64.3 L 557.0 60.0 L 546.9 55.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="560.0" y1="92.0" x2="423.0" y2="92.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 433.1 87.7 L 423.0 92.0 L 433.1 96.3" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="490.0" y="52.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="490.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="20.0" y="172.0" font-size="16" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">second time: a hit</text>
+<rect x="20.0" y="190.0" width="120.0" height="70.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="80.0" y="230.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">student</text>
+<rect x="290.0" y="190.0" width="130.0" height="70.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="355.0" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">near store</text>
+<text x="355.0" y="241.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">has it</text>
+<rect x="560.0" y="190.0" width="120.0" height="70.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="620.0" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">origin</text>
+<text x="620.0" y="241.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sleeps</text>
+<line x1="140.0" y1="210.0" x2="287.0" y2="210.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 276.9 214.3 L 287.0 210.0 L 276.9 205.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="290.0" y1="242.0" x2="143.0" y2="242.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 153.1 237.7 L 143.0 242.0 L 153.1 246.3" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="214.0" y="202.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="214.0" y="260.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+</svg>
