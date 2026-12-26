@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>Copies against one shared mesh</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="175.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ten copies: 1,600,000 bytes</text>
+<rect x="10.0" y="48.0" width="100.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="60.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car 1</text>
+<rect x="124.0" y="48.0" width="100.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="174.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car 2</text>
+<rect x="238.0" y="48.0" width="100.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="288.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car 3</text>
+<text x="535.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one shared mesh: 160,640 bytes</text>
+<rect x="370.0" y="48.0" width="100.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="420.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car 1</text>
+<rect x="484.0" y="48.0" width="100.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="534.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car 2</text>
+<rect x="598.0" y="48.0" width="100.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="648.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car 3</text>
+<line x1="60.0" y1="88.0" x2="60.0" y2="134.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 55.7 123.9 L 60.0 134.0 L 64.3 123.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="10.0" y="138.0" width="100.0" height="74.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="60.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mesh</text>
+<line x1="420.0" y1="88.0" x2="510.0" y2="134.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 499.0 133.2 L 510.0 134.0 L 502.9 125.6" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="174.0" y1="88.0" x2="174.0" y2="134.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 169.7 123.9 L 174.0 134.0 L 178.3 123.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="124.0" y="138.0" width="100.0" height="74.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="174.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mesh</text>
+<line x1="534.0" y1="88.0" x2="534.0" y2="134.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 529.7 123.9 L 534.0 134.0 L 538.3 123.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<line x1="288.0" y1="88.0" x2="288.0" y2="134.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 283.7 123.9 L 288.0 134.0 L 292.3 123.9" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="238.0" y="138.0" width="100.0" height="74.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="288.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mesh</text>
+<line x1="648.0" y1="88.0" x2="558.0" y2="134.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 565.1 125.6 L 558.0 134.0 L 569.0 133.2" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<rect x="484.0" y="138.0" width="100.0" height="74.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="534.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mesh</text>
+<text x="174.0" y="240.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">… and seven more</text>
+<text x="534.0" y="240.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the other seven point here too</text>
+</svg>

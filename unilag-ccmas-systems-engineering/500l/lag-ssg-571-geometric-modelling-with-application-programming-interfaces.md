@@ -150,6 +150,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/31-textures-and-sampling#Sampling beyond textures|Sampling beyond textures]]
    - [[computer-graphics/31-textures-and-sampling#Practical notes|Practical notes]]
 9. **[[computer-graphics/49-object-oriented-graphics-apis|Object-oriented graphics APIs in C++ or Python]]**
+   - [[computer-graphics/49-object-oriented-graphics-apis#What an object-oriented graphics API is|What an object-oriented graphics API is]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#From loose calls to objects|From loose calls to objects]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#A mesh that looks after itself|A mesh that looks after itself]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#The method on one page|The method on one page]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#Worked example 1: ten cars, one mesh|Worked example 1: ten cars, one mesh]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#One question, many answers|One question, many answers]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#Things that hang on other things|Things that hang on other things]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#Worked example 2: the front wheel|Worked examples]] (2)
+   - [[computer-graphics/49-object-oriented-graphics-apis#The whole car park|The whole car park]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#Run it, then guess|Run it, then guess]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#Worked example 4: fewer changes of material|Worked example 4: fewer changes of material]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#In C++, who throws it away?|In C++, who throws it away?]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#APIs that are already made of objects|APIs that are already made of objects]]
+   - [[computer-graphics/49-object-oriented-graphics-apis#Worked example 5: check the part by hand|Worked example 5: check the part by hand]]
 10. **[[engineering-design-and-prototyping/20-cad-and-simulation|3D solid modelling and numerical simulation in design]]**
    - [[engineering-design-and-prototyping/20-cad-and-simulation#What CAD and simulation are|What CAD and simulation are]]
    - [[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]
@@ -158,6 +172,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/20-cad-and-simulation#How finite element analysis works|How finite element analysis works]]
    - [[engineering-design-and-prototyping/20-cad-and-simulation#From stress to a factor of safety|From stress to a factor of safety]]
    - [[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-1|Mock Exam 1: a line of pixels, seats in a stadium, and light on a wall]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-2|Mock Exam 2: a pyramid, a line of hills, and a tube that came out solid]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-3|Mock Exam 3: the edge of a chair, three lamps, and a wheel that ran away]]
 
 ## About this page
 

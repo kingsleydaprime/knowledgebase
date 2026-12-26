@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>A curve and its helper points</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="340.0" x2="60.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="117.5" y1="340.0" x2="117.5" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="117.5" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="175.0" y1="340.0" x2="175.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="175.0" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="232.5" y1="340.0" x2="232.5" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="232.5" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="290.0" y1="340.0" x2="290.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="290.0" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="347.5" y1="340.0" x2="347.5" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="347.5" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="405.0" y1="340.0" x2="405.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="405.0" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="462.5" y1="340.0" x2="462.5" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="462.5" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="520.0" y1="340.0" x2="520.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="520.0" y="357.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="340.0" x2="520.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="344.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="302.5" x2="520.0" y2="302.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="60.0" y1="265.0" x2="520.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="269.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="227.5" x2="520.0" y2="227.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="231.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="60.0" y1="190.0" x2="520.0" y2="190.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="152.5" x2="520.0" y2="152.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="156.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="60.0" y1="115.0" x2="520.0" y2="115.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="119.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="77.5" x2="520.0" y2="77.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="81.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="60.0" y1="40.0" x2="520.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="44.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="340.0" x2="520.0" y2="340.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="340.0" x2="60.0" y2="40.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="290.0" y="376.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<text x="54.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">y</text>
+<line x1="60.0" y1="340.0" x2="290.0" y2="40.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="290.0" y1="40.0" x2="520.0" y2="340.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="117.5" y1="265.0" x2="347.5" y2="115.0" stroke="#059669" stroke-width="2.4"/>
+<path d="M 60.0 340.0 L 67.7 330.2 L 75.3 320.7 L 83.0 311.5 L 90.7 302.7 L 98.3 294.2 L 106.0 286.0 L 113.7 278.2 L 121.3 270.7 L 129.0 263.5 L 136.7 256.7 L 144.3 250.2 L 152.0 244.0 L 159.7 238.2 L 167.3 232.7 L 175.0 227.5 L 182.7 222.7 L 190.3 218.2 L 198.0 214.0 L 205.7 210.2 L 213.3 206.7 L 221.0 203.5 L 228.7 200.7 L 236.3 198.2 L 244.0 196.0 L 251.7 194.2 L 259.3 192.7 L 267.0 191.5 L 274.7 190.7 L 282.3 190.2 L 290.0 190.0 L 297.7 190.2 L 305.3 190.7 L 313.0 191.5 L 320.7 192.7 L 328.3 194.2 L 336.0 196.0 L 343.7 198.2 L 351.3 200.7 L 359.0 203.5 L 366.7 206.7 L 374.3 210.2 L 382.0 214.0 L 389.7 218.2 L 397.3 222.7 L 405.0 227.5 L 412.7 232.7 L 420.3 238.2 L 428.0 244.0 L 435.7 250.2 L 443.3 256.7 L 451.0 263.5 L 458.7 270.7 L 466.3 278.2 L 474.0 286.0 L 481.7 294.2 L 489.3 302.7 L 497.0 311.5 L 504.7 320.7 L 512.3 330.2 L 520.0 340.0" stroke="#2563eb" stroke-width="3.4" fill="none"/>
+<circle cx="60.0" cy="340.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="86.0" y="333.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">P₀</text>
+<circle cx="290.0" cy="40.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="304.0" y="48.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">P₁</text>
+<circle cx="520.0" cy="340.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="494.0" y="333.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">P₂</text>
+<circle cx="117.5" cy="265.0" r="6" fill="#059669" stroke="none"/>
+<text x="107.5" y="259.0" font-size="15" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Q (1, 2)</text>
+<circle cx="347.5" cy="115.0" r="6" fill="#059669" stroke="none"/>
+<text x="359.5" y="117.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">R (5, 6)</text>
+<circle cx="175.0" cy="227.5" r="6" fill="#dc2626" stroke="none"/>
+<text x="187.0" y="245.5" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C (2, 3)</text>
+</svg>

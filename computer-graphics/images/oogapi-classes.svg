@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img">
+<title>Renderer, node, mesh and material</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="90.0" width="150.0" height="30.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="95.0" y="111.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Renderer</text>
+<rect x="20.0" y="120.0" width="150.0" height="54.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="30.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">window</text>
+<text x="30.0" y="161.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">render(scene)</text>
+<rect x="280.0" y="70.0" width="170.0" height="30.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="365.0" y="91.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Node</text>
+<rect x="280.0" y="100.0" width="170.0" height="117.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="290.0" y="120.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">place</text>
+<text x="290.0" y="141.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">mesh</text>
+<text x="290.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">material</text>
+<text x="290.0" y="183.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">children</text>
+<text x="290.0" y="204.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">draw()</text>
+<rect x="550.0" y="24.0" width="150.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="625.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mesh</text>
+<rect x="550.0" y="54.0" width="150.0" height="54.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="560.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">buffer, layout</text>
+<text x="560.0" y="95.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">draw()</text>
+<rect x="550.0" y="170.0" width="150.0" height="30.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="625.0" y="191.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Material</text>
+<rect x="550.0" y="200.0" width="150.0" height="54.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="560.0" y="220.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">shaders, colour</text>
+<text x="560.0" y="241.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">use()</text>
+<line x1="170.0" y1="130.0" x2="276.0" y2="130.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 265.9 134.3 L 276.0 130.0 L 265.9 125.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="223.0" y="120.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">draws</text>
+<line x1="450.0" y1="130.0" x2="546.0" y2="70.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 539.7 79.0 L 546.0 70.0 L 535.1 71.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="450.0" y1="156.0" x2="546.0" y2="210.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 535.1 208.8 L 546.0 210.0 L 539.3 201.3" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="490.0" y="82.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">points to</text>
+<text x="486.0" y="206.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">points to</text>
+<line x1="330.0" y1="217.0" x2="330.0" y2="256.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="330.0" y1="256.0" x2="400.0" y2="256.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="400.0" y1="256.0" x2="400.0" y2="221.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 404.3 231.1 L 400.0 221.0 L 395.7 231.1" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="365.0" y="276.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">children are nodes too</text>
+</svg>

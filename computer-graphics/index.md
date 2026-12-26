@@ -97,8 +97,8 @@ Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 
 43. [[computer-graphics/45-physics-simulation|45 — Physics Simulation]]: simulating water, hair and other dynamics. *Coming soon.*
 44. [[computer-graphics/46-character-modelling-and-animation|46 — Character Modelling and Animation]]: building a character and making it move. *Coming soon.*
 45. [[computer-graphics/47-data-visualisation-and-animation|47 — Data Visualisation and Animation]]: animating data so it tells a story. *Coming soon.*
-46. [[computer-graphics/48-graphics-api-programming|48 — Graphics API Programming]]: drawing with a graphics API from Python or C++. *Coming soon.*
-47. [[computer-graphics/49-object-oriented-graphics-apis|49 — Object-Oriented Graphics APIs]]: organising graphics code with objects in C++ or Python. *Coming soon.*
+46. [[computer-graphics/48-graphics-api-programming|48 — Graphics API Programming]]: drawing a coloured sign with OpenGL from Python, with the same calls in C++, and turning stresses into colours.
+47. [[computer-graphics/49-object-oriented-graphics-apis|49 — Object-Oriented Graphics APIs]]: a car park built from classes: one mesh shared by many cars, wheels that follow their car, a renderer that can be swapped, and a solid part made from code.
 
 
 ## Practice

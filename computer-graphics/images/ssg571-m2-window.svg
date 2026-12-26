@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400" role="img">
+<title>A window made twice as big about its bottom left corner</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="345.0" x2="50.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="50.0" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="94.4" y1="345.0" x2="94.4" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="94.4" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="138.9" y1="345.0" x2="138.9" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="138.9" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="183.3" y1="345.0" x2="183.3" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="183.3" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="227.8" y1="345.0" x2="227.8" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="227.8" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="272.2" y1="345.0" x2="272.2" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="272.2" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="316.7" y1="345.0" x2="316.7" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="316.7" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="361.1" y1="345.0" x2="361.1" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="361.1" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="405.6" y1="345.0" x2="405.6" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="405.6" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="450.0" y1="345.0" x2="450.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="450.0" y="362.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="50.0" y1="345.0" x2="450.0" y2="345.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="349.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="50.0" y1="306.9" x2="450.0" y2="306.9" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="310.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="268.8" x2="450.0" y2="268.8" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="272.8" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="230.6" x2="450.0" y2="230.6" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="234.6" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="50.0" y1="192.5" x2="450.0" y2="192.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="196.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="50.0" y1="154.4" x2="450.0" y2="154.4" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="158.4" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="50.0" y1="116.2" x2="450.0" y2="116.2" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="120.2" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="50.0" y1="78.1" x2="450.0" y2="78.1" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="82.1" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="50.0" y1="40.0" x2="450.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="42.0" y="44.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="50.0" y1="345.0" x2="450.0" y2="345.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="50.0" y1="345.0" x2="50.0" y2="40.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="250.0" y="381.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<text x="44.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">y</text>
+<rect x="183.3" y="78.1" width="177.8" height="228.8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="361.1" cy="78.1" r="6" fill="#2563eb" stroke="none"/>
+<text x="371.1" y="70.1" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">(7, 7)</text>
+<rect x="183.3" y="192.5" width="88.9" height="114.4" fill="#fdba74" stroke="#d97706" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="272.2" cy="192.5" r="6" fill="#d97706" stroke="none"/>
+<text x="282.2" y="184.5" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">(5, 4)</text>
+<circle cx="183.3" cy="306.9" r="6.5" fill="#dc2626" stroke="none"/>
+<text x="173.3" y="311.9" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">(3, 1)</text>
+</svg>
