@@ -44,10 +44,43 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[finite-element-method/02-truss-elements#Worked example 2: a wall bracket|Worked examples]] (2)
    - [[finite-element-method/02-truss-elements#What a truss element can't tell you|What a truss element can't tell you]]
 3. **[[finite-element-method/03-beam-elements|Beam elements]]**
+   - [[finite-element-method/03-beam-elements#What a beam element is|What a beam element is]]
+   - [[finite-element-method/03-beam-elements#The stiffness matrix of one beam element|The stiffness matrix of one beam element]]
+   - [[finite-element-method/03-beam-elements#A beam on one page|A beam on one page]]
+   - [[finite-element-method/03-beam-elements#Worked example 1: the stiffness matrix of one beam|Worked example 1: the stiffness matrix of one beam]]
+   - [[finite-element-method/03-beam-elements#Your turn: a shorter beam|Your turn: a shorter beam]]
+   - [[finite-element-method/03-beam-elements#Worked example 2: a cantilever with a tip load|Worked examples]] (2)
 4. **[[finite-element-method/04-rigid-elements-in-an-elastic-environment|Rigid elements in an elastic environment]]**
+   - [[finite-element-method/04-rigid-elements-in-an-elastic-environment#What a rigid element is|What a rigid element is]]
+   - [[finite-element-method/04-rigid-elements-in-an-elastic-environment#The rule for a rigid element|The rule for a rigid element]]
+   - [[finite-element-method/04-rigid-elements-in-an-elastic-environment#Worked example 1: a signboard held by a spring|Worked example 1: a signboard held by a spring]]
+   - [[finite-element-method/04-rigid-elements-in-an-elastic-environment#Your turn: a stiffer spring nearer the wall|Your turn: a stiffer spring nearer the wall]]
+   - [[finite-element-method/04-rigid-elements-in-an-elastic-environment#Worked example 2: a rigid base on two springs|Worked example 2: a rigid base on two springs]]
 5. **[[finite-element-method/05-static-analysis-of-complex-structures|Static analysis of complex structures]]**
+   - [[finite-element-method/05-static-analysis-of-complex-structures#What static analysis of a complex structure is|What static analysis of a complex structure is]]
+   - [[finite-element-method/05-static-analysis-of-complex-structures#A structure on one page|A structure on one page]]
+   - [[finite-element-method/05-static-analysis-of-complex-structures#Worked example 1: a roof truss|Worked examples]] (2)
 6. **[[finite-element-method/06-odes-in-a-finite-element-formulation|Systems of ordinary differential equations in a finite element formulation]]**
+   - [[finite-element-method/06-odes-in-a-finite-element-formulation#From a fixed answer to a moving one|From a fixed answer to a moving one]]
+   - [[finite-element-method/06-odes-in-a-finite-element-formulation#The equation of one element|The equation of one element]]
+   - [[finite-element-method/06-odes-in-a-finite-element-formulation#Worked example 1: two masses in a row|Worked example 1: two masses in a row]]
+   - [[finite-element-method/06-odes-in-a-finite-element-formulation#Your turn: lighter masses, softer springs|Your turn: lighter masses, softer springs]]
+   - [[finite-element-method/06-odes-in-a-finite-element-formulation#Worked example 2: the first-order form|Worked example 2: the first-order form]]
 7. **[[finite-element-method/07-dynamic-analysis-of-complex-structures|Dynamic analysis of complex structures]]**
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#What dynamic analysis is|What dynamic analysis is]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#The free-vibration equation|The free-vibration equation]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#A structure on one page|A structure on one page]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#Worked example 1: natural frequencies and modes of two masses|Worked example 1: natural frequencies and modes of two masses]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#Your turn: stiffer springs|Your turn: stiffer springs]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#Worked example 2: the response from a starting position|Worked example 2: the response from a starting position]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-533-mock-exam-1|Mock Exam 1: springs side by side, a hoist on a wall and a generator that must stand level]]
+- [[old-unilag-systems-engineering/500l/ssg-533-mock-exam-2|Mock Exam 2: a water tank in the wind, a boy on a barrier and a house with three floors]]
+- [[old-unilag-systems-engineering/500l/ssg-533-mock-exam-3|Mock Exam 3: a roof on a roller, a spanner on a beam and a machine with its control box]]
 
 ## About this page
 

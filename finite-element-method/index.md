@@ -21,7 +21,7 @@ Have you ever seen a car body on a screen, painted from blue to red? That is thi
 
 ## Test yourself
 
-The 3 mock exams are on the course page, [[old-unilag-systems-engineering/500l/ssg-523-computational-methods-ii|SSG 523 Computational Methods II]], because they follow that course's paper.
+The mock exams are on the course pages, because they follow each course's paper: 3 on [[old-unilag-systems-engineering/500l/ssg-533-computational-methods-i|SSG 533 Computational Methods I]] (springs, trusses, beams, rigid parts and vibration), and 3 on [[old-unilag-systems-engineering/500l/ssg-523-computational-methods-ii|SSG 523 Computational Methods II]] (heat, fluids and design by computer).
 
 ## About this course
 
