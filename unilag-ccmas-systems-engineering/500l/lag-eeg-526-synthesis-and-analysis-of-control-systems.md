@@ -27,6 +27,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/32-pid-control-1#Windup in the car|Windup in the car]]
    - [[control-theory/32-pid-control-1#Three fixes for windup|Three fixes for windup]]
 2. **[[control-theory/117-compensator-design|Lead, lag, lead-lag and lag-lead compensators]]**
+   - [[control-theory/117-compensator-design#What a compensator is|What a compensator is]]
+   - [[control-theory/117-compensator-design#One formula for both|One formula for both]]
+   - [[control-theory/117-compensator-design#The top of the hill|The top of the hill]]
+   - [[control-theory/117-compensator-design#Worked example 1: how much lead is in it?|Worked example 1: how much lead is in it?]]
+   - [[control-theory/117-compensator-design#The solar panel, with gain alone|The solar panel, with gain alone]]
+   - [[control-theory/117-compensator-design#Lead design on one page|Lead design on one page]]
+   - [[control-theory/117-compensator-design#Worked example 2: a lead for the solar panel|Worked example 2: a lead for the solar panel]]
+   - [[control-theory/117-compensator-design#Did the lead work?|Did the lead work?]]
+   - [[control-theory/117-compensator-design#Lag design on one page|Lag design on one page]]
+   - [[control-theory/117-compensator-design#Worked example 3: a lag for the solar panel|Worked example 3: a lag for the solar panel]]
+   - [[control-theory/117-compensator-design#Same margin, different life|Same margin, different life]]
+   - [[control-theory/117-compensator-design#Worked example 4: a lag and a lead together|Worked example 4: a lag and a lead together]]
+   - [[control-theory/117-compensator-design#Lag-lead or lead-lag?|Lag-lead or lead-lag?]]
 3. **[[control-theory/40-root-locus-design-1|Designing compensators with root locus]]**
    - [[control-theory/40-root-locus-design-1#What design by root locus is|What design by root locus is]]
    - [[control-theory/40-root-locus-design-1#What adding poles and zeros does|What adding poles and zeros does]]
@@ -122,6 +135,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/86-nonlinear-systems#Stability becomes local|Stability becomes local]]
    - [[control-theory/86-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6)
    - [[control-theory/86-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-eeg-526-mock-exam-1|Mock Exam 1: a drone, a robot that balances, and a digital filter]]
+- [[unilag-ccmas-systems-engineering/500l/lag-eeg-526-mock-exam-2|Mock Exam 2: a telescope, a lift, and a relay that hums]]
+- [[unilag-ccmas-systems-engineering/500l/lag-eeg-526-mock-exam-3|Mock Exam 3: a cart on ice, an electric wheelchair, and a rolling ship]]
 
 ## About this page
 

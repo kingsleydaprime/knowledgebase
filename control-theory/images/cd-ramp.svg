@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img">
+<title>The error while following the sun</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="210.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">gain of 1</text>
+<rect x="224.0" y="38.0" width="260.0" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.8"/>
+<text x="496.0" y="60.0" font-size="15" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="210.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">lead or lag, gain of 10</text>
+<rect x="224.0" y="98.0" width="26.0" height="34.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.8"/>
+<text x="262.0" y="120.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.1</text>
+<text x="210.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">lag-lead, gain of 40</text>
+<rect x="224.0" y="158.0" width="6.5" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.8"/>
+<text x="242.5" y="180.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.025</text>
+<text x="354.0" y="232.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">steady error, in degrees</text>
+</svg>

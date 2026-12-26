@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img">
+<title>The angles at the pole we want</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="270.0" x2="600.0" y2="270.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="520.0" y1="310.0" x2="520.0" y2="20.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="52.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-9</text>
+<text x="104.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-8</text>
+<text x="156.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-7</text>
+<text x="208.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-6</text>
+<text x="260.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-5</text>
+<text x="312.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-4</text>
+<text x="364.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<text x="416.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<text x="468.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<text x="520.0" y="290.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="312.0" y1="270.0" x2="416.0" y2="62.4" stroke="#059669" stroke-width="2.6"/>
+<line x1="104.0" y1="270.0" x2="416.0" y2="62.4" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="416.0" y1="270.0" x2="416.0" y2="62.4" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="520.0" y1="270.0" x2="416.0" y2="62.4" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="416.0" cy="62.4" r="7" fill="#d97706" stroke="none"/>
+<text x="402.0" y="54.4" font-size="15" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">the pole we want</text>
+<line x1="513.0" y1="263.0" x2="527.0" y2="277.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="513.0" y1="277.0" x2="527.0" y2="263.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="409.0" y1="263.0" x2="423.0" y2="277.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="409.0" y1="277.0" x2="423.0" y2="263.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="97.0" y1="263.0" x2="111.0" y2="277.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="97.0" y1="277.0" x2="111.0" y2="263.0" stroke="#dc2626" stroke-width="3"/>
+<circle cx="312" cy="270" r="8" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<text x="350.0" y="258.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60°</text>
+<text x="166.0" y="260.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30°</text>
+<text x="312.0" y="316.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">zero</text>
+<text x="104.0" y="316.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pole</text>
+</svg>

@@ -185,7 +185,7 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 
 ### Further topics
 
-117. [[control-theory/117-compensator-design|117 — Compensator Design]]: lead, lag, lead-lag and lag-lead compensators designed step by step. *Coming soon.*
+117. [[control-theory/117-compensator-design|117 — Compensator Design]]: giving slow and fast signals different gains, with lead, lag and lag-lead compensators designed step by step on a Bode plot.
 118. [[control-theory/118-h2-and-h-infinity-control|118 — H2 and H-Infinity Control]]: H2 and H-infinity optimisation and performance tests. *Coming soon.*
 119. [[control-theory/119-intelligent-controllers|119 — Intelligent Controllers]]: fuzzy, neural and other intelligent controllers. *Coming soon.*
 120. [[control-theory/120-digital-control-algorithms|120 — Digital Control Algorithms]]: turning a controller into code that runs every sample. *Coming soon.*
@@ -207,6 +207,7 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 - [[control-theory/question-bank|Control Theory Question Bank]]: extra worked practice questions for every part, with fresh numbers. No timer, no points.
 - [[control-theory/ssg-435-question-bank|SSG 435 Question Bank]]: every question from the 2021/22, 2023/24 and 2024/25 SSG 435 papers, each pointing to its lesson, with final figures to check against.
 - [[old-unilag-systems-engineering/400l/ssg-435-control-systems-analysis|SSG 435 mock exams]]: three timed papers for the SSG 435 course, one of them the real 2024/25 paper, listed on the course page.
+- [[unilag-ccmas-systems-engineering/500l/lag-eeg-526-synthesis-and-analysis-of-control-systems|LAG-EEG 526 mock exams]]: three timed papers on compensators, state feedback, observers and digital control, listed on the course page.
 - [[old-unilag-systems-engineering/500l/ssg-531-control-theory-ii|SSG 531 mock exams]]: timed papers in the SSG 531 course's style, on nonlinear systems, listed on the course page.
 - **Checkpoint exams**: 1-hour papers after lessons 24, 56 and 86, each covering everything so far. Each sits in the lesson list above at its point: [[control-theory/checkpoint-1|Checkpoint 1]], [[control-theory/checkpoint-2|Checkpoint 2]] and [[control-theory/checkpoint-3|Checkpoint 3]].
 

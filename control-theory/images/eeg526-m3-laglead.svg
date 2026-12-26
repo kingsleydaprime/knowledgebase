@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>The lag-lead in straight lines</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="50.0" x2="590.0" y2="50.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="125.0" x2="590.0" y2="125.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="129.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-10</text>
+<line x1="60.0" y1="200.0" x2="590.0" y2="200.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="52.0" y="204.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-20</text>
+<line x1="60.0" y1="30.0" x2="60.0" y2="260.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="60.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.01</text>
+<line x1="166.0" y1="30.0" x2="166.0" y2="260.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="166.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="272.0" y1="30.0" x2="272.0" y2="260.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="272.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="378.0" y1="30.0" x2="378.0" y2="260.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="378.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="484.0" y1="30.0" x2="484.0" y2="260.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="484.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="590.0" y1="30.0" x2="590.0" y2="260.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="590.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<path d="M 60.0 50.0 L 166.0 50.0 L 272.0 200.0 L 335.8 200.0 L 441.8 50.0 L 590.0 50.0" stroke="#2563eb" stroke-width="3.4" fill="none"/>
+<circle cx="166.0" cy="50.0" r="5" fill="#d97706" stroke="none"/>
+<text x="166.0" y="38.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.1</text>
+<circle cx="272.0" cy="200.0" r="5" fill="#d97706" stroke="none"/>
+<text x="272.0" y="224.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<circle cx="335.8" cy="200.0" r="5" fill="#d97706" stroke="none"/>
+<text x="335.8" y="224.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<circle cx="441.8" cy="50.0" r="5" fill="#d97706" stroke="none"/>
+<text x="441.8" y="38.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40</text>
+<text x="60.0" y="22.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">gain (dB)</text>
+<text x="325.0" y="292.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">frequency (rad/s)</text>
+</svg>
