@@ -1217,3 +1217,364 @@ for k, bar in enumerate(TUNE):
     for i in range(4):
         s.t(30 + 290 * (k % 2) + 71 * (i + .5), y + 62, str(i + 1), GREY, 12)
 save(s, 'ms-solfa-song.svg')
+
+
+# ==== lesson 09: the staff. A note is written as letter, sharp or flat, octave: 'F♯4'
+pitch = lambda n: midi(n) + ('♯' in n) - ('♭' in n)  # noqa: E731
+place = lambda n: 7 * int(n[-1]) + 'CDEFGAB'.index(n[0])  # noqa: E731    lines and spaces go up one per letter
+rel = lambda names: [pitch(n) - 60 for n in names]  # noqa: E731
+
+
+def smooth(ps, n=10):
+    """An SVG path through the points (Catmull-Rom)."""
+    q, out = [ps[0]] + ps + [ps[-1]], []
+    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
+        for i in range(n):
+            u = i / n
+            out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3) for j in (0, 1)))
+    return 'M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in out + [ps[-1]])
+
+
+TREBLE = [(.3, -.55), (-.35, -.1), (.05, .65), (.85, .5), (1.15, -.3), (.55, -1), (-.5, -.95), (-1.25, -.1), (-1.05, 1.1), (-.1, 2.3), (.65, 3.4), (.6, 4.5), (.25, 4.75), (-.1, 4.1), (-.05, 2.9), (.25, .6), (.55, -1.6), (.4, -2.5), (-.15, -2.75), (-.55, -2.4)]
+BASS = [(-.95, .1), (-.6, .8), (.1, 1), (.8, .55), (.95, -.3), (.45, -1.5), (-.95, -2.6)]
+
+
+class Staff:
+    """Five lines with a clef. y is the bottom line, and g is the gap between two lines."""
+
+    def __init__(self, s, x, y, w, clef='treble', g=14, bars=(), shift=0):
+        self.s, self.x, self.y, self.g, self.low = s, x, y, g, place('E4') if clef == 'treble' else place('G2')
+        for k in range(5):
+            s.line(x, y - g * k, x + w, y - g * k, GREY, 1.6)
+        for b in (x, *bars, x + w):
+            s.line(b, y - 4 * g, b, y, INK, 2)
+        cx, cy = x + (2.1 + shift) * g, self.at('G4' if clef == 'treble' else 'F3')
+        s.path(smooth([(cx + g * a, cy - g * b) for a, b in (TREBLE if clef == 'treble' else BASS)]), INK, .24 * g)
+        if clef == 'treble':
+            s.circle(cx - .45 * g, cy + 2.3 * g, .3 * g, INK)
+        else:
+            s.circle(cx - .75 * g, cy, .36 * g, INK)
+            for d in (-.5, .5):
+                s.circle(cx + 1.6 * g, cy + d * g, .2 * g, INK)
+
+    def at(self, n):
+        return self.y - (place(n) - self.low) * self.g / 2
+
+    def sign(self, x, y, a, c):
+        g, s = self.g, self.s
+        if a == '♯':
+            for d in (-.2, .2):
+                s.line(x + d * g, y - (1.1 + d / 2) * g, x + d * g, y + (1.1 - d / 2) * g, c, 1.8), s.line(x - .5 * g, y + (d * 2 + .15) * g, x + .5 * g, y + (d * 2 - .15) * g, c, 3.4)
+        elif a == '♭':
+            s.path(f'M {x - .3 * g} {y - 1.7 * g} L {x - .3 * g} {y + .55 * g} Q {x + .75 * g} {y - .15 * g} {x + .3 * g} {y - .5 * g} Q {x} {y - .65 * g} {x - .3 * g} {y - .2 * g}', c, 2.4)
+        else:
+            s.line(x - .28 * g, y - 1.4 * g, x - .28 * g, y + .55 * g, c, 1.8), s.line(x + .28 * g, y - .55 * g, x + .28 * g, y + 1.4 * g, c, 1.8)
+            for d in (-.45, .45):
+                s.line(x - .28 * g, y + (d + .1) * g, x + .28 * g, y + (d - .1) * g, c, 3.4)
+
+    def note(self, x, n, d=1, c=INK, sign=None, tail=True):
+        """d is the length in beats. Below the middle line the stem goes up, from the middle line on it goes down."""
+        s, g, y, p = self.s, self.g, self.at(n), place(n) - self.low
+        for k in list(range(-2, p - 1, -2)) + list(range(10, p + 1, 2)):          # small extra lines
+            s.line(x - 1.15 * g, self.y - k * g / 2, x + 1.15 * g, self.y - k * g / 2, INK if c == INK else c, 2)
+        full = d < 2
+        s.add(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{.62 * g:.1f}" ry="{.44 * g:.1f}" fill="{c if full else "#ffffff"}" stroke="{c}" stroke-width="2.4" transform="rotate(-20 {x:.1f} {y:.1f})"/>')
+        up = p < 4
+        if d < 4:
+            u = x + .6 * g * (1 if up else -1)
+            s.line(u, y + (-.2 if up else .2) * g, u, y + (-3.3 if up else 3.3) * g, c, 2.2)
+            if d == .5 and tail:
+                e, k = y + (-3.3 if up else 3.3) * g, 1 if up else -1
+                s.path(f'M {u} {e} C {u + .1 * g} {e + k * g} {u + 1.2 * g} {e + k * 1.2 * g} {u + .6 * g} {e + k * 2.4 * g}', c, 2.6)
+        if d in (1.5, 3):
+            s.circle(x + 1.15 * g, y - (.5 * g if p % 2 == 0 else 0), .18 * g, c)          # the dot stands in a space
+        a = sign or (n[1] if len(n) == 3 else None)
+        if a:
+            self.sign(x - 1.45 * g, y, a, c)
+        return y
+
+    def pair(self, x1, n1, x2, n2, c=INK):
+        """Two eighth notes below the middle line, joined by a beam."""
+        g = self.g
+        assert place(n1) - self.low < 4 and place(n2) - self.low < 4
+        top = min(self.at(n1), self.at(n2)) - 3.3 * g
+        for x, n in ((x1, n1), (x2, n2)):
+            self.note(x, n, 1, c), self.s.line(x + .6 * g, self.at(n) - 3 * g, x + .6 * g, top, c, 2.2)
+        self.s.line(x1 + .6 * g - 1, top, x2 + .6 * g + 1, top, c, 6)
+
+
+def line_of(name, title, clef, names, labels=None, colors=None, d=1, h=190, w=640, step=None, lab_y=None):
+    """One staff with notes in a row and a label under each."""
+    s = Pic(w, h, title)
+    st = Staff(s, 20, 110, w - 40, clef)
+    step = step or (w - 150) / len(names)
+    for i, n in enumerate(names):
+        x = 105 + step * (i + .5)
+        c = colors[i] if colors else INK
+        st.note(x, n, d, c)
+        if labels:
+            s.t(x, lab_y or h - 14, labels[i], c, 18)
+    save(s, name)
+
+
+assert [n for n in ('E4', 'G4', 'B4', 'D5', 'F5')] == [f'{"CDEFGAB"[(30 + 2 * k) % 7]}{(30 + 2 * k) // 7}' for k in range(5)]      # treble lines
+assert ['G2', 'B2', 'D3', 'F3', 'A3'] == [f'{"CDEFGAB"[(18 + 2 * k) % 7]}{(18 + 2 * k) // 7}' for k in range(5)]                      # bass lines
+assert (place('E4') + place('A3')) / 2 == place('C4') and place('E4') - place('A3') == 4                                             # one line fits between the staves: middle C
+TREBLE_9 = ['E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5']
+CLIMB = ['C3', 'D3', 'E3', 'F3', 'G3', 'A3', 'B3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5']
+SX4 = ['D4', 'F♯4', 'A4', 'F♯4', 'D4']
+assert solfa(rel(SX4), 2) == ['d', 'm', 's', 'm', 'd'] and solfa(rel(['F4', 'A4', 'B♭4', 'C5']), 5) == ['d', 'm', 'f', 's']
+NLINES = {'A': ['C4', 'E4', 'G4', 'E4'], 'B': ['G4', 'E4', 'C4', 'E4'], 'C': ['C4', 'D4', 'G4', 'E4']}
+NORDER = 'BCA'
+gap = lambda d: [(0, d, 0)]  # noqa: E731
+
+sounds('09', [(notes, 'staff-climb', run(rel(TREBLE_9))), (notes, 'staff-middle', run(rel(CLIMB), .5)),
+              (notes, 'staff-signs', run(rel(['F4', 'F♯4', 'F4']), .9) + gap(.8) + run(rel(['B4', 'B♭4', 'B4']), .9)),
+              (notes, 'staff-fx4', run(rel(SX4))),
+              (notes, 'mystery-n', [x for k in NORDER for x in (run(rel(NLINES[k]), .7) + gap(.8)) * 2 + gap(1)])])
+
+SONG2 = TUNE[0] + TUNE[1]
+s = Pic(640, 250, 'The first two bars as letters in a row, and the same notes as dots that go up and down')
+for i, (n, _) in enumerate(SONG2):
+    x = 90 + 68 * i
+    s.t(x, 45, n[0], size=24)
+    y = 215 - 22 * (place(n) - place('D4'))
+    s.circle(x, y, 9, ORANGE)
+    if i:
+        s.line(x - 68, last, x, y, ORANGE, 2, '4 5')
+    last = y
+s.t(320, 78, 'the letters lie flat', GREY, 14), s.t(320, 242, 'the dots show the shape', GREY, 14)
+save(s, 'ms-staff-shape.svg')
+
+s = Pic(640, 210, 'Five lines and four spaces, counted from the bottom')
+for k in range(5):
+    y = 170 - 32 * k
+    s.line(120, y, 520, y, INK, 2.2), s.t(100, y + 5, str(k + 1), BLUE, 16)
+    if k < 4:
+        s.t(540, y - 11, str(k + 1), ORANGE, 16)
+s.t(45, 111, '5 lines', BLUE, 15), s.t(595, 111, '4 spaces', ORANGE, 15)
+for x, y, c, lab in ((220, 138, BLUE, 'on a line'), (400, 122, ORANGE, 'in a space')):
+    s.add(f'<ellipse cx="{x}" cy="{y}" rx="20" ry="14" fill="{c}" transform="rotate(-20 {x} {y})"/>'), s.t(x, 200, lab, c, 14)
+save(s, 'ms-staff-lines.svg')
+
+s = Pic(640, 210, 'The treble clef curls round the second line, and that line is G')
+st = Staff(s, 20, 145, 600, 'treble', 20)
+s.line(20, st.at('G4'), 620, st.at('G4'), ORANGE, 4)
+for x, n in ((230, 'F4'), (320, 'G4'), (410, 'A4')):
+    st.note(x, n, 1, ORANGE if n == 'G4' else INK), s.t(x, 196, n[0], ORANGE if n == 'G4' else INK, 18)
+s.t(540, 196, 'the orange line is G', ORANGE, 15)
+save(s, 'ms-staff-treble.svg')
+
+line_of('ms-staff-nine.svg', 'The nine places of the treble staff: E F G A B C D E F', 'treble', TREBLE_9, [n[0] for n in TREBLE_9], [BLUE if k % 2 == 0 else ORANGE for k in range(9)])
+
+s = Pic(640, 220, 'The bass clef: its two dots stand on both sides of the fourth line, and that line is F')
+st = Staff(s, 20, 130, 600, 'bass', 14)
+s.line(20, st.at('F3'), 620, st.at('F3'), ORANGE, 3.4)
+for i, n in enumerate(['G2', 'A2', 'B2', 'C3', 'D3', 'E3', 'F3', 'G3', 'A3']):
+    c = ORANGE if n == 'F3' else INK
+    st.note(130 + 54 * i, n, 1, c), s.t(130 + 54 * i, 200, n[0], c, 18)
+save(s, 'ms-staff-bass.svg')
+
+
+def grand(s, x, y, w, g=14):
+    """Both staves, with room for exactly one line between them: middle C. y is that line."""
+    a, b = Staff(s, x, y - g, w, 'treble', g), Staff(s, x, y + 5 * g, w, 'bass', g, shift=1.4)
+    s.line(x, y - 5 * g, x, y + 5 * g, INK, 2), s.line(x + w, y - 5 * g, x + w, y + 5 * g, INK, 2)
+    return a, b
+
+
+s = Pic(660, 270, 'The two staves with middle C on a small line between them, and the white keys from C3 to C5 on them')
+a, b = grand(s, 20, 120, 620)
+near(a.at('C4'), b.at('C4'))
+for i, n in enumerate(CLIMB):
+    st, c = (a if pitch(n) >= 60 else b), ORANGE if n == 'C4' else INK
+    st.note(110 + 36 * i, n, 4, c), s.t(110 + 36 * i, 226, n[0], c, 17)
+s.t(110, 250, 'C3', GREY, 13), s.t(110 + 36 * 7, 250, 'middle C: C4', ORANGE, 14), s.t(110 + 36 * 14, 250, 'C5', GREY, 13)
+save(s, 'ms-staff-middle.svg')
+
+s = Pic(640, 190, 'F, F sharp and F natural, then B and B flat, on the staff')
+st = Staff(s, 20, 110, 600, bars=(410,))
+for x, n, sg, lab in ((140, 'F4', None, 'F'), (240, 'F♯4', None, 'F♯'), (340, 'F4', '♮', 'F again'), (480, 'B4', None, 'B'), (570, 'B♭4', None, 'B♭')):
+    c = INK if lab in 'FB' else GREEN if sg else ORANGE
+    st.note(x, n, 1, c, sg), s.t(x, 176, lab, c, 17)
+save(s, 'ms-staff-signs.svg')
+
+
+def climb_pic(name, title, clef, start, end):
+    """Walk place by place from the note that the clef names to the note we want."""
+    s = Pic(560, 200, title)
+    st = Staff(s, 20, 115, 520, clef)
+    a, b = place(start), place(end)
+    seq = [f'{"CDEFGAB"[p % 7]}{p // 7}' for p in range(a, b + (1 if b > a else -1), 1 if b > a else -1)]
+    for i, n in enumerate(seq):
+        x, c = 150 + 75 * i, ORANGE if i == 0 else GREEN if n == end else LIGHT_
+        st.note(x, n, 4, c), s.t(x, 185, n[0], c, 18)
+    save(s, name)
+    return len(seq) - 1
+
+
+LIGHT_ = '#94a3b8'
+assert climb_pic('ms-staff-x1.svg', 'Example 1: from the G line one place up to A', 'treble', 'G4', 'A4') == 1
+assert climb_pic('ms-staff-x2.svg', 'Example 2: from the F line three places down to C', 'bass', 'F3', 'C3') == 3
+assert climb_pic('ms-staff-x3.svg', 'Example 3: from the G line four places up to D', 'treble', 'G4', 'D5') == 4
+assert place('A3') - place('F3') == 2 and place('E5') - place('G4') == 5
+line_of('ms-staff-x4.svg', 'Example 4: D, F sharp, A, F sharp and D on the staff, with d m s m d below', 'treble', SX4, solfa(rel(SX4), 2), [ORANGE, INK, INK, INK, ORANGE])
+line_of('ms-staff-x4b.svg', 'F, A, B flat and C on the staff', 'treble', ['F4', 'A4', 'B♭4', 'C5'], None, h=170)
+line_of('ms-staff-q1.svg', 'One note in the first space of the treble staff', 'treble', ['F4'], h=170, w=360)
+line_of('ms-staff-x1q.svg', 'One note in the third space of the treble staff', 'treble', ['C5'], h=170, w=360)
+line_of('ms-staff-x2q.svg', 'One note on the top line of the bass staff', 'bass', ['A3'], h=170, w=360)
+line_of('ms-staff-q2.svg', 'One note on the third line of the bass staff', 'bass', ['D3'], h=170, w=360)
+line_of('ms-staff-q3.svg', 'Three notes on the treble staff: G, B flat and E', 'treble', ['G4', 'B♭4', 'E4'], h=170, w=460)
+line_of('ms-staff-x3b.svg', 'The high E in the fourth space', 'treble', ['E5'], h=170, w=360)
+
+
+def song_staff(name, title, sol=True, letters=False):
+    """Bars 1 and 2 of the song on the staff."""
+    s = Pic(660, 215 if sol else 180, title)
+    x0, w = 100, 66
+    st = Staff(s, 20, 110, 632, bars=(x0 + 4 * w + 4,))
+    at, i, xs = 0, 0, []
+    while i < len(SONG2):
+        n, d = SONG2[i]
+        x = x0 + w * at + 26 + (4 if at >= 4 else 0)
+        if d == .5 and at % 1 == 0 and SONG2[i + 1][1] == .5:
+            st.pair(x, n, x + w / 2, SONG2[i + 1][0])
+            xs += [x, x + w / 2]
+            at, i = at + 1, i + 2
+            continue
+        st.note(x, n, d)
+        xs.append(x)
+        at, i = at + d, i + 1
+    assert at == 8 and len(xs) == len(SONG2)
+    if sol:
+        for x, a in zip(xs, SONG_SOLFA[0] + SONG_SOLFA[1]):
+            s.t(x, 172, a, BLUE, 20)
+        s.t(x0 + 2 * w, 204, 'bar 1', GREY, 13), s.t(x0 + 6 * w, 204, 'bar 2', GREY, 13)
+    save(s, name)
+
+
+song_staff('ms-staff-song.svg', 'Bars 1 and 2 of the song on the staff: E G G A G, then D E D, with m s s l s and r m r below')
+
+s = Pic(600, 420, 'Mystery N: three short lines on the staff, called A, B and C')
+for j, (k, v) in enumerate(NLINES.items()):
+    st = Staff(s, 60, 92 + 135 * j, 520)
+    s.t(30, 70 + 135 * j, k, ORANGE, 24)
+    for i, n in enumerate(v):
+        st.note(190 + 100 * i, n)
+save(s, 'ms-mystery-n.svg')
+line_of('ms-staff-ans.svg', 'Answer: middle C on its own small line, then E on the first line, G on the second and C in the third space', 'treble', ['C4', 'E4', 'G4', 'C5'], ['C', 'E', 'G', 'C'], h=190, w=560)
+
+
+# ==== lesson 10: intervals. The number counts letters, both ends included, and the half steps give the kind
+KINDS = {(2, 1): 'minor second', (2, 2): 'major second', (3, 3): 'minor third', (3, 4): 'major third', (4, 5): 'perfect fourth', (5, 7): 'perfect fifth', (6, 9): 'major sixth', (7, 11): 'major seventh', (8, 12): 'octave'}
+
+
+def interval(a, b):
+    a, b = sorted((a, b), key=pitch)
+    return KINDS[place(b) - place(a) + 1, pitch(b) - pitch(a)]
+
+
+HOME = ['D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5']
+assert [interval('C4', n) for n in HOME] == ['major second', 'major third', 'perfect fourth', 'perfect fifth', 'major sixth', 'major seventh', 'octave']
+for a, b, k in (('E4', 'G4', 'minor third'), ('D4', 'A4', 'perfect fifth'), ('G4', 'B4', 'major third'), ('A4', 'C5', 'minor third'), ('F4', 'A4', 'major third'), ('D4', 'F♯4', 'major third'), ('G4', 'B♭4', 'minor third'),
+                ('B4', 'F♯5', 'perfect fifth'), ('B♭4', 'F5', 'perfect fifth'), ('C4', 'E♭4', 'minor third'), ('E4', 'F4', 'minor second'), ('E4', 'B4', 'perfect fifth'), ('A4', 'C♯5', 'major third'), ('B4', 'D5', 'minor third'), ('A4', 'E5', 'perfect fifth')):
+    assert interval(a, b) == k, (a, b)
+assert pitch('F5') - pitch('B4') == 6                                                               # the one fifth on white keys that is too small
+FIFTHS = [(n, m) for n, m in zip(CLIMB, CLIMB[4:]) if pitch(m) - pitch(n) != 7]
+assert FIFTHS == [('B3', 'F4')]
+ALL = [n for bar in TUNE for n, _ in bar]
+MOVES = [interval(a, b) if a != b else 'same' for a, b in zip(ALL, ALL[1:])]
+COUNT = {k: MOVES.count(k) for k in sorted(set(MOVES))}
+print('moves in the song', COUNT)
+near(sum(COUNT.values()), 31)
+
+
+def tune(name, seq, bpm):
+    """A tune as (note, beats). None is a silence."""
+    notes(name, [(hz(pitch(n)) if n else 0, d * 60 / bpm, .5 if n else 0) for n, d in seq])
+
+
+def pairs(name, ps, times=1, answer=False):
+    """Each pair: low, high, then both together. With answer, a silence stands before the high note."""
+    seq = []
+    for a, b in ps:
+        a, b = hz(pitch(a)), hz(pitch(b))
+        seq += ([(a, 1.2, .5), (0, 2.2, 0), (b, 1.4, .5), (0, .8, 0)] if answer else [(a, .9, .5), (b, .9, .5), ([a, b], 1.8, .4), (0, .5, 0)] * times + [(0, 1, 0)])
+    notes(name, seq)
+
+
+SAINTS = [('C4', 1), ('E4', 1), ('F4', 1), ('G4', 4), (None, 1), ('C4', 1), ('E4', 1), ('F4', 1), ('G4', 4)]
+LULLABY = [('E4', .5), ('E4', .5), ('G4', 1.5), ('E4', .5), ('E4', 1), ('G4', 2)]
+TWINKLE = [('C4', 1), ('C4', 1), ('G4', 1), ('G4', 1), ('A4', 1), ('A4', 1), ('G4', 2)]
+assert (interval(SAINTS[0][0], SAINTS[1][0]), interval(LULLABY[1][0], LULLABY[2][0]), interval(TWINKLE[1][0], TWINKLE[2][0])) == ('major third', 'minor third', 'perfect fifth')
+MYST_O = [('C4', 'G4'), ('C4', 'D4'), ('C4', 'E♭4'), ('C4', 'E4')]
+SINGS = [('C4', 'E4'), ('C4', 'E♭4'), ('C4', 'G4'), ('D4', 'F♯4'), ('D4', 'A4')]
+sounds('10', [(pairs, 'iv-second', [('C4', 'D4')]), (pairs, 'iv-thirds', [('C4', 'E4'), ('C4', 'E♭4')]), (pairs, 'iv-fifth', [('C4', 'G4')]),
+              (tune, 'tune-saints', SAINTS, 130), (tune, 'tune-lullaby', LULLABY, 75), (tune, 'tune-twinkle', TWINKLE, 100),
+              (pairs, 'iv-sing', SINGS, 1, True), (pairs, 'mystery-o', MYST_O, 2)])
+
+s = Pic(640, 230, 'Count the letters, both ends included: C to D is 2, C to E is 3, C to G is 5')
+for i, n in enumerate('CDEFG'):
+    x = 130 + 95 * i
+    s.rect(x - 26, 20, 52, 46, '#fdba74' if i == 0 else '#bfdbfe', INK, 1.6), s.t(x, 51, n, size=22), s.t(x, 86, str(i + 1), GREY, 15)
+for y, k, lab, c in ((112, 1, 'second', GREEN), (152, 2, 'third', ORANGE), (192, 4, 'fifth', BLUE)):
+    s.line(130, y, 130 + 95 * k, y, c, 4), s.circle(130, y, 6, c), s.circle(130 + 95 * k, y, 6, c), s.t(146 + 95 * k, y + 5, lab, c, 16, 'start')
+save(s, 'ms-iv-letters.svg')
+
+s = Pic(640, 210, 'A second, a third and a fifth on the staff, from a line and from a space')
+st = Staff(s, 20, 110, 600, bars=(265, 445))
+for x, (a, b), (e, f), lab, c in ((95, ('G4', 'A4'), ('F4', 'G4'), 'seconds', GREEN), (290, ('E4', 'G4'), ('F4', 'A4'), 'thirds', ORANGE), (470, ('E4', 'B4'), ('F4', 'C5'), 'fifths', BLUE)):
+    for j, (p, q) in enumerate(((a, b), (e, f))):
+        for i, n in enumerate((p, q)):
+            st.note(x + 22 + 74 * j + 30 * i, n, 4, c)
+    s.t(x + 74, 160, lab, c, 17)
+for a, b in (('G4', 'A4'), ('F4', 'G4')):
+    assert place(b) - place(a) == 1
+s.t(320, 196, 'left in each bar: starting on a line. Right: starting in a space', GREY, 13)
+save(s, 'ms-iv-look.svg')
+
+
+def iv_keys(name, title, *groups, note=None):
+    """One keyboard per group (low note, high note, colour), with the half steps counted."""
+    s = Pic(640, 205 * len(groups) + 10, title)
+    for j, (a, b, c) in enumerate(groups):
+        va, vb = pitch(a) - 60, pitch(b) - 60
+        two = vb > 16
+        lab = {v: n for v, n in NAMES.items() if v <= (24 if two else 16)}
+        blk = {v: (n[:-1],) for v, n in ((va, a), (vb, b)) if v not in NAMES}
+        mid = keys(s, 20 if two else 125, 50 + 205 * j, 2 if two else 1, 40, 140, {va: '#fdba74', vb: '#86efac'}, lab, blk, extra=1 if two else 3)
+        for i, m in enumerate(range(va, vb)):
+            x1, x2 = mid[m][0], mid[m + 1][0]
+            s.path(f'M {x1:.0f} {44 + 205 * j} Q {(x1 + x2) / 2:.0f} {20 + 205 * j} {x2:.0f} {44 + 205 * j}', c, 2.2), s.t((x1 + x2) / 2, 24 + 205 * j, str(i + 1), c, 13)
+        if len(groups) > 1:
+            s.t(20, 120 + 205 * j, f'{a[:-1]} to {b[:-1]}:', c, 15, 'start'), s.t(20, 140 + 205 * j, f'{vb - va} half steps', c, 14, 'start')
+    save(s, name)
+
+
+iv_keys('ms-iv-thirds.svg', 'C to E is 4 half steps, and E to G is 3 half steps', ('C4', 'E4', ORANGE), ('E4', 'G4', BLUE))
+iv_keys('ms-iv-x1.svg', 'Example 1: from D up to A is 7 half steps', ('D4', 'A4', BLUE))
+iv_keys('ms-iv-x2.svg', 'Example 2: from A up to C is 3 half steps', ('A4', 'C5', BLUE))
+iv_keys('ms-iv-x3.svg', 'Example 3: 4 half steps up from D is F sharp', ('D4', 'F♯4', BLUE))
+iv_keys('ms-iv-x4.svg', 'Example 4: 7 half steps up from B is F sharp', ('B4', 'F♯5', BLUE))
+iv_keys('ms-iv-q1.svg', 'Two marked keys, E and B, with 7 half steps between them', ('E4', 'B4', BLUE))
+
+s = Pic(640, 330, 'The intervals from home: how many half steps each one has')
+for i, n in enumerate(HOME):
+    y, h, k = 20 + 40 * i, pitch(n) - 60, interval('C4', n)
+    c = {'major third': ORANGE, 'perfect fifth': BLUE, 'major second': GREEN}.get(k, LIGHT_)
+    s.t(175, y + 20, k, INK, 15, 'end'), s.t(200, y + 20, 'drmfslt'[(i + 1) % 7] + ('¹' if i == 6 else ''), GREY, 16)
+    for j in range(h):
+        s.rect(225 + 31 * j, y, 29, 28, c)
+    s.t(225 + 31 * h + 14, y + 20, str(h), INK, 16)
+s.t(410, 318, 'half steps above doh', GREY, 13)
+save(s, 'ms-iv-home.svg')
+
+s = Pic(660, 200, 'Four moves of the song on the staff: E to G, G to A, C to E and G to the high C')
+st = Staff(s, 20, 110, 620, bars=(230, 370, 505))
+for x, (a, b), lab, c in ((112, ('E4', 'G4'), 'bar 1', BLUE), (260, ('G4', 'A4'), 'bar 1', GREEN), (400, ('C4', 'E4'), 'bar 3', ORANGE), (535, ('G4', 'C5'), 'bar 5', RED)):
+    assert any(pitch(p[0]) == pitch(a) and pitch(q[0]) == pitch(b) for p, q in zip(TUNE[int(lab[-1]) - 1], TUNE[int(lab[-1]) - 1][1:]))
+    st.note(x + 10, a, 1, c), st.note(x + 65, b, 1, c)
+    s.t(x + 40, 165, interval(a, b), c, 14), s.t(x + 40, 186, lab, GREY, 13)
+save(s, 'ms-iv-song.svg')
+line_of('ms-iv-q2.svg', 'Two notes on the treble staff: first space and second space', 'treble', ['F4', 'A4'], h=170, w=400)
+line_of('ms-iv-ans.svg', 'Answer: A on the staff, and E in the fourth space', 'treble', ['A4', 'E5'], ['A', 'E'], [ORANGE, GREEN], h=190, w=400)
