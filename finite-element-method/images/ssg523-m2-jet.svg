@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 470" width="620" height="470" role="img">
+<title>The half-plane of the ink-jet model</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="200.0" y="50.0" width="130.0" height="90.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.3"/>
+<rect x="200.0" y="140.0" width="36.0" height="50.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.3"/>
+<path d="M 200 50 L 330 50 L 330 140 L 236 140 L 236 190 L 400 190 L 400 440 L 200 440" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<path d="M 200 190 L 236 190 Q 240 220 222 240 Q 236 262 214 285 Q 206 296 200 300 Z" stroke="#2563eb" stroke-width="1.5" fill="#93c5fd"/>
+<path d="M 200 313 A 22 22 0 0 1 200 357 Z" stroke="#2563eb" stroke-width="1.5" fill="#93c5fd"/>
+<path d="M 200 363 A 22 22 0 0 1 200 407 Z" stroke="#2563eb" stroke-width="1.5" fill="#93c5fd"/>
+<line x1="200.0" y1="24.0" x2="200.0" y2="456.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="10 5 3 5"/>
+<text x="188.0" y="250.0" font-size="16" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">axis</text>
+<line x1="225.0" y1="20.0" x2="225.0" y2="46.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 220.7 35.9 L 225.0 46.0 L 229.3 35.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<line x1="265.0" y1="20.0" x2="265.0" y2="46.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 260.7 35.9 L 265.0 46.0 L 269.3 35.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<line x1="305.0" y1="20.0" x2="305.0" y2="46.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 300.7 35.9 L 305.0 46.0 L 309.3 35.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="345.0" y="34.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">inlet pressure, up and down with time</text>
+<text x="345.0" y="100.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">chamber, full of ink</text>
+<text x="250.0" y="172.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">nozzle</text>
+<text x="320.0" y="320.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">jet region,</text>
+<text x="320.0" y="338.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">full of air</text>
+<text x="414.0" y="320.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">fixed pressure</text>
+<text x="414.0" y="340.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">on the outside</text>
+</svg>

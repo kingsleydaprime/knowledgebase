@@ -1435,6 +1435,9 @@ PAPERS.update({
 
 _M_522 = "old-unilag-systems-engineering/500l/ssg-522-mock-exam-"
 PAPERS.update({
+ "SSG 523": [("Mock Exam 1: a bracket, a fish-smoking oven, and a pipe that is getting blocked", "old-unilag-systems-engineering/500l/ssg-523-mock-exam-1"),
+             ("Mock Exam 2: a standing fan, a hot chip, and a droplet from a cough", "old-unilag-systems-engineering/500l/ssg-523-mock-exam-2"),
+             ("Mock Exam 3: a pedal that broke, a hot plate, and a small car in a wind tunnel", "old-unilag-systems-engineering/500l/ssg-523-mock-exam-3")],
  "SSG 522": [("Mock Exam 1: a borehole, four weather messages, and a warm room", _M_522 + "1"),
              ("Mock Exam 2: a lamp that may fail, a tank with an outlet, and a boat in the weeds", _M_522 + "2"),
              ("Mock Exam 3: two lamps, a cup of tea, and a thermometer that lies", _M_522 + "3")],

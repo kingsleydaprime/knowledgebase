@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>A spring and a slab have the same matrix</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 70.0 L 74.0 70.0 L 80.5 79.0 L 93.5 61.0 L 106.5 79.0 L 119.5 61.0 L 132.5 79.0 L 145.5 61.0 L 158.5 79.0 L 171.5 61.0 L 184.5 79.0 L 197.5 61.0 L 210.5 79.0 L 223.5 61.0 L 236.5 79.0 L 249.5 61.0 L 256.0 70.0 L 270.0 70.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<circle cx="60.0" cy="70.0" r="7" fill="#1f2933" stroke="none"/>
+<circle cx="270.0" cy="70.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="60.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="270.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="420.0" y="35.0" width="190.0" height="70.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="420.0" cy="70.0" r="7" fill="#1f2933" stroke="none"/>
+<circle cx="610.0" cy="70.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="402.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="628.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="165.0" y="24.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">spring</text>
+<text x="515.0" y="24.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slab</text>
+<rect x="290.0" y="34.0" width="100.0" height="74.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="318.0" y="64.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k</text>
+<text x="362.0" y="64.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−k</text>
+<text x="318.0" y="94.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−k</text>
+<text x="362.0" y="94.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k</text>
+<text x="165.0" y="150.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">movement u</text>
+<text x="340.0" y="150.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is like</text>
+<text x="515.0" y="150.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">temperature T</text>
+<text x="165.0" y="188.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">force F</text>
+<text x="340.0" y="188.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is like</text>
+<text x="515.0" y="188.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">heat flow Q</text>
+<text x="165.0" y="226.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stiffness EA / L</text>
+<text x="340.0" y="226.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is like</text>
+<text x="515.0" y="226.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">conductance λA / L</text>
+<text x="165.0" y="264.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fixed to the wall</text>
+<text x="340.0" y="264.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is like</text>
+<text x="515.0" y="264.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">known temperature</text>
+</svg>

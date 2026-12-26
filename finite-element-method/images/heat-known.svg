@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>What happens to the row of the middle node</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="25.0" y="30.0" width="130.0" height="54.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="90.0" y="64.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−k₁</text>
+<text x="90.0" y="112.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T₁</text>
+<text x="90.0" y="134.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">known</text>
+<rect x="175.0" y="30.0" width="130.0" height="54.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="240.0" y="64.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k₁ + k₂</text>
+<text x="240.0" y="112.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T₂</text>
+<text x="240.0" y="134.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">we want this</text>
+<rect x="325.0" y="30.0" width="130.0" height="54.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="390.0" y="64.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−k₂</text>
+<text x="390.0" y="112.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T₃</text>
+<text x="390.0" y="134.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">known</text>
+<text x="482.0" y="64.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">=</text>
+<rect x="510.0" y="30.0" width="120.0" height="54.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="570.0" y="64.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Q₂</text>
+<path d="M 90 145 Q 90 215 330 215 Q 570 215 570 100" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<path d="M 390 145 Q 400 190 480 190 Q 550 185 552 100" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<line x1="570.0" y1="112.0" x2="570.0" y2="90.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 574.3 100.1 L 570.0 90.0 L 565.7 100.1" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<line x1="552.0" y1="112.0" x2="552.0" y2="90.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 556.3 100.1 L 552.0 90.0 L 547.7 100.1" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="300.0" y="238.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">put the number in, and move it to the right</text>
+</svg>

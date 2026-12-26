@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img">
+<title>The temperature inside an element is a straight line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="130.0" y="250.0" width="340.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="130.0" y1="70.0" x2="470.0" y2="210.0" stroke="#dc2626" stroke-width="3.4"/>
+<line x1="130.0" y1="70.0" x2="130.0" y2="250.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="4 4"/>
+<circle cx="130.0" cy="263.0" r="6" fill="#1f2933" stroke="none"/>
+<circle cx="130.0" cy="70.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="116.0" y="75.0" font-size="18" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">T₁</text>
+<line x1="470.0" y1="210.0" x2="470.0" y2="250.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="4 4"/>
+<circle cx="470.0" cy="263.0" r="6" fill="#1f2933" stroke="none"/>
+<circle cx="470.0" cy="210.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="484.0" y="215.0" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">T₂</text>
+<line x1="215.0" y1="105.0" x2="215.0" y2="250.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="4 4"/>
+<circle cx="215.0" cy="105.0" r="6" fill="#d97706" stroke="none"/>
+<text x="229.0" y="100.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">a quarter of the change</text>
+<text x="172.5" y="300.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x = L/4</text>
+</svg>

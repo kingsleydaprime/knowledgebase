@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img">
+<title>The iron warms up</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="295.0" x2="70.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="70.0" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="136.2" y1="295.0" x2="136.2" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="136.2" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="202.5" y1="295.0" x2="202.5" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="202.5" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="268.8" y1="295.0" x2="268.8" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="268.8" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="335.0" y1="295.0" x2="335.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="335.0" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="401.2" y1="295.0" x2="401.2" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="401.2" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<line x1="467.5" y1="295.0" x2="467.5" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="467.5" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">600</text>
+<line x1="533.8" y1="295.0" x2="533.8" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="533.8" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">700</text>
+<line x1="600.0" y1="295.0" x2="600.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="600.0" y="312.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="70.0" y1="295.0" x2="600.0" y2="295.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="299.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="247.0" x2="600.0" y2="247.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="251.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="70.0" y1="199.0" x2="600.0" y2="199.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="70.0" y1="151.0" x2="600.0" y2="151.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">150</text>
+<line x1="70.0" y1="103.0" x2="600.0" y2="103.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="107.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="70.0" y1="55.0" x2="600.0" y2="55.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="59.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">250</text>
+<line x1="70.0" y1="295.0" x2="600.0" y2="295.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="295.0" x2="70.0" y2="55.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="335.0" y="331.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">time, seconds</text>
+<text x="64.0" y="43.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">temperature, °C</text>
+<path d="M 70.0 266.2 L 75.3 256.6 L 80.6 247.5 L 85.9 238.8 L 91.2 230.6 L 96.5 222.8 L 101.8 215.3 L 107.1 208.3 L 112.4 201.6 L 117.7 195.2 L 123.0 189.2 L 128.3 183.4 L 133.6 177.9 L 138.9 172.8 L 144.2 167.8 L 149.5 163.2 L 154.8 158.7 L 160.1 154.5 L 165.4 150.5 L 170.7 146.7 L 176.0 143.0 L 181.3 139.6 L 186.6 136.3 L 191.9 133.2 L 197.2 130.3 L 202.5 127.5 L 207.8 124.8 L 213.1 122.3 L 218.4 119.9 L 223.7 117.6 L 229.0 115.4 L 234.3 113.4 L 239.6 111.4 L 244.9 109.5 L 250.2 107.8 L 255.5 106.1 L 260.8 104.5 L 266.1 103.0 L 271.4 101.5 L 276.7 100.2 L 282.0 98.9 L 287.3 97.6 L 292.6 96.5 L 297.9 95.4 L 303.2 94.3 L 308.5 93.3 L 313.8 92.3 L 319.1 91.4 L 324.4 90.6 L 329.7 89.8 L 335.0 89.0 L 340.3 88.2 L 345.6 87.5 L 350.9 86.9 L 356.2 86.2 L 361.5 85.6 L 366.8 85.1 L 372.1 84.5 L 377.4 84.0 L 382.7 83.5 L 388.0 83.0 L 393.3 82.6 L 398.6 82.2 L 403.9 81.8 L 409.2 81.4 L 414.5 81.0 L 419.8 80.7 L 425.1 80.4 L 430.4 80.1 L 435.7 79.8 L 441.0 79.5 L 446.3 79.2 L 451.6 79.0 L 456.9 78.7 L 462.2 78.5 L 467.5 78.3 L 472.8 78.1 L 478.1 77.9 L 483.4 77.7 L 488.7 77.5 L 494.0 77.4 L 499.3 77.2 L 504.6 77.1 L 509.9 76.9 L 515.2 76.8 L 520.5 76.7 L 525.8 76.5 L 531.1 76.4 L 536.4 76.3 L 541.7 76.2 L 547.0 76.1 L 552.3 76.0 L 557.6 75.9 L 562.9 75.8 L 568.2 75.7 L 573.5 75.7 L 578.8 75.6 L 584.1 75.5 L 589.4 75.5 L 594.7 75.4 L 600.0 75.3" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<line x1="70.0" y1="74.2" x2="600.0" y2="74.2" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 4"/>
+<circle cx="75.3" cy="256.6" r="5" fill="#2563eb" stroke="none"/>
+<circle cx="80.6" cy="247.5" r="5" fill="#2563eb" stroke="none"/>
+<text x="96.6" y="261.5" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">40 °C at 8 s, then 49.5 °C at 16 s</text>
+<text x="467.5" y="66.2" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">steady: 230 °C</text>
+</svg>

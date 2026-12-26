@@ -41,6 +41,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/19-computational-methods-and-fem#Tools|Tools]]
    - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 3. **[[finite-element-method/08-fea-of-heat-transfer|Finite element analysis of heat transfer]]**
+   - [[finite-element-method/08-fea-of-heat-transfer#What finite element analysis of heat transfer is|What finite element analysis of heat transfer is]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The rule for one piece|The rule for one piece]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The matrix of one piece|The matrix of one piece]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Where the wall meets the air|Where the wall meets the air]]
+   - [[finite-element-method/08-fea-of-heat-transfer#A known temperature that is not 0|A known temperature that is not 0]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The method on one page|The method on one page]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 1: the cold room wall|Worked example 1: the cold room wall]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Your turn: the bread oven|Your turn: the bread oven]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 2: a hot water tank in the breeze|Worked examples]] (2)
+   - [[finite-element-method/08-fea-of-heat-transfer#Between two nodes|Between two nodes]]
+   - [[finite-element-method/08-fea-of-heat-transfer#From a wall to a flat plate|From a wall to a flat plate]]
+   - [[finite-element-method/08-fea-of-heat-transfer#When the temperature is still changing|When the temperature is still changing]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 4: the first 16 seconds of an iron|Worked example 4: the first 16 seconds of an iron]]
 4. **[[continuum-mechanics/17-viscous-fluids-and-navier-stokes|Finite element analysis of fluids]]**
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
@@ -66,6 +79,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 10–12: calibrate, post-process and validate|Mesh, study and validation]] *(asked in past papers)*
    - [[computer-graphics/38-comsol-ink-jet-breakup#3. Extension: charging the droplets|3. Extension: charging the droplets]]
    - [[computer-graphics/38-comsol-ink-jet-breakup#4. A short model answer for 10 marks|4. A short model answer for 10 marks]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-523-mock-exam-1|Mock Exam 1: a bracket, a fish-smoking oven, and a pipe that is getting blocked]]
+- [[old-unilag-systems-engineering/500l/ssg-523-mock-exam-2|Mock Exam 2: a standing fan, a hot chip, and a droplet from a cough]]
+- [[old-unilag-systems-engineering/500l/ssg-523-mock-exam-3|Mock Exam 3: a pedal that broke, a hot plate, and a small car in a wind tunnel]]
 
 ## About this page
 

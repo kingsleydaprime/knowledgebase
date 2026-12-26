@@ -4,7 +4,7 @@
 
 **The finite element method is solving for the stresses, movements or temperatures in a complex part by splitting it into many small simple pieces and solving them together.**
 
-Have you ever seen a car body on a screen, painted from blue to red? That is this method, showing where the metal works hardest. Start with springs and trusses, which you can solve by hand, then give the same truss to a real program. The lessons marked Coming soon are not written yet.
+Have you ever seen a car body on a screen, painted from blue to red? That is this method, showing where the metal works hardest. Start with springs and trusses, which you can solve by hand, then give the same truss to a real program. Heat needs only the first lesson. The lessons marked Coming soon are not written yet.
 
 ## Where to start
 
@@ -16,9 +16,13 @@ Have you ever seen a car body on a screen, painted from blue to red? That is thi
 5. [[finite-element-method/05-static-analysis-of-complex-structures|05 — Static Analysis of Complex Structures]]: assembling and solving a large structure under steady loads.
 6. [[finite-element-method/06-odes-in-a-finite-element-formulation|06 — Systems of ODEs in a Finite Element Formulation]]: how time-varying problems become a system of ordinary differential equations.
 7. [[finite-element-method/07-dynamic-analysis-of-complex-structures|07 — Dynamic Analysis of Complex Structures]]: vibration, natural frequencies and response over time.
-8. [[finite-element-method/08-fea-of-heat-transfer|08 — Finite Element Analysis of Heat Transfer]]: temperature fields by finite elements.
+8. [[finite-element-method/08-fea-of-heat-transfer|08 — Finite Element Analysis of Heat Transfer]]: temperatures and heat flow in walls, chips and plates, solved the same way as springs.
 9. [[finite-element-method/09-nastran|09 — NASTRAN]]: setting up and running an analysis in NASTRAN.
+
+## Test yourself
+
+The 3 mock exams are on the course page, [[old-unilag-systems-engineering/500l/ssg-523-computational-methods-ii|SSG 523 Computational Methods II]], because they follow that course's paper.
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the SSG 533 (Computational Methods I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01, 02 and 09 were written on 2026-12-26; 03 to 08 are stubs.
+- **Status:** planned on 2026-12-05 from the SSG 533 (Computational Methods I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01, 02, 08 and 09 were written on 2026-12-26; 03 to 07 are stubs.

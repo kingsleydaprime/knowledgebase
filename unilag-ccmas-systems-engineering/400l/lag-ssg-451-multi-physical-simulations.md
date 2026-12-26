@@ -87,6 +87,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/11-stress#Equilibrium|Equilibrium]]
    - [[continuum-mechanics/11-stress#Worked example 3: is this field in equilibrium?|Worked example 3: is this field in equilibrium?]]
 5. **[[finite-element-method/08-fea-of-heat-transfer|Thermal: heat transfer]]**
+   - [[finite-element-method/08-fea-of-heat-transfer#What finite element analysis of heat transfer is|What finite element analysis of heat transfer is]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The rule for one piece|The rule for one piece]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The matrix of one piece|The matrix of one piece]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Where the wall meets the air|Where the wall meets the air]]
+   - [[finite-element-method/08-fea-of-heat-transfer#A known temperature that is not 0|A known temperature that is not 0]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The method on one page|The method on one page]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 1: the cold room wall|Worked example 1: the cold room wall]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Your turn: the bread oven|Your turn: the bread oven]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 2: a hot water tank in the breeze|Worked examples]] (2)
+   - [[finite-element-method/08-fea-of-heat-transfer#Between two nodes|Between two nodes]]
+   - [[finite-element-method/08-fea-of-heat-transfer#From a wall to a flat plate|From a wall to a flat plate]]
+   - [[finite-element-method/08-fea-of-heat-transfer#When the temperature is still changing|When the temperature is still changing]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 4: the first 16 seconds of an iron|Worked example 4: the first 16 seconds of an iron]]
 6. **[[continuum-mechanics/23-thermal-stress-and-strain|Thermo-mechanics: thermal stress and strain]]**
    - [[continuum-mechanics/23-thermal-stress-and-strain#What thermal stress and strain are|What thermal stress and strain are]]
    - [[continuum-mechanics/23-thermal-stress-and-strain#Free to grow|Free to grow]]

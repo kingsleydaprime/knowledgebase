@@ -135,6 +135,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[finite-element-method/02-truss-elements#Worked example 2: a wall bracket|Worked examples]] (2)
    - [[finite-element-method/02-truss-elements#What a truss element can't tell you|What a truss element can't tell you]]
 9. **[[finite-element-method/08-fea-of-heat-transfer|Thermal conductivity and heat transfer by finite elements]]**
+   - [[finite-element-method/08-fea-of-heat-transfer#What finite element analysis of heat transfer is|What finite element analysis of heat transfer is]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The rule for one piece|The rule for one piece]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The matrix of one piece|The matrix of one piece]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Where the wall meets the air|Where the wall meets the air]]
+   - [[finite-element-method/08-fea-of-heat-transfer#A known temperature that is not 0|A known temperature that is not 0]]
+   - [[finite-element-method/08-fea-of-heat-transfer#The method on one page|The method on one page]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 1: the cold room wall|Worked example 1: the cold room wall]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Your turn: the bread oven|Your turn: the bread oven]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 2: a hot water tank in the breeze|Worked examples]] (2)
+   - [[finite-element-method/08-fea-of-heat-transfer#Between two nodes|Between two nodes]]
+   - [[finite-element-method/08-fea-of-heat-transfer#From a wall to a flat plate|From a wall to a flat plate]]
+   - [[finite-element-method/08-fea-of-heat-transfer#When the temperature is still changing|When the temperature is still changing]]
+   - [[finite-element-method/08-fea-of-heat-transfer#Worked example 4: the first 16 seconds of an iron|Worked example 4: the first 16 seconds of an iron]]
 10. **[[finite-element-method/07-dynamic-analysis-of-complex-structures|Thermoelastic modal analysis: eigenvalues, mode shapes and participation factors]]**
 11. **[[finite-element-method/09-nastran|Simulation and optimal design with commercial software]]**
    - [[finite-element-method/09-nastran#What NASTRAN is|What NASTRAN is]]
