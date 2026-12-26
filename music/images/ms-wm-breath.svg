@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img">
+<title>The four lines of the words as four arcs, with a breath after the zinc, after the sun, and after high</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="25.0" y1="100.0" x2="25.0" y2="140.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="99.0" y1="100.0" x2="99.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="173.0" y1="100.0" x2="173.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="247.0" y1="100.0" x2="247.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="321.0" y1="100.0" x2="321.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="395.0" y1="100.0" x2="395.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="469.0" y1="100.0" x2="469.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="543.0" y1="100.0" x2="543.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.8"/>
+<line x1="617.0" y1="100.0" x2="617.0" y2="140.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="28.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="62.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<rect x="102.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="136.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="176.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="210.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<rect x="250.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="284.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="324.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="358.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<rect x="398.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="432.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<rect x="472.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="506.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<rect x="546.0" y="105.0" width="68.0" height="30.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" fill-opacity="1"/>
+<text x="580.0" y="126.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<path d="M 33 96 Q 95.0 40 157 96" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="95.0" y="48.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rain ... zinc</text>
+<circle cx="173.0" cy="156.0" r="7" fill="#d97706" stroke="none"/>
+<text x="173.0" y="186.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">breathe</text>
+<path d="M 181 96 Q 243.0 40 305 96" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="243.0" y="48.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wait ... sun?</text>
+<circle cx="321.0" cy="156.0" r="7" fill="#d97706" stroke="none"/>
+<text x="321.0" y="186.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">breathe</text>
+<path d="M 329 96 Q 391.0 40 453 96" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="391.0" y="48.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rain ... high</text>
+<circle cx="469.0" cy="156.0" r="7" fill="#d97706" stroke="none"/>
+<text x="469.0" y="186.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">breathe</text>
+<path d="M 477 96 Q 539.0 40 601 96" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="539.0" y="48.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">friend ... home?</text>
+</svg>

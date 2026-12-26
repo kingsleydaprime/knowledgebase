@@ -38,9 +38,9 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 ### Part 4: making a song
 
 - [[music/15-writing-a-melody|15 — Writing a Melody]]: a tune that fits its chords and stays in the head.
-- [[music/16-words-and-music|16 — Words and Music]]: fitting words to a tune, including languages where pitch changes the meaning. *Coming soon.*
-- [[music/17-song-form|17 — Song Form]]: verse, chorus, and call and response. *Coming soon.*
-- [[music/18-arranging|18 — Arranging]]: deciding who plays what, and when to leave space. *Coming soon.*
+- [[music/16-words-and-music|16 — Words and Music]]: fitting words to a tune, including languages where pitch changes the meaning.
+- [[music/17-song-form|17 — Song Form]]: verse, chorus, and call and response.
+- [[music/18-arranging|18 — Arranging]]: deciding who plays what, and when to leave space.
 
 ### Part 5: playing and sharing
 
@@ -54,4 +54,4 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 to 15. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.
+Started on 2026-12-26 with lessons 00 to 18. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.

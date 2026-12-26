@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 136" width="640" height="136" role="img">
+<title>Answer: intro 4 bars, verse 8, chorus 8, chorus 8</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="21.5" y="18.0" width="82.7" height="52.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="62.9" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">intro</text>
+<text x="62.9" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="107.2" y="18.0" width="168.4" height="52.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="191.4" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">verse</text>
+<text x="191.4" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="278.6" y="18.0" width="168.4" height="52.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="362.9" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chorus</text>
+<text x="362.9" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="450.1" y="18.0" width="168.4" height="52.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="534.3" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chorus</text>
+<text x="534.3" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<text x="320.0" y="126.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 + 8 + 8 + 8 = 28 bars</text>
+</svg>

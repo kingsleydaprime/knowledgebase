@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 183" width="520" height="183" role="img">
+<title>Bar 6 with only two syllables: sing on A, and high on B, C and C</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="25.0" y1="14.0" x2="25.0" y2="93.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="142.5" y1="14.0" x2="142.5" y2="93.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="260.0" y1="14.0" x2="260.0" y2="93.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="377.5" y1="14.0" x2="377.5" y2="93.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="495.0" y1="14.0" x2="495.0" y2="93.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="26.5" y="65.0" width="114.5" height="22.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="83.8" y="81.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="83.8" y="113.0" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">SING</text>
+<text x="32.0" y="147.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<rect x="144.0" y="39.0" width="55.8" height="22.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="171.9" y="55.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="171.9" y="113.0" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">HIGH</text>
+<text x="149.5" y="147.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="202.8" y="26.0" width="55.8" height="22.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="230.6" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="230.6" y="113.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<rect x="261.5" y="26.0" width="232.0" height="22.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="377.5" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="377.5" y="113.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="267.0" y="147.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<path d="M 150.5 121 Q 318.75 135 487.0 121" stroke="#2563eb" stroke-width="2.6" fill="none"/>
+<text x="260.0" y="175.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one syllable, three notes, one breath</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img">
+<title>The words the rain is coming, twice. Above, the stands on beat 1 and rain on beat 2. Below, the comes before the bar and rain stands on beat 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="38.0" x2="100.0" y2="90.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="204.0" y1="38.0" x2="204.0" y2="90.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="308.0" y1="38.0" x2="308.0" y2="90.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="412.0" y1="38.0" x2="412.0" y2="90.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="516.0" y1="38.0" x2="516.0" y2="90.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="620.0" y1="38.0" x2="620.0" y2="90.0" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="207.0" y="44.0" width="98.0" height="40.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="256.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="311.0" y="44.0" width="98.0" height="40.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="360.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">RAIN</text>
+<rect x="415.0" y="44.0" width="98.0" height="40.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="464.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is</text>
+<rect x="519.0" y="44.0" width="98.0" height="40.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="568.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">COM</text>
+<text x="212.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="316.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="420.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="524.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="86.0" y="70.0" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">stiff</text>
+<line x1="100.0" y1="154.0" x2="100.0" y2="206.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="204.0" y1="154.0" x2="204.0" y2="206.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="308.0" y1="154.0" x2="308.0" y2="206.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="412.0" y1="154.0" x2="412.0" y2="206.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="516.0" y1="154.0" x2="516.0" y2="206.0" stroke="#cbd2d9" stroke-width="1.3"/>
+<line x1="620.0" y1="154.0" x2="620.0" y2="206.0" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="155.0" y="160.0" width="46.0" height="40.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="178.0" y="186.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="207.0" y="160.0" width="150.0" height="40.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="282.0" y="186.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">RAIN</text>
+<rect x="363.0" y="160.0" width="46.0" height="40.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="386.0" y="186.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is</text>
+<rect x="415.0" y="160.0" width="98.0" height="40.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="464.0" y="186.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">COM</text>
+<rect x="519.0" y="160.0" width="98.0" height="40.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="568.0" y="186.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ing</text>
+<text x="212.0" y="226.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="316.0" y="226.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="420.0" y="226.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="524.0" y="226.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="86.0" y="186.0" font-size="15" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">natural</text>
+</svg>

@@ -2,6 +2,7 @@
 Run from the vault root: python3 scripts/diagrams/music_subject.py   (needs ffmpeg)
 Add --pictures to skip the sounds, or --lesson 04 to make only that lesson's sounds (from lesson 03 on)."""
 import array
+import functools
 import math
 import multiprocessing
 import os
@@ -2285,3 +2286,476 @@ for r in range(4):
             st.note(x if d < 4 else x0 + 84, n, d)
             a, i = a + d, i + 1
 save(s, 'ms-me-staff.svg')
+
+
+# ==== lesson 16: words and music. A line is a list of bars, and each syllable is (text, strong or not, [(note, beats), ...])
+ctone = functools.lru_cache(None)(tone)                                                              # the same tone is made only once
+WORDS = [['RAIN', 'on', 'the', 'ROOF'], ['DRUMS', 'on', 'the', 'ZINC'], ['WAIT', 'for', 'me,', 'FRIEND'], ['WHERE', 'is', 'the', 'SUN?'],
+         ['RAIN', 'on', 'the', 'ROOF'], ['SING', 'it', 'up', 'HIGH'], ['FRIEND,', 'will', 'you', 'WALK', 'me'], ['HOME?']]
+for bar, ws in zip(RAIN, WORDS):
+    assert len(bar) == len(ws)
+for (k, a, n, d), w in zip(placed(RAIN), [w for ws in WORDS for w in ws]):
+    assert w.isupper() == (a in (0, 2)), (k, a, w)                                                     # strong syllables stand on beats 1 and 3, and no other does
+assert sum(map(len, WORDS)) == 30 and [len(w) for w in WORDS] == [4] * 6 + [5, 1]
+
+
+def glide(ns, b, vol=.42):
+    """One syllable: its notes joined in one breath, sung on 'aa'."""
+    n = int(sum(d for _, d in ns) * b * SR)
+    out, ph, f, i, last = [], 0, hz(pitch(ns[0][0])), 0, 0
+    for note, d in ns:
+        last += d * b * SR
+        goal = hz(pitch(note))
+        while i < min(n, int(last)):
+            f += (goal - f) * .004
+            ph += 2 * math.pi * f / SR
+            out.append(vol * min(1, i / 350) * min(1, (n - i) / 1100) * (math.sin(ph) + .45 * math.sin(2 * ph) + .2 * math.sin(3 * ph)))
+            i += 1
+    return out
+
+
+def sung(name, syl, bpm, chords=None, count=True, kit=False):
+    """Syllables, each a list of (note, beats), over soft clicks or over the drums, with chords if there are any. (None, beats) is a breath."""
+    b = 60 / bpm
+    beats = sum(d for s_ in syl for _, d in s_)
+    t, z = Track((beats + 4 * count) * b + 1.2), 4 * b * count
+    for i in range(int(beats) + 4 * count):
+        if kit and i >= 4 * count:
+            t.put(i * b, snare(.3) if i % 2 else drum(.7)), t.put(i * b, shaker(.18)), t.put((i + .5) * b, shaker(.18))
+        else:
+            t.put(i * b, [v * .3 for v in click(i % 4 == 0)])
+    for k, (ch, sh) in enumerate(zip(chords or [], shapes(chords or []))):
+        for i in (0, 2):
+            for m in sh:
+                t.put(z + (4 * k + i) * b, ctone(hz(m), 1.94 * b, .12))
+        t.put(z + 4 * k * b, ctone(hz(low(ch)), 3.8 * b, .3, LOWB, 1))
+    at = z
+    for s_ in syl:
+        if s_[0][0]:
+            t.put(at, glide(s_, b * .97))
+        at += sum(d for _, d in s_) * b
+    t.save(name)
+
+
+each = lambda bars: [[x] for bar in bars for x in bar]  # noqa: E731                                     one note for each syllable
+HIGH6 = [[('A4', 1)], [('B4', .5), ('C5', .5), ('C5', 2)]]                                               # "sing ... high": two syllables for the four notes of bar 6
+assert flat15(HIGH6) == RAIN[5]
+WINDOW = [('E4', 1), ('D4', .5), ('E4', .5), ('G4', 1), ('G4', 1)]                                     # "rain on my window": the 2 is split into 1 and 1
+assert sum(d for _, d in WINDOW) == 4 and WINDOW[:3] == RAIN[0][:3]
+COMING = [(None, 3.5), ('D4', .5), ('E4', 1.5), ('D4', .5), ('G4', 1), ('G4', 1)]                       # "the RAIN is COM-ing": "the" stands on "4 and"
+WRONGC = [('D4', 1), ('E4', 1), ('D4', 1), ('G4', 1), ('G4', 2), (None, 2)]                            # the same words, with "the" on beat 1
+NOAIR = [RAIN[0], RAIN[1][:3] + [('E4', 1), ('E4', .5), ('E4', .5)], RAIN[2], RAIN[3][:3] + [('D4', 1), ('D4', .5), ('D4', .5)]]
+AIR = [RAIN[0], RAIN[1][:3] + [('E4', 1), (None, 1)], RAIN[2], RAIN[3][:3] + [('D4', 1), (None, 1)]]
+for b_ in NOAIR + AIR:
+    assert sum(d for _, d in b_) == 4
+# the tones of the Yoruba "ọwọ" words, from Owoaje and Adegbola (2022), who quote Omojola (2001). Low, mid and high as doh, ray, me: University of Georgia, Yoruba Online
+TONE = {'L': 'C4', 'M': 'D4', 'H': 'E4'}
+OWO = {'respect': ('ọ̀wọ̀', 'LL'), 'broom': ('ọwọ̀', 'ML'), 'batch': ('ọ̀wọ́', 'LH'), 'hand': ('ọwọ́', 'MH')}
+say = lambda w: [[(TONE[c], 1)] for c in OWO[w][1]] + [[(None, 2)]]  # noqa: E731
+MYST_U = ['broom', 'hand', 'respect', 'batch']
+AKWA = {'cry': ('ákwá', 'HH'), 'cloth': ('ákwà', 'HL'), 'egg': ('àkwá', 'LH'), 'bed': ('àkwà', 'LL')}      # Wiktionary, "akwa", Igbo
+
+sounds('16', [(sung, 'wm-sing', each(RAIN), 84, PB, True, True), (sung, 'wm-pickup', [[x] for x in WRONGC + [(None, 4)] + COMING], 90),
+              (sung, 'wm-split', each([RAIN[0], WINDOW]), 90), (sung, 'wm-many', each([RAIN[5]]) + [[(None, 4)]] + HIGH6, 90),
+              (sung, 'wm-breath', each(NOAIR) + [[(None, 4)]] + each(AIR), 100), (sung, 'wm-tones', [x for w in OWO for x in say(w)], 100, None, False),
+              (sung, 'mystery-u', [x for w in MYST_U for x in say(w) * 2 + [[(None, 4)]]], 100, None, False)])
+
+SOFT = '#bfdbfe'
+
+
+def word_bars(name, title, bars, words, chords=None, w=640, foot=None, joins=()):
+    """One or two bars of tune as blocks, with a syllable under each note. Capitals are strong. joins: pairs (first, last) of notes that share a syllable."""
+    ev_ = placed(bars)
+    lo, top = min(pitch(n) for _, _, n, _ in ev_), max(pitch(n) for _, _, n, _ in ev_)
+    u, y0 = (w - 50) / (4 * len(bars)), 48 if chords else 26
+    base = y0 + 13 * (top - lo) + 24
+    s = Pic(w, base + 58 + (26 if foot else 0) + (10 if joins else 0), title)
+    for k in range(4 * len(bars) + 1):
+        s.line(25 + u * k, y0 - 12, 25 + u * k, base + 4, INK if k % 4 == 0 else '#e2e8f0', 1.8 if k % 4 == 0 else 1.2)
+    for k, c in enumerate(chords or []):
+        s.t(25 + 4 * u * (k + .5), 24, c, GREEN, 18)
+    xs = []
+    for (k, a, n, d), t in zip(ev_, words):
+        x, y = 25 + u * (4 * k + a), y0 + 13 * (top - pitch(n))
+        s.rect(x + 1.5, y, u * d - 3, 22, RD if t.isupper() or t == '' else SOFT, INK, 1.2), s.t(x + u * d / 2, y + 16, n[0], INK, 14)
+        s.t(x + u * d / 2, base + 24, t, ORANGE if t.isupper() else INK, 17 if u * d > 45 else 13 if len(t) > 3 else 15)
+        xs.append((x, x + u * d))
+        if a % 1 == 0:
+            s.t(x + 7, base + (58 if joins else 48), str(int(a) + 1), GREY, 13)
+    for p, q in joins:
+        x1, x2, y = xs[p][0] + 8, xs[q][1] - 8, base + 32
+        s.path(f'M {x1} {y} Q {(x1 + x2) / 2} {y + 14} {x2} {y}', BLUE, 2.6)
+    if foot:
+        s.t(w / 2, base + 76 + (10 if joins else 0), foot, GREY, 14)
+    save(s, name)
+
+
+word_bars('ms-wm-line.svg', 'Rain on the roof, drums on the zinc: a syllable under each note. The strong syllables rain, roof, drums and zinc stand on beats 1 and 3', RAIN[:2], WORDS[0] + WORDS[1], PB[:2], foot='orange: strong syllables, on beats 1 and 3')
+word_bars('ms-wm-x3.svg', 'Rain on my window: win and dow share the time of roof, one beat each', [WINDOW], ['RAIN', 'on', 'my', 'WIN', 'dow'], w=520)
+word_bars('ms-wm-x3b.svg', 'Answer: wait for tomorrow. to and mor and row: one half, one and a half beats', [[('F4', 1), ('E4', .5), ('F4', .5), ('A4', 1), ('A4', 1)]], ['WAIT', 'for', 'to', 'MOR', 'row'], w=520)
+word_bars('ms-wm-many.svg', 'Bar 6 with only two syllables: sing on A, and high on B, C and C', [RAIN[5]], ['SING', 'HIGH', '', ''], w=520, joins=[(1, 3)], foot='one syllable, three notes, one breath')
+
+s = Pic(640, 250, 'The words the rain is coming, twice. Above, the stands on beat 1 and rain on beat 2. Below, the comes before the bar and rain stands on beat 1')
+for y, ws, c, lab in ((44, [('the', 1, 1), ('RAIN', 2, 1), ('is', 3, 1), ('COM', 4, 1)], RED, 'stiff'), (160, [('the', .5, .5), ('RAIN', 1, 1.5), ('is', 2.5, .5), ('COM', 3, 1), ('ing', 4, 1)], GREEN, 'natural')):
+    X16 = lambda a: 100 + 104 * a  # noqa: E731
+    for k in range(6):
+        s.line(X16(k), y - 6, X16(k), y + 46, INK if k in (1, 5) else '#cbd2d9', 2.2 if k in (1, 5) else 1.3)
+    for w_, a, d in ws:
+        s.rect(X16(a) + 3, y, 104 * d - 6, 40, RD if w_.isupper() else SOFT, INK, 1.4), s.t(X16(a + d / 2), y + 26, w_, INK, 16)
+    for k in range(4):
+        s.t(X16(k + 1) + 8, y + 66, str(k + 1), INK, 15)
+    s.t(86, y + 26, lab, c, 15, 'end')
+save(s, 'ms-wm-pickup.svg')
+
+s = Pic(640, 170, 'Example 1: umbrella is um, BREL, la. tomorrow is to, MOR, row. mango is MAN, go')
+for j, (ws, x0) in enumerate(((['um', 'BREL', 'la'], 15), (['to', 'MOR', 'row'], 235), (['MAN', 'go'], 465))):
+    x = x0
+    for w_ in ws:
+        big = w_.isupper()
+        ww = 78 if big else 54
+        s.rect(x, 40 if big else 62, ww, 66 if big else 44, RD if big else SOFT, INK, 1.6), s.t(x + ww / 2, 80 if big else 90, w_, INK, 20 if big else 16)
+        x += ww + 4
+    s.t((x0 + x) / 2, 145, ('umbrella: 3', 'tomorrow: 3', 'mango: 2')[j], GREY, 15)
+save(s, 'ms-wm-x1.svg')
+
+
+def words_staff(name, title, bars, chords, words, per=2):
+    """A tune on the staff with its words, `per` bars in each row."""
+    n = -(-len(bars) // per)
+    s = Pic(640, 20 + 142 * n, title)
+    for r in range(n):
+        y = 92 + 142 * r
+        st = Staff(s, 15, y, 610, bars=(355,) if per == 2 else ())
+        s.t(24, y - 62, str(per * r + 1), GREY, 13)
+        for k in range(per):
+            bar, ws, x0, a, i = bars[per * r + k], words[per * r + k], 105 + 270 * k, 0, 0
+            s.t(x0 + 218, y - 62, chords[per * r + k], GREEN, 18)
+            xs = []
+            while i < len(bar):
+                (m, d), x = bar[i], x0 + 64 * a + (16 if a >= 2 else 0)                            # room for the words
+                if d == .5 and bar[i + 1][1] == .5 and max(place(m), place(bar[i + 1][0])) < place('B4'):
+                    st.pair(x, m, x + 32, bar[i + 1][0])
+                    xs += [x, x + 32]
+                    a, i = a + 1, i + 2
+                    continue
+                x = x if d < 4 else x0 + 84
+                st.note(x, m, d)
+                xs.append(x)
+                a, i = a + d, i + 1
+            for x, w_ in zip(xs, ws):
+                s.t(x, y + 36, w_, ORANGE if w_.isupper() else INK, 14)
+    save(s, name)
+
+
+words_staff('ms-wm-staff.svg', 'The new tune on the staff with its words: Rain on the roof, drums on the zinc, wait for me, friend, where is the sun? Rain on the roof, sing it up high, friend, will you walk me home?', RAIN, PB, WORDS)
+
+s = Pic(640, 200, 'The four lines of the words as four arcs, with a breath after the zinc, after the sun, and after high')
+X16 = lambda bar: 25 + 74 * bar  # noqa: E731
+for k in range(9):
+    s.line(X16(k), 100, X16(k), 140, INK if k in (0, 8) else '#cbd2d9', 1.8)
+for k in range(8):
+    s.rect(X16(k) + 3, 105, 68, 30, '#f1f5f9', '#cbd5e1', 1.2), s.t(X16(k + .5), 126, str(k + 1), INK, 15)
+for k, lab in enumerate(('rain ... zinc', 'wait ... sun?', 'rain ... high', 'friend ... home?')):
+    a, b_ = X16(2 * k) + 8, X16(2 * k + 2) - 16
+    s.path(f'M {a} 96 Q {(a + b_) / 2} 40 {b_} 96', BLUE, 3), s.t((a + b_) / 2, 48, lab, BLUE, 14)
+    if k < 3:
+        s.circle(X16(2 * k + 2), 156, 7, ORANGE), s.t(X16(2 * k + 2), 186, 'breathe', ORANGE, 14)
+save(s, 'ms-wm-breath.svg')
+
+
+def tone_steps(name, title, items, foot=None, levels='LMH', names=('low, doh', 'mid, ray', 'high, me')):
+    """Words as two blocks each, on lines for their tones. items: (word, tones, meaning)."""
+    n, H = len(items), 34
+    w, y0 = (640 - 95) / n, 20
+    s = Pic(640, y0 + H * len(levels) + 64 + (22 if foot else 0), title)
+    Y = lambda c: y0 + H * (len(levels) - 1 - levels.index(c))  # noqa: E731
+    for c, lab in zip(levels, names):
+        s.line(90, Y(c) + H, 632, Y(c) + H, '#e2e8f0', 1.4), s.t(82, Y(c) + 22, lab, GREY, 14, 'end')
+    base = y0 + H * len(levels)
+    for j, (word, tn, mean) in enumerate(items):
+        x = 95 + w * j
+        for i, c in enumerate(tn):
+            s.rect(x + 12 + (w - 24) / 2 * i, Y(c) + 4, (w - 24) / 2 - 3, H - 8, {'L': '#93c5fd', 'M': '#fde68a', 'H': '#fca5a5'}[c], INK, 1.4)
+        s.t(x + w / 2, base + 28, word, INK, 20), s.t(x + w / 2, base + 52, mean, GREY, 15)
+    if foot:
+        s.t(320, base + 80, foot, GREY, 14)
+    save(s, name)
+
+
+tone_steps('ms-wm-tones.svg', 'Four Yoruba words with the same letters: low low is respect, mid low is broom, low high is batch, mid high is hand', [(*OWO[k], k) for k in OWO])
+tone_steps('ms-wm-akwa.svg', 'Four Igbo words written akwa: high high is cry, high low is cloth, low high is egg, low low is bed', [(*AKWA[k], k) for k in AKWA], levels='LH', names=('low', 'high'))
+tone_steps('ms-wm-q-tone.svg', 'A Yoruba word with a mid tone and then a low tone', [('ọwọ̀', 'ML', '')])
+
+s = Pic(640, 235, 'Example 4: the word for hand rises, so it fits E up to G. On G down to D it falls, like the word for broom')
+for x0, (a, b_), ok in ((60, ('E4', 'G4'), True), (370, ('G4', 'D4'), False)):
+    c = GREEN if ok else RED
+    Y = lambda n: 96 - 9 * (pitch(n) - 62)  # noqa: E731
+    for i, n in enumerate((a, b_)):
+        s.rect(x0 + 105 * i, Y(n), 100, 24, '#bfdbfe', INK, 1.4), s.t(x0 + 50 + 105 * i, Y(n) + 17, n[0], INK, 15)
+        s.rect(x0 + 105 * i, (170, 150)[i], 100, 20, '#fde68a' if i == 0 else '#fca5a5', INK, 1.4), s.t(x0 + 50 + 105 * i, (170, 150)[i] + 15, ('ọ', 'wọ́')[i], INK, 15)
+    s.t(x0 + 102, 220, 'both rise: hand' if ok else 'the tune falls: broom', c, 16)
+s.t(8, 80, 'tune', GREY, 14, 'start'), s.t(8, 178, 'word', GREY, 14, 'start')
+save(s, 'ms-wm-x4.svg')
+assert pitch('G4') > pitch('E4') and pitch('D4') < pitch('G4') and 'LMH'.index('H') > 'LMH'.index('M') > 'LMH'.index('L')
+word_bars('ms-wm-q-line.svg', 'A bar with the words the bus is late: the on beat 1, bus on two, is on two and, late on beat 3', [[('E4', 1), ('F4', .5), ('G4', .5), ('A4', 2)]], ['the', 'bus', 'is', 'late'], w=460)
+word_bars('ms-wm-ans.svg', 'Answer: buy me a mango. buy stands on beat 1, me and a share beat 2, and the strong syllable man stands on beat 3', [[('G4', 1), ('E4', .5), ('F4', .5), ('G4', 1), ('E4', 1)]], ['BUY', 'me', 'a', 'MAN', 'go'], ['C'], w=460)
+
+
+# ==== lesson 17: song form. The verse is RAIN over plan b, and the chorus is our song
+FULL = frozenset({'kick', 'snare', 'hats', 'chords', 'bass', 'tune'})
+cglide = functools.lru_cache(None)(glide)
+
+
+def part(ch, tune_=(), bass=None, on=FULL, every=2, kicks=(0, 2), vol=.14):
+    """One part of a song: its chords, one a bar, its tune, its bass (None: the root is held), and the layers that play."""
+    assert not tune_ or abs(sum(d for _, d in tune_) - 4 * len(ch)) < 1e-9
+    return dict(ch=list(ch), tune=tuple(tune_), bass=bass, on=frozenset(on), every=every, kicks=kicks, vol=vol)
+
+
+def stage(name, parts, bpm=BPM, tails=1.6, end=True):
+    """The parts one after another. Layers: kick, snare, hats, chords, under (chords an octave lower), bass, tune, solo (one voice), group (many voices), fill (an answer in the gaps)."""
+    b, sh, k0 = 60 / bpm, shapes([c for p in parts for c in p['ch']]), 0
+    t = Track(len(sh) * PER_BAR * b + tails)
+    for p in parts:
+        on, z = p['on'], k0 * PER_BAR * b
+        for k, ch in enumerate(p['ch']):
+            t0 = z + k * PER_BAR * b
+            for i in range(PER_BAR):
+                if 'snare' in on and i % 2:
+                    t.put(t0 + i * b, snare(.4))
+                if 'hats' in on:
+                    t.put(t0 + i * b, shaker(.25)), t.put(t0 + (i + .5) * b, shaker(.25))
+            for i in p['kicks'] if 'kick' in on else ():
+                t.put(t0 + i * b, drum(.9))
+            for oct_, lab in ((0, 'chords'), (-12, 'under')):
+                for i in range(0, PER_BAR, p['every']) if lab in on else ():
+                    for m in sh[k0 + k]:
+                        t.put(t0 + i * b, ctone(hz(m + oct_), p['every'] * b * .97, p['vol']))
+            if 'bass' in on and p['bass'] is None:
+                t.put(t0, ctone(hz(low(ch)), 3.8 * b, .35, LOWB, 1))
+        lines = [(p['bass'] or (), lambda n, d: ctone(hz(pitch(n)), d * b * .95, .5, LOWB, 1))] if 'bass' in on else []
+        for lab, voices in (('tune', None), ('solo', ((0, .42),)), ('group', ((0, .3), (-12, .34), (.09, .22), (-12.08, .2)))):
+            if lab in on and voices is None:
+                lines.append((p['tune'], lambda n, d: ctone(hz(pitch(n)), d * b * .95, .5, ((1, 1), (2, .4), (3, .15)), 1.8)))
+            for up_, v in (voices or ()) if lab in on else ():
+                lines.append((p['tune'], lambda n, d, up_=up_, v=v: [v * x for x in raised(n, d * b * .96, up_)]))
+        for seq, make in lines + ([(p.get('fill') or (), lambda n, d: ctone(hz(pitch(n)), d * b * .95, .28, ((1, 1), (2, .15)), 3.5))] if 'fill' in on else []):
+            at = z
+            for n, d in seq:
+                if n:
+                    t.put(at, make(n, d))
+                at += d * b
+        k0 += len(p['ch'])
+    if end:
+        t.put(len(sh) * PER_BAR * b, drum(.9))
+    t.save(name)
+
+
+@functools.lru_cache(None)
+def raised(n, sec, up_):
+    """The sung voice on one note, moved by up_ half steps."""
+    f, m = hz(pitch(n) + up_), int(sec * SR)
+    return [min(1, i / 500) * min(1, (m - i) / 1100) * (math.sin(2 * math.pi * f * i / SR) + .45 * math.sin(4 * math.pi * f * i / SR) + .2 * math.sin(6 * math.pi * f * i / SR)) for i in range(m)]
+
+
+VERSE2 = [['SMOKE', 'from', 'the', 'POT'], ['RICE', 'on', 'the', 'PLATE'], ['SIT', 'with', 'me,', 'FRIEND'], ['WHAT', 'did', 'you', 'BRING?'],
+          ['SMOKE', 'from', 'the', 'POT'], ['STEAM', 'in', 'the', 'SKY'], ['FRIEND,', 'will', 'you', 'STAY', 'till'], ['DAWN?']]
+CHOR = [['LET', 'the', 'RAIN', 'come', 'down'], ['ALL', 'night', 'LONG'], ['LET', 'the', 'DRUMS', 'play', 'on'], ['SING', 'this', 'SONG'],
+        ['LET', 'the', 'RAIN', 'come', 'down'], ['LET', 'it', 'FALL'], ['STAND', 'with', 'me', 'UN', 'der'], ['ONE', 'small', 'ROOF']]
+for bars_, ws_ in ((RAIN, VERSE2), (TUNE, CHOR)):
+    for (k, a, n, d), w in zip(placed(bars_), [w for ws in ws_ for w in ws], strict=True):
+        assert w.isupper() == (a in (0, 2)), (k, a, w)
+mean = lambda bars: sum(pitch(n) * d for b in bars for n, d in b) / sum(d for b in bars for _, d in b)  # noqa: E731
+print('mean pitch, verse and chorus', round(mean(RAIN), 1), round(mean(TUNE), 1), 'notes at C5:', [sum(d for b in x for n, d in b if n == 'C5') for x in (RAIN, TUNE)])
+
+A17 = [RAIN[0], RAIN[1], RAIN[6], RAIN[7]]                                                              # four bars that come home, over C Am G C
+A17C = [PB[0], PB[1], PB[6], PB[7]]
+B17 = [[('C5', 2), ('A4', 2)], [('A4', 1), ('G4', 1), ('F4', 2)], [('F4', 2), ('A4', 2)], [('G4', 1), ('A4', 1), ('B4', 2)]]
+B17C = ['Am', 'F', 'Dm', 'G']
+assert A17C == ['C', 'Am', 'G', 'C'] and report(B17, B17C)[2:4] == (8, 8) and report(A17, A17C)[2] == report(A17, A17C)[3]
+ANSWER = [TUNE[5], TUNE[7]]                                                                             # B A G, E D C: "let it fall, let it fall"
+CALLS = [[RAIN[0], RAIN[2]], [RAIN[0], RAIN[2]], [[('G4', 1), ('E4', .5), ('G4', .5), ('C5', 2)], [('A4', 1), ('G4', .5), ('A4', .5), ('F4', 2)]]]
+near((2 + 4 * 8 + 2) * 4, 144), near(144 / 100 * 60, 86.4), near(24 * 4 / 120 * 60, 48), near(20 * 4 / 80 * 60, 60), near(16 * 3 / 96 * 60, 30)
+R = [(None, 8)]                                                                                         # two bars without a tune
+NOTUNE = FULL - {'tune'}
+BR = flat15([[(LO[c], 1.5), (LO[c], .5), (LO[c], 2)] for c in PB])                                       # the bass of the verse: with the kick
+vers = lambda **k: part(PB, flat15(RAIN), BR, FULL, **k)  # noqa: E731
+chor = lambda **k: part(CHORDS, flat15(TUNE), flat15(B_SONG), FULL, **k)  # noqa: E731
+MA, MB, MC = part(PB[:2], flat15(RAIN[:2])), part(B17C[2:], flat15(B17[2:])), part(CHORDS[:2], flat15(TUNE[:2]))
+MYST_V = ['ABAB', 'AABA', 'ABAC']
+
+sounds('17', [(stage, 'fo-verse-chorus', [vers(), chor()]), (stage, 'fo-aaba', [part(A17C, flat15(A17)), part(A17C, flat15(A17)), part(B17C, flat15(B17), None, FULL - {'kick'}), part(A17C, flat15(A17))]),
+              (stage, 'fo-call', [x for c in CALLS for x in (part(LOOP[:2], flat15(c), None, {'kick', 'snare', 'hats', 'chords', 'bass', 'solo'}), part(LOOP[2:], flat15(ANSWER), None, {'kick', 'snare', 'hats', 'chords', 'bass', 'group'}))]),
+              (stage, 'fo-whole', [part(['C', 'G'], (), None, NOTUNE), vers(), chor(), vers(), chor(), part(['F', 'C'], flat15([TUNE[6], TUNE[7]]))]),
+              (stage, 'mystery-v', [x for f in MYST_V for x in [{'A': MA, 'B': MB, 'C': MC}[c] for c in f] + [part(['C'], (), None, set())]], 116, 1.6, False)])
+
+FC = {'verse': '#bfdbfe', 'chorus': '#fdba74', 'bridge': '#ddd6fe', 'intro': '#e2e8f0', 'outro': '#e2e8f0', 'A': '#bfdbfe', 'B': '#fdba74', 'C': '#bbf7d0', 'answer': '#bbf7d0', 'call': '#bfdbfe'}
+
+
+def form(name, title, rows_, h=52, scale_=None, foot=None, count=True):
+    """Each row: a list of (label, bars, colour key). The width shows the bars."""
+    big = max(sum(b for _, b, _ in r) for r in rows_)
+    u, gap_ = 600 / (scale_ or big), h + (46 if count else 22)
+    s = Pic(640, 18 + gap_ * len(rows_) + (20 if foot else 0), title)
+    for j, r in enumerate(rows_):
+        x, y = 20, 18 + gap_ * j
+        for lab, b_, c in r:
+            s.rect(x + 1.5, y, u * b_ - 3, h, FC.get(c, '#f1f5f9'), INK, 1.6)
+            s.t(x + u * b_ / 2, y + h / 2 + 6, lab, INK, 22 if len(lab) < 3 else 16 if u * b_ > 60 else 12)
+            if count:
+                s.t(x + u * b_ / 2, y + h + 20, str(b_), GREY, 14)
+            x += u * b_
+    if foot:
+        s.t(320, 18 + gap_ * len(rows_) + 10, foot, GREY, 14)
+    save(s, name)
+
+
+V_, C_ = ('verse', 8, 'verse'), ('chorus', 8, 'chorus')
+form('ms-fo-whole.svg', 'The form of the example song: intro 2 bars, verse 8, chorus 8, verse 8, chorus 8, outro 2', [[('intro', 2, 'intro'), ('verse 1', 8, 'verse'), C_, ('verse 2', 8, 'verse'), C_, ('outro', 2, 'outro')]], foot='the numbers are bars')
+form('ms-fo-aaba.svg', 'The form A A B A: the first, second and fourth parts are the same, and the third is different', [[('A', 4, 'A'), ('A', 4, 'A'), ('B', 4, 'bridge'), ('A', 4, 'A')]], foot='same letter, same tune')
+form('ms-fo-abab.svg', 'Three songs in letters: A A A A, A B A B, and A B A B C B', [[(c, 8, c) for c in f] for f in ('AAAA', 'ABAB', 'ABABCB')], h=44, count=False)
+form('ms-fo-q1.svg', 'Four parts in a row: the first and the third are blue, the second and the fourth are different from them and from each other', [[('la la', 4, 'A'), ('hey hey', 4, 'B'), ('la la', 4, 'A'), ('oh yeah', 4, 'C')]])
+form('ms-fo-ans.svg', 'Answer: intro 4 bars, verse 8, chorus 8, chorus 8', [[('intro', 4, 'intro'), V_, C_, C_]], foot='4 + 8 + 8 + 8 = 28 bars')
+s = Pic(640, 180, 'Example 1: a tune drawn as four hills. The first, second and fourth have the same shape, and the third is different')
+HA, HB = [0, 1, 3, 2, 1, 0], [4, 3, 3, 4, 5, 5]
+for j, (H_, c) in enumerate(((HA, 'A'), (HA, 'A'), (HB, 'bridge'), (HA, 'A'))):
+    s.t(20 + 152 * j + 70, 168, str(j + 1), GREY, 15), s.line(20 + 152 * j - 5, 20, 20 + 152 * j - 5, 145, '#cbd2d9', 1.5)
+    for i, v in enumerate(H_):
+        s.rect(20 + 152 * j + 23.5 * i, 125 - 18 * v, 21, 16, FC[c], INK, 1.2)
+save(s, 'ms-fo-x1.svg')
+
+s = Pic(640, 215, 'Two people take turns. One voice sings two bars, and then everybody sings two bars, twice over')
+for j, lab in enumerate(('one voice', 'everybody')):
+    s.t(98, 58 + 70 * j, lab, INK, 15, 'end')
+    for k in range(9):
+        s.line(110 + 64 * k, 28 + 70 * j, 110 + 64 * k, 78 + 70 * j, INK if k % 4 == 0 else '#cbd2d9', 1.6)
+for k in range(2):
+    s.rect(110 + 256 * k + 2, 32, 124, 42, FC['call'], INK, 1.6), s.t(110 + 256 * k + 64, 58, ('call 1', 'call 2')[k], INK, 16)
+    s.rect(110 + 256 * k + 130, 102, 124, 42, FC['answer'], INK, 1.6), s.t(110 + 256 * k + 192, 128, 'answer', INK, 16)
+for k in range(8):
+    s.t(110 + 64 * k + 32, 172, str(k + 1), GREY, 13)
+s.t(366, 200, 'the call changes, and the answer stays', GREY, 14)
+save(s, 'ms-fo-call.svg')
+word_bars('ms-fo-answer.svg', 'The answer: let it fall, on B A G over the chord G, and let it fall, on E D C over the chord C', ANSWER, ['LET', 'it', 'FALL', 'LET', 'it', 'FALL'], ['G', 'C'])
+word_bars('ms-fo-chorus.svg', 'The chorus begins: let the rain come down, all night long', TUNE[:2], CHOR[0] + CHOR[1], CHORDS[:2])
+s = Pic(640, 190, 'Two verses under the same notes. Verse 1: rain on the roof, drums on the zinc. Verse 2: smoke from the pot, rice on the plate')
+for (k, a, n, d), w1, w2 in zip(placed(RAIN[:2]), WORDS[0] + WORDS[1], VERSE2[0] + VERSE2[1]):
+    x, y = 75 + 69 * (4 * k + a), 20 + 9 * (69 - pitch(n))
+    s.rect(x + 1.5, y, 69 * d - 3, 20, '#e2e8f0', INK, 1.2), s.t(x + 69 * d / 2, y + 15, n[0], INK, 13)
+    for yy, w_ in ((135, w1), (168, w2)):
+        s.t(x + 69 * d / 2, yy, w_, ORANGE if w_.isupper() else INK, 14)
+s.t(64, 135, 'verse 1', BLUE, 14, 'end'), s.t(64, 168, 'verse 2', BLUE, 14, 'end')
+save(s, 'ms-fo-verses.svg')
+
+
+# ==== lesson 18: arranging. The plan of the whole song is one list, and both the sound and the picture are made from it
+LAYERS = {'drums': {'kick', 'snare'}, 'shaker': {'hats'}, 'bass': {'bass'}, 'chords': {'under'}, 'tune': {'tune'}, 'friends': {'group'}, 'fills': {'fill'}}
+LC = {'drums': '#fdba74', 'shaker': '#fde68a', 'bass': '#93c5fd', 'chords': '#86efac', 'tune': '#fca5a5', 'friends': '#ddd6fe', 'fills': '#f9a8d4'}
+C8 = flat15(TUNE)
+ARR = [('intro', ['C', 'G'], (), ['shaker', 'chords']), ('verse 1', PB[:4], flat15(RAIN[:4]), ['shaker', 'chords', 'tune']), ('', PB[4:], flat15(RAIN[4:]), ['shaker', 'bass', 'chords', 'tune']),
+       ('chorus', CHORDS, C8, ['drums', 'shaker', 'bass', 'chords', 'tune', 'friends']), ('verse 2', PB[:7], flat15(RAIN[:7]), ['drums', 'bass', 'chords', 'tune']), ('stop', PB[7:], RAIN[7], ['tune']),
+       ('chorus', CHORDS, C8, ['drums', 'shaker', 'bass', 'chords', 'tune', 'friends', 'fills']), ('outro', ['F', 'C'], flat15(TUNE[6:]), ['chords', 'tune'])]
+assert sum(len(c) for _, c, _, _ in ARR) == 36 and [len(l) for *_, l in ARR] == [2, 3, 4, 6, 4, 1, 7, 2]
+FILL_V = [[(None, 3), ('C5', .5), ('E5', .5)], [(None, 3), ('A4', .5), ('C5', .5)], [(None, 3), ('C5', .5), ('F5', .5)], [(None, 3), ('B4', .5), ('G4', .5)]]       # beat 4 of bars 1 to 4 of the verse, where the tune holds a note
+for bar, f, ch in zip(RAIN, FILL_V, PB):
+    assert bar[-1][1] == 2 and all(n[0] in bare(tri(ch)) for n, _ in f if n)
+FILL_C = [[(None, 4)], [(None, 3), ('G5', .5), ('D5', .5)], [(None, 4)], [(None, 3), ('A5', .5), ('F5', .5)], [(None, 4)], [(None, 3), ('B5', .5), ('G5', .5)], [(None, 4)], [(None, 3), ('G5', .5), ('C5', .5)]]
+for bar, f, ch in zip(TUNE, FILL_C, CHORDS):
+    assert not f[-1][0] or (bar[-1][1] == 2 and all(n[0] in bare(tri(ch)) for n, _ in f if n))
+BUSY = [[(q + '5', .5) for q in (bare(tri(ch)) * 3)[:8]] for ch in PB[:4]]
+sets = lambda ls: frozenset().union(*(LAYERS[x] for x in ls))  # noqa: E731
+
+
+def layer_part(ch, seq, ls, fill=None, bass='own'):
+    b_ = {tuple(PB): BR, tuple(CHORDS): flat15(B_SONG)}.get(tuple(ch))
+    p = part(ch, seq, b_ if b_ else flat15([[(LO[c], 1.5), (LO[c], .5), (LO[c], 2)] for c in ch]), sets(ls))
+    return p | {'fill': fill}
+
+
+BAND = ['drums', 'shaker', 'bass', 'chords', 'tune']
+only_ = lambda ls: layer_part(PB[:2], flat15(RAIN[:2]), ls)  # noqa: E731
+MYST_W = ['bass', 'tune', 'drums', 'chords']                                                          # what is missing after two bars
+quiet = part(['C'], (), None, set())
+sounds('18', [(stage, 'ar-jobs', [only_([x]) for x in ('drums', 'bass', 'chords', 'tune')] + [only_(['drums', 'bass', 'chords', 'tune'])]),
+              (stage, 'ar-shelves', [part(PB[:4], flat15(RAIN[:4]), None, {'chords', 'tune', 'bass'}, 2, (0, 2), .3), quiet, part(PB[:4], flat15(RAIN[:4]), None, {'under', 'tune', 'bass'}, 2, (0, 2), .3)], BPM, 1.6, False),
+              (stage, 'ar-gaps', [layer_part(PB[:4], flat15(RAIN[:4]), BAND + ['fills'], flat15(BUSY)), quiet, layer_part(PB[:4], flat15(RAIN[:4]), BAND + ['fills'], flat15(FILL_V))]),
+              (stage, 'ar-build', [layer_part(PB[:2], flat15(RAIN[:2]), ['tune']), layer_part(PB[2:4], flat15(RAIN[2:4]), ['tune', 'chords']), layer_part(PB[4:6], flat15(RAIN[4:6]), ['tune', 'chords', 'bass']), layer_part(PB[6:], flat15(RAIN[6:]), BAND)]),
+              (stage, 'ar-stop', [layer_part(PB[4:], flat15(RAIN[4:]), BAND), layer_part(CHORDS[:4], flat15(TUNE[:4]), BAND), quiet, layer_part(PB[4:7], flat15(RAIN[4:7]), BAND), layer_part(PB[7:], RAIN[7], ['tune']), layer_part(CHORDS[:4], flat15(TUNE[:4]), BAND)]),
+              (stage, 'ar-whole', [layer_part(c, q, l, flat15(FILL_C) if 'fills' in l else None) for _, c, q, l in ARR], BPM, 1.8, False),
+              (stage, 'mystery-w', [x for m in MYST_W for x in (only_(BAND), only_([b for b in BAND if b != m]), quiet)], BPM, 1.6, False)])
+
+
+def plan_grid(name, title, cols, layers_, foot=None, h=30, sums=True):
+    """The layer plan: a column for each part, as wide as its bars, and a row for each layer. cols: (label, bars, layers that play)."""
+    n, y0 = len(layers_), 38
+    u = 525 / sum(b for _, b, _ in cols)
+    s = Pic(640, y0 + h * n + (56 if sums else 34) + (22 if foot else 0), title)
+    for j, l in enumerate(layers_):
+        s.t(88, y0 + h * j + h / 2 + 5, l, INK, 15, 'end')
+    x = 100
+    for i, (lab, b_, on) in enumerate(cols):
+        span = b_ + (cols[i + 1][1] if i + 1 < len(cols) and not cols[i + 1][0] else 0)                # a part without a name belongs to the one before it
+        s.t(x + u * span / 2, 26, lab, INK, 14 if u * span >= 60 else 12)
+        for j, l in enumerate(layers_):
+            s.rect(x + 1, y0 + h * j + 2, u * b_ - 2, h - 4, LC[l] if l in on else '#ffffff', INK if l in on else '#dbe2ea', 1.2)
+        s.t(x + u * b_ / 2, y0 + h * n + 20, str(b_), GREY, 13)
+        if sums:
+            s.t(x + u * b_ / 2, y0 + h * n + 42, str(len(on)), RED, 15)
+        x += u * b_
+    s.t(88, y0 + h * n + 20, 'bars', GREY, 13, 'end')
+    if sums:
+        s.t(88, y0 + h * n + 42, 'layers', RED, 13, 'end')
+    if foot:
+        s.t(320, y0 + h * n + (70 if sums else 48), foot, GREY, 14)
+    save(s, name)
+
+
+ROWS18 = ['fills', 'friends', 'tune', 'chords', 'bass', 'shaker', 'drums']
+plan_grid('ms-ar-plan.svg', 'The layer plan of the whole song. Intro: 2 layers. Verse 1: 3 and then 4. Chorus: 6. Verse 2: 4, and 1 in its last bar. Chorus: 7. Outro: 2', [(a, len(c), l) for a, c, _, l in ARR], ROWS18)
+plan_grid('ms-ar-wall.svg', 'A plan in which all five layers play in every part', [(a, b, BAND) for a, b in (('intro', 2), ('verse 1', 8), ('chorus', 8), ('verse 2', 8), ('chorus', 8), ('outro', 2))], [r for r in ROWS18 if r in BAND])
+plan_grid('ms-ar-build.svg', 'The verse with one new layer every two bars: tune, then chords, then bass, then drums and shaker', [('bars 1, 2', 2, ['tune']), ('bars 3, 4', 2, ['tune', 'chords']), ('bars 5, 6', 2, ['tune', 'chords', 'bass']), ('bars 7, 8', 2, BAND)], [r for r in ROWS18 if r in BAND])
+plan_grid('ms-ar-stop.svg', 'Verse 2 ends with a stop: in bar 8 only the tune is left, and then the chorus comes with everything', [('bar 5', 1, BAND), ('bar 6', 1, BAND), ('bar 7', 1, BAND), ('bar 8', 1, ['tune']), ('chorus', 1, BAND), ('', 1, BAND)], [r for r in ROWS18 if r in BAND], sums=False)
+plan_grid('ms-ar-q1.svg', 'A plan with four parts. Verse: 5 layers. Chorus: 3 layers. Verse: 5. Chorus: 3', [('verse', 8, BAND), ('chorus', 8, ['tune', 'chords', 'bass']), ('verse', 8, BAND), ('chorus', 8, ['tune', 'chords', 'bass'])], [r for r in ROWS18 if r in BAND])
+plan_grid('ms-ar-ans.svg', 'Answer: intro with chords, verse with tune and chords, chorus with tune, chords, bass and drums', [('intro', 4, ['chords']), ('verse', 8, ['tune', 'chords']), ('chorus', 8, ['tune', 'chords', 'bass', 'drums'])], ['tune', 'chords', 'bass', 'drums'])
+plan_grid('ms-ar-x1.svg', 'Example 1: verse with tune, chords and shaker, and chorus with tune, chords, shaker, bass, drums and friends', [('verse', 8, ['tune', 'chords', 'shaker']), ('chorus', 8, ['tune', 'chords', 'shaker', 'bass', 'drums', 'friends'])], ROWS18[1:])
+
+HAND = [m for sh in shapes(PB + CHORDS) for m in sh]
+RNG = {'bass': [pitch(n) for b in B_SONG for n, _ in b] + [pitch(n) for n, _ in BR], 'chords': [m - 12 for m in HAND], 'tune': [pitch(n) for b in RAIN + TUNE for n, _ in b], 'fills': [pitch(n) for b in FILL_C for n, _ in b if n]}
+assert max(RNG['bass']) < min(RNG['chords']) and max(RNG['chords']) < min(RNG['tune']) and max(RNG['tune']) == min(RNG['fills']) == 72 and min(HAND) < 60 < max(HAND)
+print('ranges', {k: (min(v), max(v)) for k, v in RNG.items()})
+
+
+def shelves(name, title, items, foot=None):
+    """The height of each layer, from C2 to C6. items: (label, low, high, colour)."""
+    s = Pic(640, 60 + 44 * len(items) + (24 if foot else 0), title)
+    X18 = lambda m: 100 + (m - 36) * 520 / 49  # noqa: E731
+    for o in range(5):
+        s.line(X18(36 + 12 * o), 14, X18(36 + 12 * o), 22 + 44 * len(items), '#cbd2d9', 1.4), s.t(X18(36 + 12 * o), 42 + 44 * len(items), 'low C' if o == 0 else 'middle C' if o == 2 else 'high C' if o == 4 else 'C', GREY, 13)
+    for j, (lab, a, b_, c) in enumerate(items):
+        y = 18 + 44 * j
+        s.t(90, y + 22, lab, INK, 15, 'end'), s.rect(X18(a) - 4, y, X18(b_) - X18(a) + 14, 32, c, INK, 1.5)
+    if foot:
+        s.t(320, 68 + 44 * len(items), foot, GREY, 14)
+    save(s, name)
+
+
+shelves('ms-ar-shelves.svg', 'Where each layer sits: the fills on top, the tune from middle C up, the chords just below middle C, and the bass at the bottom', [(k, min(RNG[k]), max(RNG[k]), LC[k]) for k in ('fills', 'tune', 'chords', 'bass')])
+shelves('ms-ar-crowd.svg', 'The chords around middle C: they stand in the same space as the tune', [('tune', min(RNG['tune']), max(RNG['tune']), LC['tune']), ('chords', min(HAND), max(HAND), LC['chords']), ('bass', min(RNG['bass']), max(RNG['bass']), LC['bass'])])
+
+s = Pic(640, 235, 'Bars 1 and 2 of the verse. The tune holds a long note on beats 3 and 4, and the fill plays two short notes on beat 4')
+for j, (lab, seq, c) in enumerate((('tune', flat15(RAIN[:2]), LC['tune']), ('too much', flat15(BUSY[:2]), '#e2e8f0'), ('fill', flat15(FILL_V[:2]), LC['fills']))):
+    y, a = 24 + 56 * j, 0
+    s.t(92, y + 25, lab, INK, 15, 'end')
+    for n, d in seq:
+        if n:
+            s.rect(102 + 65 * a + 1, y, 65 * d - 2, 38, c, INK, 1.2), s.t(102 + 65 * (a + d / 2), y + 25, n[0], INK, 14)
+        a += d
+for k in range(9):
+    s.line(102 + 65 * k, 16, 102 + 65 * k, 184, INK if k % 4 == 0 else '#cbd2d9', 1.8 if k % 4 == 0 else 1)
+    if k < 8:
+        s.t(102 + 65 * k + 8, 204, str(k % 4 + 1), INK, 14)
+s.t(102 + 130, 228, 'bar 1', GREY, 13), s.t(102 + 390, 228, 'bar 2', GREY, 13)
+save(s, 'ms-ar-gaps.svg')
+s = Pic(640, 200, 'A tune in one bar: notes on beats 1 and 2, and then a note held over beats 3 and 4')
+rows(s, 20, [('tune A', ev([.5, .5, .5, .5, 2]), LC['tune']), ('tune B', ev([2, .5, .5, 1]), LC['tune']), ('tune C', ev([1, .5, .5, 1, 1]), LC['tune'])])
+save(s, 'ms-ar-q2.svg')

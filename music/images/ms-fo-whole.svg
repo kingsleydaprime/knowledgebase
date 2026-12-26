@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 136" width="640" height="136" role="img">
+<title>The form of the example song: intro 2 bars, verse 8, chorus 8, verse 8, chorus 8, outro 2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="21.5" y="18.0" width="30.3" height="52.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="36.7" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">intro</text>
+<text x="36.7" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="54.8" y="18.0" width="130.3" height="52.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="120.0" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">verse 1</text>
+<text x="120.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="188.2" y="18.0" width="130.3" height="52.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="253.3" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chorus</text>
+<text x="253.3" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="321.5" y="18.0" width="130.3" height="52.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="386.7" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">verse 2</text>
+<text x="386.7" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="454.8" y="18.0" width="130.3" height="52.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="520.0" y="50.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chorus</text>
+<text x="520.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="588.2" y="18.0" width="30.3" height="52.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="603.3" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">outro</text>
+<text x="603.3" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="320.0" y="126.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the numbers are bars</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 216" width="640" height="216" role="img">
+<title>Three songs in letters: A A A A, A B A B, and A B A B C B</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="21.5" y="18.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="70.0" y="46.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="121.5" y="18.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="170.0" y="46.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="221.5" y="18.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="270.0" y="46.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="321.5" y="18.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="370.0" y="46.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="21.5" y="84.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="70.0" y="112.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="121.5" y="84.0" width="97.0" height="44.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="170.0" y="112.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="221.5" y="84.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="270.0" y="112.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="321.5" y="84.0" width="97.0" height="44.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="370.0" y="112.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="21.5" y="150.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="70.0" y="178.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="121.5" y="150.0" width="97.0" height="44.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="170.0" y="178.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="221.5" y="150.0" width="97.0" height="44.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="270.0" y="178.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<rect x="321.5" y="150.0" width="97.0" height="44.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="370.0" y="178.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="421.5" y="150.0" width="97.0" height="44.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="470.0" y="178.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="521.5" y="150.0" width="97.0" height="44.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="570.0" y="178.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+</svg>

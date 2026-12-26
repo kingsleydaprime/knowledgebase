@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 136" width="640" height="136" role="img">
+<title>The form A A B A: the first, second and fourth parts are the same, and the third is different</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="21.5" y="18.0" width="147.0" height="52.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="95.0" y="50.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="95.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="171.5" y="18.0" width="147.0" height="52.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="245.0" y="50.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="245.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="321.5" y="18.0" width="147.0" height="52.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="395.0" y="50.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="395.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="471.5" y="18.0" width="147.0" height="52.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="545.0" y="50.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="545.0" y="90.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="320.0" y="126.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">same letter, same tune</text>
+</svg>

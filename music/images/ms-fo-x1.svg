@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" role="img">
+<title>Example 1: a tune drawn as four hills. The first, second and fourth have the same shape, and the third is different</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="90.0" y="168.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="15.0" y1="20.0" x2="15.0" y2="145.0" stroke="#cbd2d9" stroke-width="1.5"/>
+<rect x="20.0" y="125.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="43.5" y="107.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="67.0" y="71.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="90.5" y="89.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="114.0" y="107.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="137.5" y="125.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="242.0" y="168.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="167.0" y1="20.0" x2="167.0" y2="145.0" stroke="#cbd2d9" stroke-width="1.5"/>
+<rect x="172.0" y="125.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="195.5" y="107.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="219.0" y="71.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="242.5" y="89.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="266.0" y="107.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="289.5" y="125.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="394.0" y="168.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="319.0" y1="20.0" x2="319.0" y2="145.0" stroke="#cbd2d9" stroke-width="1.5"/>
+<rect x="324.0" y="53.0" width="21.0" height="16.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="347.5" y="71.0" width="21.0" height="16.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="371.0" y="71.0" width="21.0" height="16.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="394.5" y="53.0" width="21.0" height="16.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="418.0" y="35.0" width="21.0" height="16.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="441.5" y="35.0" width="21.0" height="16.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="546.0" y="168.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<line x1="471.0" y1="20.0" x2="471.0" y2="145.0" stroke="#cbd2d9" stroke-width="1.5"/>
+<rect x="476.0" y="125.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="499.5" y="107.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="523.0" y="71.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="546.5" y="89.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="570.0" y="107.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="593.5" y="125.0" width="21.0" height="16.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+</svg>

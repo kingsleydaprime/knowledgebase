@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 192" width="640" height="192" role="img">
+<title>The chords around middle C: they stand in the same space as the tune</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="14.0" x2="100.0" y2="154.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="100.0" y="174.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">low C</text>
+<line x1="227.3" y1="14.0" x2="227.3" y2="154.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="227.3" y="174.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="354.7" y1="14.0" x2="354.7" y2="154.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="354.7" y="174.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">middle C</text>
+<line x1="482.0" y1="14.0" x2="482.0" y2="154.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="482.0" y="174.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="609.4" y1="14.0" x2="609.4" y2="154.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="609.4" y="174.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">high C</text>
+<text x="90.0" y="40.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">tune</text>
+<rect x="350.7" y="18.0" width="141.3" height="32.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="90.0" y="84.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">chords</text>
+<rect x="340.1" y="62.0" width="120.1" height="32.0" fill="#86efac" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="90.0" y="128.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">bass</text>
+<rect x="96.0" y="106.0" width="109.5" height="32.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+</svg>
