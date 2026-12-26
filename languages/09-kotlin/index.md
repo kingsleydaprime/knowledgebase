@@ -31,6 +31,12 @@
 7. [[languages/09-kotlin/07-serialisation-and-testing|07 — Serialisation and Testing]] — kotlinx.serialization (**and why `ignoreUnknownKeys` isn't optional**), `runTest`'s virtual clock, Turbine, and fakes over mocks
 8. [[languages/09-kotlin/08-multiplatform-and-performance|08 — Multiplatform and Performance]] — KMP's bet, and where Kotlin's costs actually are
 
+**Capstone project — kt-till**
+
+9. [[languages/09-kotlin/09-capstone-1-orders-and-serialisation|09 — Capstone 1: Orders and Serialisation]] — `Dish`, `OrderStatus`, `Order` with `@Serializable`, null-safe by construction
+10. [[languages/09-kotlin/10-capstone-2-coroutines-and-persistence|10 — Capstone 2: Coroutines and Persistence]] — `OrderService`, coroutine status changes, `SupervisorJob`, `Dispatchers.IO`
+11. [[languages/09-kotlin/11-capstone-3-report-and-interop|11 — Capstone 3: Report and Interop]] — `ShiftReport`, `@JvmName` Java seam, finished program
+
 ## If you only take three things
 
 1. **Model state as a sealed hierarchy**, so the compiler forces you to handle every case ([[languages/09-kotlin/03-types-and-data-classes|03]]).
@@ -41,10 +47,11 @@
 
 - **Level:** intermediate. Read the [[languages/01-java/index|Java course]] first: it covers the JVM, garbage collection, the memory model and the collections framework, which apply to Kotlin unchanged. This subject covers what Kotlin adds. Written alongside the [[mobile/index|mobile]] subject.
 - **Checked:** no Kotlin compiler was available, so the programmes were written but not run, and each is labelled that way. Every counted claim was checked by the script that draws its picture. Coroutine scheduling is shown as worked state traces; Android and multiplatform code is labelled as fragments.
-- **Not covered yet:** a capstone and an interview bank.
+- **Nothing outstanding:** the lessons, the kt-till capstone project (09–11) and the interview bank are all written — each labelled as not run, since no Kotlin compiler was available on the authoring machine.
 
 ## Related
 - [[languages/01-java/index|Java]] — the platform underneath, and it still applies
 - [[mobile/frameworks/android/index|Android]] — the main destination
 - [[mobile/index|mobile]] — the course this was written alongside
+- [[languages/09-kotlin/interview/index|Kotlin Interview Questions]] — three rounds: null safety and data modelling; coroutines and Flow; interop, multiplatform and performance
 - [[languages/index|languages]] · [[languages/projects|projects]]

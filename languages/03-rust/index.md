@@ -61,11 +61,15 @@ Lessons 3, 4 and 5 are the hard part and everything after assumes them. Don't sk
 17. [[languages/03-rust/17-macros|17 — Macros]] — `macro_rules!`, derive macros, hygiene, and when a function would do
 18. [[languages/03-rust/18-performance-and-zero-cost|18 — Performance and Zero-Cost Abstractions]] — what's genuinely free, what isn't, and measuring instead of guessing
 
-**The capstone — assemble it yourself**
-
+**The honest gaps — written, labelled, not yet run**
 19. [[languages/03-rust/19-capstone-1-the-orders-file|19 — Capstone 1: The Orders File Parser]] — the `billroom/` workspace, the macro price table, and a parser whose errors name their line
 20. [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|20 — Capstone 2: Threads, the C Boundary and the Report]] — scoped-thread pricing, the safe wrapper over the real C library, and the atomic report write
 21. [[languages/03-rust/21-capstone-3-tests-measurement-and-handover|21 — Capstone 3: Tests, Measurement and Handover]] — integration tests, the measured optimisation pass, and the handover specced for independent work
+
+**The gaps filled in this conversion**
+22. [[languages/03-rust/22-serde-in-depth|22 — Serde in Depth]] — `Serialize`/`Deserialize`, `serde_json`, round-trip correctness, enum tagging
+23. [[languages/03-rust/23-no-std-embedded|23 — `no_std` and Embedded]] — `core` vs `alloc`, the panic handler, target triples, the bridge to [[hardware/index|hardware/]]
+24. [[languages/03-rust/24-advanced-types|24 — Advanced Types]] — GATs, HRTBs and the typestate pattern
 
 - [[languages/03-rust/interview/index|Rust Interview Prep]] — 32 questions in three rounds (ownership and borrowing; traits, errors and generics; concurrency, async and unsafe), each with a strong-answer checklist, a follow-up, and a link back to the lesson that teaches it
 
@@ -99,7 +103,7 @@ They're often presented as competitors and mostly aren't.
 - **Level:** beginner to advanced.
 - **Sources:** cross-referenced against [roadmap.sh Rust](https://roadmap.sh/rust). A full project after the capstone: [[practicals/dynamically-typed-programming-language-in-rust/index|A Dynamically Typed Programming Language in Rust]], in five lessons, and then [[practicals/statically-typed-programming-language-in-rust/index|A Statically Typed Programming Language in Rust]], which adds types to it in five more.
 - **Checked:** every complete programme was compiled and run on rustc 1.96.0, and intentional failures quote real compiler output. thiserror, anyhow, tokio and a real C FFI demo were run offline. Benchmark claims are measured pairs, or labelled modelled where they were not measured.
-- **Not covered yet:** embedded and `no_std` (it would connect to [[hardware/index|hardware/]]); WebAssembly; advanced type-level programming (GATs, HRTBs, typestate); `serde` in depth.
+- **Not covered yet:** WebAssembly. `serde` in depth (lesson 22), `no_std`/embedded (lesson 23) and advanced types (GATs, HRTBs, typestate, lesson 24) are now written — each labelled as not yet run on the authoring machine.
 
 ## Related
 - [[backend/frameworks/axum/index|Rust Backends]] — Axum and Actix
