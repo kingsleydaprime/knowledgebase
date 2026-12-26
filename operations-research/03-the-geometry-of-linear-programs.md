@@ -14,7 +14,7 @@ You need to be able to write a small LP from words → [[operations-research/02-
 After this lesson you will be able to:
 
 1. Solve any two-variable LP graphically, and explain why checking the corners is enough.
-2. Recognise the four outcomes an LP can have: one optimum, many optima, infeasible, unbounded.
+2. Recognise the four outcomes an LP can have: one optimum, many optima, infeasible, unbounded, and find the cheapest plan when the goal is to minimise.
 3. Convert an LP to standard form with slack variables, and list its basic solutions by hand.
 
 **Study route:** sections 1–3 with a pencil and graph paper. Stop after section 3 and do the workshop graph yourself with the note closed. Then sections 4–5.
@@ -123,7 +123,50 @@ Every LP ends in exactly one of these.
 3. **Infeasible.** The constraints have no point in common. Add "make at least 70 tables": no point satisfies $x_1 \ge 70$ and $2x_1 + x_2 \le 100$ together. The shaded region is empty.
 4. **Unbounded.** The region extends forever in an improving direction. Delete both resource constraints and profit is infinite. In a real model this is always a missing constraint.
 
+**An unbounded region is not always a problem.** When you *minimise* a cost, the region often goes on for ever, because "at least" limits only push you up. You can't spend less than a certain amount, but you can always spend more. So there is a cheapest plan and no dearest one. Section 4a works one.
+
 A fifth situation is worth knowing about though it isn't an outcome: **degeneracy**, where more constraints than necessary pass through one corner. In two variables, three lines through one point. It's harmless geometrically but can make the simplex method stall → [[operations-research/04-the-simplex-method|note 04]].
+
+## 4a. Minimising: the cheapest plan
+<!-- bite: cbdebfdc-c127-4d02-8fae-ceeff657a954 -->
+
+Everything so far *maximised* a profit. Many problems ask for the *smallest* cost instead. The method is the same: draw the region, find the corners, test each one. Only two things change: the limits are usually "at least" ($\ge$), and you pick the corner with the **smallest** value.
+
+**The problem.** A clinic gives a patient two kinds of tablet. Tablet A has 1 unit of iron and 2 units of zinc, and costs ₦50. Tablet B has 1 unit of iron and 1 unit of zinc, and costs ₦30. Each day the patient needs **at least** 6 units of iron and **at least** 8 units of zinc. How many of each give the cheapest day?
+
+**Step 1 — write the model.** Let $x$ be the number of tablet A, and $y$ the number of tablet B.
+
+- **Goal:** minimise $C = 50x + 30y$.
+- **Iron:** $x + y \ge 6$. **Zinc:** $2x + y \ge 8$.
+- $x \ge 0$ and $y \ge 0$.
+
+**Step 2 — draw the lines and shade.** Iron, $x + y = 6$, crosses the axes at $(6, 0)$ and $(0, 6)$. Zinc, $2x + y = 8$, crosses at $(4, 0)$ and $(0, 8)$. Test the origin: $0 \ge 6$ is false. So the allowed side is the side **away** from $(0, 0)$, above both lines.
+
+**Step 3 — find the corner where the two lines meet.**
+
+$$\begin{aligned}
+x &= (2x + y) - (x + y) &&\text{put in the two totals, 8 and 6} \\
+x &= 8 - 6 &&\text{subtract} \\
+x &= 2
+\end{aligned}$$
+
+Put $x = 2$ into $x + y = 6$: $2 + y = 6$, so $y = 4$. They meet at $(2, 4)$.
+
+The region has three corners: $(0, 8)$ on the $y$ axis, $(2, 4)$, and $(6, 0)$ on the $x$ axis. $(0, 6)$ and $(4, 0)$ are not corners: each breaks the other limit.
+
+**Step 4 — test each corner.** What we want: $C_{\min} = ?$
+
+| Corner | $C = 50x + 30y$ | Cost (₦) |
+|---|---|---|
+| $(0, 8)$ | $0 + 240$ | 240 |
+| $(2, 4)$ | $100 + 120$ | **220** |
+| $(6, 0)$ | $300 + 0$ | 300 |
+
+**The cheapest day is 2 of tablet A and 4 of tablet B, for ₦220.**
+
+![The region above both lines x + y = 6 and 2x + y = 8, going on for ever up and to the right. Its corners are (0, 8), (2, 4) and (6, 0). The dashed cost line 50x + 30y = 220 touches the region only at (2, 4)](images/lp-min-tablets.svg)
+
+**Why the corner rule still works.** Slide the cost line $50x + 30y = C$ towards the origin, making $C$ smaller. The last point of the region it touches is the cheapest. Here that is $(2, 4)$. Slide the other way and the line never leaves the region, which is why there is **no most expensive plan**: you could always buy more tablets.
 
 ## 5. The algebra of corners
 <!-- bite: db2ce4ae-a424-4770-8b5c-f65c305ec39d -->
@@ -220,6 +263,15 @@ Attempt these without the note, then compare your reasoning with the answers.
    <details><summary>Answer</summary>
 
    35. There are 3 + 4 = 7 variables and 4 equations, and a basic solution picks 4 of the 7 to be basic: $\binom{7}{4} = 35$. Some of them are infeasible.
+
+   </details>
+
+6. <!-- q: exact id="9a4e1d72" answer="32" -->
+   Minimise $C = 4x + 5y$ subject to $2x + y \ge 10$, $x + 3y \ge 15$, $x \ge 0$, $y \ge 0$. The allowed region has corners $(0, 10)$, $(3, 4)$ and $(15, 0)$. What is the smallest cost?
+
+   <details><summary>Answer</summary>
+
+   32, at $(3, 4)$. Test each corner in $C = 4x + 5y$: $(0, 10)$ gives $0 + 50 = 50$; $(3, 4)$ gives $12 + 20 = 32$; $(15, 0)$ gives $60 + 0 = 60$. The smallest is 32. The region goes on for ever, so there is no largest cost.
 
    </details>
 

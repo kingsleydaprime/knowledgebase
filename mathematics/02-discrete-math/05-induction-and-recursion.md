@@ -53,6 +53,92 @@ How do you prove something for every whole number? They have the same shape: a s
 
 The blue staircase is $1 + 2 + 3 + 4$. A second copy (orange), turned upside down, fits on top and makes a $4 \times 5$ rectangle. So one staircase is half the rectangle: $\frac{4 \times 5}{2} = 10$. The same picture works for any $n$, which is what $\frac{n(n+1)}{2}$ says; the induction proof checks it step by step.
 
+## Worked example 1: a sum with more algebra in the step
+<!-- bite: ced45702-fd0e-499e-b01f-e5af97e12bdc -->
+
+Prove that, for every natural number $n$,
+
+$$1 \times 2 + 2 \times 3 + 3 \times 4 + \dots + n(n + 1) = \frac{n(n + 1)(n + 2)}{3}$$
+
+Call the left side $S_n$. Every induction proof has the same three parts, so write them as headings in your answer.
+
+**Base case,** $n = 1$. The left side is $1 \times 2 = 2$. The right side is $\frac{1 \times 2 \times 3}{3} = 2$. They are equal ✓.
+
+**Assume** it is true for $n = k$:
+
+$$S_k = \frac{k(k + 1)(k + 2)}{3}$$
+
+**Show it for $n = k + 1$.** What we want: $S_{k+1} = ?$, and it should come out as $\frac{(k + 1)(k + 2)(k + 3)}{3}$. The new sum is the old sum plus one more term. The next term is $n(n + 1)$ with $n = k + 1$, which is $(k + 1)(k + 2)$:
+
+$$\begin{aligned}
+S_{k+1} &= S_k + (k + 1)(k + 2) &&\text{put in what we assumed} \\
+&= \frac{k(k + 1)(k + 2)}{3} + (k + 1)(k + 2) &&\text{write the second term over 3} \\
+&= \frac{k(k + 1)(k + 2)}{3} + \frac{3(k + 1)(k + 2)}{3} &&\text{add the two fractions} \\
+&= \frac{k(k + 1)(k + 2) + 3(k + 1)(k + 2)}{3} &&\text{take out the common factor} \\
+&= \frac{(k + 1)(k + 2)(k + 3)}{3}
+\end{aligned}$$
+
+That is the formula with $k + 1$ in place of $n$. **Conclusion:** it is true for 1, and true for $k + 1$ whenever it is true for $k$, so it is true for every natural number $n$. $\blacksquare$
+
+**The trick to remember:** don't multiply the brackets out. Look for the factor both parts share, and take it out.
+
+![The sums 1×2 + 2×3 + … + n(n+1) for n = 1 to 5 as bars of height 2, 8, 20, 40 and 70. Each bar is the one before plus one more term, and the formula n(n+1)(n+2)/3 gives the same heights](../images/ind-ex1-sums.svg)
+
+## Worked example 2: a divisibility proof
+<!-- bite: 728623c7-df02-41fe-82ba-38efe3fdf048 -->
+
+Prove that $5^n - 1$ can be divided by 4, with no remainder, for every natural number $n$.
+
+"Can be divided by 4" means "is 4 times a whole number". So write that as an equation, with a letter for the whole number.
+
+**Base case,** $n = 1$: $5^1 - 1 = 4 = 4 \times 1$ ✓.
+
+**Assume** it is true for $n = k$. So $5^k - 1 = 4m$ for some whole number $m$. Add 1 to both sides, so that $5^k$ stands alone: $5^k = 4m + 1$.
+
+**Show it for $n = k + 1$.** What we want: $5^{k+1} - 1 = ?$, written as 4 times a whole number.
+
+$$\begin{aligned}
+5^{k+1} - 1 &= 5 \times 5^k - 1 &&\text{use what we assumed} \\
+&= 5(4m + 1) - 1 &&\text{open the bracket} \\
+&= 20m + 5 - 1 &&\text{subtract} \\
+&= 20m + 4 &&\text{take out 4} \\
+&= 4(5m + 1)
+\end{aligned}$$
+
+$5m + 1$ is a whole number, so $5^{k+1} - 1$ is 4 times a whole number. **Conclusion:** true for every natural number $n$. $\blacksquare$
+
+**The trick to remember:** split $5^{k+1}$ into $5 \times 5^k$, so that the thing you assumed appears.
+
+![5^n − 1 for n = 1 to 4: 4 = 4×1, 24 = 4×6, 124 = 4×31 and 624 = 4×156. Every one is 4 times a whole number](../images/ind-ex2-fives.svg)
+
+## Worked example 3: an inequality that starts late
+<!-- bite: ac515bfd-ce12-4b6c-be17-02f411d5a322 -->
+
+Prove that $n! > 2^n$ for every whole number $n \ge 4$. ($n!$, "n factorial", is $1 \times 2 \times \dots \times n$.)
+
+Try small numbers first: $1! = 1 < 2$, $2! = 2 < 4$, $3! = 6 < 8$. So it is false for 1, 2 and 3. That is fine: induction can start at any number, and here **the base case is $n = 4$**.
+
+**Base case,** $n = 4$: $4! = 24$ and $2^4 = 16$, and $24 > 16$ ✓.
+
+**Assume** it is true for $n = k$, where $k \ge 4$: $k! > 2^k$.
+
+**Show it for $n = k + 1$.** What we want: $(k + 1)! = ?$, shown to be bigger than $2^{k+1}$. With an inequality you don't need to land on an equals sign. You need a chain of steps, each one "is bigger than", that goes from the left side to the right side.
+
+$$\begin{aligned}
+(k + 1)! &= (k + 1) \times k! &&\text{use what we assumed} \\
+&> (k + 1) \times 2^k &&\text{make the first factor smaller: 2 in place of k + 1} \\
+&> 2 \times 2^k &&\text{multiply the powers of 2} \\
+&= 2^{k+1}
+\end{aligned}$$
+
+Line 2 to line 3 is allowed because $k + 1 > 2$ when $k \ge 4$, so the right side only got smaller.
+
+**Conclusion:** true for 4, and true for $k + 1$ whenever true for $k$, so true for every $n \ge 4$. $\blacksquare$
+
+**The trick to remember:** in an inequality proof, each line may make the right side smaller (or the left side bigger) and still keep the $>$. Say why each time.
+
+![n! and 2^n side by side for n = 1 to 6. 2^n is bigger for n = 1, 2 and 3; from n = 4 on n! is bigger: 24 against 16, 120 against 32, 720 against 64](../images/ind-ex3-factorial.svg)
+
 ## Strong induction
 <!-- bite: 7fb2d43e-cb75-45c5-a42f-a95c0acb5e6c -->
 
@@ -159,6 +245,8 @@ Every box is one call. The orange ones are repeats: $f(3)$ is worked out twice a
 
 **Formally:** the recursion must be on a **well-founded** partial order — one with no infinite descending chains. $\mathbb{N}$ under $<$ is well-founded; $\mathbb{Z}$ is not, and $\mathbb{R}$ under $<$ on $[0,1]$ is not (you can always halve).
 
+**Induction past the whole numbers.** Well-founded orders can be longer than $\mathbb{N}$: after all the whole numbers comes a first "infinite number", $\omega$, and induction keeps working along it. That is **transfinite induction** → [[mathematics/02-discrete-math/12-ordinals-and-transfinite-induction|Ordinals and Transfinite Induction]].
+
 **The practical rule:** identify what decreases and what its floor is. If you can't name it, you may not have termination — **the same variant argument as a loop**, because it's the same argument. → [[mathematics/02-discrete-math/03-proof-techniques|Proof Techniques]]
 
 **And this is why total-functional languages (Coq, Agda, Lean) reject recursion they can't prove terminating.** They must — a non-terminating function would let you "prove" anything, since an infinite loop inhabits every type. It's the Curry–Howard correspondence enforcing itself.
@@ -177,6 +265,68 @@ Every box is one call. The orange ones are repeats: $f(3)$ is worked out twice a
 **Protocol safety** — "this invariant holds in every reachable state" is induction over execution steps. **This is precisely what TLA+ checks**, and what Raft's safety proof does. → [[architecture/04-distributed-systems/08-raft-in-depth|Raft]]
 
 **Recursive data structures** — trees, lists, grammars, JSON. Define recursively, prove structurally.
+
+## Check your understanding: worked problems
+<!-- bite: b32a8b65-193b-47bd-9e37-ab9cf32f94b2 -->
+
+Try each one on paper before you open the answer.
+
+1. <!-- q: gap id="5d1e7a03" answers="6m + 1|6m+1" -->
+   You are proving that $6^n - 1$ can be divided by 5. You assumed $6^k = 5m + 1$. Finish the step: $6^{k+1} - 1 = 6(5m + 1) - 1 = 30m + 5 = 5(\,$___$\,)$.
+
+   <details><summary>Answer</summary>
+
+   $6m + 1$. Open the bracket: $30m + 6 - 1 = 30m + 5$. Take out 5: $5(6m + 1)$. That is 5 times a whole number.
+
+   </details>
+
+2. <!-- q: exact id="a83c4f61" answer="5" -->
+   The statement $2^n > n^2$ is true from some whole number onwards, and stays true. What is the smallest whole number you can use as the base case?
+
+   <details><summary>Answer</summary>
+
+   5. Check: $n = 1$: $2 > 1$ is true, but $n = 2$: $4 > 4$ is false, $n = 3$: $8 > 9$ is false, $n = 4$: $16 > 16$ is false. $n = 5$: $32 > 25$ is true, and it stays true. The base case must be where the chain starts and never breaks, so 5.
+
+   </details>
+
+3. <!-- q: exact id="0c9be2d4" answer="7" -->
+   The statement $n! > 3^n$ is true from some whole number onwards. What is the smallest base case?
+
+   <details><summary>Answer</summary>
+
+   7. $6! = 720$ and $3^6 = 729$, so 6 fails just barely. $7! = 5040$ and $3^7 = 2187$, so 7 works. In the step you'd use $k + 1 > 3$.
+
+   </details>
+
+4. <!-- q: open id="e2f7b950" -->
+   Prove by induction that $1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1$ for every natural number $n$.
+
+   <details><summary>Answer</summary>
+
+   **Base case,** $n = 1$: the left side is $1$, the right side is $2^1 - 1 = 1$ ✓.
+
+   **Assume** $1 + 2 + \dots + 2^{k-1} = 2^k - 1$.
+
+   **Show it for $k + 1$.** Add the next term, $2^k$:
+
+   $$\begin{aligned}
+   1 + 2 + \dots + 2^{k-1} + 2^k &= (2^k - 1) + 2^k &&\text{add the two equal powers of 2} \\
+   &= 2 \times 2^k - 1 &&\text{multiply the powers of 2} \\
+   &= 2^{k+1} - 1
+   \end{aligned}$$
+
+   That is the formula for $k + 1$, so it is true for every $n$.
+
+   </details>
+
+5. <!-- q: open id="71b6c3e8" -->
+   In an inequality proof, a student writes "$(k + 1) \times 2^k > 2 \times 2^k$" with no reason. What reason must be given, and when would the line be false?
+
+   <details><summary>Answer</summary>
+
+   It needs $k + 1 > 2$, which is true when $k > 1$. Say it, and say why it holds (here because the base case is at least 2). For $k = 1$ the two sides are equal, so the line would be false.
+
+   </details>
 
 ---
 
