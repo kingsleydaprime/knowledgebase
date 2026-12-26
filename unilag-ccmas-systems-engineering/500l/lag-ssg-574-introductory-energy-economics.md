@@ -85,6 +85,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/43-externalities-public-goods-and-asymmetric-information#Worked example 5: the market that ate its good cars|Worked example 5: the market that ate its good cars]]
    - [[engineering-economics/43-externalities-public-goods-and-asymmetric-information#What people do about it|What people do about it]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-574-mock-exam-1|Mock Exam 1: cooking gas, petrol and solar panels]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-574-mock-exam-2|Mock Exam 2: charcoal, a power station and a street that wants light]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-574-mock-exam-3|Mock Exam 3: a long blackout, clean stoves and used generators]]
+
 ## About this page
 
 The details come from the University of Lagos Department of Systems Engineering student handbook for the B.Eng. Systems Engineering programme (2024–2026), which follows the CCMAS curriculum. Where one line of the course content named several topics, they are split or grouped so each line stands alone, and the topics are listed in the order you learn them. A topic whose lesson isn't written yet opens its Coming soon page.

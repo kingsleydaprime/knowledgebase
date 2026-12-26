@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" width="560" height="370" role="img">
+<title>Consumer surplus and producer surplus</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="320.0" x2="70.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="70.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="170.0" y1="320.0" x2="170.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="170.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="270.0" y1="320.0" x2="270.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="270.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="370.0" y1="320.0" x2="370.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="370.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="470.0" y1="320.0" x2="470.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="470.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="70.0" y1="320.0" x2="470.0" y2="320.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="324.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="270.9" x2="470.0" y2="270.9" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="274.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="70.0" y1="172.7" x2="470.0" y2="172.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="176.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="70.0" y1="74.5" x2="470.0" y2="74.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="78.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="70.0" y1="320.0" x2="470.0" y2="320.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="320.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="270.0" y="356.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">kits (hundreds)</text>
+<text x="64.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">price (thousand naira)</text>
+<path d="M 70.0 74.5 L 270.0 172.7 L 70.0 172.7 Z" fill="#2563eb" stroke="none" stroke-width="0" fill-opacity="0.25"/>
+<path d="M 70.0 270.9 L 270.0 172.7 L 70.0 172.7 Z" fill="#d97706" stroke="none" stroke-width="0" fill-opacity="0.3"/>
+<line x1="70.0" y1="74.5" x2="470.0" y2="270.9" stroke="#2563eb" stroke-width="3"/>
+<line x1="70.0" y1="270.9" x2="470.0" y2="74.5" stroke="#d97706" stroke-width="3"/>
+<line x1="70.0" y1="172.7" x2="270.0" y2="172.7" stroke="#1f2933" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="270.0" cy="172.7" r="5.5" fill="#dc2626" stroke="none"/>
+<text x="282.0" y="177.7" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">(20, 60)</text>
+<text x="130.0" y="148.3" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">buyers: 400</text>
+<text x="130.0" y="207.2" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sellers: 400</text>
+<text x="476.0" y="275.9" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">demand</text>
+<text x="476.0" y="79.5" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">supply</text>
+</svg>

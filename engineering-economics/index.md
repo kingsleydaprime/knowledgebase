@@ -111,6 +111,8 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 
 The 4 mock exams in the real exam's format (two are the real 2025/2026 and 2024/2025 papers) are on the course page, [[old-unilag-systems-engineering/500l/ecn-451-engineering-economics|ECN 451 Engineering Economics]], because they follow that course's paper.
 
+Three more, on markets and energy, are on the page of [[unilag-ccmas-systems-engineering/500l/lag-ssg-574-introductory-energy-economics|LAG-SSG 574 Introductory Energy Economics]].
+
 ## Key ideas to remember
 
 Once you've read the lessons, these are the points worth keeping. Each links to where it's explained.

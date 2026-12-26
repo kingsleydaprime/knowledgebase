@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350" role="img">
+<title>Demand shifts to the right</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="300.0" x2="470.0" y2="300.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="300.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="270.0" y="336.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">quantity</text>
+<text x="64.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">price</text>
+<line x1="132.9" y1="54.2" x2="441.4" y2="279.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="70.0" y1="258.3" x2="458.6" y2="116.7" stroke="#d97706" stroke-width="3"/>
+<line x1="247.1" y1="54.2" x2="458.6" y2="208.3" stroke="#dc2626" stroke-width="3"/>
+<circle cx="298.6" cy="175.0" r="5.5" fill="#1f2933" stroke="none"/>
+<text x="298.6" y="201.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">old</text>
+<circle cx="374.8" cy="147.2" r="5.5" fill="#dc2626" stroke="none"/>
+<text x="374.8" y="133.2" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">new</text>
+<text x="447.4" y="284.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">old demand</text>
+<text x="464.6" y="213.3" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">new demand</text>
+<text x="464.6" y="121.7" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">supply</text>
+<line x1="195.7" y1="95.8" x2="287.1" y2="95.8" stroke="#dc2626" stroke-width="2.4"/>
+<path d="M 277.0 100.1 L 287.1 95.8 L 277.0 91.5" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+</svg>
