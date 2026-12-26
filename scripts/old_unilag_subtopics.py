@@ -933,7 +933,10 @@ PAPERS.update({
     ("Mock Exam 5: the calculation topics", "old-unilag-systems-engineering/500l/ssg-532-mock-exam-5"),
     ("The SSG 532 question bank: the 2025/26, 2024/25 and 2023/24 papers", "engineering-design-and-prototyping/ssg-532-question-bank"),
   ],
-  "SSG 521": [("SSG 513 papers on the same planning lessons", "planning-and-scheduling/ssg-513-question-bank")],
+  "SSG 521": [("Mock Exam 1: a borehole for a school", "old-unilag-systems-engineering/500l/ssg-521-mock-exam-1"),
+              ("Mock Exam 2: a bus shelter, solar street lights and a clinic", "old-unilag-systems-engineering/500l/ssg-521-mock-exam-2"),
+              ("Mock Exam 3: a hostel, a footbridge and a poultry house", "old-unilag-systems-engineering/500l/ssg-521-mock-exam-3"),
+              ("SSG 513 papers on the same planning lessons", "planning-and-scheduling/ssg-513-question-bank")],
 })
 
 
@@ -1184,6 +1187,15 @@ PAPERS.update({
 
 
 PAPERS.update({
+  "SSG 524": [("Mock Exam 1: a generator doctor, a family tree and two blocks", "old-unilag-systems-engineering/500l/ssg-524-mock-exam-1"),
+              ("Mock Exam 2: a loan office, a cook in a sentence and an okada", "old-unilag-systems-engineering/500l/ssg-524-mock-exam-2"),
+              ("Mock Exam 3: a market as a net, a list as boxes and a drill to borrow", "old-unilag-systems-engineering/500l/ssg-524-mock-exam-3")],
+  "SSG 526": [("Mock Exam 1: a thermometer in a river, a block of rubber and a borehole", "old-unilag-systems-engineering/500l/ssg-526-mock-exam-1"),
+              ("Mock Exam 2: a nozzle, a wire that gets thinner and a stick of chalk", "old-unilag-systems-engineering/500l/ssg-526-mock-exam-2"),
+              ("Mock Exam 3: a strip of rubber, a turning wheel and oil that heats itself", "old-unilag-systems-engineering/500l/ssg-526-mock-exam-3")],
+  "SSG 529": [("Mock Exam 1: bumpy ground, a sliding door and a barber", "old-unilag-systems-engineering/500l/ssg-529-mock-exam-1"),
+              ("Mock Exam 2: a ridge of hills, a turntable and a dropped ball", "old-unilag-systems-engineering/500l/ssg-529-mock-exam-2"),
+              ("Mock Exam 3: a string that draws, a walk and a run, and a clinic", "old-unilag-systems-engineering/500l/ssg-529-mock-exam-3")],
   "SSG 531": [("Mock Exam 1", _G + "ssg-531-mock-exam-1"), ("Mock Exam 2", _G + "ssg-531-mock-exam-2"),
               ("Mock Exam 3", _G + "ssg-531-mock-exam-3")],
 })

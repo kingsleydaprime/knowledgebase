@@ -252,6 +252,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
+- [[old-unilag-systems-engineering/500l/ssg-521-mock-exam-1|Mock Exam 1: a borehole for a school]]
+- [[old-unilag-systems-engineering/500l/ssg-521-mock-exam-2|Mock Exam 2: a bus shelter, solar street lights and a clinic]]
+- [[old-unilag-systems-engineering/500l/ssg-521-mock-exam-3|Mock Exam 3: a hostel, a footbridge and a poultry house]]
 - [[planning-and-scheduling/ssg-513-question-bank|SSG 513 papers on the same planning lessons]]
 
 ## About this page
