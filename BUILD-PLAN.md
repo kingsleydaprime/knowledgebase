@@ -142,7 +142,6 @@ Everything decided but not finished, so nothing gets forgotten between chats. Wh
 - [ ] **Programming language subjects to the standard** (raised 2026-12-15; the record so far is in [[BUILD-PLAN-DONE]]). JavaScript, TypeScript, Python, Go, Rust, C, Solidity, C#, Java, Swift, Dart, MATLAB and R are converted, each with a project and an interview bank. Rule for each language: its own runtime and caveats taught in full, one real project, an interview bank. Left (checked 2026-12-26):
   - [ ] **C++**: 02–16 are not converted yet, and it has no project and no interview bank.
   - [ ] **Kotlin**: lessons converted; the project and the interview bank are missing.
-  - [ ] **R 03** (control structures, functions and the apply family) is still marked as a stub.
   - [ ] **Run what was only modelled**: C#, Solidity, Kotlin, Swift, Dart, MATLAB and R had no compiler or runtime on the laptop when they were written.
 
 - [ ] **Maths lessons: 3–5 worked examples and up to 10 maths quiz questions each** (raised 2026-12-02 for CG, his words: "At least 3-5 examples… I need to be solid!!"; a rule for every subject since 2026-12-04, COURSE-STANDARD §4; the record so far is in [[BUILD-PLAN-DONE]]). Every example has fresh numbers, a different case and its own checked picture. CG is done, and so are ML sections 03, 05, 06, 08 and 11. Left:

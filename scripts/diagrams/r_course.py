@@ -366,11 +366,57 @@ def modelling_model():
     assert Fraction(14) - Fraction(27, 2) == Fraction(1, 2)
 
 
+# ------------------------------------------------------- 03 control (file 03)
+
+def grade_word(score):
+    """The lesson's function, modelled: Pass from 15 up, else keep practising."""
+    return "Pass" if score >= 15 else "Keep practising"
+
+
+def control_model():
+    scores = [12, 18, 15, 9]
+    # if/else: both branches run, and 15 itself passes.
+    assert grade_word(12) == "Keep practising"
+    assert grade_word(18) == "Pass"
+    assert grade_word(15) == "Pass"
+    assert grade_word(14) == "Keep practising"          # fresh quiz number
+    assert [grade_word(s) for s in scores] == \
+        ["Keep practising", "Pass", "Pass", "Keep practising"]
+    # for loop: the running total after each element, starting from 0.
+    total, trace = 0, [0]
+    for s in scores:
+        total += s
+        trace.append(total)
+    assert trace == [0, 12, 30, 45, 54] and total == 54
+    assert Fraction(total, len(scores)) == Fraction(27, 2)
+    # while loop: add 13 until the total reaches 50, then stop.
+    total2, n, wtrace = 0, 0, []
+    while total2 < 50:
+        n += 1
+        total2 += 13
+        wtrace.append((n, total2))
+    assert wtrace == [(1, 13), (2, 26), (3, 39), (4, 52)] and n == 4
+    t3, n3 = 0, 0
+    while t3 < 30:                                       # fresh quiz numbers
+        n3 += 1
+        t3 += 9
+    assert (n3, t3) == (4, 36)
+    # The apply family: one job, many places. lapply doubles each score;
+    # apply sums matrix rows: matrix(c(12,18,15,20), nrow=2) fills by
+    # column, so its rows are (12, 15) and (18, 20).
+    assert [2 * s for s in scores] == [24, 36, 30, 18]
+    assert [a + b for a, b in [(12, 15), (18, 20)]] == [27, 38]
+    # Fresh for-loop quiz sum, and the pass count the lesson asks for.
+    assert sum([5, 6, 7]) == 18
+    assert sum(1 for s in scores if s >= 15) == 2
+
+
 def all_models():
     intro_model()
     sampling_model()
     probability_model()
     modelling_model()
+    control_model()
 
 
 # ---------------------------------------------------------------- pictures
@@ -823,10 +869,46 @@ def logwatch_fit_picture():
     svg.save('r-logwatch-fit.svg', OUT)
 
 
+def control_picture():
+    control_model()
+    svg = Svg(620, 430, 'Choosing and repeating modelled from computed values, not R output: '
+                        'an if test sends score 18 to Pass and score 12 to Keep practising, '
+                        'because 15 is the pass mark; a for loop adds the scores 12, 18, 15, 9 '
+                        'one at a time so the running total goes 0, 12, 30, 45, 54')
+    svg.text(310, 34, 'choosing once, repeating many times  (modelled, not R output)', size=16, weight='bold')
+    # Panel A: the if fork, TRUE branch green, FALSE branch amber.
+    svg.text(310, 66, 'if: one question, two roads', size=14, weight='bold')
+    svg.rect(220, 80, 180, 44, '#ffffff', stroke=INK, width=2)
+    svg.text(310, 106, 'is 18 >= 15 ?', size=16, weight='bold')
+    svg.rect(30, 150, 240, 50, OK, stroke=INK, width=1.5)
+    svg.text(150, 172, 'TRUE: the first road', size=13)
+    svg.text(150, 192, '"Pass"', size=16, weight='bold')
+    svg.rect(350, 150, 240, 50, AMBER, stroke=INK, width=1.5)
+    svg.text(470, 172, 'FALSE: the other road', size=13)
+    svg.text(470, 192, '"Keep practising"', size=16, weight='bold')
+    svg.text(310, 228, 'score 12 takes the amber road; score 18 takes the green one', size=13)
+    # Panel B: the for-loop running total, one box per turn.
+    y = 258
+    svg.text(310, y, 'for: the same adding job, once per score', size=14, weight='bold')
+    steps = [('start\n0', ''), ('+12\n12', ''), ('+18\n30', ''), ('+15\n45', ''), ('+9\n54', '')]
+    x = 20
+    for label, _ in steps:
+        svg.rect(x, y + 16, 108, 66, '#ffffff', stroke=INK, width=1.5)
+        for j, ln in enumerate(label.split('\n')):
+            svg.text(x + 54, y + 44 + j * 22, ln, size=15, weight='bold' if j == 1 else 'normal')
+        if x < 500:
+            svg.text(x + 114, y + 52, '>', size=18, weight='bold')
+        x += 120
+    svg.text(310, y + 118, 'each box is one turn: add the next score, keep the new total', size=13)
+    svg.text(310, y + 144, 'final total 54 over 4 scores: average 13.5', size=14, weight='bold')
+    svg.save('r-control.svg', OUT)
+
+
 if __name__ == '__main__':
     all_models()
     beast_models()
     vectors_picture()
+    control_picture()
     sampling_picture()
     lln_picture()
     fit_picture()
@@ -842,6 +924,8 @@ if __name__ == '__main__':
           f'03 cond 12/19 bayes 2/13 bernconv 9/25 12/25 4/25 dice peak 1/6 poisconv5 {pois_pmf(5,5):.6f} '
           f'lln n10 {trace[10]} n1000 {trace[1000]} n20000 {trace[20000]}; '
           '04 slope 64/21 intercept 67/14 SSE 250/21 SST 402 R2 4096/4221 resid sum 0; '
+          '03 control: grade 12 Keep, 15/18 Pass; for total 0 12 30 45 54 avg 27/2; '
+          'while +13 stops at 52 after 4; apply rows 27 38; '
           'models passed, pure python, modelled-not-run')
     print('beast interviews: recycle 107 208 309 110 211 312 silent / 107 208 309 110 warned; '
           'bern seed41 sum 7/16; geom seed23 3 3 0 1 1; pois seed35 counts 0 2 5 5 4 2 1 0 1; '

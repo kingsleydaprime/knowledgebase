@@ -17,7 +17,7 @@
 - [[languages/12-r/00-introduction|00 — Introduction to R]]: what R is for, the route through the subject, and what to have ready.
 1. [[languages/12-r/01-installing-and-setting-up-r|01 — Installing and Setting Up R]]: installing R and RStudio, the version, an `r-course` project, the console and a first script.
 2. [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]]: the console, vectors counted from 1, recycling, data frames and a saved script.
-3. [[languages/12-r/03-control-structures-functions-and-the-apply-family|03 — Control Structures, Functions and the Apply Family]]: if, loops, writing functions, and apply, lapply and sapply. *Coming soon.*
+3. [[languages/12-r/03-control-structures-functions-and-the-apply-family|03 — Control Structures, Functions and the Apply Family]]: if, loops, writing functions, and apply, lapply and sapply.
 4. [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]]: drawing samples from Bernoulli, geometric, Poisson, Gaussian and gamma distributions.
 5. [[languages/12-r/05-probability-ideas-in-r|05 — Probability Ideas in R]]: seeing conditioning, convolutions and the law of large numbers by simulation.
 6. [[languages/12-r/06-modelling-real-data|06 — Modelling Real Data]]: fitting a model to real data and checking the fit with plots.
