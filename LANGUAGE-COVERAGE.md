@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**44 of 1427 single-language lessons have a companion.**
+**44 of 1426 single-language lessons have a companion.**
 
-By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 · frontend 38 · mathematics 34 · control-theory 33 · how-computers-work 33 · practicals 33 · databases 29 · cybersecurity 15 · ai-engineering 15 · artificial-intelligence 14 · mechatronics 12 · operations-research 12 · computer-graphics 11 · devops 10 · build-your-own-shit 10 · architecture 9 · os 9 · computer-architecture 9 · embedded 9 · concepts 8 · systems-simulation 8 · programming-fundamentals 7 · old-unilag-systems-engineering 5 · tools 5 · web3 5 · data-science 4 · mobile 4 · networking 3 · compilers 3 · digital-signal-processing 3 · robotics 3 · unilag-ccmas-systems-engineering 3 · programming-language-theory 2 · research 2 · ai-automation 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 · frontend 38 · mathematics 34 · control-theory 33 · how-computers-work 33 · practicals 33 · databases 29 · cybersecurity 15 · ai-engineering 15 · artificial-intelligence 14 · mechatronics 12 · operations-research 12 · computer-graphics 11 · devops 10 · build-your-own-shit 10 · architecture 9 · os 9 · computer-architecture 9 · embedded 9 · concepts 8 · systems-simulation 8 · programming-fundamentals 7 · old-unilag-systems-engineering 5 · tools 5 · web3 5 · data-science 4 · mobile 4 · networking 3 · compilers 3 · digital-signal-processing 3 · robotics 3 · unilag-ccmas-systems-engineering 3 · programming-language-theory 2 · research 2 · ai-automation 1 · data-engineering 1 · hardware 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -1221,7 +1221,6 @@ By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 ·
 | other | [[game-development/libraries/raylib/29-the-shopping-list-and-the-clock\|game-development/libraries/raylib/29-the-shopping-list-and-the-clock]] | C | — |
 | other | [[game-development/libraries/raylib/30-the-3d-frame-budget\|game-development/libraries/raylib/30-the-3d-frame-budget]] | C | — |
 | other | [[hardware/03-embedded-systems\|hardware/03-embedded-systems]] | C | — |
-| other | [[how computers work\|how computers work]] | C | — |
 | other | [[how-computers-work/01-electricity/01-charge-current-and-voltage\|how-computers-work/01-electricity/01-charge-current-and-voltage]] | Python | — |
 | other | [[how-computers-work/01-electricity/02-resistance-and-ohms-law\|how-computers-work/01-electricity/02-resistance-and-ohms-law]] | Python | — |
 | other | [[how-computers-work/01-electricity/03-circuit-laws\|how-computers-work/01-electricity/03-circuit-laws]] | Python | — |
