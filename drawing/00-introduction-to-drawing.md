@@ -89,9 +89,10 @@ Each part of the subject gives you something that the picture needs:
 | :--- | :--- | :--- |
 | 1. Hand and eye | lines, shapes, sizes | the cup and the bowl |
 | 2. Solid things | boxes, tubes, distance | the table and the bench |
-| 3. Light | shadow, shading, surfaces | the shade under the umbrella |
-| 4. Living things | plants, people, faces | the seller and a customer |
-| 5. The picture | arranging, colour, finishing | the whole scene |
+| 3. Light | shadow, shading, surfaces, copying a picture | the shade under the umbrella |
+| 4. Outdoors | trees, landscape | what stands behind the stall |
+| 5. People | bodies, movement, hands, faces | the seller and a customer |
+| 6. The picture | arranging, colour, finishing | the whole scene |
 
 ## Step 1: make your "before" drawing
 <!-- bite: a747aecc-c9cd-4e0c-9875-3bf910ad5e7a -->

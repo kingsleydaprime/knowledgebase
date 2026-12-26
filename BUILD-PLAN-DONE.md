@@ -8,6 +8,9 @@ When something in the build plan is finished, move it here under the same headin
 
 ### In progress now
 
+- *From the open thread "Drawing and music subjects":*
+  - [x] **Drawing: go further** (raised 2026-12-26, his words: "I want to be able to draw a man and draw a picture I see in detail and draw a moving person", "loomis method. Landscape, shading, perspective"). Lesson map changed 2026-12-26: new stubs `11` (copying a picture), `13` (landscape), `15` (building the body), `17` (a moving person) and `20` (the head turned and tilted); `19` is now the Loomis head. Sources for writing them: `sources/drawing-with-shapes-chat.md` and the Loomis face in `sources/Making an animated robot ad with Python/`.
+  - [x] **Music 02, Rhythm** (written 2026-12-26): 7 sounds, 12 pictures, 8 questions; both pilots approved the same day.
 - *From the open thread "Why companies change languages, a language built in Go, PHP, and Laravel":*
   - [x] **1. One lesson on why companies change languages** (done 2026-12-24) (`software-engineering/05-why-companies-change-languages.md`): when a faster language helps and when it doesn't, with real moves (Discord, Cloudflare, Appwrite, Muzz, TypeScript).
   - [x] **2. Your own language, in Go** (now `practicals/dynamically-typed-programming-language-in-go/`): the full walkthrough that guide 04 only maps, every program run. **Done 2026-12-24:** lexer, parser, running programs, functions and closures; the language is called Suya; labs beside each lesson, pictures from `scripts/diagrams/suya_language.py`.

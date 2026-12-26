@@ -3,7 +3,7 @@ id: 10cdf302-618a-43b6-a76b-d38fa176b1f0
 status: stub
 ---
 
-# Faces 2: A Portrait
+# Faces 3: A Portrait
 
 **Not written yet. This lesson will cover drawing one real person so that others recognise them.**
 
