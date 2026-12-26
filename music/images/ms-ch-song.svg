@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" width="680" height="235" role="img">
+<title>The eight bars: the chord above, and the notes of the tune below. Notes that belong to the chord are orange</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="30.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="34.0" y="58.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="166.0" y="57.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">C E G</text>
+<text x="36.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="64.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="92.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="120.0" y="96.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="148.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="24.0" y="24.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<rect x="182.0" y="30.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="196.0" y="58.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="328.0" y="57.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">G B D</text>
+<text x="198.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<text x="226.0" y="96.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="254.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<text x="186.0" y="24.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="344.0" y="30.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="358.0" y="58.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Am</text>
+<text x="490.0" y="57.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">A C E</text>
+<text x="360.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="388.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="416.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="444.0" y="96.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="472.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="348.0" y="24.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<rect x="506.0" y="30.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="520.0" y="58.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="652.0" y="57.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F A C</text>
+<text x="522.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="550.0" y="96.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="578.0" y="96.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="510.0" y="24.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="20.0" y="130.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="34.0" y="158.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="166.0" y="157.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">C E G</text>
+<text x="36.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="64.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="92.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="120.0" y="196.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="148.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="24.0" y="124.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<rect x="182.0" y="130.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="196.0" y="158.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="328.0" y="157.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">G B D</text>
+<text x="198.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="226.0" y="196.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="254.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="186.0" y="124.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<rect x="344.0" y="130.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="358.0" y="158.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="490.0" y="157.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F A C</text>
+<text x="360.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="388.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="416.0" y="196.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="444.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="472.0" y="196.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<text x="348.0" y="124.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<rect x="506.0" y="130.0" width="154.0" height="42.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="520.0" y="158.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="652.0" y="157.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">C E G</text>
+<text x="522.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="550.0" y="196.0" font-size="19" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<text x="578.0" y="196.0" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="510.0" y="124.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<text x="340.0" y="224.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">orange: this note is in the chord</text>
+</svg>

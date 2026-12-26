@@ -27,11 +27,11 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 - [[music/08-tonic-sol-fa|08 — Tonic Sol-fa]]: reading and singing d, r, m the way many choirs do.
 - [[music/09-the-staff|09 — The Staff]]: reading notes on five lines.
 - [[music/10-intervals|10 — Intervals]]: measuring the distance between two notes, and hearing it.
-- [[music/11-the-minor-scale|11 — The Minor Scale]]: the scale that often sounds sad or serious. *Coming soon.*
+- [[music/11-the-minor-scale|11 — The Minor Scale]]: the scale that often sounds sad or serious.
 
 ### Part 3: harmony
 
-- [[music/12-chords|12 — Chords]]: three notes that sound good together, major and minor. *Coming soon.*
+- [[music/12-chords|12 — Chords]]: three notes that sound good together, major and minor.
 - [[music/13-chord-progressions|13 — Chord Progressions]]: putting chords in an order that feels like going out and coming home. *Coming soon.*
 - [[music/14-bass-lines|14 — Bass Lines]]: the low notes that join the drums to the chords. *Coming soon.*
 
@@ -54,4 +54,4 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 to 10. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.
+Started on 2026-12-26 with lessons 00 to 12. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.

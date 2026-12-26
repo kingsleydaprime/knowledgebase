@@ -1578,3 +1578,263 @@ for x, (a, b), lab, c in ((112, ('E4', 'G4'), 'bar 1', BLUE), (260, ('G4', 'A4')
 save(s, 'ms-iv-song.svg')
 line_of('ms-iv-q2.svg', 'Two notes on the treble staff: first space and second space', 'treble', ['F4', 'A4'], h=170, w=400)
 line_of('ms-iv-ans.svg', 'Answer: A on the staff, and E in the fourth space', 'treble', ['A4', 'E5'], ['A', 'E'], [ORANGE, GREEN], h=190, w=400)
+
+
+# ==== lesson 11: the natural minor scale, from the home note: 2 1 2 2 1 2 2
+MINOR = [2, 1, 2, 2, 1, 2, 2]
+near(sum(MINOR), 12)
+minor = lambda start: scale(start, MINOR)  # noqa: E731
+assert [k + 1 for k in range(8) if minor(0)[k] != scale(0)[k]] == [3, 6, 7] and all(scale(0)[k] - minor(0)[k] == 1 for k in (2, 5, 6))       # the three notes that are a half step lower
+MINORS = {'C': (0, True, 'C D E♭ F G A♭ B♭ C'), 'A': (9, False, 'A B C D E F G A'), 'E': (4, False, 'E F♯ G A B C D E'), 'D': (2, True, 'D E F G A B♭ C D'), 'G': (7, True, 'G A B♭ C D E♭ F G'),
+          'B': (11, False, 'B C♯ D E F♯ G A B'), 'F': (5, True, 'F G A♭ B♭ C D♭ E♭ F')}
+for v0, fl, want in MINORS.values():
+    assert spell(minor(v0), fl) == want.split(), want
+    assert {v % 12 for v in minor(v0)} == {v % 12 for v in scale(v0 + 3)}                                                                   # the relative major lies 3 half steps higher
+for maj, rel_ in ((0, 'A'), (7, 'E'), (5, 'D'), (2, 'B'), (10, 'G')):                                                                       # C, G, F, D and B flat major: the sixth note
+    assert spell([scale(maj)[5]]) == [rel_]
+assert solfa(minor(9), 12) == ['l₁', 't₁', 'd', 'r', 'm', 'f', 's', 'l']
+assert {v % 12 for v in minor(9)} == {STEP[k] for k in 'CDEFGAB'}                                                                           # A minor: only white keys
+assert interval('C4', 'E♭4') == 'minor third' and interval('C4', 'G4') == 'perfect fifth' and interval('A4', 'C5') == 'minor third'
+LOWER = {'E': 'E♭', 'A': 'A♭', 'B': 'B♭'}
+to_minor = lambda n: LOWER.get(n[0], n[0]) + n[-1]  # noqa: E731
+SONG4 = [x for k in (0, 1, 6, 7) for x in TUNE[k]]                                                                                         # bars 1, 2, 7 and 8
+SONG4_MIN = [(to_minor(n), d) for n, d in SONG4]
+assert [n[:-1] for n, _ in SONG4_MIN[:8]] == ['E♭', 'G', 'G', 'A♭', 'G', 'D', 'E♭', 'D'] and {p % 12 for p in rel([n for n, _ in SONG4_MIN])} <= set(minor(0))
+HOME_C, HOME_A = ['C4', 'D4', 'E4', 'G4', 'E4', 'D4', 'C4'], ['A3', 'B3', 'C4', 'E4', 'C4', 'B3', 'A3']                                     # the same path on the white keys, from C and from A
+assert [place(n) - place('C4') for n in HOME_C] == [place(n) - place('A3') for n in HOME_A]
+DANCE = [('A4', .5), ('C5', .5), ('E5', .5), ('E5', .5), ('D5', .5), ('C5', .5), ('D5', 1), ('G4', .5), ('B4', .5), ('D5', .5), ('D5', .5), ('C5', .5), ('B4', .5), ('C5', 1),
+         ('A4', .5), ('C5', .5), ('E5', .5), ('E5', .5), ('F5', .5), ('E5', .5), ('D5', 1), ('E5', .5), ('D5', .5), ('C5', .5), ('B4', .5), ('A4', 2)]
+near(sum(d for _, d in DANCE), 16)
+PATH5 = lambda g, h: [h + g[k] for k in (0, 1, 2, 4, 2, 1, 0)]  # noqa: E731
+MYST_P = [(minor(0), 2), (scale(0), -1), (scale(0), 5), (minor(0), -3)]                                                                     # minor, major, major, minor
+MIN_SING = [[0, 2, 3, 2, 0], [0, 3, 7, 3, 0], [0, -2, 0, 0], [7, 8, 7, 3, 0]]
+assert all(v % 12 in minor(0) for ln in MIN_SING for v in ln)
+
+
+def dance(name, bpm=132):
+    """A quick tune in A minor over drums, twice."""
+    b, t = 60 / bpm, Track(32 * 60 / bpm + 1.2)
+    for i in range(32):
+        t.put(i * b, drum(.8)), t.put((i + .5) * b, shaker(.35))
+        if i % 2:
+            t.put(i * b, snare(.35))
+    for r in (0, 16):
+        for k, n in enumerate(('A2', 'G2', 'A2', 'A2')):
+            for h in (0, 1.5, 2):
+                t.put((r + 4 * k + h) * b, tone(hz(midi(n)), .5 * b, .45, ((1, 1), (2, .7), (3, .4)), 2))
+        at = r
+        for n, d in DANCE:
+            t.put(at * b, tone(hz(pitch(n)), d * b * .9, .5, fade=3))
+            at += d
+    t.save(name)
+
+
+sounds('11', [(notes, 'mi-c-minor', run(minor(0))), (notes, 'mi-major-minor', run(scale(0)) + gap(.9) + run(minor(0))), (notes, 'mi-a-minor', run(minor(-3))),
+              (notes, 'mi-two-homes', run(rel(HOME_C)) + gap(1.2) + run(rel(HOME_A))), (dance, 'mi-dance'),
+              (tune, 'mi-song', SONG4 + [(None, 2)] + SONG4_MIN, 88), (echo, 'mi-echo', MIN_SING, 0),
+              (notes, 'mystery-p', [x for g, h in MYST_P for x in run(PATH5(g, h), .5) + gap(1.3)])])
+
+scale_keys('ms-mi-c.svg', 'The natural minor scale from C, with gaps of 2, 1, 2, 2, 1, 2 and 2 half steps', minor(0), spell(minor(0), True))
+scale_keys('ms-mi-a.svg', 'The natural minor scale from A: only white keys', minor(9), spell(minor(9)))
+scale_keys('ms-mi-x1.svg', 'Example 1: the minor scale from E, with F sharp', minor(4), spell(minor(4)))
+scale_keys('ms-mi-x2.svg', 'Example 2: the minor scale from G, with B flat and E flat', minor(7), spell(minor(7), True))
+MI_WRONG = [2, 4, 5, 7, 9, 11, 12, 14]
+assert [k + 1 for k in range(8) if MI_WRONG[k] != minor(2)[k]] == [6]
+scale_keys('ms-mi-q1.svg', 'Eight marked keys from D to D, all white', MI_WRONG, spell(MI_WRONG), arcs=False)
+
+s = Pic(660, 270, 'C major above C minor: the third, sixth and seventh notes each move one half step to the left')
+for y, lab, sc, fl in ((44, 'C major', scale(0), False), (164, 'C minor', minor(0), True)):
+    s.t(30, y - 14, lab, INK, 16, 'start')
+    for k in range(13):
+        hit = k in sc
+        moved = hit and sc.index(k) in (2, 5, 6)
+        s.rect(30 + 46 * k + 2, y, 42, 42, ORANGE if moved else BLUE if hit else '#f1f5f9', '#94a3b8', 1.2)
+        if hit:
+            s.t(30 + 46 * (k + .5), y + 27, spell([k], fl)[0], '#ffffff', 16)
+for k in (2, 5, 6):
+    x1, x2 = 30 + 46 * (scale(0)[k] + .5), 30 + 46 * (minor(0)[k] + .5)
+    s.line(x1, 90, x2 + 5, 152, ORANGE, 3), s.path(f'M {x2 + 17} 146 L {x2 + 3} 157 L {x2 + 1} 139', ORANGE, 3), s.t(x1 + 12, 128, {2: '3rd', 5: '6th', 6: '7th'}[k], ORANGE, 14, 'start')
+s.t(330, 240, 'each box is one half step', GREY, 13)
+save(s, 'ms-mi-compare.svg')
+
+s = Pic(640, 250, 'The same white keys: from A to A they are A minor, and from C to C they are C major')
+mid = keys(s, 20, 55, 2, 40, 140, {9: '#86efac', 21: '#86efac', 12: '#fdba74', 24: '#fdba74'}, NAMES)
+s.path(f'M {mid[9][0] - 14} 48 L {mid[9][0] - 14} 36 L {mid[21][0] + 14} 36 L {mid[21][0] + 14} 48', GREEN, 3), s.t((mid[9][0] + mid[21][0]) / 2, 26, 'A minor', GREEN, 17)
+s.path(f'M {mid[12][0] - 14} 202 L {mid[12][0] - 14} 214 L {mid[24][0] + 14} 214 L {mid[24][0] + 14} 202', ORANGE, 3), s.t((mid[12][0] + mid[24][0]) / 2, 238, 'C major', ORANGE, 17)
+save(s, 'ms-mi-relatives.svg')
+
+s = Pic(640, 150, 'The G major scale, numbered 1 to 8. The sixth note is E')
+for i, n in enumerate(spell(scale(7))):
+    c = '#86efac' if i == 5 else '#fdba74' if i in (0, 7) else '#bfdbfe'
+    s.rect(40 + 71 * i, 40, 64, 50, c, INK, 1.6), s.t(72 + 71 * i, 73, n, size=21), s.t(72 + 71 * i, 28, str(i + 1), GREY, 15)
+s.t(72 + 71 * 5, 118, 'home of the relative minor', GREEN, 15)
+save(s, 'ms-mi-x3.svg')
+iv_keys('ms-mi-x4.svg', 'Example 4: three half steps up from C is E flat', ('C4', 'E♭4', BLUE))
+
+s = Pic(660, 330, 'Bars 1 and 2 of the song, first in C major and then in C minor: E becomes E flat and A becomes A flat')
+for y, seq, lab in ((95, SONG4[:8], 'major'), (245, SONG4_MIN[:8], 'minor')):
+    st = Staff(s, 20, y, 620, bars=(424,))
+    s.t(76, y - 66, lab, GREY, 16, 'start')
+    for i, (n, d) in enumerate(seq):
+        x = 112 + 64 * i + (12 if i > 4 else 0)
+        c = ORANGE if len(n) == 3 else INK
+        st.note(x, n, d, c), s.t(x, y + 58, n[:-1], c, 17)
+save(s, 'ms-mi-song.svg')
+MI_ANS = ['D4', 'E4', 'F4', 'G4', 'A4', 'B♭4', 'C5', 'D5']
+assert [p - 0 for p in rel(MI_ANS)] == minor(2)
+line_of('ms-mi-ans.svg', 'Answer: D, E, F, G, A, B flat, C and D on the treble staff', 'treble', MI_ANS, [n[:-1] for n in MI_ANS], [ORANGE if len(n) == 3 else INK for n in MI_ANS])
+
+
+# ==== lesson 12: chords. Three letters, each skipping one, and the half steps give the kind
+CH_GAPS = {'major': (4, 3), 'minor': (3, 4)}
+
+
+def triad(root, kind='major'):
+    """The three notes of a chord, spelled with every second letter: ('D4', 'major') is D4 F♯4 A4."""
+    out, v = [root], pitch(root)
+    for k, g in zip((2, 4), CH_GAPS[kind]):
+        p, v = place(root) + k, v + g
+        n = 'CDEFGAB'[p % 7] + str(p // 7)
+        out.append(n[0] + {0: '', 1: '♯', -1: '♭'}[v - pitch(n)] + n[-1])
+    return out
+
+
+bare = lambda ns: [n[:-1] for n in ns]  # noqa: E731
+for r, k, want in (('C4', 'major', 'C E G'), ('C4', 'minor', 'C E♭ G'), ('D4', 'major', 'D F♯ A'), ('D4', 'minor', 'D F A'), ('E4', 'minor', 'E G B'), ('E4', 'major', 'E G♯ B'), ('F4', 'major', 'F A C'), ('F4', 'minor', 'F A♭ C'),
+                   ('G4', 'major', 'G B D'), ('G4', 'minor', 'G B♭ D'), ('A4', 'minor', 'A C E'), ('A4', 'major', 'A C♯ E'), ('B♭4', 'major', 'B♭ D F'), ('B4', 'minor', 'B D F♯')):
+    assert bare(triad(r, k)) == want.split(), (r, k)
+    assert interval(triad(r, k)[0], triad(r, k)[2]) == 'perfect fifth'
+ROOTS = {'C': ('C4', 'major'), 'G': ('G4', 'major'), 'Am': ('A4', 'minor'), 'F': ('F4', 'major')}
+for k, v in ROOTS.items():
+    assert {n[0] for n in TRIAD[k]} == set(bare(triad(*v)))                                          # the four chords of the song, whatever their order
+WHITE7 = [[f'{"CDEFGAB"[p % 7]}{p // 7}' for p in range(place(r), place(r) + 5, 2)] for r in ('C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4')]
+KIND7 = [{(4, 3): 'major', (3, 4): 'minor', (3, 3): 'neither'}[pitch(b) - pitch(a), pitch(c) - pitch(b)] for a, b, c in WHITE7]
+assert KIND7 == ['major', 'minor', 'minor', 'major', 'major', 'minor', 'neither']
+TURNED = {k: sorted((n[0] + '4' for n in v), key=pitch) for k, v in TRIAD.items()}                    # the order in which the song plays them
+assert TURNED == {'C': ['C4', 'E4', 'G4'], 'G': ['D4', 'G4', 'B4'], 'Am': ['C4', 'E4', 'A4'], 'F': ['C4', 'F4', 'A4']}
+MYST_Q = [triad('D4', 'minor'), triad('B♭3'), triad('E4'), triad('G3', 'minor')]
+assert [bare(c) for c in MYST_Q] == [['D', 'F', 'A'], ['B♭', 'D', 'F'], ['E', 'G♯', 'B'], ['G', 'B♭', 'D']]
+fz = lambda ns, o=0: [hz(pitch(n) + o) for n in ns]  # noqa: E731
+together = lambda ns, d=1.8, o=0: (fz(ns, o), d, .35)  # noqa: E731
+broken = lambda ns: [(f, .6, .5) for f in fz(ns)] + [together(ns)]  # noqa: E731
+
+sounds('12', [(notes, 'ch-crowd', [together(['C4', 'D4', 'E4'])] + gap(.7) + [together(['C4', 'E4', 'G4'], 2.2)]),
+              (notes, 'ch-c', broken(triad('C4'))), (notes, 'ch-major-minor', (broken(triad('C4')) + gap(.4) + broken(triad('C4', 'minor')) + gap(.8)) * 2),
+              (notes, 'ch-white', [together(c, 1.3) for c in WHITE7] + [together(['C5', 'E5', 'G5'], 2)]),
+              (notes, 'ch-four', [together(triad(*ROOTS[k]), 2, -12) for k in CHORDS[:4]]), (notes, 'ch-turned', [together(TURNED[k], 2, -12) for k in CHORDS[:4]]),
+              (song, 'ch-song', ('beat', 'chords')), (notes, 'mystery-q', [x for c in MYST_Q for x in broken(c) + gap(.4) + broken(c) + gap(1.4)])])
+
+RD, TH, FI = '#fdba74', '#86efac', '#93c5fd'                                                          # root, third, fifth
+
+
+def chord_keys(name, title, *chords, arcs=True):
+    """One keyboard for each (label, notes): the root orange, the third green, the fifth blue, and the half steps between them."""
+    s = Pic(640, 205 * len(chords) + 25, title)
+    for j, (lab, c) in enumerate(chords):
+        y, v = 50 + 205 * j, [pitch(n) - 60 for n in c]
+        two = max(v) > 16
+        fill = dict(zip(v, (RD, TH, FI)))
+        mid = keys(s, 20 if two else 160, y, 2 if two else 1, 40, 140, fill, {k: n for k, n in NAMES.items() if k <= (24 if two else 16)}, {k: (n[:-1],) for k, n in zip(v, c) if k not in NAMES}, extra=1 if two else 3)
+        if arcs:
+            for a, b in zip(v, v[1:]):
+                x1, x2 = mid[a][0] + 2, mid[b][0] - 2
+                s.path(f'M {x1:.0f} {y - 6} Q {(x1 + x2) / 2:.0f} {y - 36} {x2:.0f} {y - 6}', INK, 2.4), s.t((x1 + x2) / 2, y - 27, str(b - a), INK, 16)
+        if lab:
+            s.t(30, y + 75, lab, INK, 18, 'start')
+    if arcs:
+        s.t(320, 205 * len(chords) + 14, 'the numbers are half steps', GREY, 13)
+    save(s, name)
+
+
+chord_keys('ms-ch-c.svg', 'The C chord on the keys: C, E and G, with 4 and then 3 half steps', ('C major', triad('C4')))
+chord_keys('ms-ch-two.svg', 'C major has 4 and then 3 half steps, C minor has 3 and then 4', ('C major', triad('C4')), ('C minor', triad('C4', 'minor')))
+chord_keys('ms-ch-x1.svg', 'Example 1: D, F sharp and A', (None, triad('D4')))
+chord_keys('ms-ch-x2.svg', 'Example 2: E, G and B', (None, triad('E4', 'minor')))
+chord_keys('ms-ch-q1.svg', 'Three marked keys: A, C and E', (None, triad('A4', 'minor')), arcs=False)
+
+s = Pic(640, 270, 'Major: 4 half steps below and 3 above. Minor: 3 below and 4 above. Both are 7 tall')
+for x, lab, kind, ns in ((150, 'major', 'major', triad('C4')), (430, 'minor', 'minor', triad('C4', 'minor'))):
+    y = 220
+    for g, c in zip(CH_GAPS[kind], (ORANGE, BLUE)):
+        for k in range(g):
+            s.rect(x, y - 24 * (k + 1), 70, 22, '#fed7aa' if g == 4 else '#bfdbfe', INK, 1.4)
+        s.t(x - 14, y - 12 * g + 6, f'{g}', INK, 19, 'end')
+        y -= 24 * g
+    y = 220
+    for n, g in zip(ns, (*CH_GAPS[kind], 0)):
+        s.t(x + 88, y + 5, n[:-1], INK, 19, 'start')
+        s.line(x - 6, y - 1, x + 78, y - 1, INK, 3)
+        y -= 24 * g
+    s.t(x + 35, 256, lab, INK, 18), s.path(f'M {x + 128} 50 L {x + 138} 50 L {x + 138} 220 L {x + 128} 220', GREY, 2), s.t(x + 148, 140, '7', GREY, 17, 'start')
+save(s, 'ms-ch-blocks.svg')
+
+
+def chord_staff(name, title, chords, labels=None, w=640, h=200, colour=True, under=None):
+    """Chords as whole notes on top of each other: the root orange, the third green, the fifth blue."""
+    s = Pic(w, h, title)
+    st = Staff(s, 20, 115, w - 40)
+    step = (w - 150) / len(chords)
+    for i, c in enumerate(chords):
+        x = 105 + step * (i + .5)
+        for n in c:
+            col = {0: ORANGE, 2: GREEN, 4: BLUE}[(place(n) - place(under[i] if under else c[0])) % 7] if colour else INK
+            st.note(x, n, 4, col)
+        if labels:
+            s.t(x, 172, labels[i][0], INK, 20)
+            if len(labels[i]) > 1:
+                s.t(x, 194, labels[i][1], GREY, 13)
+    save(s, name)
+
+
+chord_staff('ms-ch-staff.svg', 'Three chords on the staff: C, E minor and F. Each one stands like a snowman, all on lines or all in spaces', [triad('C4'), triad('E4', 'minor'), triad('F4')], [('C', 'all on lines'), ('Em', 'all on lines'), ('F', 'all in spaces')], h=205)
+chord_staff('ms-ch-white.svg', 'The seven chords on white keys: C, D minor, E minor, F, G, A minor and the odd one on B', WHITE7, [(c[0][0] + ('m' if k == 'minor' else '' if k == 'major' else '?'), k) for c, k in zip(WHITE7, KIND7)], h=205)
+chord_staff('ms-ch-x4.svg', 'Example 4: F, A flat and C on the staff', [triad('F4', 'minor')], w=380, h=165, colour=False)
+chord_staff('ms-ch-x4b.svg', 'E, G and B on the staff', [triad('E4', 'minor')], w=380, h=165, colour=False)
+chord_staff('ms-ch-q2.svg', 'G, B and D on the staff', [triad('G4')], w=380, h=165, colour=False)
+chord_staff('ms-ch-ans.svg', 'Answer: F, A and C, then A, C and E on the staff', [triad('F4'), triad('A4', 'minor')], [('F',), ('Am',)], w=460, h=185)
+
+
+def four_keys(name, title, shapes, octaves, w):
+    """The four chords of the song on four small keyboards."""
+    s = Pic(660, 390, title)
+    for i, k in enumerate(CHORDS[:4]):
+        x, y, c = 15 + 325 * (i % 2), 40 + 185 * (i // 2), shapes[k]
+        root = pitch(ROOTS[k][0]) % 12
+        v = [pitch(n) - 60 for n in c]
+        keys(s, x, y, octaves, w, 120, {q: {0: RD, 3: TH, 4: TH, 7: FI}[(q - root) % 12] for q in v}, {q: NAMES[q] for q in v})
+        s.t(x + 4, y - 12, k, INK, 20, 'start'), s.t(x + 50, y - 13, ' '.join(bare(c)), GREY, 15, 'start')
+    s.t(150, 380, 'orange: root', ORANGE, 14), s.t(330, 380, 'green: third', GREEN, 14), s.t(510, 380, 'blue: fifth', BLUE, 14)
+    save(s, name)
+
+
+four_keys('ms-ch-four.svg', 'The chords C, G, A minor and F on the keys, each with its root at the bottom', {k: triad(*v) for k, v in ROOTS.items()}, 2, 20.5)
+four_keys('ms-ch-turned.svg', 'The same four chords turned round, so that the hand hardly moves', TURNED, 1, 38)
+span = lambda sh: sum(abs(pitch(a) - pitch(b)) for p, q in zip(CHORDS[:4], CHORDS[1:4]) for a, b in zip(sh[p], sh[q]))  # noqa: E731
+print('half steps the fingers travel', span({k: triad(*v) for k, v in ROOTS.items()}), span(TURNED))
+
+s = Pic(640, 250, 'Example 3: B, D and G put in order. With G at the bottom they are G, B and D, all thirds')
+for y, seq, lab in ((40, ['B', 'D', 'G'], 'start on B'), (100, ['D', 'G', 'B'], 'start on D'), (160, ['G', 'B', 'D'], 'start on G')):
+    s.t(40, y + 31, lab, INK, 16, 'start')
+    ok = seq[0] == 'G'
+    for i, n in enumerate(seq):
+        s.rect(200 + 150 * i, y, 54, 46, TH if ok else '#f1f5f9', INK, 1.6), s.t(227 + 150 * i, y + 31, n, INK, 21)
+        if i:
+            d = ('CDEFGAB'.index(n) - 'CDEFGAB'.index(seq[i - 1])) % 7 + 1
+            s.t(302 + 150 * (i - 1), y + 30, {3: 'third', 4: 'fourth'}[d], GREEN if d == 3 else RED, 15)
+s.t(320, 236, 'only one order gives two thirds', GREY, 14)
+save(s, 'ms-ch-x3.svg')
+
+s = Pic(680, 235, 'The eight bars: the chord above, and the notes of the tune below. Notes that belong to the chord are orange')
+near(sum(1 for b, c in zip(TUNE, CHORDS) if b[0][0][0] in {n[0] for n in TRIAD[c]}), 8)
+IN = 0
+for k, (bar, ch) in enumerate(zip(TUNE, CHORDS)):
+    x, y = 20 + 162 * (k % 4), 30 + 100 * (k // 4)
+    s.rect(x, y, 154, 42, '#dcfce7', INK, 1.5), s.t(x + 14, y + 28, ch, INK, 20, 'start'), s.t(x + 146, y + 27, ' '.join(bare(triad(*ROOTS[ch]))), GREY, 14, 'end')
+    for i, (n, _) in enumerate(bar):
+        hit = n[0] in {q[0] for q in TRIAD[ch]}
+        IN += hit
+        s.t(x + 16 + 28 * i, y + 66, n[0], ORANGE if hit else LIGHT_, 19)
+    s.t(x + 4, y - 6, str(k + 1), GREY, 12, 'start')
+s.t(340, 224, 'orange: this note is in the chord', ORANGE, 14)
+print('tune notes that are in the chord of their bar:', IN, 'of', len(ALL))
+save(s, 'ms-ch-song.svg')

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img">
+<title>Example 3: B, D and G put in order. With G at the bottom they are G, B and D, all thirds</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="40.0" y="71.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">start on B</text>
+<rect x="200.0" y="40.0" width="54.0" height="46.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="227.0" y="71.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<rect x="350.0" y="40.0" width="54.0" height="46.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="377.0" y="71.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<text x="302.0" y="70.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">third</text>
+<rect x="500.0" y="40.0" width="54.0" height="46.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="527.0" y="71.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="452.0" y="70.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fourth</text>
+<text x="40.0" y="131.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">start on D</text>
+<rect x="200.0" y="100.0" width="54.0" height="46.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="227.0" y="131.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<rect x="350.0" y="100.0" width="54.0" height="46.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="377.0" y="131.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<text x="302.0" y="130.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fourth</text>
+<rect x="500.0" y="100.0" width="54.0" height="46.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="527.0" y="131.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="452.0" y="130.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">third</text>
+<text x="40.0" y="191.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">start on G</text>
+<rect x="200.0" y="160.0" width="54.0" height="46.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="227.0" y="191.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<rect x="350.0" y="160.0" width="54.0" height="46.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="377.0" y="191.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="302.0" y="190.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">third</text>
+<rect x="500.0" y="160.0" width="54.0" height="46.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="527.0" y="191.0" font-size="21" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<text x="452.0" y="190.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">third</text>
+<text x="320.0" y="236.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">only one order gives two thirds</text>
+</svg>
