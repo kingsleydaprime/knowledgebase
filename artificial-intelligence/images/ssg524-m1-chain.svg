@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>Forward chaining on the generator</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="25.0" y="32.0" width="130.0" height="36.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="90.0" y="55.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cranks</text>
+<rect x="25.0" y="102.0" width="130.0" height="36.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="90.0" y="125.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">noSmoke</text>
+<rect x="25.0" y="182.0" width="130.0" height="36.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="90.0" y="205.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tankFull</text>
+<rect x="265.0" y="67.0" width="130.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="330.0" y="90.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">noFuelArriving</text>
+<rect x="495.0" y="127.0" width="130.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="560.0" y="150.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cleanFuelPipe</text>
+<line x1="157.0" y1="50.0" x2="263.0" y2="78.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 252.1 79.6 L 263.0 78.0 L 254.3 71.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="157.0" y1="120.0" x2="263.0" y2="92.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 254.3 98.7 L 263.0 92.0 L 252.1 90.4" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="397.0" y1="88.0" x2="493.0" y2="138.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 482.0 137.1 L 493.0 138.0 L 486.0 129.5" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="157.0" y1="200.0" x2="493.0" y2="153.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 483.6 158.6 L 493.0 153.0 L 482.4 150.2" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="215.0" y="90.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R2</text>
+<text x="480.0" y="105.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R4</text>
+<text x="330.0" y="45.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">round 1</text>
+<text x="560.0" y="105.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">round 2</text>
+</svg>

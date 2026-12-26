@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 200" width="660" height="200" role="img">
+<title>The list rice, beans, yam as cells</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="75.0" width="70.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="110.0" y="75.0" width="40.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="75.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<line x1="130.0" y1="95.0" x2="217.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 206.9 99.3 L 217.0 95.0 L 206.9 90.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<circle cx="130.0" cy="95.0" r="4" fill="#1f2933" stroke="none"/>
+<rect x="220.0" y="75.0" width="70.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="290.0" y="75.0" width="40.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="255.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">beans</text>
+<line x1="310.0" y1="95.0" x2="397.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 386.9 99.3 L 397.0 95.0 L 386.9 90.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<circle cx="310.0" cy="95.0" r="4" fill="#1f2933" stroke="none"/>
+<rect x="400.0" y="75.0" width="70.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="470.0" y="75.0" width="40.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="435.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yam</text>
+<line x1="490.0" y1="95.0" x2="577.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 566.9 99.3 L 577.0 95.0 L 566.9 90.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<circle cx="490.0" cy="95.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="605.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">( )</text>
+<text x="75.0" y="60.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">car</text>
+<line x1="220.0" y1="135.0" x2="620.0" y2="135.0" stroke="#059669" stroke-width="2.5"/>
+<line x1="220.0" y1="128.0" x2="220.0" y2="135.0" stroke="#059669" stroke-width="2.5"/>
+<line x1="620.0" y1="128.0" x2="620.0" y2="135.0" stroke="#059669" stroke-width="2.5"/>
+<text x="420.0" y="160.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cdr: the rest, still a list</text>
+</svg>

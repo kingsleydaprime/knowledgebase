@@ -99,6 +99,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings#Modern NLP|Modern NLP]]
    - [[machine-learning/06-classical-ml/18-naive-bayes-2#Bag of words: turning text into numbers|Bag of words]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-524-mock-exam-1|Mock Exam 1: a generator doctor, a family tree and two blocks]]
+- [[old-unilag-systems-engineering/500l/ssg-524-mock-exam-2|Mock Exam 2: a loan office, a cook in a sentence and an okada]]
+- [[old-unilag-systems-engineering/500l/ssg-524-mock-exam-3|Mock Exam 3: a market as a net, a list as boxes and a drill to borrow]]
+
 ## About this page
 
 The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic whose lesson isn't written yet opens its Coming soon page. A topic marked *coming soon* gets its parts listed once its lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
