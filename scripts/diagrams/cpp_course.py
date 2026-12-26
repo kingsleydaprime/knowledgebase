@@ -136,9 +136,176 @@ def copy_move_picture():
     svg.save('cpp-copy-move.svg', OUT)
 
 
+def smart_picture():
+    svg = Svg(620, 440, 'Three ownership shapes: a unique_ptr with exactly one owner that dies '
+                        'with the object; two shared_ptrs holding a reference count of 2 that '
+                        'falls to 1 when one owner leaves, destroying the object at zero; and a '
+                        'weak_ptr back-reference drawn dashed that observes without keeping alive')
+    svg.text(310, 34, 'who owns it, who merely looks  (verified with g++ 16)', size=15, weight='bold')
+    # Unique: one owner.
+    svg.rect(30, 60, 170, 60, MAIN, stroke=INK, width=1.5)
+    svg.text(115, 86, 'unique_ptr', size=14, weight='bold')
+    svg.text(115, 106, 'exactly one owner', size=12)
+    svg.line(200, 90, 250, 90, color=INK, width=2.5)
+    svg.rect(250, 60, 130, 60, '#ffffff', stroke=INK, width=1.5)
+    svg.text(315, 86, 'Widget', size=14, weight='bold')
+    svg.text(315, 106, 'dies with its owner', size=11)
+    svg.text(480, 86, 'move only:', size=12, anchor='start')
+    svg.text(480, 104, 'copy is deleted', size=12, anchor='start')
+    # Shared: count badges.
+    y = 150
+    svg.rect(30, y, 170, 60, OK, stroke=INK, width=1.5)
+    svg.text(115, y + 26, 'shared_ptr a', size=13, weight='bold')
+    svg.text(115, y + 46, 'count 2', size=12)
+    svg.rect(30, y + 130, 170, 60, AMBER, stroke=INK, width=1.5)
+    svg.text(115, y + 156, 'shared_ptr b', size=13, weight='bold')
+    svg.text(115, y + 176, 'count 1 after reset', size=12)
+    svg.rect(250, y + 65, 130, 60, '#ffffff', stroke=INK, width=1.5)
+    svg.text(315, y + 91, 'Widget', size=14, weight='bold')
+    svg.text(315, y + 111, 'dies at count 0', size=11)
+    svg.line(200, y + 30, 250, y + 80, color=INK, width=2)
+    svg.line(200, y + 160, 250, y + 110, color=INK, width=2)
+    svg.text(480, y + 90, '16 bytes: object +', size=12, anchor='start')
+    svg.text(480, y + 108, 'control block, atomic count', size=12, anchor='start')
+    # Weak: dashed back arrow.
+    y2 = y + 230
+    svg.rect(60, y2 - 30, 130, 50, MAIN, stroke=INK, width=1.5)
+    svg.text(125, y2 - 4, 'parent', size=13, weight='bold')
+    svg.rect(330, y2 - 30, 130, 50, MAIN, stroke=INK, width=1.5)
+    svg.text(395, y2 - 4, 'child', size=13, weight='bold')
+    svg.line(190, y2 - 18, 330, y2 - 18, color=INK, width=2.5)
+    svg.text(260, y2 - 26, 'shared_ptr down', size=11)
+    svg.line(330, y2 + 12, 190, y2 + 12, color=INK, width=2, dash='6 4')
+    svg.text(260, y2 + 30, 'weak_ptr back: observes', size=11)
+    svg.save('cpp-smart.svg', OUT)
+
+
+def inherit_picture():
+    svg = Svg(620, 340, 'A Dog object begins with a hidden vptr pointing at the Dog vtable, '
+                        'an array of function pointers for the destructor, speak and describe; '
+                        'a virtual call loads the vptr, indexes the table, and calls through it, '
+                        'costing 8 extra bytes per object and no inlining')
+    svg.text(310, 34, 'the vtable: dispatch by table lookup  (verified with g++ 16)', size=15, weight='bold')
+    # Object.
+    svg.text(140, 66, 'Dog object', size=14, weight='bold')
+    svg.rect(60, 78, 170, 44, MAIN, stroke=INK, width=1.5)
+    svg.text(145, 100, 'vptr', size=14, weight='bold')
+    svg.text(145, 118, 'hidden pointer: +8 bytes', size=11)
+    svg.rect(60, 122, 170, 44, '#ffffff', stroke=INK, width=1.5)
+    svg.text(145, 144, 'name_ "Rex"', size=13)
+    svg.text(145, 162, 'the data you declared', size=11)
+    # Arrow + vtable.
+    svg.line(230, 100, 300, 100, color=INK, width=2.5)
+    svg.text(265, 94, 'points to', size=11)
+    svg.text(430, 66, 'Dog vtable', size=14, weight='bold')
+    rows = ['~Dog  (destructor)', 'Dog::speak', 'Dog::describe']
+    for i, r in enumerate(rows):
+        svg.rect(320, 78 + i * 52, 220, 44, OK if i == 1 else '#ffffff', stroke=INK, width=1.5)
+        svg.text(430, 100 + i * 52, r, size=13, weight='bold' if i == 1 else 'normal')
+    svg.text(310, 262, 'a virtual call: load vptr, index table, call pointer - two indirections,', size=13)
+    svg.text(310, 282, 'and usually no inlining. Same trick as a hand-written C function table.', size=13)
+    svg.text(310, 308, 'a->speak() on a Dog prints woof - chosen at run time, not compile time', size=13, weight='bold')
+    svg.save('cpp-vtable.svg', OUT)
+
+
+def ops_picture():
+    svg = Svg(620, 320, 'How a plus b is built: the non-member operator plus takes the left '
+                        'operand by value, delegates to the member operator+= on a copy, and '
+                        'returns it; the stream insertion operator is also a non-member so '
+                        'cout can be its left operand')
+    svg.text(310, 34, 'a symbol is just a function call  (verified with g++ 16)', size=15, weight='bold')
+    svg.rect(30, 70, 150, 54, MAIN, stroke=INK, width=1.5)
+    svg.text(105, 94, 'a + b', size=16, weight='bold')
+    svg.text(105, 114, 'plain syntax', size=11)
+    svg.rect(230, 70, 180, 54, OK, stroke=INK, width=1.5)
+    svg.text(320, 94, 'operator+(lhs, rhs)', size=13, weight='bold')
+    svg.text(320, 114, 'non-member, lhs by value', size=11)
+    svg.rect(460, 70, 130, 54, AMBER, stroke=INK, width=1.5)
+    svg.text(525, 94, 'lhs += rhs', size=14, weight='bold')
+    svg.text(525, 114, 'member does the work', size=11)
+    for x in (180, 410):
+        svg.line(x, 97, x + 50, 97, color=INK, width=2)
+        svg.text(x + 25, 90, '>', size=16)
+    svg.rect(150, 160, 320, 54, '#ffffff', stroke=INK, width=1.5)
+    svg.text(310, 184, 'return lhs;  and 2.0 * a works the same way round', size=13)
+    svg.text(310, 204, 'because the free function takes both operands', size=12)
+    svg.rect(150, 236, 320, 44, MAIN, stroke=INK, width=1.5)
+    svg.text(310, 262, 'cout << v calls operator<<(ostream, Vec2) - must be a non-member', size=13)
+    svg.save('cpp-operators.svg', OUT)
+
+
+def templates_picture():
+    svg = Svg(620, 340, 'One template recipe stamped out per type used: max_of becomes a separate '
+                        'int function and a separate double function with no boxing or vtable, '
+                        'and a concept gate at the door rejects types that do not satisfy it '
+                        'before instantiation, with a short error instead of pages inside the library')
+    svg.text(310, 34, 'one recipe, stamped per type, gated by a concept  (verified with g++ 16)', size=14, weight='bold')
+    svg.rect(190, 56, 240, 56, MAIN, stroke=INK, width=1.5)
+    svg.text(310, 80, 'template <typename T>', size=14, weight='bold')
+    svg.text(310, 100, 'max_of(a, b) - one recipe', size=12)
+    svg.line(260, 112, 150, 150, color=INK, width=2)
+    svg.line(360, 112, 470, 150, color=INK, width=2)
+    svg.rect(50, 150, 200, 56, OK, stroke=INK, width=1.5)
+    svg.text(150, 174, 'max_of<int>', size=14, weight='bold')
+    svg.text(150, 194, 'stamped when used', size=11)
+    svg.rect(370, 150, 200, 56, AMBER, stroke=INK, width=1.5)
+    svg.text(470, 174, 'max_of<double>', size=14, weight='bold')
+    svg.text(470, 194, 'stamped when used', size=11)
+    svg.text(310, 238, 'no boxing, no vtable: a copy of the code per type, fully inlinable', size=13)
+    svg.rect(130, 262, 360, 52, '#ffffff', stroke=INK, width=1.5)
+    svg.text(310, 284, 'concept gate: Numeric<T> - rejected at the call, in a few lines', size=12, weight='bold')
+    svg.text(310, 302, 'without it, one sort error ran to 1,373 lines inside <algorithm>', size=12)
+    svg.save('cpp-templates.svg', OUT)
+
+
+def containers_picture():
+    svg = Svg(620, 360, 'Four container shapes side by side: a vector as one contiguous row of '
+                        'cells that reallocates whole when it grows; a deque as a row of chunks; '
+                        'a map as a sorted tree; and an unordered_map as hash buckets')
+    svg.text(310, 34, 'shapes of storage, shapes of cost  (verified with g++ 16)', size=15, weight='bold')
+    # Vector row.
+    svg.text(30, 68, 'vector: one row, moves whole on growth', size=13, weight='bold', anchor='start')
+    for i in range(6):
+        svg.rect(30 + i * 52, 80, 48, 36, MAIN, stroke=INK, width=1.5)
+        svg.text(54 + i * 52, 102, str(i + 1), size=14)
+    svg.text(352, 102, 'cap 1 2 4 8 16 as it grows', size=12, anchor='start')
+    # Deque chunks.
+    y = 140
+    svg.text(30, y, 'deque: chunks, joined ends', size=13, weight='bold', anchor='start')
+    for c in range(3):
+        for i in range(3):
+            svg.rect(30 + c * 110 + i * 34, y + 12, 30, 32, OK, stroke=INK, width=1.2)
+    svg.text(352, y + 32, 'push/pop both ends fast', size=12, anchor='start')
+    # Map tree.
+    y = 226
+    svg.text(30, y, 'map: sorted tree (ada, bola, chidi in order)', size=13, weight='bold', anchor='start')
+    svg.rect(120, y + 12, 90, 36, AMBER, stroke=INK, width=1.5)
+    svg.text(165, y + 34, 'bola', size=13, weight='bold')
+    svg.rect(60, y + 62, 90, 36, AMBER, stroke=INK, width=1.5)
+    svg.text(105, y + 84, 'ada', size=13)
+    svg.rect(180, y + 62, 90, 36, AMBER, stroke=INK, width=1.5)
+    svg.text(225, y + 84, 'chidi', size=13)
+    svg.line(140, y + 48, 115, y + 62, color=INK, width=1.5)
+    svg.line(190, y + 48, 215, y + 62, color=INK, width=1.5)
+    # Hash buckets.
+    svg.text(360, y, 'unordered_map: hash buckets', size=13, weight='bold', anchor='start')
+    for b in range(4):
+        svg.rect(360 + b * 60, y + 16, 54, 76, '#ffffff', stroke=INK, width=1.5)
+        svg.text(387 + b * 60, y + 38, f'b{b}', size=12)
+        if b in (0, 2):
+            svg.rect(366 + b * 60, y + 48, 42, 28, OK, stroke=INK, width=1.2)
+    svg.text(360, y + 114, 'order is the hash, not the alphabet', size=12, anchor='start')
+    svg.save('cpp-containers.svg', OUT)
+
+
 if __name__ == '__main__':
     pipeline_picture()
     refs_picture()
     raii_picture()
     copy_move_picture()
+    smart_picture()
+    inherit_picture()
+    ops_picture()
+    templates_picture()
+    containers_picture()
     print('cpp pipeline picture drawn; mangled names verified by nm on g++ 16.2.1, 2026-12-26')

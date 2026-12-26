@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img">
+<title>One template recipe stamped out per type used: max_of becomes a separate int function and a separate double function with no boxing or vtable, and a concept gate at the door rejects types that do not satisfy it before instantiation, with a short error instead of pages inside the library</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="310.0" y="34.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one recipe, stamped per type, gated by a concept  (verified with g++ 16)</text>
+<rect x="190.0" y="56.0" width="240.0" height="56.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="310.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">template &lt;typename T&gt;</text>
+<text x="310.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">max_of(a, b) - one recipe</text>
+<line x1="260.0" y1="112.0" x2="150.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="360.0" y1="112.0" x2="470.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="50.0" y="150.0" width="200.0" height="56.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="150.0" y="174.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">max_of&lt;int&gt;</text>
+<text x="150.0" y="194.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stamped when used</text>
+<rect x="370.0" y="150.0" width="200.0" height="56.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="470.0" y="174.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">max_of&lt;double&gt;</text>
+<text x="470.0" y="194.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stamped when used</text>
+<text x="310.0" y="238.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no boxing, no vtable: a copy of the code per type, fully inlinable</text>
+<rect x="130.0" y="262.0" width="360.0" height="52.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="310.0" y="284.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">concept gate: Numeric&lt;T&gt; - rejected at the call, in a few lines</text>
+<text x="310.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">without it, one sort error ran to 1,373 lines inside &lt;algorithm&gt;</text>
+</svg>

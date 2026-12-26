@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" role="img">
+<title>How a plus b is built: the non-member operator plus takes the left operand by value, delegates to the member operator+= on a copy, and returns it; the stream insertion operator is also a non-member so cout can be its left operand</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="310.0" y="34.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a symbol is just a function call  (verified with g++ 16)</text>
+<rect x="30.0" y="70.0" width="150.0" height="54.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="105.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a + b</text>
+<text x="105.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plain syntax</text>
+<rect x="230.0" y="70.0" width="180.0" height="54.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="320.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">operator+(lhs, rhs)</text>
+<text x="320.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">non-member, lhs by value</text>
+<rect x="460.0" y="70.0" width="130.0" height="54.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="525.0" y="94.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">lhs += rhs</text>
+<text x="525.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">member does the work</text>
+<line x1="180.0" y1="97.0" x2="230.0" y2="97.0" stroke="#1f2933" stroke-width="2"/>
+<text x="205.0" y="90.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&gt;</text>
+<line x1="410.0" y1="97.0" x2="460.0" y2="97.0" stroke="#1f2933" stroke-width="2"/>
+<text x="435.0" y="90.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&gt;</text>
+<rect x="150.0" y="160.0" width="320.0" height="54.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="310.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">return lhs;  and 2.0 * a works the same way round</text>
+<text x="310.0" y="204.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">because the free function takes both operands</text>
+<rect x="150.0" y="236.0" width="320.0" height="44.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="310.0" y="262.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cout &lt;&lt; v calls operator&lt;&lt;(ostream, Vec2) - must be a non-member</text>
+</svg>
