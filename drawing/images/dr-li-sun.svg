@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>A box in the sun from the left. The lines on the floor are level, and the lines over the top corners all have the same slant</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 148.5 195.5 L 239.0 165.4 L 374.4 165.4 L 470.4 205.2 L 395.5 245.8 L 218.3 245.8 Z" stroke="#66758a" stroke-width="0.8" fill="#66758a"/>
+<path d="M 218.3 245.8 L 314.3 205.2 L 314.3 85.1 L 218.3 109.5 Z" stroke="#1f2933" stroke-width="3" fill="#a3b0c0"/>
+<path d="M 148.5 195.5 L 218.3 245.8 L 218.3 109.5 L 148.5 79.3 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 218.3 109.5 L 314.3 85.1 L 239.0 61.3 L 148.5 79.3 Z" stroke="#1f2933" stroke-width="3" fill="#dbe2ea"/>
+<line x1="148.5" y1="195.5" x2="313.5" y2="195.5" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="68.5" y1="17.7" x2="299.5" y2="195.5" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="239.0" y1="165.4" x2="388.4" y2="165.4" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="159.0" y1="-0.3" x2="374.4" y2="165.4" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="314.3" y1="205.2" x2="484.4" y2="205.2" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="234.3" y1="23.6" x2="470.4" y2="205.2" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="218.3" y1="245.8" x2="409.5" y2="245.8" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="138.3" y1="47.9" x2="395.5" y2="245.8" stroke="#f59e0b" stroke-width="1.8"/>
+<text x="500.0" y="285.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">blue: level lines on the floor</text>
+<text x="500.0" y="30.0" font-size="14" fill="#b45309" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">orange: all with one slant</text>
+</svg>

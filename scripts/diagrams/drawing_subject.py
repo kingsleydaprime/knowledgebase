@@ -1396,4 +1396,786 @@ v = View(215, -40, 430, EYES)
 draw(s, furniture(v, *BENCH_, 35, 0, 330), w=3)
 save(s, 'dr-ans-p2-bench.svg')
 
+
+# ==== lesson 09: circles in perspective. Every circle is a ring of real points, taken through the same eye
+def ring(v, x, y, z, r, n=72):
+    """A level circle."""
+    return [v.pt(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), z) for i in range(n)]
+
+
+def upright(v, x, y, z, r, a, off=0, n=72):
+    """An upright circle, such as a wheel. Its face looks along the axle, which is turned by a degrees from us; off moves it along the axle."""
+    c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return [v.pt(x + off * q + r * math.cos(b) * c, y - off * c + r * math.cos(b) * q, z + r * math.sin(b)) for b in (2 * math.pi * i / n for i in range(n))]
+
+
+def hull(ps):
+    ps, out = sorted(set(ps)), []
+    for seq in (ps, ps[::-1]):
+        run = []
+        for p in seq:
+            while len(run) > 1 and (run[-1][0] - run[-2][0]) * (p[1] - run[-2][1]) - (run[-1][1] - run[-2][1]) * (p[0] - run[-2][0]) <= 0:
+                run.pop()
+            run.append(p)
+        out += run[:-1]
+    return out
+
+
+def axes(p):
+    """The middle, the long and short half, and the slope of the long way across, for an ellipse given by many points."""
+    A = Cx = Cy = 0
+    for (x1, y1), (x2, y2) in zip(p, p[1:] + p[:1]):
+        k = x1 * y2 - x2 * y1
+        A, Cx, Cy = A + k / 2, Cx + (x1 + x2) * k / 6, Cy + (y1 + y2) * k / 6
+    cx, cy = Cx / A, Cy / A
+    xx = yy = xy = 0
+    q = [(x - cx, y - cy) for x, y in p]
+    for (x1, y1), (x2, y2) in zip(q, q[1:] + q[:1]):
+        k = x1 * y2 - x2 * y1
+        xx, yy, xy = xx + k * (x1 * x1 + x1 * x2 + x2 * x2) / 12, yy + k * (y1 * y1 + y1 * y2 + y2 * y2) / 12, xy + k * (x1 * y2 + 2 * x1 * y1 + 2 * x2 * y2 + x2 * y1) / 24
+    xx, yy, xy = xx / A, yy / A, xy / A
+    d = math.hypot((xx - yy) / 2, xy)
+    m = (xx + yy) / 2
+    return cx, cy, 2 * math.sqrt(m + d), 2 * math.sqrt(max(m - d, 0)), math.degrees(math.atan2(2 * xy, xx - yy) / 2)
+
+
+near_t = axes([(50 + 40 * math.cos(b), 20 + 10 * math.sin(b)) for b in (2 * math.pi * i / 400 for i in range(400))])
+assert all(abs(p - q) < .02 for p, q in zip(near_t, (50, 20, 40, 10, 0)))                   # the measuring tool, tried on a known ellipse
+
+
+def halves(p):
+    """An ellipse cut at its left and right ends: the upper line and the lower line, both from left to right."""
+    i, j, n = min(range(len(p)), key=lambda k: p[k]), max(range(len(p)), key=lambda k: p[k]), len(p)
+    a = [p[(i + k) % n] for k in range((j - i) % n + 1)]
+    b = [p[(i - k) % n] for k in range((i - j) % n + 1)]
+    return (a, b) if sum(q[1] for q in a) / len(a) < sum(q[1] for q in b) / len(b) else (b, a)
+
+
+def lathe(v, x, y, prof, rows=90):
+    """The outline of a thing that is round when you look from above. prof lists (radius, height) from the foot up."""
+    fine = [(r1 + (r2 - r1) * i / 6, z1 + (z2 - z1) * i / 6) for (r1, z1), (r2, z2) in zip(prof, prof[1:]) for i in range(6)] + [prof[-1]]
+    rs = [ring(v, x, y, z, max(r, .01)) for r, z in fine]
+    hs = [hull(a + b) for a, b in zip(rs, rs[1:])]
+    lo, hi = min(q[1] for h in hs for q in h), max(q[1] for h in hs for q in h)
+    L, R = [], []
+    for k in range(rows + 1):
+        yy = lo + (hi - lo) * (1 - math.cos(math.pi * min(max(k / rows, .004), .996))) / 2
+        xs = [x1 + (x2 - x1) * (yy - y1) / (y2 - y1) for h in hs for (x1, y1), (x2, y2) in zip(h, h[1:] + h[:1]) if (y1 - yy) * (y2 - yy) <= 0 and y1 != y2]
+        L.append((min(xs), yy)), R.append((max(xs), yy))
+    return ('p', L + R[::-1])
+
+
+P_ring = lambda *a: ('p', ring(*a))  # noqa: E731
+
+
+def quad(v, x, y, z, h, a=0):
+    """A level square, h from its middle to each side."""
+    return ('p', [v.pt(*q) for q in turned([[(-h, -h, z), (h, -h, z), (h, h, z), (-h, h, z)]], a, x, y)[0]])
+
+
+# the plate from above and from your chair
+s = Pic(640, 270, 'Left, a round plate on a square table from above. Right, the same table and plate seen from a chair: the plate is an ellipse')
+s.rect(50, 30, 190, 190, '#ffffff', INK, 3), ell(s, 145, 125, 62, 62, ORANGE, 3, '#ffedd5')
+v = View(450, -70, 480, 100)
+p, sq_ = ring(v, 0, 210, 0, 31), quad(v, 0, 210, 0, 47.5)
+put(s, sq_, w=3), put(s, ('p', p), color=ORANGE, w=3, fill='#ffedd5')
+s.t(145, 254, 'from above', GREY, 15), s.t(450, 254, 'from your chair', ORANGE, 15)
+save(s, 'dr-ci-plate.svg')
+
+# the circle in its square
+CV = View(320, -150, 780, 100)
+p, sq_ = ring(CV, 0, 220, 0, 50), quad(CV, 0, 220, 0, 50)[1]
+mid, c0 = CV.pt(0, 220, 0), axes(p)
+same(meet(sq_[0], sq_[2], sq_[1], sq_[3]), mid)
+assert mid[1] < c0[1] - 3 and abs(c0[4]) < .01 and abs(c0[0] - mid[0]) < .01                 # the crossing lies behind the middle of the ellipse, and the ellipse lies level
+TOUCH = [CV.pt(0, 170, 0), CV.pt(50, 220, 0), CV.pt(0, 270, 0), CV.pt(-50, 220, 0)]
+s = Pic(640, 330, 'A square lying on a table, with its two diagonals and its two middle lines. The circle touches the square in the middle of each side, at four red dots')
+put(s, ('p', sq_), w=3)
+s.line(*sq_[0], *sq_[2], LIGHT, 1.8), s.line(*sq_[1], *sq_[3], LIGHT, 1.8), s.line(*TOUCH[0], *TOUCH[2], BLUE, 1.8, '6 5'), s.line(*TOUCH[1], *TOUCH[3], BLUE, 1.8, '6 5')
+put(s, ('p', p), color=ORANGE, w=4, fill='none'), dots(s, *TOUCH)
+print('circle in a square: crossing', round(mid[1]), 'middle of the ellipse', round(c0[1]))
+save(s, 'dr-ci-square.svg')
+
+v = View(94, -40, 145, 62)
+p, q = ring(v, 0, 132, 0, 50), quad(v, 0, 132, 0, 50)
+t4 = [v.pt(0, 82, 0), v.pt(50, 132, 0), v.pt(0, 182, 0), v.pt(-50, 132, 0)]
+strip('dr-ci-steps.svg', 'A circle in perspective in steps: a square lying down, its diagonals, two lines through the crossing, four dots, the ellipse through the dots, and the finished circle',
+      [[('l', q[1] + q[1][:1])], [('l', [q[1][0], q[1][2]]), ('l', [q[1][1], q[1][3]])], [('l', [t4[0], t4[2]]), ('l', [t4[1], t4[3]])], [('e', *k, 4, 4) for k in t4], [('l', p + p[:1])]], 212, 118,
+      labels=['1. a square lying down', '2. two diagonals', '3. two middle lines', '4. four dots', '5. round through them', 'rub out the rest'], final=[('p', p)])
+
+# turn the square, the circle stays
+s = Pic(660, 260, 'The same circle twice: in a square with a flat front, and in the same square turned to a corner. The ellipse is exactly the same')
+for cx, a, lab in ((165, 0, 'square with a flat front'), (495, 38, 'square from its corner')):
+    v = View(cx, -115, 460, 100)
+    put(s, quad(v, 0, 220, 0, 50, a), w=2.6), put(s, P_ring(v, 0, 220, 0, 50), color=ORANGE, w=4, fill='none')
+    e = axes(ring(v, 0, 220, 0, 50))
+    assert abs(e[4]) < .01
+    s.line(e[0] - e[2], e[1], e[0] + e[2], e[1], BLUE, 1.8, '6 5')
+    s.t(cx, 246, lab, GREY, 15)
+save(s, 'dr-ci-turned.svg')
+
+# heights
+s = Pic(600, 430, 'Six equal plates on one pole. On the eye level a plate is only a line. The further it is from the eye level, the rounder it gets')
+v = View(230, 172, 560, 0)
+s.line(15, 172, 585, 172, ORANGE, 2), s.t(580, 162, 'eye level', ORANGE, 14, 'end')
+rat = []
+for z in (60, 30, 0, -30, -60, -90):
+    p = ring(v, 0, 260, z, 38)
+    e = axes(p) if z else (0, 0, 1, 0, 0)
+    rat.append(round(e[3] / e[2], 2))
+    if z:
+        put(s, ('p', p), w=3, fill='#ffedd5')
+    else:
+        s.line(min(k[0] for k in p), 172, max(k[0] for k in p), 172, INK, 5)
+assert rat[2] == 0 and rat[1] == rat[3] and rat[0] == rat[4] and rat[1] < rat[0] < rat[5]
+print('roundness at 60, 30, 0, -30, -60, -90 cm from the eyes', rat)
+s.t(350, 48, 'you see it from below', GREY, 14, 'start'), s.t(350, 372, 'you see it from above', GREY, 14, 'start')
+save(s, 'dr-ci-heights.svg')
+
+# plates, pot and bowl: seen from a chair, eyes 45 above the table
+TV = View(94, -62, 190, 45)
+rim, low, well = ring(TV, 0, 88, 4, 34), ring(TV, 0, 88, 0, 24), ring(TV, 0, 88, 3, 22)
+body = lathe(TV, 0, 88, [(30, 0), (34, 1), (34, 4)])
+up_, dn = halves(rim)
+strip('dr-ci-plates.svg', 'A plate in steps: an ellipse, a smaller one inside it, and a thin edge below', [[('p', rim)], [('p', well)]], 212, 104, labels=['1. the rim', '2. the well', '3. a thin edge'], final=[body, ('p', rim), ('p', well)])
+
+PV = View(94, -38, 285, 48)
+bend = lambda r0, r1, z0, z1, n=6: [(r0 + (r1 - r0) * math.sin(math.pi / 2 * k / n), z0 + (z1 - z0) * (1 - math.cos(math.pi / 2 * k / n))) for k in range(n + 1)]  # noqa: E731    a quarter turn from flat to upright
+PP = bend(17, 23, 0, 7) + [(23, 26)]
+rim, foot = ring(PV, 0, 110, 26, 23), ring(PV, 0, 110, 0, 18)
+a1, a2 = axes(ring(PV, 0, 110, 26, 23)), axes(ring(PV, 0, 110, 0, 23))
+assert a2[3] / a2[2] > a1[3] / a1[2] + .1                                                     # the foot is rounder than the rim
+pot = lathe(PV, 0, 110, PP)
+LR, RR = min(rim), max(rim)
+ears = [('l', [(LR[0], LR[1] + 16), (LR[0] - 14, LR[1] + 16), (LR[0] - 14, LR[1] + 32), (LR[0] + 1, LR[1] + 32)]), ('l', [(RR[0], RR[1] + 16), (RR[0] + 14, RR[1] + 16), (RR[0] + 14, RR[1] + 32), (RR[0] - 1, RR[1] + 32)])]
+strip('dr-ci-pot.svg', 'A pot in steps: a middle line, the rim, a rounder ellipse for the foot, the two sides, and the ears',
+      [[('l', [(94, 6), (94, 150)])], [('p', rim)], [('l', foot + foot[:1])], [('l', [pot[1][k] for k in range(len(pot[1])) if pot[1][k][1] > LR[1] and pot[1][k][0] < 94])] + [('l', [q for q in pot[1] if q[1] > LR[1] and q[0] > 94])], ears], 212, 158,
+      labels=['1. middle line', '2. the rim', '3. the foot is rounder', '4. two sides', '5. two ears', 'finished'], final=ears + [pot, ('p', rim)])
+
+BP = [(9, 0)] + bend(9, 26, 2, 20, 9)
+rim, foot = ring(PV, 0, 105, 20, 26), ring(PV, 0, 105, 0, 9)
+bowl = lathe(PV, 0, 105, BP)
+bl = [q for q in bowl[1] if q[1] > min(rim)[1]]
+strip('dr-ci-bowl.svg', 'A bowl in steps: a wide ellipse, a small one below it, and two curves that join them', [[('l', [(94, 6), (94, 128)]), ('l', rim + rim[:1])], [('l', foot + foot[:1])]], 212, 132, labels=['1. a wide rim', '2. a small foot', '3. two curves'], final=[bowl, ('p', rim)])
+
+# right and wrong
+s = Pic(660, 262, 'Three wrong glasses and a right one: a foot that is flat, a rim with pointed ends, an ellipse that leans, and the right one')
+v = View(0, -76, 480, 60)
+rim, foot = ring(v, 0, 130, 32, 15), ring(v, 0, 130, 0, 15)
+L_, R__ = min(rim), max(rim)
+for i, (lab, c) in enumerate((('flat foot', RED), ('pointed ends', RED), ('it leans', RED), ('right', GREEN))):
+    x = 90 + 160 * i
+    h = hull(rim + foot)
+    side3 = ('p', [L_] + halves(foot)[1] + [R__])
+    if i == 0:
+        put(s, ('p', [L_, (min(foot)[0], axes(foot)[1]), (max(foot)[0], axes(foot)[1]), R__]), x, 0, w=3), put(s, ('p', rim), x, 0, w=3)
+    elif i == 1:
+        put(s, side3, x, 0, w=3)
+        yy, b = L_[1], axes(rim)[3]
+        put(s, ('p', [(L_[0] - 4, yy)] + [(L_[0] + (R__[0] - L_[0]) * k / 20, yy - 1.05 * b * (1 - abs(1 - k / 10) ** 1.3)) for k in range(1, 20)] + [(R__[0] + 4, yy)] + [(R__[0] - (R__[0] - L_[0]) * k / 20, yy + 1.05 * b * (1 - abs(1 - k / 10) ** 1.3)) for k in range(1, 20)]), x, 0, w=3)
+    else:
+        put(s, side3, x, 0, w=3)
+        e = axes(rim)
+        put(s, ('p', [turn(*q, e[0], e[1], -11 if i == 2 else 0) for q in rim]), x, 0, w=3)
+    s.t(x, 250, lab, c, 15)
+save(s, 'dr-ci-wrong.svg')
+
+
+# wheels
+def wheel(v, x, y, z, r, a, t=12):
+    """A wheel from its outside: the tyre has a thickness t along the axle."""
+    f, b = upright(v, x, y, z, r, a), upright(v, x, y, z, r, a, -t)
+    out = [('p', hull(f + b)), ('p', f), ('p', upright(v, x, y, z, r * .72, a)), ('p', upright(v, x, y, z, r * .16, a))]
+    return out
+
+
+s = Pic(660, 250, 'A wheel turned more and more: a full circle, a wide ellipse, and a narrow one. The orange axle crosses the short way of each ellipse')
+s.line(15, 24, 645, 24, GREY, 1.4), s.t(640, 16, 'eye level', GREY, 13, 'end')
+for i, (a, lab) in enumerate(((2, 'you look along the axle'), (40, 'turned'), (68, 'turned more'))):
+    v = View(100 + 215 * i, 24, 800, 75)
+    draw(s, wheel(v, 0, 360, 30, 30, a, 12), w=2.8)
+    q = math.radians(a)
+    if i:
+        p0, p1 = v.pt(0, 360, 30), v.pt(46 * math.sin(q), 360 - 46 * math.cos(q), 30)
+        s.line(*p0, *p1, ORANGE, 4)
+        e = axes(upright(v, 0, 360, 30, 30, a))
+        th = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
+        gap_ = abs((e[4] - th) % 180 - 90)
+        print('wheel', a, 'short way against axle, degrees off', round(gap_, 1), 'narrow', round(e[3] / e[2], 2))
+        assert gap_ < 6
+    s.t(100 + 215 * i, 232, lab, GREY, 14)
+save(s, 'dr-ci-wheels.svg')
+
+v = View(290, 60, 850, EYES)
+DA, DY = 36, 1050
+g = lambda u, w_, z: v.pt(*turned([[(u, w_, z)]], DA, 0, DY)[0][0])  # noqa: E731
+s = Pic(640, 260, 'A danfo from its corner: a long box, with wheels that are narrow ellipses, all leaning the same way')
+W_ = lambda u: turned([[(u, -80, 0)]], DA, 0, DY)[0][0][:2]  # noqa: E731
+for q in v.flat(turned(box_faces(430, 160, 165, (0, 0, 32)), DA, 0, DY)):
+    put(s, q, w=3)
+for a0, a1 in ((-200, -110), (-95, -5), (10, 100), (115, 200)):
+    put(s, ('p', [g(a0, -80, 115), g(a1, -80, 115), g(a1, -80, 178), g(a0, -80, 178)]), w=2.2)
+put(s, ('p', [g(-215, 70, 112), g(-215, -70, 112), g(-215, -70, 180), g(-215, 70, 180)]), w=2.4)
+for z in (72, 84):
+    put(s, ('l', [g(-215, -80, z), g(215, -80, z)]), w=1.8), put(s, ('l', [g(-215, 80, z), g(-215, -80, z)]), w=1.8)
+for u in (130, -130):
+    draw(s, wheel(v, *W_(u), 33, 33, DA, 5), w=2.6)
+save(s, 'dr-ci-danfo.svg')
+
+
+# the round stool and the umbrella
+def round_stool(v, x, y, a=20, r=17, h=STOOL, t_=5):
+    legs = [turned(box_faces(4, 4, h - t_, (9.5 * i, 9.5 * j, 0)), a, x, y) for i in (-1, 1) for j in (-1, 1)]
+    out = []
+    for fs in sorted(legs, key=lambda fs: -sum(q[1] for f in fs for q in f)):
+        out += v.flat(fs)
+    return out + [('p', hull(ring(v, x, y, h, r) + ring(v, x, y, h - t_, r))), ('p', ring(v, x, y, h, r))]
+
+
+v = View(94, -42, 400, 110)
+top_, flo = quad(v, 0, 250, STOOL, 17, 35), quad(v, 0, 250, 0, 17, 35)
+cage = [('l', top_[1] + top_[1][:1]), ('l', flo[1] + flo[1][:1])] + [('l', [a, b]) for a, b in zip(top_[1], flo[1])]
+rs = [P_ring(v, 0, 250, STOOL, 17), P_ring(v, 0, 250, 0, 14)]
+feet = [('p', [v.pt(*q) for q in turned(box_faces(4, 4, 1, (9.5 * i, 9.5 * j, 0)), 35, 0, 250)[5]]) for i in (-1, 1) for j in (-1, 1)]
+st_ = round_stool(v, 0, 250, 35)
+lines_ = lambda sh: [('l', q[1] + q[1][:1]) for q in sh]  # noqa: E731
+strip('dr-ci-stool.svg', 'A round stool in steps: a glass box, a circle in its top and on the floor, four feet, and the finished stool', [cage, lines_(rs), lines_(feet)], 212, 172,
+      labels=['1. a glass box', '2. circles top and bottom', '3. feet on the circle', 'finished'], final=st_)
+
+
+def shade(v, x, y, rim=SHADE_H, r=105, top=48, ribs=8, base=0):
+    """An umbrella above the eye level: we look into it from below, and see its near side from outside."""
+    e, tip = ring(v, x, y, rim, r), v.pt(x, y, rim + top)
+    assert axes(e)[1] < v.hy
+    hi = halves(e)[0]
+    cut = min(hi, key=lambda q: abs(q[0] - tip[0]))
+    out = [('p', hull(e + [tip])), ('p', e)]
+    for i in range(ribs):
+        b = math.radians(180 + 180 * (i + .5) / ribs)
+        out.append(('l', [tip, v.pt(x + r * math.cos(b), y + r * math.sin(b), rim)]))
+    foot, w_ = v.pt(x, y, base), 2.2 * v.k(y)
+    pole = ('p', [(cut[0] - w_, cut[1]), (cut[0] + w_, cut[1]), (foot[0] + w_, foot[1]), (foot[0] - w_, foot[1])])
+    return out, pole
+
+
+v = View(94, 88, 175, EYES)
+um, pole = shade(v, 0, 270, ribs=6)
+e, tip, fl = um[1], v.pt(0, 270, 248), v.pt(0, 270, 0)
+near_e, far_e = min(q[1] for q in e[1]), max(q[1] for q in e[1])
+assert abs(near_e - v.pt(0, 165, 200)[1]) < .1 and abs(far_e - v.pt(0, 375, 200)[1]) < .1      # above the eye level, the near edge is the higher one
+strip('dr-ci-umbrella.svg', 'An umbrella in steps: the eye level and a pole, a flat ellipse above the eye level, the tip and two sides, the ribs, and the finished umbrella',
+      [[('l', [(0, 88), (188, 88)]), ('l', [tip, fl])], [('l', e[1] + e[1][:1])], [('l', [min(e[1]), tip, max(e[1])])], um[2:]], 212, 200,
+      labels=['1. eye level and pole', '2. the rim, above it', '3. tip and sides', '4. the ribs', 'finished'], final=[um[0], ('p', e[1]), ('l', [(94, near_e), fl])] + um[2:])
+
+# the stall with its round things
+s = Pic(660, 470, 'The stall with round things: a table with a pot, a bowl and plates under an umbrella, a bench, and round stools')
+v = View(320, 170, 960, EYES)
+BACK = 330                                                    # we stand further back than in lesson 08, so that the stools at the sides don't look bent
+s.line(15, 170, 645, 170, GREY, 1.4)
+draw(s, furniture(v, *BENCH_, 14, 225, 690 + BACK), w=2.4)
+draw(s, round_stool(v, -230, 520 + BACK, 45), w=2.4)
+um, pole = shade(v, 20, 545 + BACK)
+put(s, pole, w=2.2)
+draw(s, furniture(v, *TABLE_, 35, 20, 480 + BACK), w=2.6)
+
+
+def on(u, w_):
+    return turned([[(u, w_, 0)]], 35, 20, 480 + BACK)[0][0][:2]
+
+
+def crock(v, x, y, z, prof, inside=True):
+    p = [(r, z + h) for r, h in prof]
+    return [lathe(v, x, y, p)] + ([('p', ring(v, x, y, p[-1][1], p[-1][0]))] if inside else [])
+
+
+for (u, w_), prof in sorted((((30, 14), [(14, 0), (17, 3), (17, 20)]), ((-8, -16), [(9, 0), (14, 2)]), ((-42, 8), [(9, 0), (14, 2)]), ((32, -21), [(5, 0), (9, 4), (11, 9)])), key=lambda q: -on(*q[0])[1]):
+    draw(s, crock(v, *on(u, w_), TABLE_H, prof), w=2.2)
+draw(s, um, w=2.6)
+for x, y, a in ((175, 390, 30), (-125, 365, 50)):
+    draw(s, round_stool(v, x, y + BACK, a), w=2.6)
+for x, y in ((-230, 520), (175, 390), (-125, 365)):
+    lean = axes(ring(v, x, y + BACK, STOOL, 17))[4]
+    print('stool at the side leans', round(lean, 1))
+    assert abs(lean) < 5
+save(s, 'dr-ci-stall.svg')
+
+# questions and answers
+s = Pic(620, 262, 'Three glasses on a table. The foot of glass A is a straight line, the foot of B is as round as its rim, and the foot of C is rounder than its rim')
+v = View(0, -76, 480, 60)
+rim, foot = ring(v, 0, 130, 32, 15), ring(v, 0, 130, 0, 14)
+e1, e2 = axes(rim), axes(foot)
+for i, k in enumerate((.45, None, 1)):
+    x = 110 + 200 * i
+    q = [(a, e2[1] + (b - e2[1]) * (k if k else (e1[3] / e1[2]) / (e2[3] / e2[2]))) for a, b in foot]
+    if i == 0:
+        q = [(a, e2[1] + 0) for a, b in foot]
+    put(s, ('p', hull(rim + q)), x, 0, w=3), put(s, ('p', rim), x, 0, w=3), s.t(x, 250, 'ABC'[i], ORANGE, 20)
+save(s, 'dr-ci-q.svg')
+
+s = Pic(460, 330, 'Answer: a pole with three plates: a line on the eye level, a flat ellipse a little below it, and a rounder one far below')
+v = View(200, 60, 560, 0)
+s.line(15, 60, 445, 60, ORANGE, 2), s.t(440, 48, 'eye level', ORANGE, 14, 'end')
+for z in (0, -40, -95):
+    p = ring(v, 0, 240, z, 42)
+    put(s, ('p', p), w=3 if z else 5)
+save(s, 'dr-ans-ci-plates.svg')
+
+s = Pic(460, 270, 'Answer: a drum: a full ellipse for the top, a rounder half ellipse for the bottom, and two upright sides')
+v = View(230, -40, 420, 90)
+draw(s, [lathe(v, 0, 210, [(42, 0), (42, 55)]), P_ring(v, 0, 210, 55, 42)], w=3)
+save(s, 'dr-ans-ci-drum.svg')
+
+
+# ==== lesson 10: light and shadow. Flat greys only: 1 faces the light, 2 leans away from it, 3 is turned away, 4 is the shadow on the floor
+T1, T2, T3, T4 = '#ffffff', '#dbe2ea', '#a3b0c0', '#66758a'
+sub = lambda a, b: tuple(p - q for p, q in zip(a, b))  # noqa: E731
+dotp = lambda a, b: sum(p * q for p, q in zip(a, b))  # noqa: E731
+size = lambda a: math.sqrt(dotp(a, a))  # noqa: E731
+cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])  # noqa: E731
+unit = lambda a: tuple(p / size(a) for p in a)  # noqa: E731
+
+
+class Sun:
+    """Light that comes from very far away: every ray goes the same way, d."""
+
+    def __init__(self, *d):
+        self.d = unit(d)
+
+    def to(self, p):
+        return tuple(-q for q in self.d)
+
+    def cast(self, p, h=0):
+        """Where the ray over p lands on the level h."""
+        t_ = (p[2] - h) / -self.d[2]
+        return tuple(p[i] + t_ * self.d[i] for i in range(3))
+
+
+class Lamp:
+    """Light that comes from one point near by."""
+
+    def __init__(self, *p):
+        self.p = p
+
+    def to(self, p):
+        return unit(sub(self.p, p))
+
+    def cast(self, p, h=0):
+        t_ = (self.p[2] - h) / (self.p[2] - p[2])
+        return tuple(self.p[i] + t_ * (p[i] - self.p[i]) for i in range(3))
+
+
+assert all(abs(a - b) < 1e-9 for a, b in zip(Sun(1, 0, -1).cast((0, 0, 100)), (100, 0, 0))) and all(abs(a - b) < 1e-9 for a, b in zip(Lamp(0, 0, 200).cast((50, 0, 100)), (100, 0, 0)))
+
+
+def cast_shape(v, li, pts, h=0):
+    """The shadow of a solid without hollows: the shadows of its corners, and the line round them."""
+    return hull([v.pt(*li.cast(p, h)) for p in pts])
+
+
+def lay(s, poly, c=T4, x=0, y=0):
+    put(s, ('p', poly), x, y, color=c, w=.8, fill=c)
+
+
+def lit_solid(s, v, faces, li, w=2.8, x=0, y=0, dark=False, only=None):
+    """The visible faces of a solid with flat sides, each in its grey. Returns the tones."""
+    mid_ = tuple(sum(q[i] for f in faces for q in f) / sum(len(f) for f in faces) for i in range(3))
+    out = []
+    for f in faces:
+        fm = tuple(sum(q[i] for q in f) / len(f) for i in range(3))
+        n = unit(cross(sub(f[1], f[0]), sub(f[2], f[0])))
+        n = n if dotp(n, sub(fm, mid_)) > 0 else tuple(-q for q in n)
+        if dotp(n, sub((0, 0, v.eye), fm)) <= 0:
+            continue
+        out.append((-1 if dark else dotp(n, li.to(fm)), [v.pt(*q) for q in f]))
+    best = max(c for c, _ in out)                                                  # of the sides that the light reaches, the one that faces it most is white
+    out = [(T3 if c <= 0 else T1 if c == best else T2, p) for c, p in out]
+    for c, p in out:
+        put(s, ('p', p), x, y, w=w, fill=c)
+    return out
+
+
+def ring3(x, y, z, r, n=72):
+    return [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), z) for i in range(n)]
+
+
+def lit_tube(s, v, x, y, z, r, h, li, w=2.8, ox=0, oy=0, open_=False, dark=False):
+    """A standing tube: the part of its side that is turned away from the light is dark."""
+    top, side = ring(v, x, y, z + h, r), hull(ring(v, x, y, z, r) + ring(v, x, y, z + h, r))
+    put(s, ('p', side), ox, oy, color='none', w=0, fill=T3 if dark else T1)
+    if not dark:
+        run = []
+        for i in range(0, 721):
+            b = math.radians(-270 + i / 2)
+            n, p = (math.cos(b), math.sin(b), 0), (x + r * math.cos(b), y + r * math.sin(b), z + h / 2)
+            ok = dotp(n, sub((0, 0, v.eye), p)) > 0 and dotp(n, li.to(p)) <= 0
+            if ok:
+                run.append(b)
+            elif run:
+                break
+        # the search starts behind the tube, so the run is one piece
+        lay_ = [v.pt(x + r * math.cos(b), y + r * math.sin(b), z) for b in run] + [v.pt(x + r * math.cos(b), y + r * math.sin(b), z + h) for b in run[::-1]]
+        put(s, ('p', lay_), ox, oy, color='none', w=0, fill=T3)
+    put(s, ('p', side), ox, oy, w=w, fill='none'), put(s, ('p', top), ox, oy, w=w, fill=T3 if dark else T1)
+    return None if dark else run
+
+
+def around(c, r, n, k=180):
+    """A circle in space round the direction n."""
+    n = unit(n)
+    a = unit(cross(n, (0, 0, 1) if abs(n[2]) < .9 else (1, 0, 0)))
+    b = cross(n, a)
+    return [tuple(c[i] + r * (math.cos(t_) * a[i] + math.sin(t_) * b[i]) for i in range(3)) for t_ in (2 * math.pi * j / k for j in range(k))]
+
+
+def touch(c, r, p):
+    """The circle where straight lines from the point p just touch a ball."""
+    d = sub(p, c)
+    D = size(d)
+    return around(tuple(c[i] + d[i] * r * r / D / D for i in range(3)), r * math.sqrt(1 - r * r / D / D), d)
+
+
+def ball_parts(v, c, r, li):
+    """The outline of a ball, its dark part, and its shadow on the floor."""
+    rim_ = touch(c, r, (0, 0, v.eye))
+    edge = touch(c, r, li.p) if isinstance(li, Lamp) else around(c, r, li.d)
+    n = len(edge)
+    see_ = [dotp(sub((0, 0, v.eye), p), sub(p, c)) > 0 for p in edge]
+    i0 = next(i for i in range(n) if see_[i] and not see_[i - 1])
+    arc_ = [edge[(i0 + k) % n] for k in range(n) if see_[(i0 + k) % n]]
+    lit = [dotp(sub(p, c), li.to(c)) > (r * r / size(sub(li.p, c)) if isinstance(li, Lamp) else 0) for p in rim_]
+    j0 = next(i for i in range(n) if not lit[i] and lit[i - 1])
+    back = [rim_[(j0 + k) % n] for k in range(n) if not lit[(j0 + k) % n]]
+    A, B = [v.pt(*p) for p in arc_], [v.pt(*p) for p in back]
+    if math.dist(A[-1], B[0]) > math.dist(A[-1], B[-1]):
+        B = B[::-1]
+    return [v.pt(*p) for p in rim_], A + B, hull([v.pt(*li.cast(p)) for p in edge]), A
+
+
+def lit_ball(s, v, c, r, li, w=2.8, ox=0, oy=0):
+    out, dk, _, _ = ball_parts(v, c, r, li)
+    put(s, ('p', out), ox, oy, color='none', w=0, fill=T1), put(s, ('p', dk), ox, oy, color='none', w=0, fill=T3), put(s, ('p', out), ox, oy, w=w, fill='none')
+
+
+def rays(s, x, y, r=20):
+    s.circle(x, y, r, '#fbbf24')
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        s.line(x + (r + 5) * math.cos(a), y + (r + 5) * math.sin(a), x + (r + 13) * math.cos(a), y + (r + 13) * math.sin(a), '#f59e0b', 2.6)
+
+
+def corners(w, d, h, a, x, y, z=0):
+    return [q for f in turned(box_faces(w, d, h), a, x, y, z) for q in f]
+
+
+SUN = Sun(.9, .12, -1)
+# one box with its four numbers
+s = Pic(640, 320, 'A box in the sun. Its top is white and has the number 1, the left side is light grey, number 2, the right side is darker, number 3, and the shadow on the floor is the darkest, number 4')
+v = View(270, -70, 560, 170)
+F = turned(box_faces(100, 100, 85), 40, 0, 400)
+LB = Sun(.95, .55, -1.15)
+lay(s, cast_shape(v, LB, [q for f in F for q in f]))
+tn = lit_solid(s, v, F, LB, 3)
+assert sorted(c for c, _ in tn) == sorted((T1, T2, T3))
+rays(s, 60, 52)
+for a0 in (0, 1, 2):
+    s.arr(100 + 4 * a0, 62 + 18 * a0 - 6, -34, 46, None, '#f59e0b')
+for c, p in tn:
+    e = axes(p)
+    s.t(e[0], e[1] + 8, {T1: '1', T2: '2', T3: '3'}[c], INK, 24)
+sh = cast_shape(v, LB, [q for f in F for q in f])
+q = v.pt(*LB.cast((40, 420, 85)))
+s.t(q[0] - 4, q[1] + 20, '4', '#ffffff', 20)
+save(s, 'dr-li-numbers.svg')
+
+# the three solids
+s = Pic(660, 250, 'A box, a tube and a ball in the same sun from the left. Each has a bright side, a dark side and a shadow that falls to the right')
+v = View(312, -140, 780, 210)
+F = turned(box_faces(62, 62, 62), 38, -145, 520)
+lay(s, cast_shape(v, SUN, [q for f in F for q in f])), lay(s, cast_shape(v, SUN, ring3(-10, 520, 0, 32) + ring3(-10, 520, 75, 32)))
+bc = (125, 520, 38)
+lay(s, ball_parts(v, bc, 38, SUN)[2])
+lit_solid(s, v, F, SUN), lit_tube(s, v, -10, 520, 0, 32, 75, SUN), lit_ball(s, v, bc, 38, SUN)
+save(s, 'dr-li-three.svg')
+
+# height of the light: a stick of 60 from the side
+s = Pic(660, 250, 'The same stick three times. With a high sun the shadow is half as long as the stick, with a sun half way up it is just as long, and with a low sun it is twice as long')
+for i, (k, lab) in enumerate(((.5, 'high: a short shadow'), (1, 'half way: as long'), (2, 'low: a long shadow'))):
+    x0, g, h = 50 + 205 * i, 205, 70
+    li = Sun(k, 0, -1)
+    L_x = li.cast((0, 0, h))[0]
+    assert abs(L_x - k * h) < 1e-9
+    s.line(x0 - 35, g, x0 + 160, g, GREY, 2), s.line(x0, g, x0 + L_x, g, T4, 8), s.line(x0, g, x0, g - h, INK, 6)
+    q = 88 / math.hypot(k, 1)
+    s.line(x0 - k * q * .7, g - h - q * .7, x0 + L_x, g, '#f59e0b', 2.2, '6 5')
+    if k < 2:
+        rays(s, x0 - k * q * .95, g - h - q * .95, 13)
+    else:
+        rays(s, x0 - k * q * .7, g - h - q * .7, 13)
+    s.t(x0 + 60, 238, lab, GREY, 14)
+save(s, 'dr-li-height.svg')
+
+# a stick and a lamp: two lines
+v = View(100, -2, 250, 150)
+LA, st0, st1 = Lamp(-95, 420, 120), (-20, 400, 0), (-20, 400, 62)
+f0, tip_ = (LA.p[0], LA.p[1], 0), LA.cast(st1)
+a, b, c, d, e = v.pt(*LA.p), v.pt(*f0), v.pt(*st0), v.pt(*st1), v.pt(*tip_)
+same(meet(a, d, b, c), e, .05)                                                       # the two lines cross exactly where the shadow ends
+far1, far2 = tuple(c[i] + 1.25 * (e[i] - c[i]) for i in (0, 1)), tuple(d[i] + 1.12 * (e[i] - d[i]) for i in (0, 1))
+strip('dr-li-stick.svg', 'The shadow of a stick in steps: a lamp with its foot on the floor, a stick, a line on the floor from the foot of the lamp through the foot of the stick, a line from the lamp over the tip of the stick, and the shadow up to the crossing',
+      [[('l', [a, b]), ('e', *a, 7, 7), ('e', *b, 4, 2.5)], [('l', [c, d])], [('l', [b, far1])], [('l', [a, far2])], [('l', [c, e])]], 212, 140,
+      labels=['1. lamp and its foot', '2. a stick', '3. line on the floor', '4. line over the tip', '5. shadow to the crossing', 'finished'],
+      final=[('l', [a, b]), ('e', *a, 7, 7), ('e', *b, 4, 2.5), ('l', [c, d]), ('p', [(c[0], c[1] - 1.5), (e[0], e[1] - 1), (e[0], e[1] + 1), (c[0], c[1] + 1.5)])])
+
+# a box and a lamp
+s = Pic(660, 580, 'The shadow of a box in steps. Each top corner is the tip of a stick. Its shadow is where the line on the floor meets the line from the lamp. Then the shadow points are joined')
+LA = Lamp(-105, 455, 150)
+bx = (60, 60, 60, 38, 0, 400)
+F = turned(box_faces(60, 60, 60), 38, 0, 400)
+low4 = [q for q in F[5]]
+hi4 = [(q[0], q[1], 60) for q in low4]
+for i, lab in enumerate(('1. lamp, its foot, a box', '2. lines on the floor', '3. lines over the top corners', '4. join and fill')):
+    v = View(135 + 330 * (i % 2), 14 + 290 * (i // 2), 420, 165)
+    foot_, lp = v.pt(LA.p[0], LA.p[1], 0), v.pt(*LA.p)
+    if i == 3:
+        lay(s, cast_shape(v, LA, low4 + hi4)), lit_solid(s, v, F, LA, 3)
+    else:
+        for k, (p, q) in enumerate(zip(low4, hi4)):
+            e = v.pt(*LA.cast(q))
+            same(meet(foot_, v.pt(*p), lp, v.pt(*q)), e, .05)
+            if i >= 1:
+                s.line(*foot_, *e, ORANGE if i == 1 else LIGHT, 1.8 if i == 1 else 1.4)
+            if i >= 2:
+                s.line(*lp, *e, ORANGE, 1.8), s.circle(*e, 5, RED)
+        draw(s, v.flat(F), w=3)
+    s.line(*lp, *foot_, GREY, 2), ell(s, *foot_, 6, 3.5, INK, 1.6, '#ffffff'), rays(s, *lp, 9)
+    s.t(160 + 330 * (i % 2), 280 + 290 * (i // 2), lab, INK if i == 3 else GREY, 14)
+save(s, 'dr-li-box.svg')
+
+# the sun from the side
+s = Pic(660, 300, 'A box in the sun from the left. The lines on the floor are level, and the lines over the top corners all have the same slant')
+v = View(230, -95, 620, 200)
+LS = Sun(1.3, 0, -1)
+F = turned(box_faces(80, 80, 80), 38, 0, 420)
+lay(s, cast_shape(v, LS, [q for f in F for q in f]))
+lit_solid(s, v, F, LS, 3)
+sl = []
+for q in F[5]:
+    p, h_, e = v.pt(*q), v.pt(q[0], q[1], 80), v.pt(*LS.cast((q[0], q[1], 80)))
+    assert abs(p[1] - e[1]) < 1e-9
+    sl.append((e[1] - h_[1]) / (e[0] - h_[0]))
+    s.line(*p, e[0] + 14, e[1], BLUE, 1.5, '6 5'), s.line(h_[0] - 80, h_[1] - 80 * sl[-1], *e, '#f59e0b', 1.8)
+assert max(sl) - min(sl) < 1e-9
+s.t(500, 285, 'blue: level lines on the floor', BLUE, 14), s.t(500, 30, 'orange: all with one slant', '#b45309', 14)
+save(s, 'dr-li-sun.svg')
+
+
+# tube and ball in steps
+def three(name, title, labels, fn, h=230):
+    s = Pic(660, h, title)
+    for i, lab in enumerate(labels):
+        fn(s, i, 110 + 215 * i), s.t(110 + 215 * i, h - 12, lab, INK if i == len(labels) - 1 else GREY, 14)
+    save(s, name)
+
+
+def tube_step(s, i, cx):
+    v = View(cx - 28, -80, 480, 190)
+    li, y = Sun(.85, 0, -1), 420
+    sh = ring3(0, y, 80, 30)
+    if i == 2:
+        lay(s, cast_shape(v, li, ring3(0, y, 0, 30) + sh)), lit_tube(s, v, 0, y, 0, 30, 80, li, 3)
+        return
+    tp = [v.pt(*li.cast(q)) for q in sh]
+    put(s, ('p', hull(ring(v, 0, y, 0, 30) + ring(v, 0, y, 80, 30))), w=2.8), put(s, P_ring(v, 0, y, 80, 30), w=2.8)
+    if i == 0:
+        run = lit_tube(Pic(10, 10, 'x'), v, 0, y, 0, 30, 80, li)
+        b = max(run, key=lambda b: -math.cos(b))
+        assert abs(math.cos(b)) < .01                                               # light from the side: the edge is where the side looks straight at us
+        s.line(*v.pt(30 * math.cos(b), y + 30 * math.sin(b), 0), *v.pt(30 * math.cos(b), y + 30 * math.sin(b), 80), ORANGE, 4)
+    if i == 1:
+        put(s, ('p', tp), color=ORANGE, w=3, fill='none')
+        for q in (min(sh, key=lambda q: q[1]), max(sh, key=lambda q: q[1])):
+            p, e = v.pt(q[0], q[1], 0), v.pt(*li.cast(q))
+            assert abs(p[1] - e[1]) < 1e-9
+            if q[1] < y:
+                s.line(*p, *e, ORANGE, 2.4)
+            else:
+                xr = max(k[0] for k in ring(v, 0, y, 0, 30))
+                s.line(max(p[0], xr - 1), p[1], *e, ORANGE, 2.4)
+
+
+three('dr-li-tube.svg', 'A tube in the sun in three steps: the edge between light and dark, a second ellipse on the floor joined to the foot, and the finished tube with its greys', ['1. where dark begins', '2. the top lands here', '3. fill'], tube_step)
+
+
+def ball_step(s, i, cx):
+    v = View(cx - 22, -70, 470, 190)
+    li, c, r = Sun(.8, 0, -1), (0, 420, 38), 38
+    out, dk, sh, line_ = ball_parts(v, c, r, li)
+    if i == 0:
+        put(s, ('p', out), w=2.8, fill='none'), put(s, ('l', line_), color=ORANGE, w=4)
+    elif i == 1:
+        put(s, ('p', sh), color=ORANGE, w=3, fill='none'), put(s, ('p', out), w=2.8), put(s, ('l', line_), color=GREY, w=1.8)
+        s.circle(*v.pt(0, 420, 0), 5, RED)
+    else:
+        lay(s, sh), lit_ball(s, v, c, r, li, 3)
+    g0 = v.pt(0, 420, 0)
+    assert min(q[0] for q in sh) < g0[0] < max(q[0] for q in sh) and min(q[1] for q in sh) < g0[1] < max(q[1] for q in sh)      # the shadow lies under the point where the ball stands
+
+
+three('dr-li-ball.svg', 'A ball in the sun in three steps: a curved edge between light and dark, an ellipse on the floor, and the finished ball with its greys', ['1. a curved edge', '2. an ellipse on the floor', '3. fill'], ball_step)
+
+
+# a cup: inside, the dark side is the one near the light
+def cup_inside(s, v, x, y, z, r, h, li, w=2.8, cid='c1'):
+    lit_tube(s, v, x, y, z, r, h, li, w)
+    rim_ = ring(v, x, y, z + h, r)
+    k = -li.d[2] / li.d[0]
+    curve = [v.pt(x + r * math.cos(b), y + r * math.sin(b), z + h - k * 2 * r * math.cos(b)) for b in (math.pi / 2 * i / 30 for i in range(31))]
+    top_ = [v.pt(x + r * math.cos(b), y + r * math.sin(b), z + h) for b in (math.pi / 2 * i / 30 for i in range(31))]
+    s.add(f'<clipPath id="{cid}"><path d="M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in rim_) + ' Z"/></clipPath>')
+    put(s, ('p', rim_), w=0, color='none', fill=T3)
+    s.add(f'<path clip-path="url(#{cid})" d="M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in top_ + curve[::-1]) + f' Z" fill="{T1}"/>')
+    put(s, ('p', rim_), w=w, fill='none')
+
+
+s = Pic(560, 300, 'An open cup in the sun from the left. Outside, the right side is dark. Inside, the left side is dark and the right side is bright')
+v = View(215, -150, 620, 250)
+LC = Sun(1.1, 0, -1)
+lay(s, cast_shape(v, LC, ring3(0, 420, 0, 45) + ring3(0, 420, 95, 45)))
+cup_inside(s, v, 0, 420, 0, 45, 95, LC, 3)
+rays(s, 50, 50, 16), s.arr(82, 62, -34, 48, None, '#f59e0b')
+s.t(330, 60, 'inside: dark on the left', INK, 14, 'start'), s.t(330, 82, 'outside: dark on the right', INK, 14, 'start')
+save(s, 'dr-li-cup.svg')
+
+
+# the stall
+def in_poly(p, poly):
+    c = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > p[1]) != (y2 > p[1]) and p[0] < (x2 - x1) * (p[1] - y1) / (y2 - y1) + x1:
+            c = not c
+    return c
+
+
+NOON, UX, UY = Sun(.4, -.1, -1), 20, 545 + BACK
+CAN = ring3(UX, UY, SHADE_H, 105) + [(UX, UY, SHADE_H + 48)]
+shade_at = lambda h: hull([NOON.cast(p, h)[:2] for p in CAN])  # noqa: E731    the shade of the umbrella on the level h, in cm
+clips = [0]
+
+
+def shaded_top(s, v, poly, z, w):
+    """A level surface: white, with the shade of the umbrella on the part it reaches."""
+    clips[0] += 1
+    put(s, ('p', poly), color='none', w=0, fill=T1)
+    s.add(f'<clipPath id="t{clips[0]}"><path d="M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in poly) + ' Z"/></clipPath>')
+    s.add(f'<path clip-path="url(#t{clips[0]})" d="M ' + ' L '.join('{:.1f} {:.1f}'.format(*v.pt(*q, z)) for q in shade_at(z)) + f' Z" fill="{T3}"/>')
+    put(s, ('p', poly), w=w, fill='none')
+
+
+def lit_furniture(s, v, top, legs, a, x, y, w=2.4):
+    solids = sorted((turned(box_faces(*q), a, x, y) for q in legs), key=lambda fs: -sum(q[1] for f in fs for q in f))
+    for fs in solids + [turned(box_faces(*top), a, x, y)]:
+        m_ = [sum(q[i] for f in fs for q in f) / 24 for i in range(3)]
+        lit_solid(s, v, fs, NOON, w, dark=in_poly(m_[:2], shade_at(m_[2])))
+    z = top[2] + top[3][2]
+    shaded_top(s, v, [v.pt(*q) for q in turned([[(i * top[0] / 2, j * top[1] / 2, z) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]], a, x, y)[0]], z, w)
+
+
+def lit_stool(s, v, x, y, a, w=2.4):
+    legs = sorted((turned(box_faces(4, 4, STOOL - 5, (9.5 * i, 9.5 * j, 0)), a, x, y) for i in (-1, 1) for j in (-1, 1)), key=lambda fs: -sum(q[1] for f in fs for q in f))
+    for fs in legs:
+        lit_solid(s, v, fs, NOON, w * .8)
+    lit_tube(s, v, x, y, STOOL - 5, 17, 5, NOON, w)
+
+
+def stall(s, v, flat):
+    """flat = False draws the outlines of the shadows only."""
+    fl = [[v.pt(*q, 0) for q in shade_at(0)]]
+    for kind, a, x, y in ((TABLE_, 35, 20, 480 + BACK), (BENCH_, 14, 225, 690 + BACK)):
+        fl += [cast_shape(v, NOON, [q for f in turned(box_faces(*b_), a, x, y) for q in f]) for b_ in (kind[0], *kind[1])]
+    ST = ((-230, 520 + BACK, 45), (-125, 365 + BACK, 50), (175, 390 + BACK, 30))
+    for x, y, a in ST:
+        assert not in_poly((x, y), shade_at(0))
+        fl += [cast_shape(v, NOON, ring3(x, y, STOOL, 17) + ring3(x, y, STOOL - 5, 17))] + [cast_shape(v, NOON, [q for f in turned(box_faces(4, 4, STOOL - 5, (9.5 * i, 9.5 * j, 0)), a, x, y) for q in f]) for i in (-1, 1) for j in (-1, 1)]
+    if flat:
+        for p in fl:
+            lay(s, p)
+    else:
+        for p in (fl[0], fl[1], fl[6], *fl[11::5]):
+            put(s, ('p', p), color=ORANGE, w=2.4, fill='#ffedd5')
+    um, pole = shade(v, UX, UY)
+    if not flat:
+        draw(s, furniture(v, *BENCH_, 14, 225, 690 + BACK), w=2.2), draw(s, round_stool(v, *ST[0]), w=2.2), put(s, pole, w=2), draw(s, furniture(v, *TABLE_, 35, 20, 480 + BACK), w=2.4)
+    else:
+        lit_furniture(s, v, *BENCH_, 14, 225, 690 + BACK), lit_stool(s, v, *ST[0]), put(s, pole, w=2, fill=T2), lit_furniture(s, v, *TABLE_, 35, 20, 480 + BACK)
+    for (u, w_), prof in sorted((((30, 14), [(14, 0), (17, 3), (17, 20)]), ((-8, -16), [(9, 0), (14, 2)]), ((-42, 8), [(9, 0), (14, 2)]), ((32, -21), [(5, 0), (9, 4), (11, 9)])), key=lambda q: -on(*q[0])[1]):
+        x, y = on(u, w_)
+        body, mouth = crock(v, x, y, TABLE_H, prof)
+        z = TABLE_H + prof[-1][1]
+        inside = in_poly((x, y), shade_at(z))
+        shadows.append(inside)
+        if flat:
+            put(s, body, w=2, fill=T3 if inside else T1), shaded_top(s, v, mouth[1], z, 2)
+        else:
+            put(s, body, w=2), put(s, mouth, w=2)
+    draw(s, um[:1], w=2.6), put(s, um[1], w=2.6, fill=T3 if flat else '#ffffff'), draw(s, um[2:], w=2.2)
+    for q in ST[1:]:
+        lit_stool(s, v, *q) if flat else draw(s, round_stool(v, *q), w=2.2)
+
+
+for flat, name, ttl in ((False, 'dr-li-stall-map.svg', 'The stall with the outlines of its shadows: a big ellipse under the umbrella, moved to the right, and small shadows right of the stools and the bench'),
+                        (True, 'dr-li-stall.svg', 'The stall in flat greys: the umbrella throws a big shadow on the floor and over most of the table, and the stools stand in the sun with short shadows')):
+    shadows = []
+    s = Pic(660, 470, ttl)
+    v = View(320, 170, 960, EYES)
+    if not flat:
+        s.line(15, 170, 645, 170, GREY, 1.4)
+    stall(s, v, flat)
+    rays(s, 60, 55, 18)
+    save(s, name)
+print('pot, bowl and plates in the shade of the umbrella:', shadows)
+
+# right and wrong
+s = Pic(660, 250, 'Three mistakes: a shadow that does not touch the box, two shadows that point different ways, and a shadow on the side of the light')
+li, li2 = Sun(.8, 0, -1), Sun(-.8, 0, -1)
+for i, lab in enumerate(('it floats', 'two suns', 'towards the light')):
+    v = View(95 + 215 * i, -90, 480, 200)
+    if i == 1:
+        for x, l_ in ((-38, li2), (22, li)):
+            F = turned(box_faces(34, 34, 40), 38, x, 430)
+            lay(s, cast_shape(v, l_, [q for f in F for q in f]))
+        for x in (-38, 22):
+            lit_solid(s, v, turned(box_faces(34, 34, 40), 38, x, 430), li, 2.6)
+    else:
+        F = turned(box_faces(52, 52, 52), 38, 0, 430)
+        lay(s, cast_shape(v, li2 if i == 2 else li, [q for f in F for q in f]), x=22 if i == 0 else 0, y=34 if i == 0 else 0)
+        lit_solid(s, v, F, li, 2.8)
+    s.t(105 + 215 * i, 236, lab, RED, 15)
+save(s, 'dr-li-wrong.svg')
+
+# questions and answers
+s = Pic(560, 360, 'A box whose shadow falls to the left and towards us. Three places for the lamp are marked A, B and C')
+v = View(290, 2, 560, 190)
+LQ = Lamp(95, 480, 150)
+F = turned(box_faces(62, 62, 62), 38, 0, 420)
+lay(s, cast_shape(v, LQ, [q for f in F for q in f])), lit_solid(s, v, F, LQ, 3)
+for k, p in (('A', (-95, 420, 150)), ('B', (0, 430, 172)), ('C', LQ.p)):
+    x, y = v.pt(*p)
+    s.circle(x, y, 15, '#fbbf24'), s.t(x, y + 6, k, INK, 16)
+save(s, 'dr-li-q.svg')
+
+s = Pic(520, 270, 'Answer: a tube with the light from the right: its left side is dark, and the shadow falls to the left')
+v = View(300, -100, 600, 210)
+LT = Sun(-.9, 0, -1)
+lay(s, cast_shape(v, LT, ring3(0, 420, 0, 38) + ring3(0, 420, 90, 38))), lit_tube(s, v, 0, 420, 0, 38, 90, LT, 3)
+rays(s, 470, 45, 16)
+save(s, 'dr-ans-li-tube.svg')
+
+s = Pic(620, 250, 'Answer: a box in the light of a low sun from the left, with a long shadow to the right')
+v = View(170, -90, 560, 200)
+LL = Sun(2.4, 0, -1)
+F = turned(box_faces(62, 62, 62), 40, 0, 430)
+lay(s, cast_shape(v, LL, [q for f in F for q in f])), lit_solid(s, v, F, LL, 3)
+rays(s, 40, 80, 15)
+save(s, 'dr-ans-li-low.svg')
+
 print(len(made), 'pictures')

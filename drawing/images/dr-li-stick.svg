@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 360" width="656" height="360" role="img">
+<title>The shadow of a stick in steps: a lamp with its foot on the floor, a stick, a line on the floor from the foot of the lamp through the foot of the stick, a line from the lamp over the tip of the stick, and the shadow up to the crossing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 55.5 27.9 L 55.5 99.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<ellipse cx="55.5" cy="27.9" rx="7.0" ry="7.0" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<ellipse cx="55.5" cy="99.3" rx="4.0" ry="2.5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<text x="106.0" y="166.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. lamp and its foot</text>
+<path d="M 267.5 27.9 L 267.5 99.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="267.5" cy="27.9" rx="7.0" ry="7.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<ellipse cx="267.5" cy="99.3" rx="4.0" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 311.5 103.8 L 311.5 65.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="318.0" y="166.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. a stick</text>
+<path d="M 479.5 27.9 L 479.5 99.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="479.5" cy="27.9" rx="7.0" ry="7.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<ellipse cx="479.5" cy="99.3" rx="4.0" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 523.5 103.8 L 523.5 65.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 479.5 99.3 L 588.8 110.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="530.0" y="166.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. line on the floor</text>
+<path d="M 55.5 207.9 L 55.5 279.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="55.5" cy="207.9" rx="7.0" ry="7.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<ellipse cx="55.5" cy="279.3" rx="4.0" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 99.5 283.8 L 99.5 245.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 55.5 279.3 L 164.8 290.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 55.5 207.9 L 158.0 294.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="106.0" y="346.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. line over the tip</text>
+<path d="M 267.5 207.9 L 267.5 279.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="267.5" cy="207.9" rx="7.0" ry="7.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<ellipse cx="267.5" cy="279.3" rx="4.0" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 311.5 283.8 L 311.5 245.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 267.5 279.3 L 376.8 290.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 267.5 207.9 L 370.0 294.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 311.5 283.8 L 363.7 289.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="318.0" y="346.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. shadow to the crossing</text>
+<path d="M 479.5 207.9 L 479.5 279.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<ellipse cx="479.5" cy="207.9" rx="7.0" ry="7.0" fill="#ffffff" stroke="#1f2933" stroke-width="3"/>
+<ellipse cx="479.5" cy="279.3" rx="4.0" ry="2.5" fill="#ffffff" stroke="#1f2933" stroke-width="3"/>
+<path d="M 523.5 283.8 L 523.5 245.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 523.5 282.2 L 575.7 288.0 L 575.7 290.0 L 523.5 285.2 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="530.0" y="346.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished</text>
+</svg>

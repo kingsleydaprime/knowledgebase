@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" width="620" height="250" role="img">
+<title>Answer: a box in the light of a low sun from the left, with a long shadow to the right</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 113.6 168.2 L 174.5 146.4 L 350.4 146.4 L 422.9 172.8 L 380.2 199.9 L 164.5 199.9 Z" stroke="#66758a" stroke-width="0.8" fill="#66758a"/>
+<path d="M 164.5 199.9 L 227.4 172.8 L 227.4 91.3 L 164.5 110.0 Z" stroke="#1f2933" stroke-width="3" fill="#a3b0c0"/>
+<path d="M 113.6 168.2 L 164.5 199.9 L 164.5 110.0 L 113.6 88.1 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 164.5 110.0 L 227.4 91.3 L 174.5 73.2 L 113.6 88.1 Z" stroke="#1f2933" stroke-width="3" fill="#dbe2ea"/>
+<circle cx="40.0" cy="80.0" r="15" fill="#fbbf24" stroke="none"/>
+<line x1="60.0" y1="80.0" x2="68.0" y2="80.0" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="56.2" y1="91.8" x2="62.7" y2="96.5" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="46.2" y1="99.0" x2="48.7" y2="106.6" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="33.8" y1="99.0" x2="31.3" y2="106.6" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="23.8" y1="91.8" x2="17.3" y2="96.5" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="20.0" y1="80.0" x2="12.0" y2="80.0" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="23.8" y1="68.2" x2="17.3" y2="63.5" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="33.8" y1="61.0" x2="31.3" y2="53.4" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="46.2" y1="61.0" x2="48.7" y2="53.4" stroke="#f59e0b" stroke-width="2.6"/>
+<line x1="56.2" y1="68.2" x2="62.7" y2="63.5" stroke="#f59e0b" stroke-width="2.6"/>
+</svg>

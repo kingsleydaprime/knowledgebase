@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>Three mistakes: a shadow that does not touch the box, two shadows that point different ways, and a shadow on the side of the light</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 76.7 165.0 L 121.6 149.8 L 164.4 149.8 L 205.1 169.6 L 162.3 188.0 L 111.5 188.0 Z" stroke="#66758a" stroke-width="0.8" fill="#66758a"/>
+<path d="M 89.5 154.0 L 136.2 135.6 L 136.2 76.9 L 89.5 90.5 Z" stroke="#1f2933" stroke-width="2.8" fill="#a3b0c0"/>
+<path d="M 54.7 131.0 L 89.5 154.0 L 89.5 90.5 L 54.7 73.5 Z" stroke="#1f2933" stroke-width="2.8" fill="#dbe2ea"/>
+<path d="M 89.5 90.5 L 136.2 76.9 L 99.6 62.3 L 54.7 73.5 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<text x="105.0" y="236.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">it floats</text>
+<path d="M 205.9 131.7 L 239.1 121.5 L 272.9 121.5 L 294.1 134.8 L 261.6 146.4 L 223.8 146.4 Z" stroke="#66758a" stroke-width="0.8" fill="#66758a"/>
+<path d="M 307.9 131.7 L 336.4 121.5 L 370.2 121.5 L 397.5 134.8 L 370.4 146.4 L 332.5 146.4 Z" stroke="#66758a" stroke-width="0.8" fill="#66758a"/>
+<path d="M 261.6 146.4 L 294.1 134.8 L 294.1 89.8 L 261.6 99.1 Z" stroke="#1f2933" stroke-width="2.6" fill="#a3b0c0"/>
+<path d="M 241.4 131.7 L 261.6 146.4 L 261.6 99.1 L 241.4 87.4 Z" stroke="#1f2933" stroke-width="2.6" fill="#dbe2ea"/>
+<path d="M 261.6 99.1 L 294.1 89.8 L 272.9 79.2 L 241.4 87.4 Z" stroke="#1f2933" stroke-width="2.6" fill="#ffffff"/>
+<path d="M 332.5 146.4 L 361.5 134.8 L 361.5 89.8 L 332.5 99.1 Z" stroke="#1f2933" stroke-width="2.6" fill="#a3b0c0"/>
+<path d="M 307.9 131.7 L 332.5 146.4 L 332.5 99.1 L 307.9 87.4 Z" stroke="#1f2933" stroke-width="2.6" fill="#dbe2ea"/>
+<path d="M 332.5 99.1 L 361.5 89.8 L 336.4 79.2 L 307.9 87.4 Z" stroke="#1f2933" stroke-width="2.6" fill="#ffffff"/>
+<text x="320.0" y="236.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two suns</text>
+<path d="M 438.7 131.0 L 486.8 115.8 L 529.6 115.8 L 566.2 135.6 L 519.5 154.0 L 468.8 154.0 Z" stroke="#66758a" stroke-width="0.8" fill="#66758a"/>
+<path d="M 519.5 154.0 L 566.2 135.6 L 566.2 76.9 L 519.5 90.5 Z" stroke="#1f2933" stroke-width="2.8" fill="#a3b0c0"/>
+<path d="M 484.7 131.0 L 519.5 154.0 L 519.5 90.5 L 484.7 73.5 Z" stroke="#1f2933" stroke-width="2.8" fill="#dbe2ea"/>
+<path d="M 519.5 90.5 L 566.2 76.9 L 529.6 62.3 L 484.7 73.5 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<text x="535.0" y="236.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">towards the light</text>
+</svg>
