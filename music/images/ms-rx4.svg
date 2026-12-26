@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="560" height="130" role="img">
+<title>Example 4: 1.5 beats last 0.9 seconds</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="24.0" x2="60.0" y2="84.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="60.0" y="110.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.0 s</text>
+<line x1="200.0" y1="24.0" x2="200.0" y2="84.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="200.0" y="110.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.6 s</text>
+<line x1="340.0" y1="24.0" x2="340.0" y2="84.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="340.0" y="110.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.2 s</text>
+<line x1="480.0" y1="24.0" x2="480.0" y2="84.0" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="480.0" y="110.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.8 s</text>
+<rect x="60.0" y="34.0" width="210.0" height="40.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="165.0" y="59.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.5 beats: 0.9 s</text>
+</svg>

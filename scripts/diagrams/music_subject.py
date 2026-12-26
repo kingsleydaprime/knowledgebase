@@ -1,4 +1,4 @@
-"""Pictures and sounds for the music subject, lessons 00 and 01. Every sound is made here, with no recordings.
+"""Pictures and sounds for the music subject, lessons 00 to 02. Every sound is made here, with no recordings.
 Run from the vault root: python3 scripts/diagrams/music_subject.py   (needs ffmpeg; add --pictures to skip the sounds)"""
 import array
 import math
@@ -109,6 +109,70 @@ def song(name, layers):
     t.save(name)
 
 
+# ---- lesson 02: a rhythm is a list of lengths in beats; a minus sign is a silence
+RHYTHMS = {
+    'lengths': [4, 2, 2, 1, 1, 1, 1] + [.5] * 8,
+    'rest-without': [1, 1, 1, 1], 'rest-with': [1, 1, -1, 1],
+    'jollof': [.5, .5, 1, .5, .5, -1],
+    'mystery-c': [2, 1, 1], 'mystery-d': [.5, .5, 1, -1, 1],
+}
+total = lambda r: sum(abs(d) for d in r)  # noqa: E731
+for r in RHYTHMS.values():
+    assert total(r) % PER_BAR == 0
+SONG_RHYTHM = [[d for _, d in bar] for bar in TUNE]
+RA, RB = [1, 1, .5, .5, 1], [1.5, .5, 2]
+assert [SONG_RHYTHM[k] for k in (0, 2, 4)] == [RA] * 3 and [SONG_RHYTHM[k] for k in (1, 3, 5)] == [RB] * 3
+assert SONG_RHYTHM[6] != RA and SONG_RHYTHM[7] != RB
+assert sum(len(b) for b in TUNE) == 32          # 32 notes and 32 beats, so the flat version is one note a beat
+
+
+def starts(r):
+    """The count each sound starts on: 1, 1.5 for "one and", and so on."""
+    out, at = [], 0
+    for d in r:
+        if d > 0:
+            out.append(1 + at % PER_BAR)
+        at += abs(d)
+    return out
+
+
+assert starts([1, .5, .5, 2]) == [1, 2, 2.5, 3] and starts([1.5, .5, 1, 1]) == [1, 2.5, 3, 4]      # example 3
+assert starts([.5, .5, 2, 1]) == [1, 1.5, 2, 4]
+near(1 + .5 + .5 + 2, 4), near(4 - (1.5 + .5 + 1), 1), near(4 - (2 + .5 + .5), 1)                  # examples 1 and 2
+near(60 / 100, .6), near(1.5 * .6, .9), near(2 * 60 / 80, 1.5)                                     # example 4
+near(4 - (1 + .5 + 1.5), 1), near(3 * 60 / 90, 2), near(3 - (1.5 + .5), 1), near(8 * .5, 4)        # the quiz
+
+
+def voice(d):
+    """A held 'taa' on one note, so that long and short can be heard."""
+    n = int(d * SR)
+    return [.5 * min(1, i / 250) * min(1, (n - i) / 900) * sum(a * math.sin(2 * math.pi * k * 330 * i / SR) for k, a in ((1, 1), (2, .5), (3, .25))) for i in range(n)]
+
+
+def rhythm(name, bpm, times=1):
+    """Four clicks to count in, then the rhythm over the clicks."""
+    b, r = 60 / bpm, RHYTHMS[name] * times
+    t = Track((PER_BAR + total(r)) * b + .4)
+    for i in range(PER_BAR + int(total(r))):
+        t.put(i * b, [v * .45 for v in click(i % PER_BAR == 0)])
+    at = PER_BAR * b
+    for d in r:
+        if d > 0:
+            t.put(at, voice(d * b * .9))
+        at += abs(d) * b
+    t.save(name)
+
+
+def flat_tune(name):
+    b, t = 60 / BPM, Track(32 * 60 / BPM + 1.2)
+    for i in range(32):
+        t.put(i * b, drum(.9 if i % 2 == 0 else .4)), t.put(i * b, shaker()), t.put((i + .5) * b, shaker(.12))
+    for i, (n, _) in enumerate(x for bar in TUNE for x in bar):
+        t.put(i * b, tone(hz(midi(n)), b * .97, .5, fade=1.8))
+    t.put(32 * b, drum(.9))
+    t.save(name)
+
+
 if '--pictures' not in sys.argv:
     song('song-1-beat', {'beat'})
     song('song-2-tune', {'beat', 'tune'})
@@ -119,6 +183,11 @@ if '--pictures' not in sys.argv:
     clicks('bars-of-3', 100, 3, 15)
     clicks('mystery-a', 80, 3, 27)
     clicks('mystery-b', 120, 4, 40)
+    rhythm('lengths', 80)
+    rhythm('rest-without', 100, 4), rhythm('rest-with', 100, 4)
+    rhythm('jollof', 90, 4)
+    rhythm('mystery-c', 90, 4), rhythm('mystery-d', 90, 4)
+    flat_tune('tune-flat')
 
 
 def save(s, name):
@@ -221,3 +290,91 @@ for k in range(8):
         s.circle(44 + 75 * k + 15 * i, 51, 5, ORANGE)
 s.t(330, 105, '32 beats, 0.6 s each: 19.2 s')
 save(s, 'ms-ex3.svg')
+
+# ---- pictures, lesson 02
+BEAT = 110
+
+
+def grid(s, x, y, beats=4, h=40, counts=True, ands=False, w=BEAT):
+    """An empty bar: one box per beat, with the counts under it."""
+    for k in range(beats + 1):
+        s.line(x + w * k, y - 6, x + w * k, y + h + 6, INK if k in (0, beats) else '#cbd2d9', 2.4 if k in (0, beats) else 1.4)
+    if counts:
+        for k in range(beats):
+            s.t(x + w * k + 8, y + h + 26, str(k + 1), INK, 16)
+            if ands:
+                s.t(x + w * (k + .5) + 8, y + h + 26, 'and', GREY, 14)
+
+
+def blocks(s, x, y, r, words=None, h=40, w=BEAT, num=True):
+    """The sounds as solid blocks, and the silences as dashed ones."""
+    at, i = x, 0
+    for d in r:
+        n = abs(d)
+        if d > 0:
+            s.rect(at + 3, y, w * n - 6, h, '#93c5fd', BLUE, 1.8)
+        else:
+            s.add(f'<rect x="{at + 5:.1f}" y="{y + 2}" width="{w * n - 10:.1f}" height="{h - 4}" fill="none" stroke="{GREY}" stroke-width="1.8" stroke-dasharray="6 5"/>')
+        lab = words[i] if words else (f'{n:g}' if num else None)
+        if lab:
+            s.t(at + w * n / 2, y + h / 2 + 5, lab, INK if d > 0 else GREY, 15)
+        at += w * n
+        i += 1
+
+
+s = Pic(620, 330, 'One bar filled with sounds of 4, 2, 1 and half beats')
+for j, (r, lab) in enumerate((([4], '4 beats'), ([2, 2], '2 beats'), ([1] * 4, '1 beat'), ([.5] * 8, 'half a beat'))):
+    y = 25 + 66 * j
+    grid(s, 130, y, counts=j == 3), blocks(s, 130, y, r, num=False), s.t(65, y + 26, lab, size=15)
+save(s, 'ms-lengths.svg')
+
+s = Pic(560, 190, 'A danfo bench with four places')
+for k in range(4):
+    s.rect(40 + 120 * k, 120, 116, 26, '#fde68a', INK, 1.6), s.t(98 + 120 * k, 172, f'place {k + 1}', GREY, 14)
+for x, r, c in ((98, 23, BLUE), (188, 15, ORANGE), (248, 15, ORANGE), (338, 23, BLUE)):
+    s.circle(x, 60 if r > 20 else 78, r * .62, c), s.rect(x - r, 76 if r > 20 else 90, 2 * r, 44 if r > 20 else 30, c)
+s.add(f'<rect x="418" y="50" width="80" height="66" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="6 5"/>')
+s.t(458, 80, 'empty,', GREY, 13), s.t(458, 98, 'but paid', GREY, 13)
+s.t(98, 28, 'one', BLUE), s.t(218, 28, 'two small', ORANGE), s.t(338, 28, 'one', BLUE), s.t(458, 28, 'silence', GREY)
+save(s, 'ms-bench.svg')
+
+s = Pic(560, 150, 'Splitting each beat in two: one and two and three and four and')
+grid(s, 60, 30, ands=True), blocks(s, 60, 30, [.5] * 8, num=False)
+save(s, 'ms-and.svg')
+
+s = Pic(620, 230, 'The same bar without a rest and with one')
+for j, (n, lab) in enumerate((('rest-without', 'no rest'), ('rest-with', 'a rest on 3'))):
+    y = 25 + 85 * j
+    grid(s, 130, y, counts=j == 1), blocks(s, 130, y, RHYTHMS[n], num=False), s.t(65, y + 26, lab, size=14)
+s.t(130 + 2.5 * BEAT, 25 + 85 + 25, 'silence', GREY, 14)
+save(s, 'ms-rest.svg')
+
+s = Pic(560, 150, 'Jollof rice, chicken: the words as blocks')
+grid(s, 60, 30, ands=True), blocks(s, 60, 30, RHYTHMS['jollof'], ['jol', 'lof', 'rice', 'chick', 'en', 'rest'])
+save(s, 'ms-jollof.svg')
+
+
+def one_bar(name, title, r, words=None, ands=False):
+    s = Pic(560, 150, title)
+    grid(s, 60, 30, ands=ands), blocks(s, 60, 30, r, words)
+    save(s, name)
+
+
+one_bar('ms-rx1.svg', 'Example 1: 1, half, half and 2 fill the bar', [1, .5, .5, 2])
+one_bar('ms-rx2.svg', 'Example 2: a rest of 1 beat fills the bar', [1.5, .5, 1, -1], ['1.5', '0.5', '1', 'rest: 1'])
+one_bar('ms-rx3.svg', 'Example 3: the sounds start on 1, 2 and a half, 3 and 4', [1.5, .5, 1, 1], ands=True)
+one_bar('ms-mystery-c.svg', 'Mystery C', RHYTHMS['mystery-c'], ands=True)
+one_bar('ms-mystery-d.svg', 'Mystery D', RHYTHMS['mystery-d'], ['0.5', '0.5', '1', 'rest', '1'], ands=True)
+
+s = Pic(560, 130, 'Example 4: 1.5 beats last 0.9 seconds')
+for k in range(4):
+    s.line(60 + 140 * k, 24, 60 + 140 * k, 84, '#cbd2d9', 1.4), s.t(60 + 140 * k, 110, f'{.6 * k:.1f} s', GREY, 14)
+s.rect(60, 34, 210, 40, '#93c5fd', BLUE, 1.8), s.t(165, 59, '1.5 beats: 0.9 s', size=15)
+save(s, 'ms-rx4.svg')
+
+s = Pic(640, 300, 'The rhythm of the example song, bar by bar')
+for k, r in enumerate(SONG_RHYTHM):
+    x, y = 45 + 300 * (k % 2), 25 + 68 * (k // 2)
+    grid(s, x, y, counts=False, w=66, h=34), blocks(s, x, y, r, h=34, w=66, num=False)
+    s.t(x - 20, y + 23, str(k + 1), GREY, 15)
+save(s, 'ms-song-rhythm.svg')

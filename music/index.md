@@ -15,7 +15,7 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 ### Part 1: time
 
 - [[music/01-the-beat|01 — The Beat: Find It, Count It, Time It]]: the steady pulse, bars, and the speed of a song.
-- [[music/02-rhythm|02 — Rhythm]]: long and short sounds, and silences, on top of the beat. *Coming soon.*
+- [[music/02-rhythm|02 — Rhythm]]: long and short sounds, and silences, on top of the beat, and a rhythm of your own.
 - [[music/03-writing-rhythm|03 — Writing Rhythm Down]]: the signs for long notes, short notes and rests. *Coming soon.*
 - [[music/04-off-beats-and-bell-patterns|04 — Off-Beats and Bell Patterns]]: sounds between the beats, and the bell patterns of West African music. *Coming soon.*
 
@@ -54,4 +54,4 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 and 01. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.
+Started on 2026-12-26 with lessons 00 to 02. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.
