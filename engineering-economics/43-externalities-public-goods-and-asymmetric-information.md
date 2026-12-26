@@ -447,9 +447,9 @@ Take a pen, a paper and a calculator for these.
 ## Before moving on
 <!-- bite: 492bccb8-ffd2-4257-9814-f7f4e9e86455 -->
 
-You can say why a market fails, how big the mistake is, and what can be done about it. If you can explain why the owner of a good used car leaves the market, you've finished the last lesson of this subject. Well done!
+You can say why a market fails, how big the mistake is, and what can be done about it. If you can explain why the owner of a good used car leaves the market, you're ready for the last lesson of this subject.
 
-**Next:** the [[engineering-economics/geg-501-question-bank|question bank]] has past exam questions, each with the lesson that teaches it. Pick three and try them without looking back.
+**Next:** [[engineering-economics/44-feasibility-and-the-business-case|Feasibility and the Business Case]] puts the whole subject to work on one real project.
 
 ## Related
 <!-- bite: c03ae9d7-df54-46f0-85e9-bac05ef73af5 -->

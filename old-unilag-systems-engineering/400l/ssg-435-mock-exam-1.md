@@ -298,7 +298,7 @@ K &= \mathbf{83.6}
 
 ![Root locus with branches from 0 and -4 meeting at -1.577 where K is 83.6, then turning right and crossing the imaginary axis at 3.27 rad/s where K is 568.9](../../control-theory/images/ssg435-m1-fourth.svg)
 
-**Revise:** [[control-theory/25-stability-3|Stability 3]] and [[control-theory/37-root-locus-2|Root Locus 2]].
+**Revise:** [[control-theory/25-stability-3|Stability 3]] and [[control-theory/37-root-locus-2|Root Locus 2]], [[control-theory/37-root-locus-2|Root Locus 2]].
 
 </details>
 
@@ -443,7 +443,7 @@ R_2 &= 125{,}000 \ \Omega
 
 The capacitors are equal, so $C_1/C_2 = 1$ and the gain of 3 comes from the inverter: $R_4/R_3 = 3$, for example $R_4 = 30$ kΩ and $R_3 = 10$ kΩ.
 
-**Revise:** [[control-theory/05-modelling-3|Modelling 3]] and [[control-theory/40-root-locus-design-1|Root Locus Design 1]].
+**Revise:** [[control-theory/05-modelling-3|Modelling 3]] and [[control-theory/40-root-locus-design-1|Root Locus Design 1]], [[control-theory/41-root-locus-design-2|Root Locus Design 2]].
 
 </details>
 

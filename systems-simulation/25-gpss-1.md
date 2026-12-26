@@ -278,7 +278,7 @@ You can name GPSS/H's elements, tell a facility from a storage and say what each
 
 **Level:** Beginner. **Covers:** GPSS/H's elements, facilities and storages, the main blocks, reading A,B operands, and the core single-server sequence.
 
-**Where it sits:** part 1 of 2 on GPSS/H.
+**Where it sits:** part 1 of 3 on GPSS/H.
 
 **Source:** the author's own SSG 418 study notes, section F.
 

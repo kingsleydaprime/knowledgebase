@@ -26,6 +26,8 @@ After this lesson you will be able to:
 - The **index set** $T$ is the set of times. If it is $\{0, 1, 2, \dots\}$ we write $X_n$ and call the process **discrete-time**; if it is an interval such as $[0, \infty)$ the process is **continuous-time**.
 - The **state space** $S$ is the set of values $X(t)$ can take. It can be a short list (OK, faulty), a count $\{0, 1, 2, \dots\}$, or the real line.
 
+**Random function** is another name for the same thing. An ordinary function, such as $y = 2t$, gives a number for each $t$, and always the same one. A random function gives a **random variable** for each $t$. The wind force on a bridge through a day is one: at 3 p.m. there will be some force, but nobody can say in advance which. Measure on another day, and you get another curve.
+
 ## Think of it like this
 <!-- bite: 8881cca1-245c-41f3-a897-4ffa959c31d5 -->
 

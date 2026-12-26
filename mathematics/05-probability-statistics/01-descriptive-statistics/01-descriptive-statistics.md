@@ -38,6 +38,22 @@ That compression is useful and it is lossy, and the whole discipline lives in th
 
 So this lesson does two things: it gives you the summaries, and it shows you exactly how much they can hide. Section 5's lab is the demonstration, and it is worth more than the formulas.
 
+## Why engineers need statistics
+<!-- bite: faeebdf3-dd6c-4000-9df0-7a69074e214f -->
+
+Crush ten concrete cubes from the same mixer. You get ten different strengths. Which one do you build with?
+
+No two loads, parts or measurements are ever exactly the same. **Probability** describes how they differ. **Statistics** uses a few of them to decide about all of them. An engineer needs both, in four places:
+
+1. **Safe limits.** A beam isn't designed for the average load, but for one that is almost never passed.
+2. **Quality.** You can't test every bolt until it breaks, or you would have no bolts to sell. So you test a few.
+3. **Failure.** When will this pump stop? Nobody knows the day. But we can say how likely it is this year, and change the part before.
+4. **Deciding from tests.** The new mix is 2% stronger. Is it better, or was it luck?
+
+![Ten concrete cubes from one mixer, each with a different strength between 27 and 33 megapascals. The mean is 30.](../../images/stats-ten-cubes.svg)
+
+Without statistics you would trust one lucky cube. With it, you know how far to trust ten.
+
 ## 2. Terminology
 <!-- bite: 06098275-3dc8-45a7-b538-d54bc4ca85dc -->
 

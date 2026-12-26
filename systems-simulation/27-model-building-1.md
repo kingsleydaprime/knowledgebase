@@ -9,7 +9,7 @@ id: 8cff0a2f-6000-4581-abd5-b2e54a220a59
 ## Before you start
 <!-- bite: acc1351c-1ca5-4c01-9538-0b2ea26d17cb -->
 
-You should have read [[systems-simulation/26-gpss-2|26 — GPSS/H 2]] and [[systems-simulation/10-the-simulation-study-2|10 — The Simulation Study 2]].
+You should have read [[systems-simulation/50-gpss-3|GPSS/H 3]] and [[systems-simulation/10-the-simulation-study-2|10 — The Simulation Study 2]].
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What model building is
 <!-- bite: bc9ad457-7345-490f-b12a-46bc70d9ffd7 -->
 
-[[systems-simulation/26-gpss-2|Lesson 26]] ended with two finished models. But how do you turn a messy problem into one? [[systems-simulation/09-the-simulation-study-1|Lesson 09]] and [[systems-simulation/10-the-simulation-study-2|lesson 10]] gave the twelve-step and ten-step versions of the whole study. This lesson uses an eight-step version, which is the same journey seen from the modeller's desk. Each step feeds the next, and you often go back a step when something doesn't fit.
+The three GPSS/H lessons ended with finished models. But how do you turn a messy problem into one? [[systems-simulation/09-the-simulation-study-1|Lesson 09]] and [[systems-simulation/10-the-simulation-study-2|lesson 10]] gave the twelve-step and ten-step versions of the whole study. This lesson uses an eight-step version, which is the same journey seen from the modeller's desk. Each step feeds the next, and you often go back a step when something doesn't fit.
 
 This lesson covers the eight steps and goes deep on the first one, because exam case questions mostly test it.
 
@@ -306,7 +306,7 @@ You can list the eight steps, carry out problem analysis, and write good study q
 ## Related
 <!-- bite: a183963a-3f84-45e5-89a0-66170d85691d -->
 
-- Previous: [[systems-simulation/26-gpss-2|26 — GPSS/H 2]] — two complete GPSS/H models and reading their reports.
+- Previous: [[systems-simulation/50-gpss-3|GPSS/H 3]] — priorities, interruptions and a timer.
 - [[systems-simulation/index|Systems simulation map]]
 
 ## About this lesson

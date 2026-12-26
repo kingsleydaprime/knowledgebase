@@ -403,7 +403,7 @@ Explain the difference between the GPSS/H blocks `SEIZE` and `PREEMPT`. Then use
 
 The set doesn't start again from the beginning. It only does the work that was left.
 
-**Revise:** [[systems-simulation/25-gpss-1|GPSS/H 1: Transactions, Resources and Blocks]].
+**Revise:** [[systems-simulation/25-gpss-1|GPSS/H 1: Transactions, Resources and Blocks]], [[systems-simulation/50-gpss-3|GPSS/H 3]].
 
 </details>
 
@@ -459,7 +459,7 @@ Use **one time unit, the minute**, for everything: 40 hours is 2400 minutes, and
 
 If the jobs also had `TERMINATE 1`, the first one finished would end the run.
 
-**Revise:** [[systems-simulation/25-gpss-1|GPSS/H 1: Transactions, Resources and Blocks]], [[systems-simulation/26-gpss-2|GPSS/H 2: Two Complete Models]].
+**Revise:** [[systems-simulation/25-gpss-1|GPSS/H 1: Transactions, Resources and Blocks]], [[systems-simulation/26-gpss-2|GPSS/H 2: Two Complete Models]], [[systems-simulation/50-gpss-3|GPSS/H 3]].
 
 </details>
 

@@ -108,6 +108,29 @@ angles at j3.742: [90.0, 61.9, 28.1] sum 180.0
 
 The second root, $s = -3.786$ at $K = -8.21$, is the slip case in numbers: the derivative found it, but a negative gain and a point off every locus segment mean it is not a breakaway point.
 
+## The same locus in MATLAB
+<!-- bite: a5f1b8d4-8e79-42b9-92c0-9b79996a00b0 -->
+
+MATLAB draws a root locus with one command. You need the loop as a list of coefficients. Take the loop of worked example 1, $\dfrac{K}{s(s+2)(s+5)}$. Multiplied out, the bottom is $s^3 + 7s^2 + 10s$. There is no constant, so the list ends with a 0.
+
+**Not run yet:** there is no MATLAB on this laptop, so what each line does comes from its documentation.
+
+```matlab
+num = 1;                    % the top, without K
+den = [1 7 10 0];           % s^3 + 7s^2 + 10s + 0
+sys = tf(num, den);         % the loop as a transfer function
+rlocus(sys)                 % draw the locus for K from 0 upwards
+[K, poles] = rlocfind(sys)  % click a point: its gain and all the poles there
+```
+
+- **`tf`** makes the transfer function from the two lists.
+- **`rlocus`** moves $K$ from 0 upwards and draws where the poles go. Leave $K$ out of `num`; MATLAB puts it in.
+- **`rlocfind`** waits for a click. Click where the branches leave the real axis, and you should get about $K = 4.06$ with two poles near $-0.88$, as we found by hand.
+
+**When the exam gives you the characteristic equation instead,** such as $s^3 + 7s^2 + 10s + K = 0$, divide by everything that has no $K$. That gives $1 + K\dfrac{1}{s^3 + 7s^2 + 10s} = 0$. What stands beside $K$ is your `num` and `den`.
+
+**Trap:** forgetting the last 0 in `den`. MATLAB then reads $s^2 + 7s + 10$, and you get a neat drawing of the wrong loop.
+
 ## Common pitfalls
 <!-- bite: 5e3829cb-064e-4045-9796-ba7201078c32 -->
 

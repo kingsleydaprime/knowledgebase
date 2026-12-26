@@ -34,6 +34,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Worked example 1: a sum with more algebra in the step|Worked examples]] (3)
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Structural induction|Structural induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Recurrence relations|Recurrence relations]]

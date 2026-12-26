@@ -37,6 +37,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
    - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]
    - [[operations-research/03-the-geometry-of-linear-programs#4. The four possible outcomes|4. The four possible outcomes]]
+   - [[operations-research/03-the-geometry-of-linear-programs#4a. Minimising: the cheapest plan|4a. Minimising: the cheapest plan]]
    - [[operations-research/03-the-geometry-of-linear-programs#5. The algebra of corners|5. The algebra of corners]]
 4. **[[operations-research/04-the-simplex-method|The simplex method]]**
    - [[operations-research/04-the-simplex-method#What the simplex method is|What the simplex method is]]

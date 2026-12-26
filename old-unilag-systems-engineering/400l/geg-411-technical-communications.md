@@ -260,6 +260,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/36-capital-budgeting-2#Worked example 4: a cold room|Worked examples]] (3)
    - [[engineering-economics/36-capital-budgeting-2#Common weaknesses in capital budgeting|Common weaknesses in capital budgeting]]
    - [[engineering-economics/36-capital-budgeting-2#Is capital allocation the most important finance function?|Is capital allocation the most important finance function?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#What feasibility is|What feasibility is]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#The first question: can it be built?|The first question: can it be built?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Worked example 1: how big, and how much sun?|Worked example 1: how big, and how much sun?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#The second question: does it pay?|The second question: does it pay?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Worked example 2: Tunde's sums|Worked examples]] (2)
+   - [[engineering-economics/44-feasibility-and-the-business-case#The third question: will people live with it?|The third question: will people live with it?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Putting the three together|Putting the three together]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#The business case|The business case]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Worked example 4: Tunde's page|Worked example 4: Tunde's page]]
 
 ## Whole papers and mock exams
 

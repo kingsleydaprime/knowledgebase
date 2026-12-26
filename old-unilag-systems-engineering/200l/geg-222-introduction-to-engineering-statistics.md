@@ -20,6 +20,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Data reduction techniques]]**
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#What descriptive statistics is|What descriptive statistics is]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#1. Why this exists|1. Why this exists]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Why engineers need statistics|Why engineers need statistics]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#4. Grouped data|4. Grouped data]]

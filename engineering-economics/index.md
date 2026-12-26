@@ -102,6 +102,7 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 41. [[engineering-economics/41-software-for-engineering-economics|41 — Software for Engineering Economics]]: doing these analyses in a spreadsheet and other software.
 42. [[engineering-economics/42-input-markets-and-general-equilibrium|42 — Input Markets and General Equilibrium]]: markets for labour and capital, and general equilibrium analysis.
 43. [[engineering-economics/43-externalities-public-goods-and-asymmetric-information|43 — Externalities, Public Goods and Asymmetric Information]]: when markets fail, and why.
+44. [[engineering-economics/44-feasibility-and-the-business-case|44 — Feasibility and the Business Case]]: can it be built, does it pay, will people accept it, and the one page that asks for the money.
 
 
 ## Test yourself
@@ -136,7 +137,7 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 
 ## About this course
 
-- **Size:** 43 lessons, 3 checkpoints and a question bank.
+- **Size:** 44 lessons, 3 checkpoints and a question bank.
 - **History:** written in November 2026 from the author's own GEG 501 full note, which merges his handwritten lectures, class notes, slides and textbook material (including Chandra's capital budgeting chapter from the ECN 471 material). Lessons 39 to 43 were added, and all the lessons rewritten in simple words, in December 2026.
 - **Corrections:** the note found 19 mistakes in the source handouts and slides. The lessons use the corrected figures. The 2019 material's declining balance table also had typos; lesson 16 uses freshly worked tables instead.
 - **Not in the lecture materials:** lesson 33 (supply and equilibrium), the central bank and money market parts of lesson 34, lessons 37 and 38 (projects), the managerial implications of the learning curve in lesson 21, the Hurwicz rule in lesson 24, and the incremental BCR caution in lesson 14 are general knowledge, added because the past questions need them. Most amounts in the worked examples are made up, and each lesson's Source line says what came from the note. Check them against your lecturer's wording.

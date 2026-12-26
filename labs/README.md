@@ -184,6 +184,8 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[robotics/10-kinematic-calibration\|Kinematic Calibration]] | save `calib.py` from the lesson, then `python3 calib.py`; look for `l1 = 401.0 mm, l2 = 302.1 mm`, then remove its Not run yet line | only Python |
 | [[robotics/12-human-operator-dynamics\|Human Operator Dynamics]] | save `steer.py` from the lesson, then `python3 steer.py`; look for 13%, 102% and 29%; try a delay of 0.55 s, then remove its Not run yet line | only Python |
 | [[robotics/21-robot-vision-and-visual-servoing\|Robot Vision and Visual Servoing]] | save `servo.py` from the lesson, then `python3 servo.py`; compare the five lines with the lesson (the last two are the late camera), then remove its Not run yet line | only Python |
+| [[control-theory/37-root-locus-2\|Root Locus 2]] | type the five MATLAB lines, click the breakaway point and compare with K = 4.06 at -0.88, then remove its Not run yet line | MATLAB with the Control System Toolbox (or Octave with its control package) |
+| [[systems-simulation/50-gpss-3\|GPSS/H 3]] | run the clinic model; the doctor's utilisation should be near 0.58, then remove its Not run yet line | GPSS/H |
 
 ## Live runs still to do
 

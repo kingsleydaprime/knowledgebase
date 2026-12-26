@@ -62,6 +62,12 @@ With the Hamiltonian $H = L + \lambda^Tf$:
 
 Together these are called the **Euler–Lagrange equations**, after the calculus of variations they come from.
 
+**The classical form.** When there is no machine to obey, you choose the path itself, so $u = \dot x$ and the three equations fold into one:
+
+$$\frac{\partial L}{\partial x} - \frac{d}{dt}\left(\frac{\partial L}{\partial \dot x}\right) = 0$$
+
+If $t$ doesn't appear in $L$ by itself, there is a shorter one: $L - \dot x\,\dfrac{\partial L}{\partial \dot x}$ is constant. Both are taught, with worked examples, in [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|The Calculus of Variations]].
+
 Boundary conditions, as in discrete time:
 
 1. **At the start**: $x(0)$ given.

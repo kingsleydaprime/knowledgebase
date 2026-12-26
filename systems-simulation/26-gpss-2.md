@@ -147,8 +147,6 @@ To find how long 200 calls take, run it with `START 200` and read the `END TIME`
 5. **Counting TRANSFER as progress.** Returning to `Again` restarts the gate test; it does not end the call, and `TERMINATE` does.
 6. **Reading block counts as times.** Entry counts say every casting passed; only the facility and queue entries give utilisation and waiting.
 
-GPSS/H is the SSG 418 tool. SSG 517 moves up a level: before any tool, how to turn a messy real problem into a model worth building. That starts next lesson.
-
 ## Limits: one report is one random sample
 <!-- bite: bc8c3d2f-af0a-44a3-a2b6-0706c3c0de43 -->
 
@@ -277,7 +275,7 @@ Operands and expectations first, on each calculable one.
 ## Before moving on
 <!-- bite: bf6ffeee-dda3-4740-8038-384f53228607 -->
 
-You can write a single-server GPSS/H model, read its report and follow a GATE and TRANSFER loop. **Next:** [[systems-simulation/27-model-building-1|27 — Model Building 1]].
+You can write a single-server GPSS/H model, read its report and follow a GATE and TRANSFER loop. But everybody was served in order, and nobody could interrupt. **Next:** [[systems-simulation/50-gpss-3|GPSS/H 3: Priorities, Interruptions and a Timer]].
 
 ## Related
 <!-- bite: b1403bd0-d737-4989-81cf-55e25b52c0bf -->
@@ -290,7 +288,7 @@ You can write a single-server GPSS/H model, read its report and follow a GATE an
 
 **Level:** Beginner to intermediate. **Covers:** the castings and drill model, reading its report, the utilisation check, and the telephone model with a GATE and TRANSFER loop.
 
-**Where it sits:** part 2 of 2 on GPSS/H.
+**Where it sits:** part 2 of 3 on GPSS/H.
 
 **Source:** the author's own SSG 418 study notes, section F, with the handout's GENERATE line corrected as stated. The block diagrams come from `scripts/diagrams/systems_simulation.py`.
 

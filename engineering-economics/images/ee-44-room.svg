@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>The cold room</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="90.0" width="480.0" height="170.0" fill="#dbeafe" stroke="#2563eb" stroke-width="3" fill-opacity="1"/>
+<rect x="70.0" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="128.5" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="187.0" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="245.5" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="304.0" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="362.5" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="421.0" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<rect x="479.5" y="58.0" width="52.0" height="24.0" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6" fill-opacity="1"/>
+<text x="300.0" y="44.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8 kW of panels</text>
+<rect x="80.0" y="226.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="80.0" y="190.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="80.0" y="154.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="80.0" y="118.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="132.0" y="226.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="132.0" y="190.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="132.0" y="154.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="132.0" y="118.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="184.0" y="226.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="184.0" y="190.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="184.0" y="154.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="184.0" y="118.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="370.0" y="226.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="370.0" y="190.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="370.0" y="154.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="370.0" y="118.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="422.0" y="226.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="422.0" y="190.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="422.0" y="154.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="422.0" y="118.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="474.0" y="226.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="474.0" y="190.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="474.0" y="154.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<rect x="474.0" y="118.0" width="44.0" height="28.0" fill="#fde68a" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="300.0" y="180.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">path</text>
+<text x="300.0" y="284.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">16.7 square metres, 240 crates</text>
+</svg>

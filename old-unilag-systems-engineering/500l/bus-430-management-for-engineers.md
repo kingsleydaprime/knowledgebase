@@ -150,6 +150,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
    - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]
    - [[operations-research/03-the-geometry-of-linear-programs#4. The four possible outcomes|4. The four possible outcomes]]
+   - [[operations-research/03-the-geometry-of-linear-programs#4a. Minimising: the cheapest plan|4a. Minimising: the cheapest plan]]
    - [[operations-research/03-the-geometry-of-linear-programs#5. The algebra of corners|5. The algebra of corners]]
 11. **[[planning-and-scheduling/39-earned-value|Monitoring and evaluation: key performance indices]]**
    - [[planning-and-scheduling/39-earned-value#What earned value is|What earned value is]]
@@ -174,16 +175,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[human-factors-and-ergonomics/01-what-ergonomics-is#The environment in the design of a project|The environment in the design of a project]]
    - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 6: a mill beside a school|Worked example 6: a mill beside a school]]
    - [[human-factors-and-ergonomics/01-what-ergonomics-is#Mistakes to avoid|Mistakes to avoid]]
-13. **[[engineering-economics/37-projects-1|The project business case: financial, technical and social feasibility]]**
-   - [[engineering-economics/37-projects-1#What a project is|What a project is]]
-   - [[engineering-economics/37-projects-1#Worked example 1: project, operations or programme?|Worked example 1: project, operations or programme?]]
-   - [[engineering-economics/37-projects-1#The project cycle|The project cycle]]
-   - [[engineering-economics/37-projects-1#Worked example 2: a hostel goes round the cycle|Worked example 2: a hostel goes round the cycle]]
-   - [[engineering-economics/37-projects-1#The three objectives|The three objectives]]
-   - [[engineering-economics/37-projects-1#Worked example 3: should we buy time?|Worked example 3: should we buy time?]]
-   - [[engineering-economics/37-projects-1#Planning|Planning]]
-   - [[engineering-economics/37-projects-1#Vision, mission and succession|Vision, mission and succession]]
-   - [[engineering-economics/37-projects-1#Worked example 4: vision or mission?|Worked example 4: vision or mission?]]
+13. **[[engineering-economics/44-feasibility-and-the-business-case|The project business case: financial, technical and social feasibility]]**
+   - [[engineering-economics/44-feasibility-and-the-business-case#What feasibility is|What feasibility is]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#The first question: can it be built?|The first question: can it be built?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Worked example 1: how big, and how much sun?|Worked example 1: how big, and how much sun?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#The second question: does it pay?|The second question: does it pay?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Worked example 2: Tunde's sums|Worked examples]] (2)
+   - [[engineering-economics/44-feasibility-and-the-business-case#The third question: will people live with it?|The third question: will people live with it?]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Putting the three together|Putting the three together]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#The business case|The business case]]
+   - [[engineering-economics/44-feasibility-and-the-business-case#Worked example 4: Tunde's page|Worked example 4: Tunde's page]]
 14. **[[planning-and-scheduling/40-leadership-and-project-management|Leadership and project teams]]**
    - [[planning-and-scheduling/40-leadership-and-project-management#What a project manager does as a leader|What a project manager does as a leader]]
    - [[planning-and-scheduling/40-leadership-and-project-management#Who commissions the work and who leads it|Who commissions the work and who leads it]]

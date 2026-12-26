@@ -122,6 +122,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/40-root-locus-design-1#Lag design worked|Lag design worked]]
    - [[control-theory/41-root-locus-design-2#What lead and lag compensators are|What lead and lag compensators are]]
    - [[control-theory/41-root-locus-design-2#Worked example 1: a lead design from an angle deficiency|Worked examples]] (6)
+   - [[control-theory/41-root-locus-design-2#Building the lead with op-amps|Building the lead with op-amps]]
+   - [[control-theory/41-root-locus-design-2#Worked example 4: choosing the parts|Worked example 4: choosing the parts]]
    - [[control-theory/41-root-locus-design-2#Runnable check: deficiency and lag ratio|Runnable check: deficiency and lag ratio]]
 16. **[[control-theory/42-robust-design-with-the-root-locus|Robust design with the root locus]]**
    - [[control-theory/42-robust-design-with-the-root-locus#What robust design with the root locus is|What robust design with the root locus is]]

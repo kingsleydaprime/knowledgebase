@@ -67,42 +67,43 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 25. [[systems-simulation/25-gpss-1|25 — GPSS/H 1: Transactions, Resources and Blocks]]: the SSG 418 simulation language: moving transactions, resources and blocks.
 - [[systems-simulation/checkpoint-2|Checkpoint 2: Queues, Random Numbers and GPSS/H Begins]]: a 1-hour test on everything in lessons 01 to 25.
 26. [[systems-simulation/26-gpss-2|26 — GPSS/H 2: Two Complete Models]]: two complete GPSS/H models, a drill and a telephone exchange.
+27. [[systems-simulation/50-gpss-3|50 — GPSS/H 3: Priorities, Interruptions and a Timer]]: who goes first, who may barge in, and stopping by the clock.
 
 ### Part 6: Building a model
 
-27. [[systems-simulation/27-model-building-1|27 — Model Building 1: The Eight Steps and the Questions to Ask]]: the eight model-building steps, and the questions to ask first.
-28. [[systems-simulation/28-model-building-2|28 — Model Building 2: The Production Control Case]]: a packaging-and-warehouse case worked through.
+28. [[systems-simulation/27-model-building-1|27 — Model Building 1: The Eight Steps and the Questions to Ask]]: the eight model-building steps, and the questions to ask first.
+29. [[systems-simulation/28-model-building-2|28 — Model Building 2: The Production Control Case]]: a packaging-and-warehouse case worked through.
 
 ### Part 7: Input analysis and data
 
-29. [[systems-simulation/29-input-analysis-1|29 — Input Analysis 1: Garbage In, Garbage Out, and the Four Steps]]: why wrong inputs ruin a model, and the four steps for getting them right.
-30. [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2: Choosing a Distribution]]: choosing the right distribution for each random input.
-31. [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3: Four Common Data Challenges]]: handling data that is thin, lumpy, changing over time or correlated.
-32. [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]: where the data comes from, and cleaning it before you use it.
+30. [[systems-simulation/29-input-analysis-1|29 — Input Analysis 1: Garbage In, Garbage Out, and the Four Steps]]: why wrong inputs ruin a model, and the four steps for getting them right.
+31. [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2: Choosing a Distribution]]: choosing the right distribution for each random input.
+32. [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3: Four Common Data Challenges]]: handling data that is thin, lumpy, changing over time or correlated.
+33. [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]: where the data comes from, and cleaning it before you use it.
 
 ### Part 8: Verification, validation and output
 
-33. [[systems-simulation/33-verification-and-validation-1|33 — Verification and Validation 1: Built Right, and the Right Model]]: checking the model was built as designed.
-34. [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2: Validation Methods and Calibration]]: checking the model matches reality, and adjusting it until it does.
-35. [[systems-simulation/35-verification-and-validation-3|35 — Verification and Validation 3: Errors, Bounds of Validity and Credibility]]: the ways a decision about a model can go wrong, and why a model is valid only over a range.
-36. [[systems-simulation/36-output-analysis|36 — Output Analysis]]: reading random results with replications and confidence intervals.
+34. [[systems-simulation/33-verification-and-validation-1|33 — Verification and Validation 1: Built Right, and the Right Model]]: checking the model was built as designed.
+35. [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2: Validation Methods and Calibration]]: checking the model matches reality, and adjusting it until it does.
+36. [[systems-simulation/35-verification-and-validation-3|35 — Verification and Validation 3: Errors, Bounds of Validity and Credibility]]: the ways a decision about a model can go wrong, and why a model is valid only over a range.
+37. [[systems-simulation/36-output-analysis|36 — Output Analysis]]: reading random results with replications and confidence intervals.
 
 ### Part 9: Arena
 
-37. [[systems-simulation/37-arena-1|37 — Arena 1: The Environment, Modules and Functions]]: the Arena screen, its modules and its functions.
+38. [[systems-simulation/37-arena-1|37 — Arena 1: The Environment, Modules and Functions]]: the Arena screen, its modules and its functions.
 - [[systems-simulation/checkpoint-3|Checkpoint 3: Data, V&V, Output and Arena Begins]]: a 1-hour test on everything in lessons 01 to 37.
-38. [[systems-simulation/38-arena-2|38 — Arena 2: How Time Works and the Activity Diagram]]: how Arena moves time, and sketching a model before building it.
-39. [[systems-simulation/39-arena-3|39 — Arena 3: Building and Running a Single-Server Queue]]: building and running a one-teller bank, and checking it against theory.
-40. [[systems-simulation/40-arena-4|40 — Arena 4: Branching, Balking and Arena's Other Tools]]: branching paths, customers who give up, and Arena's analysis tools.
-41. [[systems-simulation/41-slx|41 — SLX]]: the SLX simulation language.
-42. [[systems-simulation/42-promodel|42 — ProModel]]: building a model in ProModel.
-43. [[systems-simulation/43-extend|43 — Extend]]: building a model in Extend (ExtendSim).
-44. [[systems-simulation/44-animating-simulation-models|44 — Animating Simulation Models]]: why and how a simulation is animated.
-45. [[systems-simulation/45-animation-software|45 — Animation Software]]: the software used to animate a system model.
-46. [[systems-simulation/46-proof-animation|46 — Proof Animation]]: animating a simulation in Proof Animation.
-47. [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]]: simulating systems that change smoothly, with differential equations.
-48. [[systems-simulation/48-continuous-system-simulation-languages|48 — Continuous System Simulation Languages]]: CSMP and other languages for continuous models.
-49. [[systems-simulation/49-simulation-with-anylogic|49 — Simulation with AnyLogic]]: building and running a model in AnyLogic. *Coming soon.*
+39. [[systems-simulation/38-arena-2|38 — Arena 2: How Time Works and the Activity Diagram]]: how Arena moves time, and sketching a model before building it.
+40. [[systems-simulation/39-arena-3|39 — Arena 3: Building and Running a Single-Server Queue]]: building and running a one-teller bank, and checking it against theory.
+41. [[systems-simulation/40-arena-4|40 — Arena 4: Branching, Balking and Arena's Other Tools]]: branching paths, customers who give up, and Arena's analysis tools.
+42. [[systems-simulation/41-slx|41 — SLX]]: the SLX simulation language.
+43. [[systems-simulation/42-promodel|42 — ProModel]]: building a model in ProModel.
+44. [[systems-simulation/43-extend|43 — Extend]]: building a model in Extend (ExtendSim).
+45. [[systems-simulation/44-animating-simulation-models|44 — Animating Simulation Models]]: why and how a simulation is animated.
+46. [[systems-simulation/45-animation-software|45 — Animation Software]]: the software used to animate a system model.
+47. [[systems-simulation/46-proof-animation|46 — Proof Animation]]: animating a simulation in Proof Animation.
+48. [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]]: simulating systems that change smoothly, with differential equations.
+49. [[systems-simulation/48-continuous-system-simulation-languages|48 — Continuous System Simulation Languages]]: CSMP and other languages for continuous models.
+50. [[systems-simulation/49-simulation-with-anylogic|49 — Simulation with AnyLogic]]: building and running a model in AnyLogic. *Coming soon.*
 
 ### Exam support (SSG 418 and SSG 517)
 
@@ -141,7 +142,7 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 
 ## About this course
 
-- **Size:** 49 lessons and a question bank.
+- **Size:** 50 lessons and a question bank.
 - **History:** written in November 2026 from the author's own study notes for SSG 418 (Systems Simulation 1) and SSG 517 (Systems Simulation 2), which merge his class notes, lecture slides, the Banks, Carson, Nelson and Nicol textbook, the Kelton Arena textbook and past questions.
 - **Corrections:** the GPSS/H handout's drill model printed `GENERATE 10.0,2.5`, which matches neither the question nor the report; lesson 26 uses 15,4.5. The notes' M/M/c worked example left out a 2! and gave P0 = 0.130; lesson 17 shows the corrected P0 = 0.2.
 - **Not in the class notes:** the M/M/c formulas (standard theory, added because the notebook photos were unreadable), the Pollaczek-Khinchine check in lesson 39, the autocorrelation formulas in lesson 22 and the t-based confidence interval in lesson 36 are standard textbook material. Worked examples marked "added for this lesson" are new too. Check them against a textbook.

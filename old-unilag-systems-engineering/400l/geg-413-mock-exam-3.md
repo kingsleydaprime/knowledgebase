@@ -29,7 +29,7 @@ Discuss the relevance of probability and statistics to engineering. Use an engin
 3. **Continuous distribution:** a measurement. The diameter of a machined shaft can be normal, and the time until a pump fails can be exponential.
 4. **Sampling and sampling distributions:** we crush 10 concrete cubes, not the whole building, and take the mean strength. Another 10 cubes would give another mean. The distribution of all those possible means is the sampling distribution, and it tells us how far to trust the one mean we have.
 
-**Revise:** [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]], [[mathematics/05-probability-statistics/05-inference-and-estimation/02-sampling-distributions-by-hand|Sampling Distributions by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]].
+**Revise:** [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]], [[mathematics/05-probability-statistics/05-inference-and-estimation/02-sampling-distributions-by-hand|Sampling Distributions by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]], [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]].
 
 </details>
 

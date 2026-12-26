@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" width="680" height="190" role="img">
+<title>An interrupted check-up</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="50.0" width="96.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="98.0" y="82.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">check-up</text>
+<text x="98.0" y="36.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 min</text>
+<rect x="146.0" y="50.0" width="320.0" height="54.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="306.0" y="82.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">emergency</text>
+<text x="306.0" y="36.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20 min</text>
+<rect x="466.0" y="50.0" width="144.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="538.0" y="82.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the rest</text>
+<text x="538.0" y="36.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9 min</text>
+<line x1="50.0" y1="104.0" x2="50.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<text x="50.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10:00</text>
+<line x1="146.0" y1="104.0" x2="146.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<text x="146.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10:06</text>
+<line x1="466.0" y1="104.0" x2="466.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<text x="466.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10:26</text>
+<line x1="610.0" y1="104.0" x2="610.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<text x="610.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10:35</text>
+</svg>

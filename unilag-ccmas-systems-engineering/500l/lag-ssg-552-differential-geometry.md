@@ -34,6 +34,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/19-curves-1#Worked example 1: a plain case at $t = \frac{1}{4}$|Worked examples]] (5)
 2. **[[mathematics/06-calculus/11-differential-geometry/01-calculus-on-curves-and-surfaces|Calculus of Euclidean space and of manifolds]]**
 3. **[[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|Elements of the calculus of variations]]**
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#What the calculus of variations is|What the calculus of variations is]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#One nudge, and what it does|One nudge, and what it does]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#The Euler–Lagrange equation|The Euler–Lagrange equation]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 1: the shortest way|Worked examples]] (3)
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#The short form, when there is no x|The short form, when there is no x]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 3: pay for height and for steepness|Worked example 3: pay for height and for steepness]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Machines follow it too|Machines follow it too]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 4: a mass on a spring|Worked example 4: a mass on a spring]]
 4. **[[mathematics/06-calculus/11-differential-geometry/02-shape-and-curvature|Shape and curvature; osculating circles and spheres, evolutes and involutes]]**
 5. **[[mathematics/06-calculus/11-differential-geometry/03-the-fundamental-theorem-of-curves|The fundamental theorem of plane and space curves]]**
 6. **[[mathematics/06-calculus/11-differential-geometry/04-surfaces-and-the-fundamental-forms|Regular and ruled surfaces; the first and second fundamental forms]]**

@@ -27,6 +27,8 @@ For a discrete-time system that steps from $k = 0$ to a final step $N$,
 
 $$x_{k+1} = f^k(x_k, u_k), \qquad J = \phi(x_N) + \sum_{k=0}^{N-1} L^k(x_k, u_k)$$
 
+Because a choice is made at every step, or stage, this is also called **multi-stage optimal control**. A problem with one choice only is called single-stage.
+
 $J$ is the **performance index**. $L^k$ is the cost charged at every step, and $\phi$ is an extra cost on where you end up. This lesson and the next three work through the problem sheets from the author's optimal-control course (Lewis's *Optimal Control*, sections 2.1, 2.2 and 3.2).
 
 ## Seeing one cost, three plans

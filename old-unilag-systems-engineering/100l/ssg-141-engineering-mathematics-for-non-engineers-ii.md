@@ -33,6 +33,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Worked example 1: a sum with more algebra in the step|Worked examples]] (3)
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Structural induction|Structural induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Recurrence relations|Recurrence relations]]
@@ -144,6 +145,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
    - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]
    - [[operations-research/03-the-geometry-of-linear-programs#4. The four possible outcomes|4. The four possible outcomes]]
+   - [[operations-research/03-the-geometry-of-linear-programs#4a. Minimising: the cheapest plan|4a. Minimising: the cheapest plan]]
    - [[operations-research/03-the-geometry-of-linear-programs#5. The algebra of corners|5. The algebra of corners]]
 16. **[[statics/07-moments-of-inertia|Radius of gyration and moment of inertia]]**
    - [[statics/07-moments-of-inertia#What a moment of inertia is|What a moment of inertia is]]

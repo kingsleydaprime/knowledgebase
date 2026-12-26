@@ -117,7 +117,7 @@ Read in order; each lesson names what it needs.
 31. [[mathematics/06-calculus/04-calculus-3/05-jacobians|Jacobians]]: coming soon — the Jacobian matrix and determinant, and changing variables in integrals.
 32. [[mathematics/06-calculus/04-calculus-3/06-taylor-series-in-several-variables|Taylor Series in Several Variables]]: coming soon — approximating a function of several variables near a point.
 33. [[mathematics/06-calculus/04-calculus-3/07-differentiation-under-the-integral-sign|Differentiation Under the Integral Sign]]: coming soon — Leibniz's rule for differentiating an integral.
-34. [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|The Calculus of Variations]]: coming soon — finding the function that makes an integral smallest: the Euler–Lagrange equation.
+34. [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|The Calculus of Variations]]: finding the function that makes an integral smallest: the Euler–Lagrange equation.
 35. [[mathematics/06-calculus/04-calculus-3/09-principal-minors-and-the-hessian|Principal Minors and the Hessian]]: coming soon — classifying a stationary point of several variables with the Hessian and its principal minors.
 36. [[mathematics/06-calculus/04-calculus-3/10-lagrange-multipliers-and-the-kkt-conditions|Lagrange Multipliers and the KKT Conditions]]: coming soon — optimising with equality constraints, then inequality constraints with Karush-Kuhn-Tucker.
 37. [[mathematics/06-calculus/04-calculus-3/11-quadratic-and-geometric-programming|Quadratic and Geometric Programming]]: coming soon — two special families of optimisation problems and how to solve them.

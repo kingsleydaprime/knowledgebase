@@ -64,6 +64,51 @@ Design by Root Locus 1 designed a lead and a lag on one loop. Can you do both ag
 
 ![Adding a pole at -6 to K/(s(s+2)): the two-pole locus in grey has vertical asymptotes, the three-pole locus in blue has asymptotes at 60, 180 and 300 degrees from -2.67 and crosses the imaginary axis at 3.464j when K is 96.](images/ct-w31-25-we3-pole.svg)
 
+## Building the lead with op-amps
+<!-- bite: 3699fdbf-d813-45ce-a4a7-b59f3c1ab7e6 -->
+
+A compensator on paper controls nothing. To build one, take two op-amps, four resistors and two capacitors.
+
+![An op-amp lead compensator: R1 in parallel with C1 at the input, R2 in parallel with C2 as feedback, then a second op-amp with R3 and R4 that turns the sign back](images/ssg435-m1-opamp-lead.svg)
+
+- **The first op-amp** has $R_1$ and $C_1$ side by side at its input, and $R_2$ and $C_2$ side by side as feedback. Its gain is $-Z_2/Z_1$.
+- **The second op-amp** has a gain of $-R_4/R_3$. It turns the sign back to plus, and it sets the gain.
+
+**Where the zero and the pole come from.** A resistor and a capacitor side by side have the impedance
+
+$$Z = \frac{R}{1 + RCs} = \frac{1/C}{s + 1/(RC)}$$
+
+Divide $Z_2$ by $Z_1$, and put in the second op-amp:
+
+$$G_c(s) = \frac{R_4}{R_3}\cdot\frac{C_1}{C_2}\cdot\frac{s + 1/(R_1C_1)}{s + 1/(R_2C_2)}$$
+
+So the **input** pair makes the zero, and the **feedback** pair makes the pole. It is a lead when the zero is the smaller number: $R_1C_1 > R_2C_2$. Swap that round, and the same circuit is a lag.
+
+## Worked example 4: choosing the parts
+<!-- bite: 35549118-8ab8-4a32-a17c-d1499278cd43 -->
+
+Build $G_c(s) = 5\,\dfrac{s + 4}{s + 20}$ with two capacitors of 1 μF.
+
+**What we know:** zero 4, pole 20, gain 5, $C_1 = C_2 = 10^{-6}$ F. **What we want:** $R_1 = ?$, $R_2 = ?$, $R_4/R_3 = ?$
+
+$$\begin{aligned}
+\frac{1}{R_1C_1} &= 4 &&\text{swap } R_1 \text{ and 4} \\
+R_1 &= \frac{1}{4C_1} &&\text{put the value in} \\
+R_1 &= \frac{1}{4 \times 10^{-6}} &&\text{divide} \\
+R_1 &= \mathbf{250{,}000 \ \Omega}
+\end{aligned}$$
+
+$$\begin{aligned}
+\frac{1}{R_2C_2} &= 20 &&\text{swap } R_2 \text{ and 20} \\
+R_2 &= \frac{1}{20C_2} &&\text{put the value in} \\
+R_2 &= \frac{1}{20 \times 10^{-6}} &&\text{divide} \\
+R_2 &= \mathbf{50{,}000 \ \Omega}
+\end{aligned}$$
+
+The capacitors are equal, so $C_1/C_2 = 1$, and the gain comes from the second op-amp alone: $R_4/R_3 = \mathbf{5}$, for example 50 kΩ and 10 kΩ.
+
+**Check that it leads:** $R_1C_1 = 0.25$ s is more than $R_2C_2 = 0.05$ s. Yes.
+
 ## Runnable check: deficiency and lag ratio
 <!-- bite: a0d106c9-a4b7-4c7e-86b8-ed8b77fe2dfc -->
 
@@ -170,7 +215,7 @@ You can design lead and lag compensators on the root locus. **Next:** [[control-
 ## About this lesson
 <!-- bite: f3671b1a-ec0e-411b-92c6-225514f06430 -->
 
-**Level:** Intermediate. **Covers:** A lead design and a lag design worked with fresh numbers, and what one added pole costs.
+**Level:** Intermediate. **Covers:** A lead design and a lag design worked with fresh numbers, what one added pole costs, and building a lead with op-amps.
 
 **Where it sits:** part 2 of 2 on design by root locus, the design lesson after the two root locus lessons.
 

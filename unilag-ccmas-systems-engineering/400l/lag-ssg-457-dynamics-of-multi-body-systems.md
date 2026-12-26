@@ -46,6 +46,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/35-robot-dynamics#The appendix code|The appendix code]]
    - [[mechatronics/35-robot-dynamics#Why dynamics is hard in practice|Why dynamics is hard in practice]]
 4. **[[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|Variational principles: Gauss and Hamilton]]**
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#What the calculus of variations is|What the calculus of variations is]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#One nudge, and what it does|One nudge, and what it does]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#The Euler–Lagrange equation|The Euler–Lagrange equation]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 1: the shortest way|Worked examples]] (3)
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#The short form, when there is no x|The short form, when there is no x]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 3: pay for height and for steepness|Worked example 3: pay for height and for steepness]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Machines follow it too|Machines follow it too]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 4: a mass on a spring|Worked example 4: a mass on a spring]]
 5. **[[rigid-body-dynamics/18-multibody-dynamics-1-kinematic-constraints|Kinematic constraints, quasi-coordinates, holonomic and non-holonomic constraints]]**
 6. **[[rigid-body-dynamics/19-multibody-dynamics-2-coordinate-sets|Coordinate sets: minimal, redundant and unconstrained]]**
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Time integration of ODEs and differential-algebraic equations]]**

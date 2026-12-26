@@ -40,6 +40,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[mathematics/06-calculus/04-calculus-3/06-taylor-series-in-several-variables|Taylor series in several variables]]**
 9. **[[mathematics/06-calculus/04-calculus-3/07-differentiation-under-the-integral-sign|Differentiation under the integral sign]]**
 10. **[[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|The calculus of variations]]**
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#What the calculus of variations is|What the calculus of variations is]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#One nudge, and what it does|One nudge, and what it does]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#The Euler–Lagrange equation|The Euler–Lagrange equation]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 1: the shortest way|Worked examples]] (3)
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#The short form, when there is no x|The short form, when there is no x]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 3: pay for height and for steepness|Worked example 3: pay for height and for steepness]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Machines follow it too|Machines follow it too]]
+   - [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations#Worked example 4: a mass on a spring|Worked example 4: a mass on a spring]]
 11. **[[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Vector fields]]**
 12. **[[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Divergence and curl]]**
 13. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line integrals, with areas and volumes]]**

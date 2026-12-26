@@ -73,6 +73,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/25-gpss-1#Facility and storage|Facility and storage]]
    - [[systems-simulation/25-gpss-1#The main blocks|The main blocks]]
    - [[systems-simulation/25-gpss-1#Worked example 1: reading A,B operands on the drill|Worked examples]] (4)
+   - [[systems-simulation/26-gpss-2#What the two models are|What the two models are]]
+   - [[systems-simulation/26-gpss-2#Worked example 1: the castings and the drill|Worked example 1: the castings and the drill]]
+   - [[systems-simulation/26-gpss-2#Reading the report|Reading the report]]
+   - [[systems-simulation/26-gpss-2#Worked example 2: a simple telephone system|Worked examples]] (4)
+   - [[systems-simulation/50-gpss-3#What is missing so far|What is missing so far]]
+   - [[systems-simulation/50-gpss-3#Giving a job a priority|Giving a job a priority]]
+   - [[systems-simulation/50-gpss-3#Worked example 1: who is next?|Worked example 1: who is next?]]
+   - [[systems-simulation/50-gpss-3#Barging in: PREEMPT and RETURN|Barging in: PREEMPT and RETURN]]
+   - [[systems-simulation/50-gpss-3#Worked example 2: an interrupted check-up|Worked example 2: an interrupted check-up]]
+   - [[systems-simulation/50-gpss-3#Stopping by the clock|Stopping by the clock]]
+   - [[systems-simulation/50-gpss-3#The clinic, complete|The clinic, complete]]
+   - [[systems-simulation/50-gpss-3#Worked example 3: is one doctor enough?|Worked example 3: is one doctor enough?]]
 10. **[[systems-simulation/37-arena-1|Simulation with ARENA]]**
    - [[systems-simulation/37-arena-1#What Arena is|What Arena is]]
    - [[systems-simulation/37-arena-1#Worked example 1: finding your way round the screen|Worked example 1: finding your way round the screen]]
