@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>Floor for workplaces and paths</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="60.0" width="180.0" height="180.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<rect x="80.0" y="70.0" width="100.0" height="68.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="130.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">machine</text>
+<text x="130.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.5 m²</text>
+<circle cx="130.0" cy="170.0" r="15" fill="#1f2933" stroke="none"/>
+<text x="130.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">worker</text>
+<rect x="48.0" y="150.0" width="40.0" height="40.0" fill="#d97706" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="172.0" y="150.0" width="40.0" height="40.0" fill="#059669" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="68.0" y="206.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cloth</text>
+<text x="190.0" y="206.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">done</text>
+<text x="130.0" y="44.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one workplace: 4 m²</text>
+<line x1="40.0" y1="262.0" x2="220.0" y2="262.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="40.0" y1="257.0" x2="40.0" y2="267.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="220.0" y1="257.0" x2="220.0" y2="267.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="130.0" y="281.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 m</text>
+<rect x="290.0" y="60.0" width="288.0" height="180.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="578.0" y="60.0" width="72.0" height="180.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="434.0" y="145.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">19 workplaces</text>
+<text x="434.0" y="168.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">76 m²</text>
+<text x="614.0" y="145.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">paths</text>
+<text x="614.0" y="168.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">19 m²</text>
+<text x="470.0" y="44.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the room: 95 m²</text>
+</svg>

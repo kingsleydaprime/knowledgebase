@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>All six swaps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="52.0" width="72.0" height="210.0" fill="#6b7280" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="56.0" y="44.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3,200</text>
+<text x="56.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start</text>
+<rect x="111.0" y="71.7" width="72.0" height="190.3" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="147.0" y="63.7" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2,900</text>
+<text x="147.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 and 2</text>
+<rect x="202.0" y="91.4" width="72.0" height="170.6" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="238.0" y="83.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2,600</text>
+<text x="238.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 and 3</text>
+<rect x="293.0" y="71.7" width="72.0" height="190.3" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="329.0" y="63.7" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2,900</text>
+<text x="329.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 and 4</text>
+<rect x="384.0" y="71.7" width="72.0" height="190.3" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="420.0" y="63.7" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2,900</text>
+<text x="420.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 and 3</text>
+<rect x="475.0" y="104.5" width="72.0" height="157.5" fill="#059669" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="511.0" y="96.5" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2,400</text>
+<text x="511.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 and 4</text>
+<rect x="566.0" y="71.7" width="72.0" height="190.3" fill="#2563eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="0.8"/>
+<text x="602.0" y="63.7" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2,900</text>
+<text x="602.0" y="284.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 and 4</text>
+<line x1="12.0" y1="262.0" x2="648.0" y2="262.0" stroke="#1f2933" stroke-width="2"/>
+</svg>

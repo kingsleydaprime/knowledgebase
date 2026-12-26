@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" width="680" height="190" role="img">
+<title>A conveyor</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="110.0" x2="640.0" y2="110.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="40.0" y1="126.0" x2="640.0" y2="126.0" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="46.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="65.6" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="85.2" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="104.8" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="124.4" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="144.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="163.6" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="183.2" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="202.8" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="222.4" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="242.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="261.6" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="281.2" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="300.8" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="320.4" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="340.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="359.6" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="379.2" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="398.8" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="418.4" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="438.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="457.6" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="477.2" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="496.8" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="516.4" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="536.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="555.6" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="575.2" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="594.8" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="614.4" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<circle cx="634.0" cy="118.0" r="6" fill="#6b7280" stroke="none"/>
+<rect x="56.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="116.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="176.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="236.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="296.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="356.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="416.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="476.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="536.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="596.0" y="80.0" width="34.0" height="29.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="73.0" y1="66.0" x2="133.0" y2="66.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="73.0" y1="61.0" x2="73.0" y2="71.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="133.0" y1="61.0" x2="133.0" y2="71.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="103.0" y="61.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.6 m</text>
+<line x1="40.0" y1="150.0" x2="640.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="40.0" y1="145.0" x2="40.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="640.0" y1="145.0" x2="640.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="340.0" y="173.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30 m, with 50 boxes (not all are drawn)</text>
+<line x1="380.0" y1="50.0" x2="520.0" y2="50.0" stroke="#059669" stroke-width="4"/>
+<path d="M 509.9 54.3 L 520.0 50.0 L 509.9 45.7" stroke="#059669" stroke-width="4" fill="none"/>
+<text x="450.0" y="38.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 m a minute</text>
+</svg>

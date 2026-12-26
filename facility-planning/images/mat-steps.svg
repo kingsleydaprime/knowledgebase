@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>The steps of a handling design</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="227.0" y="25.0" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="50.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 why?</text>
+<line x1="343.2" y1="53.4" x2="371.2" y2="63.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 360.3 63.8 L 371.2 63.0 L 363.1 55.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="364.9" y="70.4" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="417.9" y="95.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 the moves</text>
+<line x1="455.1" y1="131.8" x2="466.4" y2="154.4" stroke="#1f2933" stroke-width="3"/>
+<path d="M 458.0 147.3 L 466.4 154.4 L 465.7 143.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="422.0" y="180.0" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="475.0" y="205.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 unit load</text>
+<line x1="464.5" y1="250.2" x2="452.3" y2="272.5" stroke="#1f2933" stroke-width="3"/>
+<path d="M 453.4 261.6 L 452.3 272.5 L 460.9 265.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="364.9" y="289.6" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="417.9" y="314.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 family</text>
+<line x1="365.8" y1="339.2" x2="337.3" y2="348.1" stroke="#1f2933" stroke-width="3"/>
+<path d="M 345.7 341.0 L 337.3 348.1 L 348.3 349.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="227.0" y="335.0" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="360.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 the size</text>
+<line x1="216.8" y1="346.6" x2="188.8" y2="337.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 199.7 336.2 L 188.8 337.0 L 196.9 344.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="89.1" y="289.6" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="142.1" y="314.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 the cost</text>
+<line x1="104.9" y1="268.2" x2="93.6" y2="245.6" stroke="#1f2933" stroke-width="3"/>
+<path d="M 102.0 252.7 L 93.6 245.6 L 94.3 256.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="32.0" y="180.0" width="106.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="85.0" y="205.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7 people</text>
+<line x1="95.5" y1="149.8" x2="107.7" y2="127.5" stroke="#1f2933" stroke-width="3"/>
+<path d="M 106.6 138.4 L 107.7 127.5 L 99.1 134.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="89.1" y="70.4" width="106.0" height="40.0" fill="#fee2e2" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="142.1" y="95.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8 layout</text>
+<line x1="194.2" y1="60.8" x2="222.7" y2="51.9" stroke="#dc2626" stroke-width="3"/>
+<path d="M 214.3 59.0 L 222.7 51.9 L 211.7 50.8" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="280.0" y="196.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">go round again</text>
+<text x="280.0" y="218.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">until nothing changes</text>
+</svg>

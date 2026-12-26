@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<title>Families of handling equipment</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="110.0" x2="220.0" y2="110.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="20.0" y1="122.0" x2="220.0" y2="122.0" stroke="#1f2933" stroke-width="1.4"/>
+<circle cx="26.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="45.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="64.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="83.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="102.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="121.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="140.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="159.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="178.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="197.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="216.0" cy="116.0" r="5" fill="#6b7280" stroke="none"/>
+<rect x="40.0" y="88.0" width="34.0" height="22.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="102.0" y="88.0" width="34.0" height="22.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="164.0" y="88.0" width="34.0" height="22.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="70.0" y1="70.0" x2="170.0" y2="70.0" stroke="#059669" stroke-width="3"/>
+<path d="M 159.9 74.3 L 170.0 70.0 L 159.9 65.7" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="120.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">conveyor</text>
+<line x1="260.0" y1="40.0" x2="460.0" y2="40.0" stroke="#1f2933" stroke-width="6"/>
+<line x1="268.0" y1="40.0" x2="268.0" y2="136.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="452.0" y1="40.0" x2="452.0" y2="136.0" stroke="#1f2933" stroke-width="4"/>
+<rect x="340.0" y="42.0" width="34.0" height="14.0" fill="#d97706" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<line x1="357.0" y1="56.0" x2="357.0" y2="88.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 357.0 88.0 L 357.5 88.0 L 358.1 88.1 L 358.6 88.2 L 359.2 88.4 L 359.7 88.6 L 360.1 88.9 L 360.6 89.2 L 361.0 89.5 L 361.4 89.9 L 361.8 90.3 L 362.1 90.8 L 362.3 91.3 L 362.6 91.8 L 362.8 92.3 L 362.9 92.8 L 363.0 93.4 L 363.0 93.9 L 363.0 94.5 L 362.9 95.0 L 362.8 95.6 L 362.6 96.1 L 362.4 96.6 L 362.2 97.1 L 361.9 97.5 L 361.5 98.0 L 361.1 98.4 L 360.7 98.7 L 360.3 99.0 L 359.8 99.3 L 359.3 99.5 L 358.8 99.7 L 358.2 99.9 L 357.7 100.0 L 357.2 100.0 L 356.6 100.0 L 356.1 99.9 L 355.5 99.8 L 355.0 99.7 L 354.5 99.4 L 354.0 99.2" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="330.0" y="102.0" width="54.0" height="28.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="360.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">crane</text>
+<rect x="550.0" y="102.0" width="46.0" height="26.0" fill="#d97706" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="558.0" y1="102.0" x2="562.0" y2="74.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="562.0" y1="74.0" x2="590.0" y2="74.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="590.0" y1="74.0" x2="594.0" y2="102.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="602.0" y1="62.0" x2="602.0" y2="132.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="602.0" y1="124.0" x2="638.0" y2="124.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="560.0" cy="130.0" r="7" fill="#1f2933" stroke="none"/>
+<circle cx="588.0" cy="130.0" r="7" fill="#1f2933" stroke="none"/>
+<rect x="606.0" y="105.0" width="30.0" height="17.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="606.0" y="87.0" width="30.0" height="17.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="606.0" y="69.0" width="30.0" height="17.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="530.0" y1="136.0" x2="700.0" y2="136.0" stroke="#1f2933" stroke-width="2"/>
+<text x="610.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">forklift</text>
+<line x1="60.0" y1="340.0" x2="300.0" y2="340.0" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="130.0" y="306.0" width="90.0" height="22.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<circle cx="148.0" cy="332.0" r="7" fill="#1f2933" stroke="none"/>
+<circle cx="202.0" cy="332.0" r="7" fill="#1f2933" stroke="none"/>
+<rect x="150.0" y="276.0" width="48.0" height="30.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="235.0" y1="316.0" x2="285.0" y2="316.0" stroke="#059669" stroke-width="3"/>
+<path d="M 274.9 320.3 L 285.0 316.0 L 274.9 311.7" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="180.0" y="376.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AGV: follows a line, no driver</text>
+<line x1="420.0" y1="200.0" x2="680.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="471.0" y="213.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="514.0" y="213.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="643.0" y="213.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="420.0" y1="234.0" x2="680.0" y2="234.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="428.0" y="247.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="514.0" y="247.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="600.0" y="247.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="420.0" y1="268.0" x2="680.0" y2="268.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="428.0" y="281.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="471.0" y="281.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="600.0" y="281.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="643.0" y="281.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="420.0" y1="302.0" x2="680.0" y2="302.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="428.0" y="315.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="471.0" y="315.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="514.0" y="315.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="600.0" y="315.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="643.0" y="315.0" width="30.0" height="20.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="420.0" y1="336.0" x2="680.0" y2="336.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="420.0" y1="200.0" x2="420.0" y2="344.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="680.0" y1="200.0" x2="680.0" y2="344.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="572.0" y1="190.0" x2="572.0" y2="348.0" stroke="#d97706" stroke-width="5"/>
+<rect x="558.0" y="246.0" width="28.0" height="22.0" fill="#d97706" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="550.0" y="376.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AS/RS: racks with a crane</text>
+</svg>

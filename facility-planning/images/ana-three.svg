@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" width="680" height="190" role="img">
+<title>What every procedure does</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="40.0" width="186.0" height="74.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="108.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">who needs whom?</text>
+<text x="108.0" y="93.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two charts</text>
+<rect x="247.0" y="40.0" width="186.0" height="74.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="340.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">draw a plan</text>
+<text x="340.0" y="93.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">circles, then blocks</text>
+<line x1="205.0" y1="77.0" x2="243.0" y2="77.0" stroke="#1f2933" stroke-width="3.4"/>
+<path d="M 232.9 81.3 L 243.0 77.0 L 232.9 72.7" stroke="#1f2933" stroke-width="3.4" fill="none"/>
+<rect x="479.0" y="40.0" width="186.0" height="74.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="572.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">make it better</text>
+<text x="572.0" y="93.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">swap and compare</text>
+<line x1="437.0" y1="77.0" x2="475.0" y2="77.0" stroke="#1f2933" stroke-width="3.4"/>
+<path d="M 464.9 81.3 L 475.0 77.0 L 464.9 72.7" stroke="#1f2933" stroke-width="3.4" fill="none"/>
+<path d="M 620 114 L 620 155 L 530 155" stroke="#059669" stroke-width="3" fill="none"/>
+<line x1="530.0" y1="155.0" x2="530.0" y2="118.0" stroke="#059669" stroke-width="3"/>
+<path d="M 534.3 128.1 L 530.0 118.0 L 525.7 128.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="518.0" y="176.0" font-size="14.5" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">again, until nothing helps</text>
+</svg>

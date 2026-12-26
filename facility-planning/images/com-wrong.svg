@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" width="620" height="270" role="img">
+<title>Why the guess of CRAFT can be wrong</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="50.0" y="33.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<rect x="50.0" y="45.0" width="390.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="245.0" cy="70.0" r="6" fill="#059669" stroke="none"/>
+<text x="257.0" y="65.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="245.0" y="115.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">15</text>
+<rect x="440.0" y="45.0" width="130.0" height="50.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="505.0" cy="70.0" r="6" fill="#059669" stroke="none"/>
+<text x="517.0" y="65.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="505.0" y="115.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<text x="50.0" y="153.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">after the swap</text>
+<rect x="50.0" y="165.0" width="130.0" height="50.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="115.0" cy="190.0" r="6" fill="#059669" stroke="none"/>
+<text x="127.0" y="185.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="115.0" y="235.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<rect x="180.0" y="165.0" width="390.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="375.0" cy="190.0" r="6" fill="#059669" stroke="none"/>
+<text x="387.0" y="185.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="375.0" y="235.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">25</text>
+<circle cx="245.0" cy="190.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="245.0" y="252.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">guess B: 15</text>
+<line x1="245.0" y1="198.0" x2="245.0" y2="238.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="505.0" cy="190.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="505.0" y="252.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">guess A: 35</text>
+<line x1="505.0" y1="198.0" x2="505.0" y2="238.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 4"/>
+</svg>

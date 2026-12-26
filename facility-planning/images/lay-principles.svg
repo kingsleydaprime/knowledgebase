@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img">
+<title>Seven principles in one hall</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="640.0" height="270.0" fill="#f8fafc" stroke="#1f2933" stroke-width="3" fill-opacity="1"/>
+<rect x="20.0" y="135.0" width="640.0" height="42.0" fill="#fef3c7" stroke="#fef3c7" stroke-width="0" fill-opacity="1"/>
+<rect x="40.0" y="50.0" width="110.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="95.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">store</text>
+<rect x="190.0" y="50.0" width="110.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="245.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cut</text>
+<rect x="340.0" y="50.0" width="110.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="395.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sew</text>
+<rect x="490.0" y="50.0" width="110.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="545.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pack</text>
+<line x1="152.0" y1="80.0" x2="188.0" y2="80.0" stroke="#059669" stroke-width="3.4"/>
+<path d="M 177.9 84.3 L 188.0 80.0 L 177.9 75.7" stroke="#059669" stroke-width="3.4" fill="none"/>
+<line x1="302.0" y1="80.0" x2="338.0" y2="80.0" stroke="#059669" stroke-width="3.4"/>
+<path d="M 327.9 84.3 L 338.0 80.0 L 327.9 75.7" stroke="#059669" stroke-width="3.4" fill="none"/>
+<line x1="452.0" y1="80.0" x2="488.0" y2="80.0" stroke="#059669" stroke-width="3.4"/>
+<path d="M 477.9 84.3 L 488.0 80.0 L 477.9 75.7" stroke="#059669" stroke-width="3.4" fill="none"/>
+<line x1="45.0" y1="220.0" x2="165.0" y2="220.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="55.0" y="206.0" width="26.0" height="13.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="95.0" y="206.0" width="26.0" height="13.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="45.0" y1="240.0" x2="165.0" y2="240.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="55.0" y="226.0" width="26.0" height="13.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="95.0" y="226.0" width="26.0" height="13.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="45.0" y1="260.0" x2="165.0" y2="260.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="55.0" y="246.0" width="26.0" height="13.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="95.0" y="246.0" width="26.0" height="13.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="500.0" y="200.0" width="140.0" height="74.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.6" fill-opacity="1"/>
+<text x="570.0" y="242.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">empty</text>
+<rect x="12.0" y="138.0" width="16.0" height="36.0" fill="#059669" stroke="#059669" stroke-width="0" fill-opacity="1"/>
+<rect x="652.0" y="138.0" width="16.0" height="36.0" fill="#059669" stroke="#059669" stroke-width="0" fill-opacity="1"/>
+<circle cx="330.0" cy="205.0" r="6.0" fill="#1f2933" stroke="none"/>
+<line x1="330.0" y1="211.0" x2="330.0" y2="228.0" stroke="#1f2933" stroke-width="3.0"/>
+<line x1="322.0" y1="218.0" x2="338.0" y2="218.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="330.0" y1="228.0" x2="324.0" y2="240.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="330.0" y1="228.0" x2="336.0" y2="240.0" stroke="#1f2933" stroke-width="2.4"/>
+<circle cx="95.0" cy="38.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="95.0" y="43.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<circle cx="170.0" cy="62.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="170.0" y="67.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<circle cx="320.0" cy="62.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="320.0" y="67.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<circle cx="185.0" cy="236.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="185.0" y="241.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<circle cx="60.0" cy="156.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="60.0" y="161.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<circle cx="570.0" cy="212.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="570.0" y="217.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<circle cx="355.0" cy="205.0" r="11" fill="#dc2626" stroke="none"/>
+<text x="355.0" y="210.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="340.0" y="316.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 all together   2 short road   3 one flow   4 height   5 safe path, two exits   6 room to change   7 easy to see</text>
+</svg>

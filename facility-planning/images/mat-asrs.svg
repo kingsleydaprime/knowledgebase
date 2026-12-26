@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img">
+<title>A crane that moves two ways at once</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="240.0" x2="600.0" y2="240.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="60.0" y1="210.0" x2="600.0" y2="210.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="60.0" y1="180.0" x2="600.0" y2="180.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="60.0" y1="150.0" x2="600.0" y2="150.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="60.0" y1="120.0" x2="600.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="60.0" y1="240.0" x2="60.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="105.0" y1="240.0" x2="105.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="150.0" y1="240.0" x2="150.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="195.0" y1="240.0" x2="195.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="240.0" y1="240.0" x2="240.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="285.0" y1="240.0" x2="285.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="330.0" y1="240.0" x2="330.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="375.0" y1="240.0" x2="375.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="420.0" y1="240.0" x2="420.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="465.0" y1="240.0" x2="465.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="510.0" y1="240.0" x2="510.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="555.0" y1="240.0" x2="555.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="600.0" y1="240.0" x2="600.0" y2="120.0" stroke="#6b7280" stroke-width="1.6"/>
+<circle cx="60.0" cy="240.0" r="8" fill="#1f2933" stroke="none"/>
+<rect x="497.0" y="137.0" width="26.0" height="26.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="60.0" y1="240.0" x2="494.0" y2="154.0" stroke="#6b7280" stroke-width="2.4"/>
+<path d="M 484.9 160.2 L 494.0 154.0 L 483.2 151.8" stroke="#6b7280" stroke-width="2.4" fill="none"/>
+<line x1="60.0" y1="256.0" x2="510.0" y2="256.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 499.9 260.3 L 510.0 256.0 L 499.9 251.7" stroke="#2563eb" stroke-width="4" fill="none"/>
+<line x1="540.0" y1="240.0" x2="540.0" y2="150.0" stroke="#d97706" stroke-width="4"/>
+<path d="M 544.3 160.1 L 540.0 150.0 L 535.7 160.1" stroke="#d97706" stroke-width="4" fill="none"/>
+<text x="285.0" y="278.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30 m at 2 m/s: 15 s</text>
+<text x="600.0" y="92.0" font-size="16" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">6 m at 0.5 m/s: 12 s</text>
+<text x="60.0" y="60.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">both at once: 15 s, not 27 s</text>
+</svg>

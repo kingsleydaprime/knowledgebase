@@ -186,6 +186,8 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[robotics/21-robot-vision-and-visual-servoing\|Robot Vision and Visual Servoing]] | save `servo.py` from the lesson, then `python3 servo.py`; compare the five lines with the lesson (the last two are the late camera), then remove its Not run yet line | only Python |
 | [[control-theory/37-root-locus-2\|Root Locus 2]] | type the five MATLAB lines, click the breakaway point and compare with K = 4.06 at -0.88, then remove its Not run yet line | MATLAB with the Control System Toolbox (or Octave with its control package) |
 | [[systems-simulation/50-gpss-3\|GPSS/H 3]] | run the clinic model; the doctor's utilisation should be near 0.58, then remove its Not run yet line | GPSS/H |
+| [[fluid-mechanics/16-seeing-flow\|Seeing Flow]] | save `flow_lab.py` from the lesson, then `python3 flow_lab.py`; compare the three lines with the lesson (2.563 and 1.025 with 20 steps), then remove its Not run yet line | only Python |
+| [[facility-planning/05-computerised-layout-approaches\|Computerised Layout Approaches]] | save `layout_swap.py` from the lesson, then `python3 layout_swap.py`; the first line should end with 2400 and the second with 2300, then remove its Not run yet line | only Python |
 
 ## Live runs still to do
 

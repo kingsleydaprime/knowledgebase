@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" role="img">
+<title>A relationship diagram for a school</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="214.0" y1="71.0" x2="256.0" y2="71.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="214.0" y1="77.0" x2="256.0" y2="77.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="214.0" y1="83.0" x2="256.0" y2="83.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="214.0" y1="89.0" x2="256.0" y2="89.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="306.0" y1="124.0" x2="306.0" y2="171.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="300.0" y1="124.0" x2="300.0" y2="171.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="294.0" y1="124.0" x2="294.0" y2="171.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="142.5" y1="114.5" x2="91.9" y2="169.6" stroke="#059669" stroke-width="2.4"/>
+<line x1="138.1" y1="110.4" x2="87.5" y2="165.5" stroke="#059669" stroke-width="2.4"/>
+<line x1="344.0" y1="215.0" x2="416.0" y2="215.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 344.0 80.0 L 362.0 72.0 L 380.0 88.0 L 398.0 72.0 L 416.0 88.0 L 434.0 72.0 L 452.0 88.0 L 470.0 72.0 L 488.0 88.0 L 506.0 72.0 L 524.0 88.0 L 542.0 72.0 L 560.0 88.0 L 578.0 72.0 L 596.0 80.0" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<circle cx="170.0" cy="80.0" r="42" fill="#dbeafe" stroke="#1f2933"/>
+<text x="170.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">reception</text>
+<circle cx="300.0" cy="80.0" r="42" fill="#dbeafe" stroke="#1f2933"/>
+<text x="300.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">office</text>
+<circle cx="300.0" cy="215.0" r="42" fill="#dbeafe" stroke="#1f2933"/>
+<text x="300.0" y="220.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">library</text>
+<circle cx="60.0" cy="200.0" r="42" fill="#dbeafe" stroke="#1f2933"/>
+<text x="60.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">toilets</text>
+<circle cx="460.0" cy="215.0" r="42" fill="#dbeafe" stroke="#1f2933"/>
+<text x="460.0" y="220.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">store</text>
+<circle cx="640.0" cy="80.0" r="42" fill="#fee2e2" stroke="#1f2933"/>
+<text x="640.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">generator</text>
+</svg>

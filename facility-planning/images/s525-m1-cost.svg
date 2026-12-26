@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350" width="620" height="350" role="img">
+<title>Hands or a truck</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="290.0" x2="90.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="90.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="190.0" y1="290.0" x2="190.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="190.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="290.0" y1="290.0" x2="290.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="290.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="390.0" y1="290.0" x2="390.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="390.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="490.0" y1="290.0" x2="490.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="490.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="590.0" y1="290.0" x2="590.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="590.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<line x1="90.0" y1="290.0" x2="590.0" y2="290.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="82.0" y="294.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="90.0" y1="240.0" x2="590.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="82.0" y="244.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="90.0" y1="190.0" x2="590.0" y2="190.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="82.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="90.0" y1="140.0" x2="590.0" y2="140.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="82.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="90.0" y1="90.0" x2="590.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="82.0" y="94.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="90.0" y1="40.0" x2="590.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="82.0" y="44.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="90.0" y1="290.0" x2="590.0" y2="290.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="90.0" y1="290.0" x2="90.0" y2="40.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="340.0" y="326.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">loads a day</text>
+<text x="84.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">₦ thousand a day</text>
+<path d="M 90.0 290.0 L 94.2 287.9 L 98.3 285.8 L 102.5 283.8 L 106.7 281.7 L 110.8 279.6 L 115.0 277.5 L 119.2 275.4 L 123.3 273.3 L 127.5 271.2 L 131.7 269.2 L 135.8 267.1 L 140.0 265.0 L 144.2 262.9 L 148.3 260.8 L 152.5 258.8 L 156.7 256.7 L 160.8 254.6 L 165.0 252.5 L 169.2 250.4 L 173.3 248.3 L 177.5 246.2 L 181.7 244.2 L 185.8 242.1 L 190.0 240.0 L 194.2 237.9 L 198.3 235.8 L 202.5 233.8 L 206.7 231.7 L 210.8 229.6 L 215.0 227.5 L 219.2 225.4 L 223.3 223.3 L 227.5 221.2 L 231.7 219.2 L 235.8 217.1 L 240.0 215.0 L 244.2 212.9 L 248.3 210.8 L 252.5 208.8 L 256.7 206.7 L 260.8 204.6 L 265.0 202.5 L 269.2 200.4 L 273.3 198.3 L 277.5 196.2 L 281.7 194.2 L 285.8 192.1 L 290.0 190.0 L 294.2 187.9 L 298.3 185.8 L 302.5 183.8 L 306.7 181.7 L 310.8 179.6 L 315.0 177.5 L 319.2 175.4 L 323.3 173.3 L 327.5 171.2 L 331.7 169.2 L 335.8 167.1 L 340.0 165.0 L 344.2 162.9 L 348.3 160.8 L 352.5 158.8 L 356.7 156.7 L 360.8 154.6 L 365.0 152.5 L 369.2 150.4 L 373.3 148.3 L 377.5 146.2 L 381.7 144.2 L 385.8 142.1 L 390.0 140.0 L 394.2 137.9 L 398.3 135.8 L 402.5 133.8 L 406.7 131.7 L 410.8 129.6 L 415.0 127.5 L 419.2 125.4 L 423.3 123.3 L 427.5 121.2 L 431.7 119.2 L 435.8 117.1 L 440.0 115.0 L 444.2 112.9 L 448.3 110.8 L 452.5 108.8 L 456.7 106.7 L 460.8 104.6 L 465.0 102.5 L 469.2 100.4 L 473.3 98.3 L 477.5 96.2 L 481.7 94.2 L 485.8 92.1 L 490.0 90.0 L 494.2 87.9 L 498.3 85.8 L 502.5 83.8 L 506.7 81.7 L 510.8 79.6 L 515.0 77.5 L 519.2 75.4 L 523.3 73.3 L 527.5 71.2 L 531.7 69.2 L 535.8 67.1 L 540.0 65.0 L 544.2 62.9 L 548.3 60.8 L 552.5 58.8 L 556.7 56.7 L 560.8 54.6 L 565.0 52.5 L 569.2 50.4 L 573.3 48.3 L 577.5 46.2 L 581.7 44.2 L 585.8 42.1 L 590.0 40.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 90.0 177.5 L 94.2 177.0 L 98.3 176.5 L 102.5 175.9 L 106.7 175.4 L 110.8 174.9 L 115.0 174.4 L 119.2 173.9 L 123.3 173.3 L 127.5 172.8 L 131.7 172.3 L 135.8 171.8 L 140.0 171.2 L 144.2 170.7 L 148.3 170.2 L 152.5 169.7 L 156.7 169.2 L 160.8 168.6 L 165.0 168.1 L 169.2 167.6 L 173.3 167.1 L 177.5 166.6 L 181.7 166.0 L 185.8 165.5 L 190.0 165.0 L 194.2 164.5 L 198.3 164.0 L 202.5 163.4 L 206.7 162.9 L 210.8 162.4 L 215.0 161.9 L 219.2 161.4 L 223.3 160.8 L 227.5 160.3 L 231.7 159.8 L 235.8 159.3 L 240.0 158.8 L 244.2 158.2 L 248.3 157.7 L 252.5 157.2 L 256.7 156.7 L 260.8 156.1 L 265.0 155.6 L 269.2 155.1 L 273.3 154.6 L 277.5 154.1 L 281.7 153.5 L 285.8 153.0 L 290.0 152.5 L 294.2 152.0 L 298.3 151.5 L 302.5 150.9 L 306.7 150.4 L 310.8 149.9 L 315.0 149.4 L 319.2 148.9 L 323.3 148.3 L 327.5 147.8 L 331.7 147.3 L 335.8 146.8 L 340.0 146.2 L 344.2 145.7 L 348.3 145.2 L 352.5 144.7 L 356.7 144.2 L 360.8 143.6 L 365.0 143.1 L 369.2 142.6 L 373.3 142.1 L 377.5 141.6 L 381.7 141.0 L 385.8 140.5 L 390.0 140.0 L 394.2 139.5 L 398.3 139.0 L 402.5 138.4 L 406.7 137.9 L 410.8 137.4 L 415.0 136.9 L 419.2 136.4 L 423.3 135.8 L 427.5 135.3 L 431.7 134.8 L 435.8 134.3 L 440.0 133.8 L 444.2 133.2 L 448.3 132.7 L 452.5 132.2 L 456.7 131.7 L 460.8 131.1 L 465.0 130.6 L 469.2 130.1 L 473.3 129.6 L 477.5 129.1 L 481.7 128.5 L 485.8 128.0 L 490.0 127.5 L 494.2 127.0 L 498.3 126.5 L 502.5 125.9 L 506.7 125.4 L 510.8 124.9 L 515.0 124.4 L 519.2 123.9 L 523.3 123.3 L 527.5 122.8 L 531.7 122.3 L 535.8 121.8 L 540.0 121.2 L 544.2 120.7 L 548.3 120.2 L 552.5 119.7 L 556.7 119.2 L 560.8 118.6 L 565.0 118.1 L 569.2 117.6 L 573.3 117.1 L 577.5 116.6 L 581.7 116.0 L 585.8 115.5 L 590.0 115.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<circle cx="390.0" cy="140.0" r="7" fill="#dc2626" stroke="none"/>
+<line x1="390.0" y1="140.0" x2="390.0" y2="290.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="398.0" y="277.5" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">300</text>
+<text x="505.0" y="61.2" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">hands</text>
+<text x="110.0" y="157.5" font-size="16" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">truck</text>
+<text x="240.0" y="252.5" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">hands are cheaper</text>
+<text x="490.0" y="152.5" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">truck is cheaper</text>
+</svg>

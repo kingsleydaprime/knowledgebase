@@ -39,12 +39,12 @@ Where the analogy stops working is that a factory or warehouse is far larger, th
 Read the list as a map of intent, not as finished teaching.
 
 1. **What Facility Planning Is** (planned) — location, layout and material handling, and how they fit together.
-2. **Facility Layout** (planned) — the layout types and the principles of a good layout.
-3. **Material Handling Systems Design** (planned) — moving materials through a facility, and choosing the equipment.
-4. **Analytical Layout Procedures** (planned) — from-to charts, relationship charts and solving a layout by hand.
-5. **Computerised Layout Approaches** (planned) — named computer methods for laying out a facility.
+2. **Facility Layout** — the layout types and the principles of a good layout.
+3. **Material Handling Systems Design** — moving materials through a facility, and choosing the equipment.
+4. **Analytical Layout Procedures** — from-to charts, relationship charts and solving a layout by hand.
+5. **Computerised Layout Approaches** — CRAFT, CORELAP, ALDEP and simulated annealing.
 
-Done properly, that route takes you from framing the decision, through types and principles, to hand methods and then computer methods. Until the stubs are written, treat each step as a planned destination rather than a lesson you can study today.
+Done properly, that route takes you from framing the decision, through types and principles, to hand methods and then computer methods. Lessons 02 to 05 are written. Lesson 01 is still coming soon, but you can start at 02 without it.
 
 ## Check your understanding
 <!-- bite: 72f1f5b9-d156-4a50-bd37-087e2362b87c -->
@@ -74,20 +74,20 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: open id="9f7fa167" -->
-   In your own words, why must a reader treat the five-lesson route as a plan rather than as finished teaching they can start today?
+   In your own words, why does the route teach the hand methods before the computer methods?
 
    <details><summary>Answer</summary>
 
-   Model answer: every lesson after this introduction is still coming soon. The order and topics are planned from a course outline, but the lessons have not been written yet.
+   Model answer: the computer programs do the same steps as the hand methods, only faster. If you have swapped two departments by hand, you know what the program does, and you can tell when its plan is wrong.
 
    </details>
 
 ## Before moving on
 <!-- bite: ab66b920-7019-48e5-b65d-a923b5615486 -->
 
-Done when you can summarise, in your own words, what facility planning decides, name the five planned steps in order, and state honestly that those lessons are stubs for now rather than finished material.
+Done when you can summarise, in your own words, what facility planning decides, and name the five steps in order.
 
-**Next:** [[facility-planning/01-what-facility-planning-is|01 — What Facility Planning Is]] — because location, layout and material handling fitting together is the planned starting point before layout types or methods, even though that lesson is presently a stub showing the intent.
+**Next:** [[facility-planning/02-facility-layout|Facility Layout]], which shows how to arrange the inside of a building. ([[facility-planning/01-what-facility-planning-is|What Facility Planning Is]] comes before it, but it isn't written yet.)
 
 ## Related
 <!-- bite: 85037fe1-c432-4535-a0da-85b861ad5a2f -->
@@ -98,4 +98,4 @@ Done when you can summarise, in your own words, what facility planning decides, 
 ## About this lesson
 <!-- bite: 1ce33d77-3179-4265-85ad-d562c10bc7c6 -->
 
-**Level:** Beginner. **Covers:** what facility planning decides, the planned five-lesson route, its stub status, and what to read first. **Sources:** the Facility Planning subject index, planned on 2026-12-05 from the SSG 525 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what facility planning decides, the planned five-lesson route, and what to read first. **Sources:** the Facility Planning subject index, planned on 2026-12-05 from the SSG 525 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.

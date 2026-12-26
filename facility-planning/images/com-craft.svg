@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" role="img">
+<title>The loop of CRAFT</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="40.0" width="146.0" height="66.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="85.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">centroids</text>
+<text x="85.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the middles</text>
+<rect x="186.0" y="40.0" width="146.0" height="66.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="259.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cost</text>
+<text x="259.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Z = Σ f c d</text>
+<line x1="161.0" y1="73.0" x2="183.0" y2="73.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 172.9 77.3 L 183.0 73.0 L 172.9 68.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="360.0" y="40.0" width="146.0" height="66.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="433.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">try all swaps</text>
+<text x="433.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">only guesses</text>
+<line x1="335.0" y1="73.0" x2="357.0" y2="73.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 346.9 77.3 L 357.0 73.0 L 346.9 68.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="534.0" y="40.0" width="146.0" height="66.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="607.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">best swap</text>
+<text x="607.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">do it</text>
+<line x1="509.0" y1="73.0" x2="531.0" y2="73.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 520.9 77.3 L 531.0 73.0 L 520.9 68.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 607 106 L 607 150 L 85 150" stroke="#059669" stroke-width="3" fill="none"/>
+<line x1="85.0" y1="150.0" x2="85.0" y2="110.0" stroke="#059669" stroke-width="3"/>
+<path d="M 89.3 120.1 L 85.0 110.0 L 80.7 120.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="250.0" y="142.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">it got better: again</text>
+<line x1="433.0" y1="106.0" x2="433.0" y2="186.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 428.7 175.9 L 433.0 186.0 L 437.3 175.9" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="433.0" y="208.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nothing helps: stop</text>
+</svg>
