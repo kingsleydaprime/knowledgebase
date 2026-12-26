@@ -1092,6 +1092,7 @@
   "RT": "ray tracing (in API names like Vulkan RT and RTX hardware)",
   "RTD": "resistance temperature detector: a metal element (usually platinum) whose resistance rises predictably with temperature",
   "RTO": "recovery time objective: how long restoring service may take after a failure",
+  "RVO": "return value optimisation: constructing a returned object directly in the caller's storage, with no copy or move (mandatory for temporaries since C++17)",
   "RTOS": "real-time operating system",
   "RTT": "round-trip time",
   "RTX": "NVIDIA's RTX branding for GPUs with RT cores for hardware ray tracing (as in Portal RTX)",

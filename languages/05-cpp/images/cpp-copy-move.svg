@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" width="620" height="360" role="img">
+<title>Copying a Buffer makes a second allocation and copies the bytes, so both objects own separate buffers; moving a Buffer transfers the same pointer to the new owner and nulls the source, leaving it valid but empty</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="310.0" y="34.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">copy deepens, move transfers  (verified with g++ 16)</text>
+<text x="40.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">copy:  Buffer b = a;</text>
+<rect x="60.0" y="90.0" width="130.0" height="52.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="125.0" y="112.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a owns</text>
+<rect x="190.0" y="90.0" width="120.0" height="52.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="250.0" y="112.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">buffer</text>
+<text x="250.0" y="132.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">separate copy</text>
+<rect x="330.0" y="90.0" width="130.0" height="52.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="395.0" y="112.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b owns</text>
+<rect x="460.0" y="90.0" width="120.0" height="52.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="520.0" y="112.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">buffer</text>
+<text x="520.0" y="132.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">separate copy</text>
+<text x="310.0" y="168.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">two allocations, byte-for-byte copies, both safe to destroy</text>
+<text x="40.0" y="196.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">move:  Buffer c = std::move(a);</text>
+<rect x="60.0" y="212.0" width="130.0" height="52.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="125.0" y="234.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a: nullptr</text>
+<text x="125.0" y="254.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">valid, empty</text>
+<rect x="330.0" y="212.0" width="120.0" height="52.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="390.0" y="234.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c owns</text>
+<rect x="450.0" y="212.0" width="120.0" height="52.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="510.0" y="234.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the same buffer</text>
+<text x="510.0" y="254.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no allocation</text>
+<text x="310.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one allocation, new owner; the source is left empty but destructible</text>
+<text x="310.0" y="318.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a shallow copy by the compiler does neither: two owners, one buffer, double free</text>
+</svg>

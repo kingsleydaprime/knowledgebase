@@ -106,8 +106,39 @@ def raii_picture():
     svg.save('cpp-raii.svg', OUT)
 
 
+def copy_move_picture():
+    svg = Svg(620, 360, 'Copying a Buffer makes a second allocation and copies the bytes, so both '
+                        'objects own separate buffers; moving a Buffer transfers the same pointer '
+                        'to the new owner and nulls the source, leaving it valid but empty')
+    svg.text(310, 34, 'copy deepens, move transfers  (verified with g++ 16)', size=15, weight='bold')
+    # Copy row.
+    svg.text(40, 74, 'copy:  Buffer b = a;', size=14, weight='bold', anchor='start')
+    for (lab, x, fill) in [('a owns', 60, MAIN), ('b owns', 330, MAIN)]:
+        svg.rect(x, 90, 130, 52, fill, stroke=INK, width=1.5)
+        svg.text(x + 65, 112, lab, size=13, weight='bold')
+        svg.rect(x + 130, 90, 120, 52, '#ffffff', stroke=INK, width=1.5)
+        svg.text(x + 190, 112, 'buffer', size=13)
+        svg.text(x + 190, 132, 'separate copy', size=11)
+    svg.text(310, 168, 'two allocations, byte-for-byte copies, both safe to destroy', size=13)
+    # Move row.
+    y = 196
+    svg.text(40, y, 'move:  Buffer c = std::move(a);', size=14, weight='bold', anchor='start')
+    svg.rect(60, y + 16, 130, 52, AMBER, stroke=INK, width=1.5)
+    svg.text(125, y + 38, 'a: nullptr', size=13, weight='bold')
+    svg.text(125, y + 58, 'valid, empty', size=11)
+    svg.rect(330, y + 16, 120, 52, OK, stroke=INK, width=1.5)
+    svg.text(390, y + 38, 'c owns', size=13, weight='bold')
+    svg.rect(450, y + 16, 120, 52, '#ffffff', stroke=INK, width=1.5)
+    svg.text(510, y + 38, 'the same buffer', size=12, weight='bold')
+    svg.text(510, y + 58, 'no allocation', size=11)
+    svg.text(310, y + 96, 'one allocation, new owner; the source is left empty but destructible', size=13)
+    svg.text(310, y + 122, 'a shallow copy by the compiler does neither: two owners, one buffer, double free', size=13)
+    svg.save('cpp-copy-move.svg', OUT)
+
+
 if __name__ == '__main__':
     pipeline_picture()
     refs_picture()
     raii_picture()
+    copy_move_picture()
     print('cpp pipeline picture drawn; mangled names verified by nm on g++ 16.2.1, 2026-12-26')
