@@ -314,4 +314,4 @@ You can draw a smooth line, an ellipse with round ends, and a cup built from a b
 <!-- bite: 0e38e422-dad4-4c34-9bce-d1cd52aced3f -->
 
 - Lesson 01 of the drawing subject, written 2026-12-26.
-- The pictures are made by `scripts/diagrams/drawing_subject.py`. They are exact diagrams, not hand drawings, so real pencil photos should join them.
+- The pictures are made by `scripts/diagrams/drawing_subject.py`. They are exact diagrams, not hand drawings, so real drawings that are free to use should join them.

@@ -63,4 +63,4 @@ You have done it already: a map scratched in the sand, a face in the corner of a
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 to 10. The others are stubs. Shapes, sizes, perspective and shadows are drawn by `scripts/diagrams/drawing_subject.py`. Shading, surfaces, hands and faces need photos of real pencil drawings, and no picture that teaches drawing is made by AI.
+Started on 2026-12-26 with lessons 00 to 10. The others are stubs. Shapes, sizes, perspective and shadows are drawn by `scripts/diagrams/drawing_subject.py`. Shading, surfaces, hands and faces are drawn by the script too, beside real drawings that are free to use, with their sources named. No picture that teaches drawing is made by AI.
