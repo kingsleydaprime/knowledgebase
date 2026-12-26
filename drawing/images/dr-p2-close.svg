@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>The same box twice. With the points close together its nearest corner is sharp and it looks bent. With the points far apart it looks right</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 163.0 235.4 L 223.0 144.9 L 223.0 79.2 L 163.0 108.3 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 108.0 143.2 L 163.0 235.4 L 163.0 108.3 L 108.0 78.7 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 163.0 108.3 L 223.0 79.2 L 165.7 68.8 L 108.0 78.7 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<line x1="15.0" y1="48.0" x2="315.0" y2="48.0" stroke="#6b7280" stroke-width="1.6"/>
+<circle cx="51.0" cy="48.0" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="287.2" cy="48.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="165.0" y="288.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">points too close</text>
+<path d="M 483.1 194.1 L 561.1 179.3 L 561.1 98.5 L 483.1 104.2 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 420.2 176.8 L 483.1 194.1 L 483.1 104.2 L 420.2 97.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 483.1 104.2 L 561.1 98.5 L 495.6 93.0 L 420.2 97.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<line x1="345.0" y1="48.0" x2="645.0" y2="48.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="380.0" y1="66.0" x2="346.0" y2="66.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 356.1 61.7 L 346.0 66.0 L 356.1 70.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="610.0" y1="66.0" x2="644.0" y2="66.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 633.9 70.3 L 644.0 66.0 L 633.9 61.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="495.0" y="71.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the points are off the page</text>
+<text x="490.0" y="288.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">points far apart</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="660" height="260" role="img">
+<title>Left, a box that shows its flat front, with one vanishing point. Right, the same box turned, with two vanishing points</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="15.0" y1="50.0" x2="235.0" y2="50.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="118.5" y1="93.8" x2="60.0" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="206.2" y1="93.8" x2="60.0" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="118.5" y1="166.9" x2="60.0" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<path d="M 118.5 166.9 L 206.2 166.9 L 206.2 93.8 L 118.5 93.8 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 100.0 130.0 L 118.5 166.9 L 118.5 93.8 L 100.0 80.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 118.5 93.8 L 206.2 93.8 L 160.0 80.0 L 100.0 80.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<circle cx="60.0" cy="50.0" r="6" fill="#dc2626" stroke="none"/>
+<line x1="260.0" y1="50.0" x2="650.0" y2="50.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="380.5" y1="86.5" x2="265.4" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="380.5" y1="147.2" x2="265.4" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="485.0" y1="87.6" x2="637.5" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="485.0" y1="150.1" x2="637.5" y2="50.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 5"/>
+<path d="M 428.2 187.5 L 485.0 150.1 L 485.0 87.6 L 428.2 101.6 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 380.5 147.2 L 428.2 187.5 L 428.2 101.6 L 380.5 86.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 428.2 101.6 L 485.0 87.6 L 434.1 78.9 L 380.5 86.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<circle cx="265.4" cy="50.0" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="637.5" cy="50.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="125.0" y="246.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one point</text>
+<text x="432.0" y="246.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">turned: two points</text>
+</svg>

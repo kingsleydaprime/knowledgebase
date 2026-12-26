@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 380" width="656" height="380" role="img">
+<title>A house from its corner in steps: a box, a cross on the end wall, an upright through the crossing, the roof, and a door and windows</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 71.1 69.8 L 71.1 142.6" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 71.1 69.8 L 28.2 82.5 L 28.2 124.6 L 71.1 142.6 L 187.6 122.2 L 187.6 84.3 L 71.1 69.8" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 12.0 100.0 L 210.0 100.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="106.0" y="176.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. a box</text>
+<path d="M 283.1 69.8 L 283.1 142.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 283.1 69.8 L 240.2 82.5 L 240.2 124.6 L 283.1 142.6 L 399.6 122.2 L 399.6 84.3 L 283.1 69.8" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 224.0 100.0 L 422.0 100.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 283.1 142.6 L 240.2 82.5" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 283.1 69.8 L 240.2 124.6" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="318.0" y="176.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. a cross</text>
+<path d="M 495.1 69.8 L 495.1 142.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 495.1 69.8 L 452.2 82.5 L 452.2 124.6 L 495.1 142.6 L 611.6 122.2 L 611.6 84.3 L 495.1 69.8" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 436.0 100.0 L 634.0 100.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 495.1 142.6 L 452.2 82.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 495.1 69.8 L 452.2 124.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 467.9 104.5 L 467.9 48.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="530.0" y="176.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. up from the cross</text>
+<path d="M 71.1 259.8 L 71.1 332.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 71.1 259.8 L 28.2 272.5 L 28.2 314.6 L 71.1 332.6 L 187.6 312.2 L 187.6 274.3 L 71.1 259.8" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 12.0 290.0 L 210.0 290.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 71.1 332.6 L 28.2 272.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 71.1 259.8 L 28.2 314.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 43.9 294.5 L 43.9 238.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 28.2 272.5 L 43.9 238.3 L 71.1 259.8" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 43.9 238.3 L 152.7 259.1 L 187.6 274.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="106.0" y="366.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. the roof</text>
+<path d="M 283.1 259.8 L 283.1 332.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 283.1 259.8 L 240.2 272.5 L 240.2 314.6 L 283.1 332.6 L 399.6 312.2 L 399.6 274.3 L 283.1 259.8" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 224.0 290.0 L 422.0 290.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 283.1 332.6 L 240.2 272.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 283.1 259.8 L 240.2 314.6" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 255.9 294.5 L 255.9 238.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 240.2 272.5 L 255.9 238.3 L 283.1 259.8" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 255.9 238.3 L 364.7 259.1 L 399.6 274.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 340.1 322.6 L 359.6 319.2 L 359.6 280.4 L 340.1 279.3 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<path d="M 375.5 301.4 L 390.9 300.2 L 390.9 283.7 L 375.5 283.0 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<path d="M 250.4 300.6 L 262.4 302.5 L 262.4 281.0 L 250.4 282.3 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<text x="318.0" y="366.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. door, windows</text>
+<path d="M 495.1 259.8 L 495.1 332.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 495.1 259.8 L 452.2 272.5 L 452.2 314.6 L 495.1 332.6 L 611.6 312.2 L 611.6 274.3 L 495.1 259.8" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 452.2 272.5 L 467.9 238.3 L 495.1 259.8" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 467.9 238.3 L 576.7 259.1 L 611.6 274.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 552.1 322.6 L 571.6 319.2 L 571.6 280.4 L 552.1 279.3 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 587.5 301.4 L 602.9 300.2 L 602.9 283.7 L 587.5 283.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 462.4 300.6 L 474.4 302.5 L 474.4 281.0 L 462.4 282.3 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="530.0" y="366.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished</text>
+</svg>

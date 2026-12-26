@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" role="img">
+<title>A street with a fence, poles and two kiosks, and orange lines that follow its edges to one point</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="10.0" y1="150.0" x2="650.0" y2="150.0" stroke="#6b7280" stroke-width="1.6"/>
+<path d="M 97.7 338.0 L 300.0 150.0" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<path d="M 502.3 338.0 L 300.0 150.0" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<path d="M 294.7 317.9 L 305.3 317.9 L 304.3 286.7 L 295.7 286.7 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 296.5 261.5 L 303.5 261.5 L 303.1 246.8 L 296.9 246.8 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 297.4 233.4 L 302.6 233.4 L 302.4 225.0 L 297.6 225.0 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 297.9 216.7 L 302.1 216.7 L 301.9 211.1 L 298.1 211.1 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 298.2 205.5 L 301.8 205.5 L 301.6 201.6 L 298.4 201.6 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 298.5 197.6 L 301.5 197.6 L 301.4 194.7 L 298.6 194.7 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 298.7 191.6 L 301.3 191.6 L 301.2 189.4 L 298.8 189.4 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 298.8 187.0 L 301.2 187.0 L 301.1 185.2 L 298.9 185.2 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 298.9 183.3 L 301.1 183.3 L 301.0 181.8 L 299.0 181.8 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 64.8 260.6 L 73.2 260.6 L 73.2 155.6 L 64.8 155.6 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 73.2 260.6 L 240.8 178.9 L 240.8 151.5 L 73.2 155.6 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 64.8 155.6 L 73.2 155.6 L 240.8 151.5 L 238.6 151.5 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<line x1="249.6" y1="183.2" x2="249.6" y2="113.9" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="242.2" y1="120.2" x2="256.9" y2="120.2" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="235.0" y1="192.8" x2="235.0" y2="103.4" stroke="#1f2933" stroke-width="1.8967741935483873"/>
+<line x1="225.5" y1="111.5" x2="244.5" y2="111.5" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="208.4" y1="210.3" x2="208.4" y2="84.3" stroke="#1f2933" stroke-width="2.672727272727273"/>
+<line x1="195.0" y1="95.8" x2="221.7" y2="95.8" stroke="#1f2933" stroke-width="1.5272727272727273"/>
+<line x1="144.9" y1="252.1" x2="144.9" y2="38.9" stroke="#1f2933" stroke-width="4.523076923076923"/>
+<line x1="122.3" y1="58.2" x2="167.5" y2="58.2" stroke="#1f2933" stroke-width="2.5846153846153848"/>
+<path d="M 392.0 198.4 L 453.3 198.4 L 453.3 131.0 L 392.0 131.0 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 377.3 190.7 L 392.0 198.4 L 392.0 131.0 L 377.3 134.0 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 389.4 168.8 L 379.7 166.7 L 379.7 144.2 L 389.4 143.4 Z" stroke="#1f2933" stroke-width="2.4" fill="#e2e8f0"/>
+<path d="M 488.1 249.0 L 613.4 249.0 L 613.4 111.1 L 488.1 111.1 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 435.5 221.4 L 488.1 249.0 L 488.1 111.1 L 435.5 122.0 Z" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 477.5 187.3 L 443.2 180.1 L 443.2 139.5 L 477.5 137.0 Z" stroke="#1f2933" stroke-width="2.4" fill="#e2e8f0"/>
+<line x1="87.4" y1="155.2" x2="300.0" y2="150.0" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="144.9" y1="38.9" x2="300.0" y2="150.0" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="488.1" y1="111.1" x2="300.0" y2="150.0" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="488.1" y1="249.0" x2="300.0" y2="150.0" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="502.3" y1="338.0" x2="300.0" y2="150.0" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>
+<circle cx="300.0" cy="150.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="300.0" y="40.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">five edges, one point</text>
+</svg>

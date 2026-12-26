@@ -950,4 +950,450 @@ s = Pic(460, 240, 'Answer: two balls, one in front of the other')
 put(s, ('e', 265, 115, 78, 78), w=3), put(s, ('e', 175, 150, 58, 58), w=3)
 save(s, 'dr-ans-overlap.svg')
 
+# ==== lesson 07: perspective. x to the right, y away from us, z up, in cm. The eye looks straight along y
+class View:
+    def __init__(self, cx, hy, f, eye=160):
+        self.cx, self.hy, self.f, self.eye = cx, hy, f, eye
+
+    def pt(self, x, y, z=0):
+        assert y > 1, 'behind the eye'
+        return self.cx + self.f * x / y, self.hy - self.f * (z - self.eye) / y
+
+    def k(self, y):
+        """How many picture units one centimetre gets at the distance y."""
+        return self.f / y
+
+    def at_y(self, y):
+        """The distance at which the ground reaches this height of the picture."""
+        return self.f * self.eye / (y - self.hy)
+
+    def poly(self, *ps):
+        return ('p', [self.pt(*p) for p in ps])
+
+    def line(self, *ps):
+        return ('l', [self.pt(*p) for p in ps])
+
+    def flat(self, faces, front=True):
+        """The faces of a solid that we can see, in the picture."""
+        out = [('p', [self.pt(*q) for q in f]) for f in faces]
+        return [p for p in out if abs(area2(p[1])) > .5 and (area2(p[1]) > 0) == front]
+
+    @property
+    def vp(self):
+        return self.cx, self.hy
+
+
+def meet(a, b, c, d):
+    """Where the line through a and b meets the line through c and d."""
+    x1, y1, x2, y2, x3, y3, x4, y4 = *a, *b, *c, *d
+    q = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+    u, v = x1 * y2 - y1 * x2, x3 * y4 - y3 * x4
+    return (u * (x3 - x4) - (x1 - x2) * v) / q, (u * (y3 - y4) - (y1 - y2) * v) / q
+
+
+def same(a, b, e=.01):
+    assert math.dist(a, b) < e, (a, b)
+
+
+v = View(0, 0, 100)
+same(meet(v.pt(-100, 200), v.pt(-100, 900), v.pt(100, 200), v.pt(100, 900)), v.vp)                   # the two edges of a road meet at the point
+assert [len(v.flat(box_faces(80, 80, 80, (x, 400, z)))) for x, z in ((0, 0), (200, 0), (0, 120), (200, 120), (200, 300))] == [2, 3, 1, 2, 3]
+
+
+def dot(s, v, r=5, c=RED):
+    s.circle(v.cx, v.hy, r, c)
+
+
+def draw(s, shapes, x=0, y=0, **kw):
+    for sh in shapes:
+        put(s, sh, x, y, **kw)
+
+
+def road(v, bottom, half=100, dashes=True, n=7):
+    """A straight road from the bottom of the picture to the vanishing point."""
+    y0 = v.at_y(bottom)
+    edges = [('l', [v.pt(-half, y0), v.vp]), ('l', [v.pt(half, y0), v.vp])]
+    mid = [v.poly((-5, y0 * 1.12 + 200 * k), (5, y0 * 1.12 + 200 * k), (5, y0 * 1.12 + 200 * k + 90), (-5, y0 * 1.12 + 200 * k + 90)) for k in range(n)]
+    return edges, mid if dashes else []
+
+
+s = Pic(640, 270, 'A road from above has equally wide edges. The same road, seen by somebody who stands on it, closes to a point')
+s.rect(90, 20, 100, 210, '#e2e8f0', INK, 0), s.line(90, 20, 90, 230, INK, 3), s.line(190, 20, 190, 230, INK, 3)
+for k in range(6):
+    s.rect(137, 25 + 35 * k, 6, 20, '#ffffff', GREY, 1)
+v = View(450, 70, 260)
+e, m = road(v, 230, 100)
+put(s, ('p', [e[0][1][0], v.vp, e[1][1][0]]), w=0, fill='#e2e8f0'), draw(s, e, w=3), draw(s, m, color=GREY, w=1)
+s.line(290, 70, 620, 70, GREY, 2), dot(s, v)
+s.t(140, 256, 'what you know', GREY, 15), s.t(450, 256, 'what you see', ORANGE, 15)
+save(s, 'dr-pp-road.svg')
+
+EYES = 158                                                    # the eyes of a person of 170
+s = Pic(660, 260, 'The same road and the same two people, seen while sitting, while standing and from the top of a lorry')
+for i, (eye, hy, lab) in enumerate(((75, 125, 'you sit'), (EYES, 85, 'you stand'), (300, 40, 'you are on a lorry'))):
+    x0 = 15 + 215 * i
+    v = View(x0 + 100, hy, 250, eye)
+    s.rect(x0, 15, 200, 205, '#ffffff', LIGHT, 1.4)
+    e, m = road(v, 219, 60 if i else 60)
+    draw(s, e, w=2.2), s.line(x0, hy, x0 + 200, hy, ORANGE, 3)
+    for px, py in ((85, 950), (-120, 480)):
+        person(s, *v.pt(px, py), v.k(py))
+    s.t(x0 + 100, 246, lab, INK, 14)
+v = View(0, 0, 250, EYES)
+for py in (300, 480, 950):
+    assert abs(v.pt(0, py, EYES)[1]) < 1e-9                   # at every distance, the eyes of somebody as tall as you are on the eye level
+s.t(60, 34, 'eye level', ORANGE, 13)
+save(s, 'dr-pp-eye.svg')
+
+s = Pic(640, 300, 'A box: its level lines stay level, its upright lines stay upright, and the lines that go away run to the vanishing point')
+v = View(90, 60, 420)
+b = [(x, y, z) for z in (0, 90) for y in (420, 620) for x in (210, 370)]
+P = [v.pt(*q) for q in b]
+s.line(20, 60, 620, 60, GREY, 2), dot(s, v, 6)
+for i in (0, 4, 5):
+    s.line(*P[i + 2], *v.vp, ORANGE, 1.4, '6 5')
+draw(s, v.flat(box_faces(160, 200, 90, (290, 520, 0))), w=1)
+for a_, b_, c in ((0, 1, BLUE), (4, 5, BLUE), (6, 7, BLUE), (0, 4, GREEN), (1, 5, GREEN), (5, 7, ORANGE), (4, 6, ORANGE), (0, 2, ORANGE), (2, 6, GREEN)):
+    s.line(*P[a_], *P[b_], c, 5)
+s.t(90, 40, 'vanishing point', RED, 14), s.t(540, 48, 'eye level', GREY, 14)
+s.t(120, 250, 'level stays level', BLUE, 15), s.t(120, 272, 'upright stays upright', GREEN, 15), s.t(120, 228, 'away: to the point', ORANGE, 15)
+save(s, 'dr-pp-lines.svg')
+
+v = View(88, 62, 100)
+e, m = road(v, 165, 110)
+bush = lambda x, y, r: ('e', *v.pt(x, y, r * .8), r * v.k(y), r * .8 * v.k(y))  # noqa: E731
+hills = [('l', [(0, 62), (22, 44), (44, 54), (70, 36), (100, 56), (128, 42), (150, 52), (176, 62)])]
+strip('dr-pp-road-steps.svg', 'A road in steps: eye level, vanishing point, two edges, the middle line, then hills and bushes',
+      [[('l', [(0, 62), (176, 62)])], [('e', 88, 62, 3, 3)], e, m, hills + [bush(x, y, 45) for x, y in ((190, 900), (-190, 700), (190, 480), (-190, 330))]], 200, 170,
+      labels=['1. eye level', '2. the point', '3. two edges', '4. the middle', '5. the sides', 'finished'], final=[('l', [(0, 62), (176, 62)])] + hills + e + m + [bush(x, y, 45) for x, y in ((190, 900), (-190, 700), (190, 480), (-190, 330))])
+
+v = View(60, 98, 90)
+e, _ = road(v, 165, 70, False)
+YS, PX_, PH = [230 + 170 * k for k in range(5)], 250, 400
+poles = [v.line((PX_, y, 0), (PX_, y, PH)) for y in YS]
+arms = [v.line((PX_ - 45, y, PH - 45), (PX_ + 45, y, PH - 45)) for y in YS]
+guides = [('l', [v.pt(PX_, YS[0], z), v.vp]) for z in (0, PH)]
+strip('dr-pp-poles.svg', 'A row of poles in steps: the first pole, two guide lines to the vanishing point, and the other poles between them',
+      [[('l', [(0, 98), (176, 98)]), ('e', 60, 98, 3, 3)] + e, poles[:1], guides, poles[1:], arms], 200, 175,
+      labels=['1. road and point', '2. the first pole', '3. guide lines', '4. the others', '5. cross arms', 'finished'], final=[('l', [(0, 98), (176, 98)])] + e + poles + arms)
+
+s = Pic(640, 330, 'How to find the next pole: a line from the top of pole 1 through the middle of pole 2 meets the ground line at pole 3')
+v = View(60, 150, 600)
+Q = [(v.pt(700, y, 0), v.pt(700, y, 300)) for y in (800, 1200, 1600, 2000)]
+s.line(20, 150, 620, 150, GREY, 1.6), dot(s, v)
+for z in (0, 1):
+    s.line(*Q[0][z], *v.vp, LIGHT, 1.8)
+mid = lambda q: ((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2)  # noqa: E731
+for i in (0, 1):
+    same(meet(Q[i][1], mid(Q[i + 1]), Q[0][0], v.vp), Q[i + 2][0])                                  # the trick gives equal steps
+s.line(*Q[0][1], *Q[2][0], ORANGE, 3)
+s.circle(*mid(Q[1]), 6, ORANGE)
+for i, q in enumerate(Q):
+    s.line(*q[0], *q[1], INK if i < 2 else ORANGE if i == 2 else LIGHT, 6 if i < 3 else 4), s.t(q[0][0], q[0][1] + 24, str(i + 1), INK if i < 2 else ORANGE if i == 2 else GREY, 17)
+s.t(mid(Q[1])[0] + 14, mid(Q[1])[1] + 24, 'the middle', ORANGE, 14, 'start')
+save(s, 'dr-pp-middle.svg')
+
+v = View(28, 26, 150)
+bx = [(80, 200), (185, 330)]                                  # left and right side, front and back
+f0 = v.poly((80, 200, 0), (185, 200, 0), (185, 200, 90), (80, 200, 90))
+c3 = [v.pt(80, 200, 90), v.pt(185, 200, 90), v.pt(185, 200, 0)]
+b3 = [v.pt(80, 330, 90), v.pt(185, 330, 90), v.pt(185, 330, 0)]
+strip('dr-pp-box-steps.svg', 'A box in steps: eye level and point, the front, lines to the point, and two edges for the back',
+      [[('l', [(0, 26), (176, 26)]), ('e', 28, 26, 3, 3)], [f0], [('l', [c, v.vp]) for c in c3], [('l', b3[:2])], [('l', b3[1:])]], 200, 160,
+      labels=['1. level and point', '2. the front', '3. to the point', '4. the back edge', '5. straight down', 'rub out the rest'], final=[f0] + [('l', [a, b]) for a, b in zip(c3, b3)] + [('l', b3)])
+
+s = Pic(640, 420, 'Nine boxes round one vanishing point: above it you see their undersides, below it their tops, and the one in the middle shows only its front')
+v = View(320, 200, 300, 0)
+s.line(20, 200, 620, 200, GREY, 1.6)
+n9 = []
+for z in (135, 0, -135):
+    for x in (-210, 0, 210):
+        f = v.flat(box_faces(96, 140, 90, (x, 370, z - 45)))
+        n9.append(len(f))
+        if x or z:
+            for q in [(x + a * 48, 300, z + c * 45) for a in (-1, 1) for c in (-1, 1)]:
+                s.line(*v.pt(*q), *v.vp, '#fdba74', 1.1)
+        draw(s, f, w=2.8)
+assert n9 == [3, 2, 3, 2, 1, 2, 3, 2, 3]
+dot(s, v), s.t(3, 192, 'eye level', GREY, 12, 'start')
+save(s, 'dr-pp-nine.svg')
+
+v = View(88, 80, 127, 150)
+wall = lambda y: v.poly((-160, y, 0), (160, y, 0), (160, y, 270), (-160, y, 270))  # noqa: E731
+corners = [v.line((x, 600, z), (x, 240, z)) for x in (-160, 160) for z in (0, 270)]
+floor_ = [v.line((x, 600, 0), (x, 240, 0)) for x in (-96, -32, 32, 96)]
+door = [v.poly((160, 330, 0), (160, 450, 0), (160, 450, 205), (160, 330, 205)), v.poly((-50, 600, 110), (50, 600, 110), (50, 600, 215), (-50, 600, 215)), v.line((0, 600, 110), (0, 600, 215))]
+tab = v.flat(box_faces(100, 130, 70, (-80, 440, 0)))
+strip('dr-pp-room.svg', 'A room in steps: the back wall, four lines from its corners, the floor boards, a door and a window, and a big box',
+      [[wall(600), ('e', 88, 80, 2.5, 2.5)], corners, floor_, door, tab], 200, 165, labels=['1. the back wall', '2. four corners', '3. floor boards', '4. door, window', '5. a big box', 'finished'], final=[wall(600)] + corners + floor_ + door + tab)
+
+
+def street(s, v, w=2.4):
+    """A road with a fence and poles on the left and two kiosks on the right."""
+    e, m = road(v, 338, 170, n=9)
+    draw(s, e, w=w), draw(s, m, color=GREY, w=1)
+    draw(s, v.flat(box_faces(12, 1700, 150, (-330, 1450, 0))), w=w)
+    for y in (2000, 1550, 1100, 650):
+        s.line(*v.pt(-240, y, 0), *v.pt(-240, y, 330), INK, max(1.6, 7 * v.k(y))), s.line(*v.pt(-275, y, 300), *v.pt(-205, y, 300), INK, max(1.2, 4 * v.k(y)))
+    for y in (1500, 800):
+        draw(s, v.flat(box_faces(200, 260, 220, (400, y, 0))), w=w)
+        draw(s, [v.poly((300, y - 90, 95), (300, y + 80, 95), (300, y + 80, 180), (300, y - 90, 180))], w=w, fill='#e2e8f0')
+
+
+s = Pic(660, 360, 'A street with a fence, poles and two kiosks, and orange lines that follow its edges to one point')
+v = View(300, 150, 420, EYES)
+s.line(10, 150, 650, 150, GREY, 1.6)
+street(s, v)
+for q in ((-324, 640, 150), (-240, 650, 330), (300, 670, 220), (300, 670, 0), (170, v.at_y(338), 0)):
+    s.line(*v.pt(*q), *v.vp, ORANGE, 2.4, '8 5')
+dot(s, v, 7), s.t(300, 40, 'five edges, one point', ORANGE, 15)
+save(s, 'dr-pp-find.svg')
+
+s = Pic(640, 270, 'Three boxes and the eye level. Box A shows its top, box B shows its underside, and box C shows only its front')
+v = View(320, 130, 300, 0)
+s.line(20, 130, 620, 130, ORANGE, 2.4), s.t(34, 120, 'eye level', ORANGE, 13, 'start')
+for x, z, lab in ((-190, -80, 'A'), (190, 80, 'B'), (0, 0, 'C')):
+    draw(s, v.flat(box_faces(90, 150, 70, (x, 375, z - 35))), w=3)
+    s.t(320 + x, 130 - z + 8, lab, BLUE, 22)
+save(s, 'dr-pp-q.svg')
+
+s = Pic(420, 280, 'Answer: a box that hangs above the eye level, left of the vanishing point')
+v = View(300, 210, 300, 0)
+s.line(20, 210, 400, 210, GREY, 1.6)
+for q in ((-120, 300, 50), (-120, 300, 140), (-230, 300, 50)):
+    s.line(*v.pt(*q), *v.vp, ORANGE, 1.4, '6 5')
+f = v.flat(box_faces(110, 140, 90, (-175, 370, 50)))
+assert len(f) == 3
+draw(s, f, w=3), dot(s, v)
+save(s, 'dr-ans-pp-box.svg')
+
+s = Pic(420, 270, 'Answer: a railway track with six sleepers that come closer together')
+v = View(210, 40, 230)
+s.line(20, 40, 400, 40, GREY, 1.6)
+SL = [195 + 75 * k for k in range(6)]
+draw(s, [v.poly((-115, y, 0), (115, y, 0), (115, y + 22, 0), (-115, y + 22, 0)) for y in SL], w=2, fill='#e2e8f0')
+gaps_ = [v.pt(0, a)[1] - v.pt(0, b)[1] for a, b in zip(SL, SL[1:])]
+assert gaps_ == sorted(gaps_, reverse=True)
+for x in (-75, 75):
+    s.line(*v.pt(x, v.at_y(245)), *v.vp, INK, 4)
+dot(s, v)
+save(s, 'dr-ans-pp-rails.svg')
+
+# ==== lesson 08: two vanishing points. A thing is turned on the floor, and the eye still looks straight along y
+def turned(faces, a, x=0, y=0, z=0):
+    """A solid turned by a degrees round its own middle, and then put at (x, y, z)."""
+    c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return [[(x + u * c - w_ * q, y + u * q + w_ * c, z + h) for u, w_, h in f] for f in faces]
+
+
+def two(v, a):
+    """The left and the right vanishing point of a thing turned by a degrees."""
+    q = math.tan(math.radians(a))
+    return (v.cx - v.f * q, v.hy), (v.cx + v.f / q, v.hy)
+
+
+class Corner:
+    """A box seen corner first: n is the nearest upright edge, l and r the ends of its two sides, b the back one. Capital letters are the top."""
+
+    def __init__(self, v, w, d, h, a, x, y, z=0):
+        g = lambda u, t_, h_: v.pt(*turned([[(u * w / 2, t_ * d / 2, h_)]], a, x, y, z)[0][0])  # noqa: E731
+        self.n, self.r, self.b, self.l = g(-1, -1, 0), g(1, -1, 0), g(1, 1, 0), g(-1, 1, 0)
+        self.N, self.R, self.B, self.L = g(-1, -1, h), g(1, -1, h), g(1, 1, h), g(-1, 1, h)
+        self.vl, self.vr = two(v, a)
+        same(meet(self.n, self.r, self.N, self.R), self.vr, .05), same(meet(self.n, self.l, self.N, self.L), self.vl, .05)
+        same(meet(self.L, self.B, self.N, self.R), self.vr, .05), same(meet(self.R, self.B, self.N, self.L), self.vl, .05)
+        assert self.l[0] < self.n[0] < self.r[0]
+
+
+def dots(s, *ps):
+    for p in ps:
+        s.circle(*p, 6, RED)
+
+
+def furniture(v, top, legs, a, x, y):
+    """A table or a stool: legs from far to near, and then the top. Boxes are given as (w, d, h, (x, y, z))."""
+    out = []
+    solids = [turned(box_faces(*q), a, x, y) for q in legs]
+    for fs in sorted(solids, key=lambda fs: -sum(q[1] for f in fs for q in f)):
+        out += v.flat(fs)
+    return out + v.flat(turned(box_faces(*top), a, x, y))
+
+
+def table_of(w, d, h, t_=5, g=6):
+    return (w, d, t_, (0, 0, h - t_)), [(g, g, h - t_, (i * (w / 2 - g), j * (d / 2 - g), 0)) for i in (-1, 1) for j in (-1, 1)]
+
+
+TABLE_, STOOL_, BENCH_ = table_of(120, 70, TABLE_H), table_of(34, 34, STOOL, 4, 4), table_of(150, 34, STOOL, 5, 6)
+
+s = Pic(660, 260, 'Left, a box that shows its flat front, with one vanishing point. Right, the same box turned, with two vanishing points')
+v = View(60, 50, 190)
+s.line(15, 50, 235, 50, GREY, 1.6)
+for q in ((80, 260, 100), (200, 260, 100), (80, 260, 0)):
+    s.line(*v.pt(*q), *v.vp, ORANGE, 1.3, '6 5')
+draw(s, v.flat(box_faces(120, 120, 100, (140, 320, 0))), w=3), dots(s, v.vp)
+v = View(432, 50, 185)
+b = Corner(v, 120, 120, 100, 42, 0, 300)
+s.line(260, 50, 650, 50, GREY, 1.6)
+for p, q in ((b.L, b.vl), (b.l, b.vl), (b.R, b.vr), (b.r, b.vr)):
+    s.line(*p, *q, ORANGE, 1.3, '6 5')
+draw(s, v.flat(turned(box_faces(120, 120, 100), 42, 0, 300)), w=3), dots(s, b.vl, b.vr)
+s.t(125, 246, 'one point', GREY, 15), s.t(432, 246, 'turned: two points', ORANGE, 15)
+save(s, 'dr-p2-turn.svg')
+
+V2 = View(275, 50, 285)
+s = Pic(660, 300, 'A box seen corner first. The green edges are upright, the blue ones run to the left vanishing point, and the orange ones to the right one')
+b = Corner(V2, 170, 150, 115, 40, 0, 400)
+s.line(15, 50, 645, 50, GREY, 1.8), s.t(330, 38, 'eye level', GREY, 14)
+for p in (b.L, b.l):
+    s.line(*p, *b.vl, BLUE, 1.4, '6 5')
+for p in (b.R, b.r):
+    s.line(*p, *b.vr, ORANGE, 1.4, '6 5')
+for p, q, c in ((b.R, b.B, BLUE), (b.L, b.B, ORANGE), (b.n, b.l, BLUE), (b.N, b.L, BLUE), (b.n, b.r, ORANGE), (b.N, b.R, ORANGE), (b.n, b.N, GREEN), (b.l, b.L, GREEN), (b.r, b.R, GREEN)):
+    s.line(*p, *q, c, 5)
+dots(s, b.vl, b.vr)
+s.t(20, 32, 'left point', RED, 14, 'start'), s.t(645, 32, 'right point', RED, 14, 'end')
+save(s, 'dr-p2-rules.svg')
+
+v = View(92, 22, 95)
+b = Corner(v, 105, 105, 90, 43, 0, 215)
+lev = [('l', [(0, 22), (198, 22)]), ('e', *b.vl, 3, 3), ('e', *b.vr, 3, 3)]
+fin = [('l', [b.N, b.n]), ('l', [b.L, b.l, b.n, b.r, b.R]), ('l', [b.L, b.N, b.R, b.B, b.L])]
+strip('dr-p2-steps.svg', 'A box from its corner in steps: eye level with two points, the nearest edge, lines to both points, two uprights, the top closed, and the finished box',
+      [lev, [('l', [b.N, b.n])], [('l', [b.vl, b.N, b.vr]), ('l', [b.vl, b.n, b.vr])], [('l', [b.L, b.l]), ('l', [b.R, b.r])], [('l', [b.L, b.vr]), ('l', [b.R, b.vl])]], 212, 140,
+      labels=['1. two points', '2. nearest edge', '3. to both points', '4. two uprights', '5. close the top', 'rub out the rest'], final=fin)
+
+s = Pic(640, 420, 'Three boxes seen corner first: above the eye level, on it and below it. All use the same two points')
+v = View(290, 205, 280, 0)
+s.line(15, 205, 625, 205, GREY, 1.6)
+n3 = []
+for z in (-150, 0, 150):
+    b = Corner(v, 110, 110, 90, 42, 0, 370, z - 45)
+    for p in (b.L, b.l):
+        s.line(*p, *b.vl, '#fdba74', 1.2)
+    for p in (b.R, b.r):
+        s.line(*p, *b.vr, '#fdba74', 1.2)
+    f = v.flat(turned(box_faces(110, 110, 90), 42, 0, 370, z - 45))
+    n3.append(len(f)), draw(s, f, w=3)
+assert n3 == [3, 2, 3]
+dots(s, b.vl, b.vr), s.t(470, 60, 'above: the underside', GREY, 14, 'start'), s.t(470, 380, 'below: the top', GREY, 14, 'start'), s.t(598, 186, 'eye level', GREY, 13)
+save(s, 'dr-p2-heights.svg')
+
+s = Pic(660, 300, 'The same box twice. With the points close together its nearest corner is sharp and it looks bent. With the points far apart it looks right')
+for cx, f, y, a, lab, c in ((165, 118, 145, 44, 'points too close', RED), (490, 640, 640, 40, 'points far apart', GREEN)):
+    v = View(cx, 48, f, 118 if f == 118 else 130)
+    b = Corner(v, 100, 100, 80, a, 0, y)
+    ang = [math.degrees(math.atan2(q[1] - b.n[1], q[0] - b.n[0])) for q in (b.l, b.r)]
+    ang = abs(ang[0] - ang[1]) % 360
+    ang = min(ang, 360 - ang)
+    print('angle at the nearest corner', lab, round(ang))
+    assert (ang < 90) == (f == 118)
+    draw(s, v.flat(turned(box_faces(100, 100, 80), a, 0, y)), w=3)
+    if f == 118:
+        s.line(15, 48, 315, 48, GREY, 1.6), dots(s, b.vl, b.vr)
+    else:
+        s.line(345, 48, 645, 48, GREY, 1.6), s.arr(380, 66, 180, 34, None, RED), s.arr(610, 66, 0, 34, None, RED), s.t(495, 71, 'the points are off the page', RED, 13)
+    s.t(cx, 288, lab, c, 15)
+save(s, 'dr-p2-close.svg')
+
+s = Pic(660, 330, 'A sheet of paper on a table. The eye level goes on over the edge of the paper, and the two vanishing points are pencil dots on strips of tape on the table')
+s.rect(5, 5, 650, 290, '#fef3c7', '#d6b77a', 2)
+s.rect(150, 25, 270, 255, '#ffffff', INK, 1.6)
+v = View(275, 70, 285)
+b = Corner(v, 150, 130, 105, 40, 0, 400)
+for p in (b.vl, b.vr):
+    s.rect(p[0] - 22, p[1] - 11, 44, 22, '#e2e8f0', GREY, 1)
+s.line(*b.vl, *b.vr, GREY, 1.6)
+for p, q in ((b.L, b.vl), (b.l, b.vl), (b.R, b.vr), (b.r, b.vr)):
+    s.line(*p, *q, ORANGE, 1.6, '6 5')
+draw(s, v.flat(turned(box_faces(150, 130, 105), 40, 0, 400)), w=3), dots(s, b.vl, b.vr)
+s.t(285, 48, 'your paper', GREY, 14), s.t(36, 105, 'tape', INK, 14), s.t(600, 105, 'tape', INK, 14), s.t(330, 318, 'a long ruler reaches from the tape to the box', GREY, 14)
+save(s, 'dr-p2-tape.svg')
+
+# a house: 9 m long, 6 m wide, walls 2.7 m, ridge 4.2 m. Its gable end is on the left
+v = View(100, 88, 170, EYES)
+HA, HY = 40, 1150
+g = lambda u, w_, z: v.pt(*turned([[(u, w_, z)]], HA, 0, HY)[0][0])  # noqa: E731
+b = Corner(v, 900, 600, 270, HA, 0, HY)
+m = meet(b.n, b.L, b.N, b.l)
+AP2, AB = g(-450, 0, 420), g(450, 0, 420)
+same(meet(AP2, AB, b.N, b.R), b.vr, .05), same(meet(AP2, m, (0, 0), (100, 0)), (AP2[0], 0), .05)      # the ridge runs to the right point, and the crossing lies right below the tip
+box_ = [('l', [b.N, b.n]), ('l', [b.N, b.L, b.l, b.n, b.r, b.R, b.N])]
+roof = [('l', [b.L, AP2, b.N]), ('l', [AP2, AB, b.R])]
+det = [('p', [g(-150, -300, 0), g(0, -300, 0), g(0, -300, 210), g(-150, -300, 210)]), ('p', [g(150, -300, 90), g(330, -300, 90), g(330, -300, 200), g(150, -300, 200)]), ('p', [g(-450, 90, 100), g(-450, -90, 100), g(-450, -90, 200), g(-450, 90, 200)])]
+strip('dr-p2-house.svg', 'A house from its corner in steps: a box, a cross on the end wall, an upright through the crossing, the roof, and a door and windows',
+      [box_ + [('l', [(0, 88), (198, 88)])], [('l', [b.n, b.L]), ('l', [b.N, b.l])], [('l', [m, AP2])], roof, det], 212, 150,
+      labels=['1. a box', '2. a cross', '3. up from the cross', '4. the roof', '5. door, windows', 'finished'], final=box_ + roof + det)
+
+v = View(92, -45, 230, EYES)
+top_, legs_ = TABLE_
+TA, TY = 38, 235
+cage = v.flat(turned(box_faces(120, 70, TABLE_H), TA, 0, TY)) + [('l', q[1] + q[1][:1]) for q in v.flat(turned(box_faces(120, 70, TABLE_H), TA, 0, TY), False)]
+slab = v.flat(turned(box_faces(*top_), TA, 0, TY))
+feet = [('p', [v.pt(*q) for q in turned(box_faces(*q0), TA, 0, TY)[5]]) for q0 in legs_]
+lg = [f for f in furniture(v, top_, legs_, TA, 0, TY)[:-len(slab)]]
+s = Pic(660, 215, 'A table in steps: a glass box, a flat box at the top and four small feet at the bottom, and the finished table')
+for i, lab in enumerate(('1. a glass box', '2. the top, four feet', '3. join them')):
+    x = 15 + 218 * i
+    if i < 2:
+        for q in cage:
+            put(s, ('l', q[1] + q[1][:1]), x, 0, color=ORANGE if i == 0 else LIGHT, w=2.4 if i == 0 else 1.5)
+    if i == 1:
+        draw(s, feet, x, 0, color=ORANGE, w=2.4), draw(s, slab, x, 0, color=ORANGE, w=2.6)
+    if i == 2:
+        draw(s, lg, x, 0, w=2.2), draw(s, slab, x, 0, w=3)
+    s.t(x + 95, 204, lab, INK if i == 2 else GREY, 14)
+save(s, 'dr-p2-table.svg')
+
+s = Pic(660, 330, 'Three equal stools and two equal tables at different distances. Each stool reaches a bit more than a quarter of the way from the floor to the eye level, and each table almost half')
+v = View(330, 50, 420, EYES)
+s.line(15, 50, 645, 50, ORANGE, 2.4), s.t(30, 40, 'eye level', ORANGE, 14, 'start')
+for kind, a, x, y in ((TABLE_, 28, 120, 900), (STOOL_, 50, -430, 850), (TABLE_, 40, 175, 440), (STOOL_, 20, -125, 560), (STOOL_, 35, -160, 330)):
+    draw(s, furniture(v, *kind, a, x, y), w=2.4)
+    h = TABLE_H if kind is TABLE_ else STOOL
+    side = x + (95 if kind is TABLE_ else 42)
+    p0, p1, ph = v.pt(side, y), v.pt(side, y, EYES), v.pt(side, y, h)
+    assert abs(p1[1] - 50) < 1e-9 and abs((p0[1] - ph[1]) / (p0[1] - 50) - h / EYES) < 1e-9
+    s.line(*p0, *p1, LIGHT, 2, '5 4'), s.line(*p0, *ph, BLUE if kind is TABLE_ else GREEN, 5)
+assert .28 < STOOL / EYES < .29 and .47 < TABLE_H / EYES < .48
+s.t(100, 318, 'green: a bit over a quarter', GREEN, 14, 'start'), s.t(380, 318, 'blue: almost half', BLUE, 14, 'start')
+save(s, 'dr-p2-tall.svg')
+
+SCENE = [(TABLE_, 35, 20, 480), (STOOL_, 15, -250, 520), (STOOL_, 55, -125, 345), (STOOL_, 30, 175, 380), (BENCH_, 14, 245, 690)]
+v = View(320, 45, 560, EYES)
+s = Pic(660, 350, 'First the marks on the floor: one big oblong for the table, a long one for the bench, and three small squares for the stools')
+s.line(15, 45, 645, 45, GREY, 1.8), s.t(30, 35, 'eye level', GREY, 14, 'start')
+for kind, a, x, y in SCENE:
+    (w_, d_, _, _), _ = kind
+    put(s, ('p', [v.pt(*q) for q in turned([[(-w_ / 2, -d_ / 2, 0), (w_ / 2, -d_ / 2, 0), (w_ / 2, d_ / 2, 0), (-w_ / 2, d_ / 2, 0)]], a, x, y)[0]]), color=ORANGE, w=2.8, fill='#ffedd5')
+save(s, 'dr-p2-floor.svg')
+s = Pic(660, 350, 'The finished stall: a table, a bench and three stools, each turned its own way, on one floor')
+s.line(15, 45, 645, 45, GREY, 1.4)
+for kind, a, x, y in sorted(SCENE, key=lambda q: -q[3]):
+    draw(s, furniture(v, *kind, a, x, y), w=2.6)
+save(s, 'dr-p2-stall.svg')
+
+s = Pic(560, 290, 'A box seen corner first with three marked edges: 1 is upright, 2 runs away to the left, 3 runs away to the right')
+v = View(280, 30, 420, EYES)
+b = Corner(v, 150, 150, 100, 42, 0, 430)
+draw(s, v.flat(turned(box_faces(150, 150, 100), 42, 0, 430)), w=3)
+for p, q, lab, dx, dy in ((b.n, b.N, '1', 14, 5), (b.n, b.l, '2', -6, 26), (b.n, b.r, '3', 6, 26)):
+    s.line(*p, *q, ORANGE, 5), s.t((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2 + dy, lab, ORANGE, 20)
+save(s, 'dr-p2-q.svg')
+
+s = Pic(560, 280, 'Answer: a box above the eye level, corner first, with its underside showing')
+v = View(260, 230, 240, 0)
+b = Corner(v, 120, 120, 80, 43, 0, 330, 70)
+s.line(10, 230, 550, 230, GREY, 1.6)
+for p, q in ((b.L, b.vl), (b.l, b.vl), (b.R, b.vr), (b.r, b.vr)):
+    s.line(*p, *q, ORANGE, 1.3, '6 5')
+f = v.flat(turned(box_faces(120, 120, 80), 43, 0, 330, 70))
+assert len(f) == 3
+draw(s, f, w=3), dots(s, b.vl, b.vr)
+save(s, 'dr-ans-p2-high.svg')
+
+s = Pic(460, 240, 'Answer: a long low bench seen from its corner')
+v = View(215, -40, 430, EYES)
+draw(s, furniture(v, *BENCH_, 35, 0, 330), w=3)
+save(s, 'dr-ans-p2-bench.svg')
+
 print(len(made), 'pictures')

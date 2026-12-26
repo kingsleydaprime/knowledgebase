@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>A road from above has equally wide edges. The same road, seen by somebody who stands on it, closes to a point</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="20.0" width="100.0" height="210.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="0" fill-opacity="1"/>
+<line x1="90.0" y1="20.0" x2="90.0" y2="230.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="190.0" y1="20.0" x2="190.0" y2="230.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="137.0" y="25.0" width="6.0" height="20.0" fill="#ffffff" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<rect x="137.0" y="60.0" width="6.0" height="20.0" fill="#ffffff" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<rect x="137.0" y="95.0" width="6.0" height="20.0" fill="#ffffff" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<rect x="137.0" y="130.0" width="6.0" height="20.0" fill="#ffffff" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<rect x="137.0" y="165.0" width="6.0" height="20.0" fill="#ffffff" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<rect x="137.0" y="200.0" width="6.0" height="20.0" fill="#ffffff" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<path d="M 350.0 230.0 L 450.0 70.0 L 550.0 230.0 Z" stroke="#1f2933" stroke-width="0" fill="#e2e8f0"/>
+<path d="M 350.0 230.0 L 450.0 70.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 550.0 230.0 L 450.0 70.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 445.5 212.9 L 454.5 212.9 L 453.4 179.1 L 446.6 179.1 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 447.4 154.7 L 452.6 154.7 L 452.2 141.6 L 447.8 141.6 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 448.1 130.2 L 451.9 130.2 L 451.7 123.3 L 448.3 123.3 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 448.5 116.7 L 451.5 116.7 L 451.3 112.4 L 448.7 112.4 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 448.8 108.1 L 451.2 108.1 L 451.1 105.2 L 448.9 105.2 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 449.0 102.2 L 451.0 102.2 L 450.9 100.1 L 449.1 100.1 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<path d="M 449.1 97.9 L 450.9 97.9 L 450.8 96.3 L 449.2 96.3 Z" stroke="#6b7280" stroke-width="1" fill="#ffffff"/>
+<line x1="290.0" y1="70.0" x2="620.0" y2="70.0" stroke="#6b7280" stroke-width="2"/>
+<circle cx="450.0" cy="70.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="140.0" y="256.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what you know</text>
+<text x="450.0" y="256.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what you see</text>
+</svg>

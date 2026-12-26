@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>Answer: a railway track with six sleepers that come closer together</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="40.0" x2="400.0" y2="40.0" stroke="#6b7280" stroke-width="1.6"/>
+<path d="M 74.4 228.7 L 345.6 228.7 L 331.9 209.6 L 88.1 209.6 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<path d="M 112.0 176.3 L 308.0 176.3 L 300.6 166.0 L 119.4 166.0 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<path d="M 133.3 146.7 L 286.7 146.7 L 282.1 140.3 L 137.9 140.3 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<path d="M 147.0 127.6 L 273.0 127.6 L 269.8 123.3 L 150.2 123.3 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<path d="M 156.6 114.3 L 263.4 114.3 L 261.2 111.2 L 158.8 111.2 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<path d="M 163.6 104.6 L 256.4 104.6 L 254.7 102.2 L 165.3 102.2 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<line x1="113.9" y1="245.0" x2="210.0" y2="40.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="306.1" y1="245.0" x2="210.0" y2="40.0" stroke="#1f2933" stroke-width="4"/>
+<circle cx="210.0" cy="40.0" r="5" fill="#dc2626" stroke="none"/>
+</svg>

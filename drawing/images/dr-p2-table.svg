@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 215" width="660" height="215" role="img">
+<title>A table in steps: a glass box, a flat box at the top and four small feet at the bottom, and the finished table</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 72.3 168.2 L 171.8 103.7 L 171.8 33.1 L 72.3 67.0 L 72.3 168.2" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<path d="M 36.8 116.1 L 72.3 168.2 L 72.3 67.0 L 36.8 39.6 L 36.8 116.1" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<path d="M 72.3 67.0 L 171.8 33.1 L 126.8 18.7 L 36.8 39.6 L 72.3 67.0" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<path d="M 171.8 103.7 L 126.8 76.3 L 126.8 18.7 L 171.8 33.1 L 171.8 103.7 L 171.8 103.7" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<path d="M 126.8 76.3 L 36.8 116.1 L 36.8 39.6 L 126.8 18.7 L 126.8 76.3 L 126.8 76.3" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<path d="M 36.8 116.1 L 126.8 76.3 L 171.8 103.7 L 72.3 168.2 L 36.8 116.1 L 36.8 116.1" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="110.0" y="204.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. a glass box</text>
+<path d="M 290.3 168.2 L 389.8 103.7 L 389.8 33.1 L 290.3 67.0 L 290.3 168.2" stroke="#9aa5b1" stroke-width="1.5" fill="none"/>
+<path d="M 254.8 116.1 L 290.3 168.2 L 290.3 67.0 L 254.8 39.6 L 254.8 116.1" stroke="#9aa5b1" stroke-width="1.5" fill="none"/>
+<path d="M 290.3 67.0 L 389.8 33.1 L 344.8 18.7 L 254.8 39.6 L 290.3 67.0" stroke="#9aa5b1" stroke-width="1.5" fill="none"/>
+<path d="M 389.8 103.7 L 344.8 76.3 L 344.8 18.7 L 389.8 33.1 L 389.8 103.7 L 389.8 103.7" stroke="#9aa5b1" stroke-width="1.5" fill="none"/>
+<path d="M 344.8 76.3 L 254.8 116.1 L 254.8 39.6 L 344.8 18.7 L 344.8 76.3 L 344.8 76.3" stroke="#9aa5b1" stroke-width="1.5" fill="none"/>
+<path d="M 254.8 116.1 L 344.8 76.3 L 389.8 103.7 L 290.3 168.2 L 254.8 116.1 L 254.8 116.1" stroke="#9aa5b1" stroke-width="1.5" fill="none"/>
+<path d="M 287.9 157.5 L 294.6 153.5 L 298.6 158.7 L 291.8 163.0 Z" stroke="#d97706" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 259.0 116.4 L 264.8 113.8 L 267.3 117.2 L 261.4 119.9 Z" stroke="#d97706" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 377.6 102.8 L 381.1 100.6 L 385.7 103.4 L 382.1 105.7 Z" stroke="#d97706" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 341.2 79.6 L 344.6 78.1 L 347.9 80.1 L 344.4 81.7 Z" stroke="#d97706" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 290.3 73.7 L 389.8 37.8 L 389.8 33.1 L 290.3 67.0 Z" stroke="#d97706" stroke-width="2.6" fill="#ffffff"/>
+<path d="M 254.8 44.7 L 290.3 73.7 L 290.3 67.0 L 254.8 39.6 Z" stroke="#d97706" stroke-width="2.6" fill="#ffffff"/>
+<path d="M 290.3 67.0 L 389.8 33.1 L 344.8 18.7 L 254.8 39.6 Z" stroke="#d97706" stroke-width="2.6" fill="#ffffff"/>
+<text x="328.0" y="204.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. the top, four feet</text>
+<path d="M 562.4 81.7 L 565.9 80.1 L 565.9 24.7 L 562.4 25.6 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 559.2 79.6 L 562.4 81.7 L 562.4 25.6 L 559.2 24.4 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 562.4 25.6 L 565.9 24.7 L 562.6 23.5 L 559.2 24.4 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 600.1 105.7 L 603.7 103.4 L 603.7 37.7 L 600.1 38.9 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 595.6 102.8 L 600.1 105.7 L 600.1 38.9 L 595.6 37.3 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 600.1 38.9 L 603.7 37.7 L 599.1 36.1 L 595.6 37.3 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 479.4 119.9 L 485.3 117.2 L 485.3 45.3 L 479.4 46.8 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 477.0 116.4 L 479.4 119.9 L 479.4 46.8 L 477.0 44.9 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 479.4 46.8 L 485.3 45.3 L 482.8 43.5 L 477.0 44.9 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 509.8 163.0 L 516.6 158.7 L 516.6 68.5 L 509.8 70.9 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 505.9 157.5 L 509.8 163.0 L 509.8 70.9 L 505.9 67.8 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 509.8 70.9 L 516.6 68.5 L 512.6 65.5 L 505.9 67.8 Z" stroke="#1f2933" stroke-width="2.2" fill="#ffffff"/>
+<path d="M 508.3 73.7 L 607.8 37.8 L 607.8 33.1 L 508.3 67.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 472.8 44.7 L 508.3 73.7 L 508.3 67.0 L 472.8 39.6 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 508.3 67.0 L 607.8 33.1 L 562.8 18.7 L 472.8 39.6 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="546.0" y="204.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. join them</text>
+</svg>

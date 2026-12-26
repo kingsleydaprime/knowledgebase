@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" role="img">
+<title>First the marks on the floor: one big oblong for the table, a long one for the bench, and three small squares for the stools</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="15.0" y1="45.0" x2="645.0" y2="45.0" stroke="#6b7280" stroke-width="1.8"/>
+<text x="30.0" y="35.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">eye level</text>
+<path d="M 307.8 257.2 L 422.9 227.2 L 370.6 207.9 L 261.9 231.6 Z" stroke="#d97706" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 26.1 222.3 L 67.4 219.2 L 73.6 208.6 L 34.9 211.3 Z" stroke="#d97706" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 109.4 320.4 L 157.5 298.4 L 123.8 285.0 L 75.7 304.6 Z" stroke="#d97706" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 584.9 293.0 L 617.0 281.7 L 571.7 264.4 L 540.1 274.1 Z" stroke="#d97706" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 470.7 180.0 L 580.6 172.9 L 562.4 167.1 L 456.8 173.5 Z" stroke="#d97706" stroke-width="2.8" fill="#ffedd5"/>
+</svg>

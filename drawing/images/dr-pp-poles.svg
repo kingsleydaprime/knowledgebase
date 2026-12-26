@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" width="620" height="430" role="img">
+<title>A row of poles in steps: the first pole, two guide lines to the vanishing point, and the other poles between them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 12.0 110.0 L 188.0 110.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<ellipse cx="72.0" cy="110.0" rx="3.0" ry="3.0" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<path d="M 42.7 177.0 L 72.0 110.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 101.3 177.0 L 72.0 110.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="100.0" y="201.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. road and point</text>
+<path d="M 212.0 110.0 L 388.0 110.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="272.0" cy="110.0" rx="3.0" ry="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 242.7 177.0 L 272.0 110.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 301.3 177.0 L 272.0 110.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 369.8 172.6 L 369.8 16.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="300.0" y="201.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. the first pole</text>
+<path d="M 412.0 110.0 L 588.0 110.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="472.0" cy="110.0" rx="3.0" ry="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 442.7 177.0 L 472.0 110.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 501.3 177.0 L 472.0 110.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 569.8 172.6 L 569.8 16.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 569.8 172.6 L 472.0 110.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 569.8 16.1 L 472.0 110.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="500.0" y="201.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. guide lines</text>
+<path d="M 12.0 325.0 L 188.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="72.0" cy="325.0" rx="3.0" ry="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 42.7 392.0 L 72.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 101.3 392.0 L 72.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 169.8 387.6 L 169.8 231.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 169.8 387.6 L 72.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 169.8 231.1 L 72.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 128.2 361.0 L 128.2 271.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 111.5 350.3 L 111.5 287.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 102.4 344.5 L 102.4 295.8" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 96.7 340.8 L 96.7 301.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="100.0" y="416.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. the others</text>
+<path d="M 212.0 325.0 L 388.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<ellipse cx="272.0" cy="325.0" rx="3.0" ry="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 242.7 392.0 L 272.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 301.3 392.0 L 272.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 369.8 387.6 L 369.8 231.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 369.8 387.6 L 272.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 369.8 231.1 L 272.0 325.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 328.2 361.0 L 328.2 271.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 311.5 350.3 L 311.5 287.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 302.4 344.5 L 302.4 295.8" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 296.7 340.8 L 296.7 301.3" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 352.2 248.7 L 387.4 248.7" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 318.1 281.1 L 338.4 281.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 304.4 294.2 L 318.6 294.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 296.9 301.3 L 307.9 301.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 292.3 305.7 L 301.2 305.7" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="300.0" y="416.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. cross arms</text>
+<path d="M 412.0 325.0 L 588.0 325.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 442.7 392.0 L 472.0 325.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 501.3 392.0 L 472.0 325.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 569.8 387.6 L 569.8 231.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 528.2 361.0 L 528.2 271.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 511.5 350.3 L 511.5 287.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 502.4 344.5 L 502.4 295.8" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 496.7 340.8 L 496.7 301.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 552.2 248.7 L 587.4 248.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 518.1 281.1 L 538.4 281.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 504.4 294.2 L 518.6 294.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 496.9 301.3 L 507.9 301.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 492.3 305.7 L 501.2 305.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="500.0" y="416.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 410" width="620" height="410" role="img">
+<title>A room in steps: the back wall, four lines from its corners, the floor boards, a door and a window, and a big box</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 66.1 123.8 L 133.9 123.8 L 133.9 66.6 L 66.1 66.6 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<ellipse cx="100.0" cy="92.0" rx="2.5" ry="2.5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<text x="100.0" y="191.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. the back wall</text>
+<path d="M 266.1 123.8 L 333.9 123.8 L 333.9 66.6 L 266.1 66.6 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<ellipse cx="300.0" cy="92.0" rx="2.5" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 266.1 123.8 L 215.3 171.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 266.1 66.6 L 215.3 28.5" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 333.9 123.8 L 384.7 171.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 333.9 66.6 L 384.7 28.5" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="300.0" y="191.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. four corners</text>
+<path d="M 466.1 123.8 L 533.9 123.8 L 533.9 66.6 L 466.1 66.6 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<ellipse cx="500.0" cy="92.0" rx="2.5" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 466.1 123.8 L 415.3 171.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 466.1 66.6 L 415.3 28.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 533.9 123.8 L 584.7 171.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 533.9 66.6 L 584.7 28.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 479.7 123.8 L 449.2 171.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 493.2 123.8 L 483.1 171.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 506.8 123.8 L 516.9 171.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 520.3 123.8 L 550.8 171.4" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="500.0" y="191.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. floor boards</text>
+<path d="M 66.1 328.8 L 133.9 328.8 L 133.9 271.6 L 66.1 271.6 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<ellipse cx="100.0" cy="297.0" rx="2.5" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 66.1 328.8 L 15.3 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 66.1 271.6 L 15.3 233.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 133.9 328.8 L 184.7 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 133.9 271.6 L 184.7 233.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 79.7 328.8 L 49.2 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 93.2 328.8 L 83.1 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 106.8 328.8 L 116.9 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 120.3 328.8 L 150.8 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 161.6 354.7 L 145.2 339.3 L 145.2 281.5 L 161.6 275.8 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<path d="M 89.4 305.5 L 110.6 305.5 L 110.6 283.2 L 89.4 283.2 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<path d="M 100.0 305.5 L 100.0 283.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="100.0" y="396.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. door, window</text>
+<path d="M 266.1 328.8 L 333.9 328.8 L 333.9 271.6 L 266.1 271.6 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<ellipse cx="300.0" cy="297.0" rx="2.5" ry="2.5" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 266.1 328.8 L 215.3 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 266.1 271.6 L 215.3 233.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 333.9 328.8 L 384.7 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 333.9 271.6 L 384.7 233.5" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 279.7 328.8 L 249.2 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 293.2 328.8 L 283.1 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 306.8 328.8 L 316.9 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 320.3 328.8 L 350.8 376.4" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 361.6 354.7 L 345.2 339.3 L 345.2 281.5 L 361.6 275.8 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<path d="M 289.4 305.5 L 310.6 305.5 L 310.6 283.2 L 289.4 283.2 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<path d="M 300.0 305.5 L 300.0 283.2" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 256.0 347.8 L 289.8 347.8 L 289.8 324.1 L 256.0 324.1 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<path d="M 289.8 347.8 L 292.5 334.7 L 292.5 317.1 L 289.8 324.1 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<path d="M 256.0 324.1 L 289.8 324.1 L 292.5 317.1 L 267.3 317.1 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<text x="300.0" y="396.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. a big box</text>
+<path d="M 466.1 328.8 L 533.9 328.8 L 533.9 271.6 L 466.1 271.6 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 466.1 328.8 L 415.3 376.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 466.1 271.6 L 415.3 233.5" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 533.9 328.8 L 584.7 376.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 533.9 271.6 L 584.7 233.5" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 479.7 328.8 L 449.2 376.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 493.2 328.8 L 483.1 376.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 506.8 328.8 L 516.9 376.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 520.3 328.8 L 550.8 376.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 561.6 354.7 L 545.2 339.3 L 545.2 281.5 L 561.6 275.8 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 489.4 305.5 L 510.6 305.5 L 510.6 283.2 L 489.4 283.2 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 500.0 305.5 L 500.0 283.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 456.0 347.8 L 489.8 347.8 L 489.8 324.1 L 456.0 324.1 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 489.8 347.8 L 492.5 334.7 L 492.5 317.1 L 489.8 324.1 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 456.0 324.1 L 489.8 324.1 L 492.5 317.1 L 467.3 317.1 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="500.0" y="396.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img">
+<title>Nine boxes round one vanishing point: above it you see their undersides, below it their tops, and the one in the middle shows only its front</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="200.0" x2="620.0" y2="200.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="62.0" y1="110.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="62.0" y1="20.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="158.0" y1="110.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="158.0" y1="20.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 62.0 110.0 L 158.0 110.0 L 158.0 20.0 L 62.0 20.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 158.0 110.0 L 209.5 138.6 L 209.5 77.3 L 158.0 20.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 144.1 138.6 L 209.5 138.6 L 158.0 110.0 L 62.0 110.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="272.0" y1="110.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="272.0" y1="20.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="368.0" y1="110.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="368.0" y1="20.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 272.0 110.0 L 368.0 110.0 L 368.0 20.0 L 272.0 20.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 287.3 138.6 L 352.7 138.6 L 368.0 110.0 L 272.0 110.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="482.0" y1="110.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="482.0" y1="20.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="578.0" y1="110.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="578.0" y1="20.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 482.0 110.0 L 578.0 110.0 L 578.0 20.0 L 482.0 20.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 430.5 138.6 L 482.0 110.0 L 482.0 20.0 L 430.5 77.3 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 430.5 138.6 L 495.9 138.6 L 578.0 110.0 L 482.0 110.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="62.0" y1="245.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="62.0" y1="155.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="158.0" y1="245.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="158.0" y1="155.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 62.0 245.0 L 158.0 245.0 L 158.0 155.0 L 62.0 155.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 158.0 245.0 L 209.5 230.7 L 209.5 169.3 L 158.0 155.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 272.0 245.0 L 368.0 245.0 L 368.0 155.0 L 272.0 155.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="482.0" y1="245.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="482.0" y1="155.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="578.0" y1="245.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="578.0" y1="155.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 482.0 245.0 L 578.0 245.0 L 578.0 155.0 L 482.0 155.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 430.5 230.7 L 482.0 245.0 L 482.0 155.0 L 430.5 169.3 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="62.0" y1="380.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="62.0" y1="290.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="158.0" y1="380.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="158.0" y1="290.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 62.0 380.0 L 158.0 380.0 L 158.0 290.0 L 62.0 290.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 158.0 380.0 L 209.5 322.7 L 209.5 261.4 L 158.0 290.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 62.0 290.0 L 158.0 290.0 L 209.5 261.4 L 144.1 261.4 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="272.0" y1="380.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="272.0" y1="290.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="368.0" y1="380.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="368.0" y1="290.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 272.0 380.0 L 368.0 380.0 L 368.0 290.0 L 272.0 290.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 272.0 290.0 L 368.0 290.0 L 352.7 261.4 L 287.3 261.4 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<line x1="482.0" y1="380.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="482.0" y1="290.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="578.0" y1="380.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<line x1="578.0" y1="290.0" x2="320.0" y2="200.0" stroke="#fdba74" stroke-width="1.1"/>
+<path d="M 482.0 380.0 L 578.0 380.0 L 578.0 290.0 L 482.0 290.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 430.5 322.7 L 482.0 380.0 L 482.0 290.0 L 430.5 261.4 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<path d="M 482.0 290.0 L 578.0 290.0 L 495.9 261.4 L 430.5 261.4 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<circle cx="320.0" cy="200.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="3.0" y="192.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">eye level</text>
+</svg>
