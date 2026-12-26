@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" width="620" height="360" role="img">
-<title>Wall-clock seconds needed to play a 60 simulation-minute run at four playback speeds: slow motion at half speed takes 120 seconds, real speed 60, triple speed 20, and five times 12</title>
+<title>Wall-clock seconds needed to play a 60 simulation-minute run at four playback speeds: 120 seconds at half a simulated minute per second, 60 at 1, 20 at 3, and 12 at 5 simulated minutes per second</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <line x1="80.0" y1="40.0" x2="80.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
 <text x="80.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
@@ -21,15 +21,19 @@
 <text x="34.0" y="160.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 160.0)">wall seconds for 60 sim-min</text>
 <rect x="96.5" y="58.5" width="77.0" height="221.5" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
 <text x="135.0" y="50.5" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">120</text>
-<text x="135.0" y="314.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5x slow</text>
+<text x="135.0" y="314.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.5 min/s</text>
+<text x="135.0" y="330.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30x real speed</text>
 <rect x="206.5" y="169.2" width="77.0" height="110.8" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
 <text x="245.0" y="161.2" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60</text>
-<text x="245.0" y="314.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1x real</text>
+<text x="245.0" y="314.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 min/s</text>
+<text x="245.0" y="330.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60x real speed</text>
 <rect x="316.5" y="243.1" width="77.0" height="36.9" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
 <text x="355.0" y="235.1" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">20</text>
-<text x="355.0" y="314.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3x</text>
+<text x="355.0" y="314.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3 min/s</text>
+<text x="355.0" y="330.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">180x real speed</text>
 <rect x="426.5" y="257.8" width="77.0" height="22.2" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
 <text x="465.0" y="249.8" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">12</text>
-<text x="465.0" y="314.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5x</text>
-<text x="310.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">same run, four playback speeds</text>
+<text x="465.0" y="314.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5 min/s</text>
+<text x="465.0" y="330.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">300x real speed</text>
+<text x="310.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">same run, four playback speeds (simulated minutes per second)</text>
 </svg>

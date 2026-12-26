@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" role="img">
-<title>Animation speed against simulation speed for the 15 minute bank trace shown in 3 wall-clock seconds: the playback runs 5 times simulation speed, so each simulation minute takes 0.2 wall seconds and a slow-motion replay of the 5 minute service segment would stretch it</title>
+<title>Animation speed against simulation speed for the 15 minute bank trace shown in 3 wall-clock seconds: the playback shows 5 simulated minutes every second, which is 300 times real speed, so each simulated minute takes 0.2 seconds and the 5 minute service segment takes 1 second</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <line x1="90.0" y1="40.0" x2="90.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
 <text x="90.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
@@ -23,6 +23,7 @@
 <text x="44.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 130.0)">wall-clock seconds shown</text>
 <path d="M 90.0 220.0 L 530.0 40.0" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
 <circle cx="236.7" cy="160.0" r="4.5" fill="#dc2626" stroke="#ffffff"/>
-<text x="245.5" y="145.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">service segment: 5 sim-min in 1 wall-s</text>
-<text x="310.0" y="88.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">slope = 5x speed</text>
+<text x="371.6" y="175.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">service segment: 5 sim-min in 1 wall-s</text>
+<text x="224.9" y="82.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5 simulated minutes per second</text>
+<text x="224.9" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">= 300x real speed</text>
 </svg>

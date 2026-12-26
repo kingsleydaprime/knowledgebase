@@ -124,7 +124,7 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 ## Worked example 2 continued: frozen between jumps
 <!-- bite: 299de21a-10b9-4034-be9f-44f6b011aad0 -->
 
-**Put in the values:** index $0$ on $[0, 3)$, $1$ on $[3, 5)$, $2$ on $[5, 10)$, $3$ from $10$ on. The trace is flat between events — proof, in one picture, that playback speed cannot create movement the calendar did not schedule: at $5\times$ playback the flat stretches simply pass faster.
+**Put in the values:** index $0$ on $[0, 3)$, $1$ on $[3, 5)$, $2$ on $[5, 10)$, $3$ from $10$ on. The trace is flat between events — proof, in one picture, that playback speed cannot create movement the calendar did not schedule: at $5$ simulated minutes per second the flat stretches simply pass faster.
 
 ## Seeing worked example 2
 <!-- bite: cfc1e574-433d-4d7d-b4ea-8afd2d602b92 -->
@@ -134,14 +134,22 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 ## Worked example 3: what drives the shapes, and at what speed?
 <!-- bite: 10d51555-fe64-45db-a93d-332302725e64 -->
 
-**Formula.** Playback speed $=$ simulation time shown $/$ wall‑clock time; shape updates fire only at simulation events.
+**A replay shows $45$ simulated minutes in $15$ seconds. How fast is it, and what does the speed leave alone?**
 
-**Knowns:** a $45$‑simulation‑minute replay in $15$ wall‑clock seconds. **Want:** the speed factor, and what does not change when the speed does $=?$
+**What we know:** simulated time $= 45$ minutes, showing time $= 15$ seconds. **What we want:** playback speed $= ?$
+
+$$\begin{aligned}
+\text{Playback speed} &= \frac{\text{simulated time}}{\text{showing time}} &&\text{put the values in} \\
+&= \frac{45}{15} &&\text{divide} \\
+&= \mathbf{3 \text{ simulated minutes per second}}
+\end{aligned}$$
+
+Three minutes is $180$ seconds, so this is $180\times$ real speed.
 
 ## Worked example 3 continued: faster viewing, same jumps
 <!-- bite: 9add9445-ade7-4f5e-99eb-35dece81b2fd -->
 
-**Put in the values:** speed $= 45/15 = \mathbf{3\times}$. Every shape still jumps at its own event time ($3$, $5$, $10$ in the bank trace, scaled by the same factor); only the wall‑clock spacing between jumps shrinks. Changing playback is changing the viewer's clock, never the model's.
+Every shape still jumps at its own event time: $3$, $5$ and $10$ minutes in the bank trace. Only the time that we sit and wait between two jumps gets shorter. Changing the playback speed changes the viewer's clock, never the model's.
 
 ## Seeing worked example 3
 <!-- bite: db3a2676-4ff1-4a9f-b4c5-3aef714026f1 -->
@@ -153,7 +161,7 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 
 1. **Claiming a Proof Animation run that never happened.** Proof Animation is not installed in this vault; frames here are labelled schematic traces, and the check is Python.
 2. **Gliding shapes between events.** A shape sliding Queue → Service over minutes invents positions; updates jump at seizure events (worked example 2).
-3. **Confusing playback speed with model speed.** Worked example 3's $3\times$ changes viewing only; waits in simulation minutes are untouched.
+3. **Confusing playback speed with model speed.** Worked example 3's $3$ simulated minutes per second changes viewing only; waits in simulation minutes are untouched.
 4. **Presenting schematics as screenshots.** Every picture in this lesson says schematic trace, not screenshot — keep that label attached when reusing them.
 5. **Animating before the events are verified.** A shape logic written before the trace is checked can picture the wrong move beautifully ([[systems-simulation/44-animating-simulation-models|lesson 44]]'s catch).
 6. **Inventing Proof Animation details.** No menu, syntax, file format or version claim is made anywhere in this lesson; only the paradigm is taught.
@@ -163,7 +171,7 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 
 - **Proof Animation itself is not run here.** No installation, interface or syntax claim is made; the runnable check is Python position logic, labelled as such.
 - **Schematic frames are not evidence.** They picture the asserted trace (worked examples 1–2); correctness still comes from the statistics and checks of [[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]].
-- **Speed is presentation.** Playback factors (worked example 3) must be stated beside any shown animation, or waits are misjudged by the viewing clock.
+- **Speed is presentation.** Playback speeds (worked example 3) must be stated beside any shown animation, or waits are misjudged by the viewing clock.
 
 ## Check your understanding
 <!-- bite: 5448e029-00bc-4e9d-a7f8-d564cfc47d44 -->
@@ -225,12 +233,20 @@ Try each one before you open the answer.
 
 Trace and sketch first, then type the answer, on each one.
 
-1. <!-- q: exact id="705de4e4" answer="3" accept="3x|3×" -->
-   A $45$‑simulation‑minute replay is shown in $15$ wall‑clock seconds. What is the playback speed factor?
+1. <!-- q: exact id="705de4e4" answer="3" -->
+   A $45$‑simulation‑minute replay is shown in $15$ wall‑clock seconds. What is the playback speed, in simulated minutes per second?
 
    <details><summary>Answer</summary>
 
-   Formula: speed $= 45/15 = \mathbf{3\times}$ (worked example 3), changing only the viewing clock.
+   **What we know:** simulated time $= 45$ minutes, showing time $= 15$ seconds. **What we want:** playback speed $= ?$
+
+   $$\begin{aligned}
+   \text{Playback speed} &= \frac{\text{simulated time}}{\text{showing time}} &&\text{put the values in} \\
+   &= \frac{45}{15} &&\text{divide} \\
+   &= \mathbf{3 \text{ simulated minutes per second}}
+   \end{aligned}$$
+
+   Only the viewing clock changes.
 
    </details>
 
@@ -259,11 +275,11 @@ Trace and sketch first, then type the answer, on each one.
    </details>
 
 4. <!-- q: open id="067f457b" -->
-   A presenter slows a Proof‑style replay to $0.5\times$ so a $2$‑minute wait "looks long and important". What has actually changed, and what must still be quoted beside the slowed picture?
+   A presenter slows a Proof‑style replay to $0.5$ simulated minutes per second so a $2$‑minute wait "looks long and important". What has actually changed, and what must still be quoted beside the slowed picture?
 
    <details><summary>Answer</summary>
 
-   Only the viewing clock changed: at $0.5\times$ each simulation minute takes $2$ wall seconds, so the wait occupies $4$ wall seconds of screen time while remaining a $2$‑minute wait in the model. The slowed playback factor must be stated beside the picture, or the audience judges patience by the player rather than the system (worked example 3).
+   Only the viewing clock changed: at $0.5$ simulated minutes per second each simulation minute takes $2$ wall seconds, so the wait occupies $4$ wall seconds of screen time while remaining a $2$‑minute wait in the model. The playback speed must be stated beside the picture, or the audience judges patience by the player rather than the system (worked example 3).
 
    </details>
 
@@ -280,7 +296,7 @@ Paper‑trace first, then run the check, on new numbers: one server, arrivals at
 ## Before moving on
 <!-- bite: c2779707-db56-4b66-9181-3441098f8b95 -->
 
-You can read schematic frames against the event trace, compute playback factors, and say plainly that Proof Animation itself was not run. **Next:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]]: systems that change smoothly, stepped by differential equations.
+You can read schematic frames against the event trace, compute playback speeds, and say plainly that Proof Animation itself was not run. **Next:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]]: systems that change smoothly, stepped by differential equations.
 
 ## Related
 <!-- bite: 7dec289a-2112-4bc1-9ea2-782d71469d6d -->

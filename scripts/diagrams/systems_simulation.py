@@ -3251,16 +3251,17 @@ def ss42_anim_frames():
     s.save('ss-42-anim-frames.svg', OUT)
 
 def ss42_speed_scale():
-    assert close(15 / 3, 5)
+    assert close(15 / 3, 5) and close(15 * 60 / 3, 300)
     s = Svg(640, 280, 'Animation speed against simulation speed for the 15 minute bank trace shown in 3 wall-clock '
-                      'seconds: the playback runs 5 times simulation speed, so each simulation minute takes 0.2 '
-                      'wall seconds and a slow-motion replay of the 5 minute service segment would stretch it')
+                      'seconds: the playback shows 5 simulated minutes every second, which is 300 times real speed, so '
+                      'each simulated minute takes 0.2 seconds and the 5 minute service segment takes 1 second')
     p = Plot(s, 90, 40, 440, 180, 0, 15, 0, 3)
     p.axes([0, 5, 10, 15], [0, 1, 2, 3], 'simulation minutes', 'wall-clock seconds shown')
     p.curve([(0, 0), (15, 3)], PIX, width=2.5)
     p.dot(5, 1, TRUE)
-    s.text(*p.P(5.3, 1.25), 'service segment: 5 sim-min in 1 wall-s', size=11, color=TRUE, weight='bold')
-    s.text(*p.P(7.5, 2.2), 'slope = 5x speed', size=12, weight='bold')
+    s.text(*p.P(9.6, 0.75), 'service segment: 5 sim-min in 1 wall-s', size=11, color=TRUE, weight='bold')
+    s.text(*p.P(4.6, 2.3), '5 simulated minutes per second', size=12, weight='bold')
+    s.text(*p.P(4.6, 2.0), '= 300x real speed', size=12, weight='bold')
     s.save('ss-42-speed-scale.svg', OUT)
 
 def ss42_verify_catch():
@@ -3303,20 +3304,23 @@ def ss43_software_map():
               rankdir='LR')
 
 def ss43_speed_controls():
-    vals = [('0.5x slow', 120, TRUE), ('1x real', 60, PIX), ('3x', 20, PIX), ('5x', 12, ACCENT)]
+    vals = [('0.5 min/s', 120, TRUE, '30x'), ('1 min/s', 60, PIX, '60x'), ('3 min/s', 20, PIX, '180x'), ('5 min/s', 12, ACCENT, '300x')]
+    assert [round(s * 60) for s in (0.5, 1, 3, 5)] == [30, 60, 180, 300]
     assert [round(60 / s, 1) for s in (0.5, 1, 3, 5)] == [120.0, 60.0, 20.0, 12.0]
-    s = Svg(620, 360, 'Wall-clock seconds needed to play a 60 simulation-minute run at four playback speeds: slow '
-                      'motion at half speed takes 120 seconds, real speed 60, triple speed 20, and five times 12')
+    s = Svg(620, 360, 'Wall-clock seconds needed to play a 60 simulation-minute run at four playback speeds: '
+                      '120 seconds at half a simulated minute per second, 60 at 1, 20 at 3, and 12 at 5 simulated '
+                      'minutes per second')
     p = Plot(s, 80, 40, 440, 240, 0, 4, 0, 130)
     p.axes([0, 1, 2, 3], [0, 60, 120], '', 'wall seconds for 60 sim-min')
-    for i, (lab, v, col) in enumerate(vals):
+    for i, (lab, v, col, real) in enumerate(vals):
         x0, _ = p.P(i + 0.15, 0)
         x1, _ = p.P(i + 0.85, 0)
         _, yt = p.P(0, v)
         s.rect(x0, yt, x1 - x0, p.top + p.h - yt, col, opacity=0.85)
         s.text((x0 + x1) / 2, yt - 8, str(v), size=12, weight='bold', color=col)
-        s.text((x0 + x1) / 2, p.top + p.h + 34, lab, size=11)
-    s.text(310, 24, 'same run, four playback speeds', size=13, weight='bold')
+        s.text((x0 + x1) / 2, p.top + p.h + 34, lab, size=12, weight='bold')
+        s.text((x0 + x1) / 2, p.top + p.h + 50, real + ' real speed', size=11)
+    s.text(310, 24, 'same run, four playback speeds (simulated minutes per second)', size=13, weight='bold')
     s.save('ss-43-speed-controls.svg', OUT)
 
 def ss43_choice_flow():

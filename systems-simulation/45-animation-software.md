@@ -14,7 +14,7 @@ You should have read [[systems-simulation/44-animating-simulation-models|44 — 
 After this lesson you will be able to:
 
 1. describe how animation software sits on a model: shared logic, picture layer, playback;
-2. compute playback wall‑clock times at different speed factors;
+2. compute playback wall‑clock times at different playback speeds;
 3. choose between integrated, standalone‑replay and report‑only support by how tightly each is coupled to the events.
 
 ## What animation software is
@@ -35,7 +35,7 @@ Animation software choices are those three relationships to the run. **Where the
 1. **Integrated animation:** This is animation driven by the same engine and event calendar as the model, so frames cannot drift from events.
 2. **Standalone animation:** This is a separate replay driven by a logged event list, faithful only when that log is complete.
 3. **Entity picture:** This is the marker drawn for an entity, positioned by state: waiting, in service, leaving.
-4. **Playback speed:** This is wall‑clock seconds taken per simulation time shown, stated as a factor such as $3\times$.
+4. **Playback speed:** This is how much simulated time passes on the screen in one second, such as $3$ simulated minutes per second. It can also be compared with real speed: $3$ minutes is $180$ seconds, so that is $180\times$.
 
 ## Terms used in animation software: control
 <!-- bite: d6aaf79f-8c23-4318-80ad-ee5d270c8e6c -->
@@ -110,19 +110,44 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 ## Worked example 2: the same hour at four playback speeds
 <!-- bite: 1f0e3ca0-f022-49bd-8963-7ace20f4d7eb -->
 
-**Formula.** Wall‑clock time $=$ simulation time $/$ playback factor.
+**A run covers $60$ simulated minutes. How long does it take to show at $5$ simulated minutes per second?**
 
-**Knowns:** a $60$‑simulation‑minute run. **Want:** wall time at $0.5\times$, $1\times$, $3\times$, $5\times \; = ?$
+**What we know:** simulated time $= 60$ minutes, playback speed $= 5$ simulated minutes per second. **What we want:** showing time $= ?$
 
-## Worked example 2 continued: twenty seconds of lunchtime
+$$\begin{aligned}
+\text{Showing time} &= \frac{\text{simulated time}}{\text{playback speed}} &&\text{put the values in} \\
+&= \frac{60}{5} &&\text{divide} \\
+&= \mathbf{12 \text{ seconds}}
+\end{aligned}$$
+
+And how many times real speed is that? At real speed, $1$ simulated second takes $1$ second to show, so change the minutes to seconds:
+
+$$\begin{aligned}
+\text{Times real speed} &= \text{simulated minutes per second} \times 60 &&\text{put the value in} \\
+&= 5 \times 60 &&\text{multiply} \\
+&= \mathbf{300\times}
+\end{aligned}$$
+
+## Worked example 2 continued: twelve seconds of lunchtime
 <!-- bite: 048d2ce5-ed80-4737-a5f3-7a9bb8d0e366 -->
 
-**Put in the values:** $60/0.5 = \mathbf{120}$ wall seconds in slow motion; $60/1 = \mathbf{60}$ at real speed; $60/3 = \mathbf{20}$ at $3\times$; $60/5 = \mathbf{12}$ at $5\times$. A manager shown the lunchtime peak at $5\times$ watches $12$ seconds of a queue that held customers for real minutes — state the factor, or the playback has edited the evidence.
+The other speeds are worked in the same way:
+
+| Playback speed (simulated minutes per second) | Times real speed | Showing time for $60$ minutes |
+| :-: | :-: | :-: |
+| $0.5$ | $30\times$ | $120$ seconds |
+| $1$ | $60\times$ | $60$ seconds |
+| $3$ | $180\times$ | $20$ seconds |
+| $5$ | $300\times$ | $12$ seconds |
+
+All four are much faster than real life. At **real speed**, $60$ simulated minutes take $60$ minutes to show.
+
+A manager who watches the lunchtime rush at $5$ simulated minutes per second sees $12$ seconds of a queue that held customers for real minutes. State the speed, or the playback has edited the evidence.
 
 ## Seeing worked example 2
 <!-- bite: e3452b15-552a-405d-ab0f-982c4d16c302 -->
 
-![Wall-clock seconds needed to play a 60 simulation-minute run at four playback speeds: slow motion at half speed takes 120 seconds, real speed 60, triple speed 20, and five times 12.](images/ss-43-speed-controls.svg)
+![Wall-clock seconds needed to play a 60 simulation-minute run at four playback speeds: 120 seconds at half a simulated minute per second, 60 at 1, 20 at 3, and 12 at 5 simulated minutes per second.](images/ss-43-speed-controls.svg)
 
 ## Worked example 3: integrated, standalone, or reports only?
 <!-- bite: e55c1263-d037-44e4-9dfc-38685523ac6c -->
@@ -142,7 +167,7 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 <!-- bite: cb578556-c5cb-4ba8-9e31-c3d81b484ab0 -->
 
 1. **Claiming a package run that never happened.** No animation software is installed in this vault; the honest checks are the labelled Python state logic and the formula comparisons.
-2. **Confusing playback speed with simulation speed.** Worked example 2's $5\times$ changes no event time; forgetting the factor misreads every wait.
+2. **Confusing playback speed with simulation speed.** Worked example 2's $5$ simulated minutes per second changes no event time; forgetting the speed misreads every wait.
 3. **Trusting standalone replay with a partial log.** A lost arrival in the log is a customer who never appears on screen, however smooth the replay.
 4. **Calling charts animation.** Reports‑only output (worked example 3) has no entity pictures and cannot show a frame‑by‑frame verification catch.
 5. **Letting pictures drift from states.** Integrated coupling prevents drift by construction; any manual picture move must be re‑checked against the calendar ([[systems-simulation/44-animating-simulation-models|lesson 44]]).
@@ -153,7 +178,7 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 
 - **No animation software is run in this lesson.** Integrated, standalone and report‑only are taught as couplings, with Python state checks instead of any package's renderer.
 - **Coupling guarantees consistency, not correctness.** Integrated frames match the events by construction (worked example 1); whether those events match reality is validation's job ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]]).
-- **Playback is presentation.** Speed factors (worked example 2) must travel with any shown animation, or the audience's judgement is edited by the player.
+- **Playback is presentation.** The playback speed (worked example 2) must travel with any shown animation, or the audience's judgement is edited by the player.
 
 ## Check your understanding
 <!-- bite: b30f3758-6776-42db-86be-88d02e26a8cf -->
@@ -166,7 +191,7 @@ Try each one before you open the answer.
    - [ ] Standalone replay; the pictures are independent films
    - [x] Integrated animation; frames cannot drift from the events that fired them
    - [ ] Reports only; no pictures exist
-   - [ ] Playback at $1\times$ speed always
+   - [ ] Playback at real speed always
 
    <details><summary>Answer</summary>
 
@@ -175,11 +200,17 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: exact id="bacf9a46" answer="20" -->
-   A $60$‑simulation‑minute run is played at $3\times$ speed. How many wall‑clock seconds does it take?
+   A $60$‑simulation‑minute run is played at $3$ simulated minutes per second. How many wall‑clock seconds does it take?
 
    <details><summary>Answer</summary>
 
-   Formula: wall time $= 60/3 = \mathbf{20}$ seconds (worked example 2's $3\times$ bar).
+   **What we know:** simulated time $= 60$ minutes, playback speed $= 3$ simulated minutes per second. **What we want:** showing time $= ?$
+
+   $$\begin{aligned}
+   \text{Showing time} &= \frac{\text{simulated time}}{\text{playback speed}} &&\text{put the values in} \\
+   &= \frac{60}{3} &&\text{divide} \\
+   &= \mathbf{20 \text{ seconds}}
+   \end{aligned}$$
 
    </details>
 
@@ -216,20 +247,34 @@ Try each one before you open the answer.
 Speeds and states first, on each calculable one.
 
 1. <!-- q: exact id="7fde1639" answer="12" -->
-   A $60$‑simulation‑minute run is played at $5\times$ speed. How many wall‑clock seconds does it take?
+   A $60$‑simulation‑minute run is played at $5$ simulated minutes per second. How many wall‑clock seconds does it take?
 
    <details><summary>Answer</summary>
 
-   Formula: wall time $= 60/5 = \mathbf{12}$ seconds (worked example 2's fastest bar).
+   **What we know:** simulated time $= 60$ minutes, playback speed $= 5$ simulated minutes per second. **What we want:** showing time $= ?$
+
+   $$\begin{aligned}
+   \text{Showing time} &= \frac{\text{simulated time}}{\text{playback speed}} &&\text{put the values in} \\
+   &= \frac{60}{5} &&\text{divide} \\
+   &= \mathbf{12 \text{ seconds}}
+   \end{aligned}$$
 
    </details>
 
 2. <!-- q: exact id="14e24eed" answer="120" -->
-   The same $60$‑minute run is replayed in slow motion at $0.5\times$ speed. How many wall‑clock seconds does it take?
+   A $60$‑simulation‑minute run is replayed more slowly, at $0.5$ simulated minutes per second. How many wall‑clock seconds does it take?
 
    <details><summary>Answer</summary>
 
-   Formula: wall time $= 60/0.5 = \mathbf{120}$ seconds — slow motion doubles the showing time, as the first bar of worked example 2 shows.
+   **What we know:** simulated time $= 60$ minutes, playback speed $= 0.5$ simulated minutes per second. **What we want:** showing time $= ?$
+
+   $$\begin{aligned}
+   \text{Showing time} &= \frac{\text{simulated time}}{\text{playback speed}} &&\text{put the values in} \\
+   &= \frac{60}{0.5} &&\text{divide} \\
+   &= \mathbf{120 \text{ seconds}}
+   \end{aligned}$$
+
+   This is slower than the others, but it is still $30\times$ real speed.
 
    </details>
 
@@ -239,7 +284,7 @@ Speeds and states first, on each calculable one.
    - [ ] Playback was too fast
    - [x] The logged event list fed to the replay is incomplete, so $20$ arrivals never appear on screen
    - [ ] The sink block was missing
-   - [ ] The speed factor was $5\times$
+   - [ ] The replay ran at $5$ simulated minutes per second
 
    <details><summary>Answer</summary>
 
@@ -264,7 +309,7 @@ Paper‑trace first, then run the check, on new numbers: one server, arrivals at
 1. By hand: write each entity's picture state at $t = 0$, $2$, $3$, $6$, $9$ (waiting / in service / left / not arrived).
 2. In Python: reuse the runnable check's logic with these lists and sample times, printing each state.
 
-**Done when** hand trace and program agree at every sampled time — in particular entity 2 is waiting at $t = 2$, in service at $t = 3$, and left by $t = 6$ — and you can state the playback factor you would quote beside any animation of this run.
+**Done when** hand trace and program agree at every sampled time — in particular entity 2 is waiting at $t = 2$, in service at $t = 3$, and left by $t = 6$ — and you can state the playback speed you would quote beside any animation of this run.
 
 ## Before moving on
 <!-- bite: 641ef384-1bfd-4eeb-8bb0-0be67408b93b -->

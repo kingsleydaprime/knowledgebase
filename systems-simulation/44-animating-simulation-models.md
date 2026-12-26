@@ -35,7 +35,7 @@ Animation is the replay for a simulation run: events are the notebook, pictures 
 1. **Animation:** This is the pictorial run of a model, entity pictures moving through states as events fire.
 2. **Entity picture:** This is the marker drawn for an entity, shown in a waiting position, at a server, or leaving, by state.
 3. **Frame:** This is the picture at one simulation instant, tied to the event just fired — frames below are schematic traces, not screenshots.
-4. **Animation speed:** This is playback wall‑clock time per simulation time, such as $5\times$ when $15$ simulation minutes pass in $3$ wall seconds.
+4. **Animation speed:** This is how much simulated time passes on the screen in one second. When $15$ simulated minutes pass in $3$ seconds, the speed is $5$ simulated minutes per second, which is $300\times$ real speed.
 
 ## Terms used in animating simulation models: uses
 <!-- bite: 5750cda6-d296-4180-85c6-b2e55cd0f8ac -->
@@ -118,19 +118,43 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 ## Worked example 2: how fast is the replay?
 <!-- bite: 7ac06843-bd43-40c9-a066-15cc9e93ad94 -->
 
-**Formula.** Playback speed $=$ simulation time shown $/$ wall‑clock time taken.
+**The $15$‑minute bank trace is shown in $3$ seconds. How fast is the replay?**
 
-**Knowns:** the $15$‑minute bank trace is shown in $3$ wall‑clock seconds. **Want:** the speed factor, and the wall time for the $5$‑minute service segment $=?$
+**What we know:** simulated time $= 15$ minutes, showing time $= 3$ seconds. **What we want:** playback speed $= ?$, times real speed $= ?$
 
-## Worked example 2 continued: five times too fast to feel
+$$\begin{aligned}
+\text{Playback speed} &= \frac{\text{simulated time}}{\text{showing time}} &&\text{put the values in} \\
+&= \frac{15 \text{ minutes}}{3 \text{ seconds}} &&\text{divide} \\
+&= \mathbf{5 \text{ simulated minutes per second}}
+\end{aligned}$$
+
+At real speed, $1$ simulated second takes $1$ second to show. So change the minutes to seconds, to see how many times faster this is:
+
+$$\begin{aligned}
+\text{Times real speed} &= \text{simulated minutes per second} \times 60 &&\text{put the value in} \\
+&= 5 \times 60 &&\text{multiply} \\
+&= \mathbf{300\times}
+\end{aligned}$$
+
+## Worked example 2 continued: too fast to feel
 <!-- bite: 70fa049d-141e-4ebf-9b12-2a7b9a2e43b5 -->
 
-**Put in the values:** speed $= 15/3 = \mathbf{5\times}$ simulation speed. Each simulation minute occupies $3/15 = 0.2$ wall seconds, so customer 2's $2$‑minute wait flashes past in $0.4$ wall seconds — invisible to a viewer judging patience by feel. Slow‑motion replay of just that segment stretched over $2$ wall seconds runs at $2.5\times$ and makes the wait visible. Always state the speed beside any animated claim, or the replay lies by pacing.
+**Customer 2 waits $2$ minutes. How long is that wait on the screen?**
+
+**What we know:** wait $= 2$ simulated minutes, playback speed $= 5$ simulated minutes per second. **What we want:** showing time $= ?$
+
+$$\begin{aligned}
+\text{Showing time} &= \frac{\text{simulated time}}{\text{playback speed}} &&\text{put the values in} \\
+&= \frac{2}{5} &&\text{divide} \\
+&= \mathbf{0.4 \text{ seconds}}
+\end{aligned}$$
+
+Nobody can judge a customer's patience from $0.4$ seconds. If we stretch the same wait over $2$ seconds, that part plays at $1$ simulated minute per second. That is still $60\times$ real speed, but now the wait can be seen. Always write the speed beside an animation, with its unit.
 
 ## Seeing worked example 2
 <!-- bite: a934b04b-df6e-4ff7-89b0-ca69dd3b7b87 -->
 
-![Animation speed against simulation speed for the 15 minute bank trace shown in 3 wall-clock seconds: the playback runs 5 times simulation speed, so each simulation minute takes 0.2 wall seconds and a slow-motion replay of the 5 minute service segment would stretch it.](images/ss-42-speed-scale.svg)
+![Animation speed against simulation speed for the 15 minute bank trace shown in 3 wall-clock seconds: the playback shows 5 simulated minutes every second, which is 300 times real speed, so each simulated minute takes 0.2 seconds and the 5 minute service segment takes 1 second.](images/ss-42-speed-scale.svg)
 
 ## Worked example 3: the frame that disagrees
 <!-- bite: 96e2fb30-6e8d-48ef-bd04-360387026116 -->
@@ -150,7 +174,7 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 <!-- bite: 38e76e77-9fca-4631-a9f7-eb52e2cd9f93 -->
 
 1. **Claiming a rendered animation that never happened.** No animation software is installed here; every picture in this lesson is a labelled schematic trace from the asserted event numbers.
-2. **Reading wall‑clock feelings as simulation facts.** At $5\times$ speed (worked example 2) waits vanish; always state the playback factor.
+2. **Reading wall‑clock feelings as simulation facts.** At $5$ simulated minutes per second (worked example 2) waits vanish; always state the playback speed.
 3. **Trusting a smooth run as validation.** Plausible motion can carry wrong distributions; [[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]]'s checks decide correctness, not the replay.
 4. **Interpolating states between events.** Frames change at events (worked example 1); an entity gliding slowly to the teller invents a state the calendar never scheduled.
 5. **Animating before verifying the logic.** Worked example 3's wrong frame came from picture logic written before it was checked against the trace.
@@ -160,7 +184,7 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 <!-- bite: 0e02f124-701f-4d38-9517-3f5c6ede7009 -->
 
 - **No animation software is run in this lesson.** The frames are schematic traces generated from the event numbers by the diagram script; the runnable check is Python state logic, labelled as such.
-- **Speed distorts judgement.** Playback compresses waits and stretches nothing honestly unless the factor is stated (worked example 2).
+- **Speed distorts judgement.** Playback compresses waits and stretches nothing honestly unless the speed is stated (worked example 2).
 - **Animation inherits the model's errors.** A wrong service distribution animates just as smoothly as a right one; formula and data checks ([[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]]) are the arbiters.
 
 ## Check your understanding
@@ -183,11 +207,19 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: exact id="5ad8dd6c" answer="5" -->
-   A $15$‑simulation‑minute bank day is shown in $3$ wall‑clock seconds. What is the playback speed factor?
+   A $15$‑simulation‑minute bank day is shown in $3$ wall‑clock seconds. What is the playback speed, in simulated minutes per second?
 
    <details><summary>Answer</summary>
 
-   Formula: speed $= 15/3 = \mathbf{5\times}$ simulation speed — each simulation minute takes $0.2$ wall seconds (worked example 2).
+   **What we know:** simulated time $= 15$ minutes, showing time $= 3$ seconds. **What we want:** playback speed $= ?$
+
+   $$\begin{aligned}
+   \text{Playback speed} &= \frac{\text{simulated time}}{\text{showing time}} &&\text{put the values in} \\
+   &= \frac{15}{3} &&\text{divide} \\
+   &= \mathbf{5 \text{ simulated minutes per second}}
+   \end{aligned}$$
+
+   That is $300\times$ real speed, because $5$ minutes is $300$ seconds.
 
    </details>
 
@@ -214,7 +246,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   First, speed: at $5\times$ playback a $2$‑minute wait lasts $0.4$ wall seconds, so felt patience is the playback factor talking, not the system (worked example 2). Second, one run is one random sample: the run shown may be a lucky day, and [[systems-simulation/36-output-analysis|lesson 36]] requires replications with intervals before any staffing conclusion. The animation also says nothing by itself about whether its distributions match reality.
+   First, speed: at $5$ simulated minutes per second a $2$‑minute wait lasts $0.4$ seconds, so felt patience is the playback speed talking, not the system (worked example 2). Second, one run is one random sample: the run shown may be a lucky day, and [[systems-simulation/36-output-analysis|lesson 36]] requires replications with intervals before any staffing conclusion. The animation also says nothing by itself about whether its distributions match reality.
 
    </details>
 
@@ -223,12 +255,20 @@ Try each one before you open the answer.
 
 Trace first, then type the answer, on each calculable one.
 
-1. <!-- q: exact id="85244228" answer="3" accept="3x|3×" -->
-   A $60$‑simulation‑minute run is played back in $20$ wall‑clock seconds. What is the playback speed factor?
+1. <!-- q: exact id="85244228" answer="3" -->
+   A $60$‑simulation‑minute run is played back in $20$ wall‑clock seconds. What is the playback speed, in simulated minutes per second?
 
    <details><summary>Answer</summary>
 
-   Formula: speed $= 60/20 = \mathbf{3\times}$ — each simulation minute gets one third of a wall second.
+   **What we know:** simulated time $= 60$ minutes, showing time $= 20$ seconds. **What we want:** playback speed $= ?$
+
+   $$\begin{aligned}
+   \text{Playback speed} &= \frac{\text{simulated time}}{\text{showing time}} &&\text{put the values in} \\
+   &= \frac{60}{20} &&\text{divide} \\
+   &= \mathbf{3 \text{ simulated minutes per second}}
+   \end{aligned}$$
+
+   That is $180\times$ real speed. Each simulated minute gets one third of a second.
 
    </details>
 
@@ -293,4 +333,4 @@ You can read animation frames against the event trace, state the playback distor
 
 Planned from the SSG 529 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — animation's verification and communication jobs taught on [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s bank trace (frames at $t = 0, 3, 5, 10$), playback‑speed distortion computed ($15$ simulation minutes in $3$ wall seconds $= 5\times$), and a wrong‑frame verification catch, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematic traces. No animation software is installed or run anywhere in the lesson; the runnable Python check of customer 2's states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — animation's verification and communication jobs taught on [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s bank trace (frames at $t = 0, 3, 5, 10$), playback‑speed distortion computed ($15$ simulation minutes in $3$ wall seconds is $5$ simulated minutes per second, or $300\times$ real speed; corrected 2026-12-26), and a wrong‑frame verification catch, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematic traces. No animation software is installed or run anywhere in the lesson; the runnable Python check of customer 2's states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.
