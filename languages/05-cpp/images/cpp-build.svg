@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" width="620" height="330" role="img">
+<title>The build pipeline: CMakeLists describes targets, CMake configures Makefiles or Ninja files, compilation produces objects and libraries, linking makes the program, and ctest runs the registered tests; warnings, sanitizers and clang-tidy check around every step</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="310.0" y="34.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">describe once, generate the build, let the tools check  (verified)</text>
+<rect x="16.0" y="64.0" width="128.0" height="84.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="80.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">describe</text>
+<text x="80.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">CMakeLists</text>
+<text x="80.0" y="132.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">targets + options</text>
+<line x1="144.0" y1="106.0" x2="156.0" y2="106.0" stroke="#1f2933" stroke-width="2"/>
+<text x="150.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&gt;</text>
+<rect x="156.0" y="64.0" width="128.0" height="84.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="220.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">configure</text>
+<text x="220.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cmake -B build</text>
+<text x="220.0" y="132.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Make or Ninja files</text>
+<line x1="284.0" y1="106.0" x2="296.0" y2="106.0" stroke="#1f2933" stroke-width="2"/>
+<text x="290.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&gt;</text>
+<rect x="296.0" y="64.0" width="128.0" height="84.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="360.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">compile</text>
+<text x="360.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">g++ -Wall -Wextra</text>
+<text x="360.0" y="132.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">objects + libraries</text>
+<line x1="424.0" y1="106.0" x2="436.0" y2="106.0" stroke="#1f2933" stroke-width="2"/>
+<text x="430.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&gt;</text>
+<rect x="436.0" y="64.0" width="128.0" height="84.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="500.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">link + test</text>
+<text x="500.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">app + ctest</text>
+<text x="500.0" y="132.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">all passing</text>
+<line x1="564.0" y1="106.0" x2="576.0" y2="106.0" stroke="#1f2933" stroke-width="2"/>
+<text x="570.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&gt;</text>
+<rect x="90.0" y="186.0" width="440.0" height="56.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="310.0" y="210.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">checks around every step: warnings, UBSan, _GLIBCXX_DEBUG, clang-tidy</text>
+<text x="310.0" y="230.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">verified here: app printed its greeting, ctest 1 passed, warnings fired by name</text>
+<text x="310.0" y="282.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">modern CMake is target-based: PRIVATE builds this target, PUBLIC inherits</text>
+</svg>

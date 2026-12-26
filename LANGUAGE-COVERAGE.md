@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**44 of 1419 single-language lessons have a companion.**
+**44 of 1427 single-language lessons have a companion.**
 
-By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 · frontend 38 · mathematics 34 · how-computers-work 33 · practicals 33 · control-theory 32 · databases 29 · cybersecurity 15 · ai-engineering 15 · artificial-intelligence 14 · mechatronics 12 · operations-research 12 · devops 10 · build-your-own-shit 10 · computer-graphics 10 · architecture 9 · os 9 · computer-architecture 9 · embedded 9 · concepts 8 · systems-simulation 8 · programming-fundamentals 7 · old-unilag-systems-engineering 5 · tools 5 · web3 5 · data-science 4 · mobile 4 · networking 3 · compilers 3 · digital-signal-processing 3 · programming-language-theory 2 · research 2 · ai-automation 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 · frontend 38 · mathematics 34 · control-theory 33 · how-computers-work 33 · practicals 33 · databases 29 · cybersecurity 15 · ai-engineering 15 · artificial-intelligence 14 · mechatronics 12 · operations-research 12 · computer-graphics 11 · devops 10 · build-your-own-shit 10 · architecture 9 · os 9 · computer-architecture 9 · embedded 9 · concepts 8 · systems-simulation 8 · programming-fundamentals 7 · old-unilag-systems-engineering 5 · tools 5 · web3 5 · data-science 4 · mobile 4 · networking 3 · compilers 3 · digital-signal-processing 3 · robotics 3 · unilag-ccmas-systems-engineering 3 · programming-language-theory 2 · research 2 · ai-automation 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -896,10 +896,12 @@ By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 ·
 | other | [[computer-graphics/18-chaikins-algorithm\|computer-graphics/18-chaikins-algorithm]] | Python | — |
 | other | [[computer-graphics/22-curves-4\|computer-graphics/22-curves-4]] | Python | — |
 | other | [[computer-graphics/27-procedural-modelling\|computer-graphics/27-procedural-modelling]] | Python | — |
+| other | [[computer-graphics/48-graphics-api-programming\|computer-graphics/48-graphics-api-programming]] | Python | — |
 | other | [[concepts/01-best-practices/08-data-migrations\|concepts/01-best-practices/08-data-migrations]] | TS/JS | — |
 | other | [[control-theory/108-absolute-stability-1\|control-theory/108-absolute-stability-1]] | Python | — |
 | other | [[control-theory/109-absolute-stability-2\|control-theory/109-absolute-stability-2]] | Python | — |
 | other | [[control-theory/110-envelope-methods\|control-theory/110-envelope-methods]] | Python | — |
+| other | [[control-theory/119-intelligent-controllers\|control-theory/119-intelligent-controllers]] | Python | — |
 | other | [[control-theory/12-modelling-10\|control-theory/12-modelling-10]] | Python | — |
 | other | [[control-theory/22-time-response-4\|control-theory/22-time-response-4]] | Python | — |
 | other | [[control-theory/24-stability-2\|control-theory/24-stability-2]] | Python | — |
@@ -1417,6 +1419,9 @@ By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 ·
 | other | [[programming-language-theory/06-curry-howard-and-proofs\|programming-language-theory/06-curry-howard-and-proofs]] | Rust | — |
 | other | [[research/08-analyzing-and-interpreting-results-1\|research/08-analyzing-and-interpreting-results-1]] | Python | — |
 | other | [[research/14-figures-tables-and-presenting-data-2\|research/14-figures-tables-and-presenting-data-2]] | Python | — |
+| other | [[robotics/10-kinematic-calibration\|robotics/10-kinematic-calibration]] | Python | — |
+| other | [[robotics/12-human-operator-dynamics\|robotics/12-human-operator-dynamics]] | Python | — |
+| other | [[robotics/21-robot-vision-and-visual-servoing\|robotics/21-robot-vision-and-visual-servoing]] | Python | — |
 | other | [[systems-simulation/41-slx\|systems-simulation/41-slx]] | Python | — |
 | other | [[systems-simulation/42-promodel\|systems-simulation/42-promodel]] | Python | — |
 | other | [[systems-simulation/43-extend\|systems-simulation/43-extend]] | Python | — |
@@ -1430,6 +1435,9 @@ By area: backend 794 · game-development 117 · dsa 67 · machine-learning 44 ·
 | other | [[tools/quartz/02-configuration\|tools/quartz/02-configuration]] | TS/JS | — |
 | other | [[tools/quartz/03-theming-and-styling\|tools/quartz/03-theming-and-styling]] | TS/JS | — |
 | other | [[tools/quartz/05-the-graph-view\|tools/quartz/05-the-graph-view]] | TS/JS | — |
+| other | [[unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-2\|unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-2]] | Python | — |
+| other | [[unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-3\|unilag-ccmas-systems-engineering/500l/lag-ssg-571-mock-exam-3]] | Python | — |
+| other | [[unilag-ccmas-systems-engineering/500l/ssg-532-mock-exam-3\|unilag-ccmas-systems-engineering/500l/ssg-532-mock-exam-3]] | Python | — |
 | other | [[web3/05-beyond-ethereum/04-solana-and-the-alternative-model\|web3/05-beyond-ethereum/04-solana-and-the-alternative-model]] | Rust | — |
 | other | [[web3/06-building-dapps/01-the-dapp-architecture\|web3/06-building-dapps/01-the-dapp-architecture]] | TS/JS | — |
 | other | [[web3/06-building-dapps/02-wallets-and-connection\|web3/06-building-dapps/02-wallets-and-connection]] | TS/JS | — |

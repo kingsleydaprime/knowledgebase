@@ -61,6 +61,11 @@ If you take one idea from C++ into other languages, take that one. [[languages/0
 
 15. [[languages/05-cpp/15-modern-cpp-and-modules|15 — Modern C++ and Modules]] — what each standard changed, **the subset to write**, and why headers persist despite modules
 16. [[languages/05-cpp/16-build-tooling-and-ecosystem|16 — Build Tooling and Ecosystem]] — CMake, the package-manager situation, and the tools that catch what the compiler won't
+17. [[languages/05-cpp/17-capstone-1-the-tool-and-its-shape|17 — Capstone 1: The Tool and Its Shape]] — the `stocktake` project skeleton: CMake layout, header contract, and a parser that refuses bad lines by number
+18. [[languages/05-cpp/18-capstone-2-aggregation-and-lookup|18 — Capstone 2: Aggregation and Lookup]] — totals per item and per day, with the map-insert trap disarmed
+19. [[languages/05-cpp/19-capstone-3-trend-fit-and-report|19 — Capstone 3: Trend Fit and Report]] — least squares over the daily totals, residuals checked, day 7 flagged extrapolation
+
+Interview prep: [[languages/05-cpp/interview/index|C++ Interview Prep]] — questions on ownership, templates, exceptions, concurrency and the capstone itself.
 
 ## The subset to write
 

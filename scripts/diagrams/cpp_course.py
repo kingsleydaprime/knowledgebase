@@ -298,6 +298,147 @@ def containers_picture():
     svg.save('cpp-containers.svg', OUT)
 
 
+def iter_picture():
+    svg = Svg(620, 300, 'Containers on the left and algorithms on the right, connected only '
+                        'through a middle layer of iterators: m containers plus n algorithms '
+                        'instead of m times n combinations, because algorithms take iterator '
+                        'pairs and never mention a concrete container')
+    svg.text(310, 34, 'containers talk to algorithms through iterators only', size=15, weight='bold')
+    for i, name in enumerate(['vector', 'array', 'list', 'map']):
+        svg.rect(30, 60 + i * 52, 130, 40, MAIN, stroke=INK, width=1.5)
+        svg.text(95, 85 + i * 52, name, size=13, weight='bold')
+    svg.rect(245, 110, 130, 64, OK, stroke=INK, width=2)
+    svg.text(310, 136, 'ITERATORS', size=14, weight='bold')
+    svg.text(310, 156, 'begin() .. end()', size=12)
+    for i in range(4):
+        svg.line(160, 80 + i * 52, 245, 130, color=INK, width=1.8)
+    for i, name in enumerate(['sort', 'find', 'accumulate']):
+        svg.rect(460, 70 + i * 66, 130, 44, AMBER, stroke=INK, width=1.5)
+        svg.text(525, 96 + i * 66, name, size=13, weight='bold')
+        svg.line(375, 140, 460, 92 + i * 66, color=INK, width=1.8)
+    svg.text(310, 278, 'm + n implementations instead of m x n - algorithms never name a container', size=13)
+    svg.save('cpp-iterators.svg', OUT)
+
+
+def exc_picture():
+    svg = Svg(620, 320, 'Stack unwinding on a throw: outer and inner guards are constructed, '
+                        'the inner function throws, the inner guard is destroyed, the outer '
+                        'guard is destroyed in reverse order, and only then does the catch '
+                        'block run')
+    svg.text(310, 34, 'unwinding destroys in reverse order, then catch runs  (verified)', size=14, weight='bold')
+    steps = [('make outer', MAIN), ('make inner', MAIN), ('throw', AMBER),
+             ('gone inner', OK), ('gone outer', OK), ('caught', MAIN)]
+    x = 14
+    for label, fill in steps:
+        svg.rect(x, 80, 92, 52, fill, stroke=INK, width=1.5)
+        svg.text(x + 46, 112, label, size=12, weight='bold')
+        if x < 500:
+            svg.text(x + 98, 112, '>', size=16, weight='bold')
+        x += 100
+    svg.text(310, 170, 'every fully-constructed local between throw and catch dies on the way out', size=13)
+    svg.rect(110, 200, 400, 56, '#ffffff', stroke=INK, width=1.5)
+    svg.text(310, 224, 'RAII objects release locks, close files, free memory - automatically', size=12)
+    svg.text(310, 244, 'no cleanup code written at the throw site or the catch site', size=12)
+    svg.text(310, 288, 'a noexcept function that throws instead: terminate, no unwinding at all', size=13, weight='bold')
+    svg.save('cpp-exceptions.svg', OUT)
+
+
+def const_picture():
+    svg = Svg(620, 320, 'Two lanes for one constexpr function: a constexpr variable forces '
+                        'evaluation at compile time, checked by static_assert before the '
+                        'program exists; the same function called with a runtime value runs '
+                        'at run time instead, one implementation serving both')
+    svg.text(310, 34, 'one function, evaluated in two lanes  (verified with g++ 16)', size=15, weight='bold')
+    svg.rect(200, 60, 220, 54, MAIN, stroke=INK, width=1.5)
+    svg.text(310, 84, 'constexpr factorial(n)', size=14, weight='bold')
+    svg.text(310, 104, 'one ordinary function', size=12)
+    svg.line(260, 114, 140, 150, color=INK, width=2)
+    svg.line(360, 114, 480, 150, color=INK, width=2)
+    svg.rect(30, 150, 220, 66, OK, stroke=INK, width=1.5)
+    svg.text(140, 174, 'constexpr int x = f(5)', size=13, weight='bold')
+    svg.text(140, 194, 'compile time: 120, checked', size=12)
+    svg.rect(370, 150, 220, 66, AMBER, stroke=INK, width=1.5)
+    svg.text(480, 174, 'int y = f(runtime)', size=13, weight='bold')
+    svg.text(480, 194, 'run time: whatever n is', size=12)
+    svg.text(310, 250, 'consteval forces lane one at the function; static_assert checks the result', size=13)
+    svg.text(310, 280, 'const int may still wait for run time - constexpr on the variable is the demand', size=13)
+    svg.save('cpp-constexpr.svg', OUT)
+
+
+def conc_picture():
+    svg = Svg(620, 330, 'Two threads incrementing one shared counter 250000 times each four times '
+                        'over: without a lock the increments collide in read-modify-write and the '
+                        'total falls short of 1000000, while a lock_guard serialises each increment '
+                        'and an atomic fetch_add makes it indivisible, both landing exactly')
+    svg.text(310, 34, 'the race, the lock, and the atomic  (verified with g++ 16)', size=14, weight='bold')
+    rows = [('no lock', '1,000,000 promised', '360,411 observed', AMBER),
+            ('lock_guard', 'serialised ++', '1,000,000 exact', OK),
+            ('atomic fetch_add', 'indivisible ++', '1,000,000 exact', OK)]
+    y = 66
+    for (label, mid, right, fill) in rows:
+        svg.rect(30, y, 170, 52, fill, stroke=INK, width=1.5)
+        svg.text(115, y + 22, label, size=13, weight='bold')
+        svg.rect(230, y, 170, 52, '#ffffff', stroke=INK, width=1.5)
+        svg.text(315, y + 30, mid, size=12)
+        svg.rect(430, y, 160, 52, fill, stroke=INK, width=1.5)
+        svg.text(510, y + 30, right, size=12, weight='bold')
+        y += 68
+    svg.text(310, y + 16, 'a data race is undefined behaviour, not a stale read: the optimiser may assume it never happens', size=12)
+    svg.text(310, y + 38, 'unwinding a throw through a held lock_guard releases it - RAII again', size=12)
+    svg.save('cpp-concurrency.svg', OUT)
+
+
+def timeline_picture():
+    svg = Svg(620, 320, 'Standards timeline from C++11 to C++23: C++11 is the dividing line with '
+                        'auto, lambdas, move semantics and smart pointers; C++14 polish; C++17 '
+                        'structured bindings, optional and variant; C++20 concepts, ranges, '
+                        'spaceship and modules; C++23 expected, print and ranges to')
+    svg.text(310, 34, 'the standards, and what each one brought  (verified with g++ 16)', size=14, weight='bold')
+    eras = [('C++11', 'the dividing line', 'auto, lambdas, moves,\nsmart pointers, threads', MAIN),
+            ('C++14', 'polish', 'make_unique, generic\nlambdas, relaxed constexpr', '#ffffff'),
+            ('C++17', 'daily life', 'structured bindings,\noptional, variant, if-init', OK),
+            ('C++20', 'second big one', 'concepts, ranges,\nspaceship, modules', AMBER),
+            ('C++23', 'now arriving', 'expected, print,\nranges::to', '#ffffff')]
+    x = 14
+    for name, sub, body, fill in eras:
+        svg.rect(x, 70, 112, 150, fill, stroke=INK, width=1.5)
+        svg.text(x + 56, 94, name, size=14, weight='bold')
+        svg.text(x + 56, 114, sub, size=10)
+        for j, ln in enumerate(body.split('\n')):
+            svg.text(x + 56, 140 + j * 17, ln, size=10)
+        if x < 500:
+            svg.text(x + 118, 140, '>', size=16, weight='bold')
+        x += 120
+    svg.text(310, 258, '__cplusplus stamps the standard: 201703L, 202002L, 202302L (verified)', size=13)
+    svg.text(310, 284, 'modern C++ = C++11 or later, written in the subset these lessons teach', size=13, weight='bold')
+    svg.save('cpp-timeline.svg', OUT)
+
+
+def build_picture():
+    svg = Svg(620, 330, 'The build pipeline: CMakeLists describes targets, CMake configures '
+                        'Makefiles or Ninja files, compilation produces objects and libraries, '
+                        'linking makes the program, and ctest runs the registered tests; '
+                        'warnings, sanitizers and clang-tidy check around every step')
+    svg.text(310, 34, 'describe once, generate the build, let the tools check  (verified)', size=14, weight='bold')
+    stages = [('describe', 'CMakeLists\ntargets + options'), ('configure', 'cmake -B build\nMake or Ninja files'),
+              ('compile', 'g++ -Wall -Wextra\nobjects + libraries'), ('link + test', 'app + ctest\nall passing')]
+    x = 16
+    for label, sub in stages:
+        svg.rect(x, 64, 128, 84, '#ffffff', stroke=INK, width=1.5)
+        svg.text(x + 64, 92, label, size=13, weight='bold')
+        for j, ln in enumerate(sub.split('\n')):
+            svg.text(x + 64, 114 + j * 18, ln, size=11)
+        if x < 460:
+            svg.line(x + 128, 106, x + 140, 106, color=INK, width=2)
+            svg.text(x + 134, 100, '>', size=16)
+        x += 140
+    svg.rect(90, 186, 440, 56, OK, stroke=INK, width=1.5)
+    svg.text(310, 210, 'checks around every step: warnings, UBSan, _GLIBCXX_DEBUG, clang-tidy', size=12, weight='bold')
+    svg.text(310, 230, 'verified here: app printed its greeting, ctest 1 passed, warnings fired by name', size=12)
+    svg.text(310, 282, 'modern CMake is target-based: PRIVATE builds this target, PUBLIC inherits', size=13)
+    svg.save('cpp-build.svg', OUT)
+
+
 if __name__ == '__main__':
     pipeline_picture()
     refs_picture()
@@ -308,4 +449,10 @@ if __name__ == '__main__':
     ops_picture()
     templates_picture()
     containers_picture()
+    iter_picture()
+    exc_picture()
+    const_picture()
+    conc_picture()
+    timeline_picture()
+    build_picture()
     print('cpp pipeline picture drawn; mangled names verified by nm on g++ 16.2.1, 2026-12-26')

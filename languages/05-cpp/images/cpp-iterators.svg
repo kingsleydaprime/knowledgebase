@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>Containers on the left and algorithms on the right, connected only through a middle layer of iterators: m containers plus n algorithms instead of m times n combinations, because algorithms take iterator pairs and never mention a concrete container</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="310.0" y="34.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">containers talk to algorithms through iterators only</text>
+<rect x="30.0" y="60.0" width="130.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="95.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">vector</text>
+<rect x="30.0" y="112.0" width="130.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="95.0" y="137.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">array</text>
+<rect x="30.0" y="164.0" width="130.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="95.0" y="189.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">list</text>
+<rect x="30.0" y="216.0" width="130.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="95.0" y="241.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">map</text>
+<rect x="245.0" y="110.0" width="130.0" height="64.0" fill="#d1fae5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="310.0" y="136.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ITERATORS</text>
+<text x="310.0" y="156.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">begin() .. end()</text>
+<line x1="160.0" y1="80.0" x2="245.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="160.0" y1="132.0" x2="245.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="160.0" y1="184.0" x2="245.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="160.0" y1="236.0" x2="245.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="460.0" y="70.0" width="130.0" height="44.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="525.0" y="96.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sort</text>
+<line x1="375.0" y1="140.0" x2="460.0" y2="92.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="460.0" y="136.0" width="130.0" height="44.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="525.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">find</text>
+<line x1="375.0" y1="140.0" x2="460.0" y2="158.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="460.0" y="202.0" width="130.0" height="44.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="525.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">accumulate</text>
+<line x1="375.0" y1="140.0" x2="460.0" y2="224.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="310.0" y="278.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">m + n implementations instead of m x n - algorithms never name a container</text>
+</svg>
