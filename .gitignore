@@ -52,8 +52,8 @@ workspace/
 **/labs/**/data/
 **/labs/**/plots/
 
-# UNILAG Systems Engineering programme document (has staff names): kept local
-sources/Systems Engineering Course Details.md
+# raw source material (transcripts, course notes, past papers, chats): kept local
+sources/
 
 # personal notes (video transcript): kept local
 /jobs.md
