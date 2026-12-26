@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img">
+<title>Two masses between two walls</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="95.0" x2="90.0" y2="150.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="90.0" y1="95.0" x2="81.0" y2="105.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="109.0" x2="81.0" y2="119.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="123.0" x2="81.0" y2="133.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="510.0" y1="95.0" x2="510.0" y2="150.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="510.0" y1="95.0" x2="501.0" y2="105.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="510.0" y1="109.0" x2="501.0" y2="119.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="510.0" y1="123.0" x2="501.0" y2="133.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="150.0" y1="120.0" x2="220.0" y2="120.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="200.0" y="100.0" width="40.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="220.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m1</text>
+<line x1="240.0" y1="120.0" x2="360.0" y2="120.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="340.0" y="100.0" width="40.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="360.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m2</text>
+<line x1="380.0" y1="120.0" x2="450.0" y2="120.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="95.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k1 = 600 N/m</text>
+<text x="255.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k2 = 300 N/m</text>
+<text x="460.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">wall</text>
+</svg>

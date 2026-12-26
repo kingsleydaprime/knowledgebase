@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" role="img">
+<title>Two mode shapes: in phase and out of phase</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="110.0" y1="140.0" x2="250.0" y2="140.0" stroke="#1f2933" stroke-width="1.4"/>
+<circle cx="150.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="210.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<text x="150.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="210.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="410.0" y1="140.0" x2="550.0" y2="140.0" stroke="#1f2933" stroke-width="1.4"/>
+<circle cx="450.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="510.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<text x="450.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="510.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="110.0" y="165.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mode 1: in phase</text>
+<text x="410.0" y="165.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mode 2: out of phase</text>
+<circle cx="540.0" cy="105.0" r="10" fill="#fee2e2" stroke="#1f2933"/>
+<circle cx="540.0" cy="175.0" r="10" fill="#fee2e2" stroke="#1f2933"/>
+<text x="530.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="530.0" y="170.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+</svg>

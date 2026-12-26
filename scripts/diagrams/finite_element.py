@@ -17,7 +17,7 @@ from svgkit import flowchart  # noqa: E402
 
 DIR = 'finite-element-method'
 OUT = DIR + '/images'
-L1, L2, L9 = (open(f'{DIR}/{n}.md').read() for n in ('01-what-the-finite-element-method-is', '02-truss-elements', '09-nastran'))
+L1, L2, L3, L4, L5, L6, L7, L9 = (open(f'{DIR}/{n}.md').read() for n in ('01-what-the-finite-element-method-is', '02-truss-elements', '03-beam-elements', '04-rigid-elements-in-an-elastic-environment', '05-static-analysis-of-complex-structures', '06-odes-in-a-finite-element-formulation', '07-dynamic-analysis-of-complex-structures', '09-nastran'))
 
 
 def near(a, b, tol=1e-9):
@@ -74,6 +74,20 @@ def truss(nodes, bars, loads, fixed):
     R = {n: (r[i], r[i + 1]) for n, i in ix.items()}
     N = [k * (c * (U[b][0] - U[a][0]) + s * (U[b][1] - U[a][1])) for a, b, k, c, s, _ in geo]
     return U, R, N, [n / g[5] for n, g in zip(N, geo)], els
+
+
+def beam(n, els, loads, fixed):
+    """els: ((dofs, 4x4 matrix), ...) for beam elements, dofs v, theta per node."""
+    K = [[0.0] * n for _ in range(n)]
+    for d, k in els:
+        for i, a in enumerate(d):
+            for j, b in enumerate(d):
+                K[a][b] += k[i][j]
+    free = [i for i in range(n) if i not in fixed]
+    u = [0.0] * n
+    for i, v in zip(free, solve([[K[i][j] for j in free] for i in free], [loads.get(i, 0) for i in free])):
+        u[i] = v
+    return u, [sum(K[i][j] * u[j] for j in range(n)) - loads.get(i, 0) for i in range(n)]
 
 
 def deck(text):
@@ -148,6 +162,39 @@ def check():
     U, R, N, S, _ = deck(d1.replace('200000.0', '200.0'))   # the units mistake
     near(U[3][0], -400), near(U[3][1], -1200), near(S[0], -40), near(S[1], 32)
     near(24000 / 480, 50), near(10000 * 1500 / (2e5 * 200), .375), near(-12500 + 8000, -4500)
+    # lesson 03: beams
+    # cantilever: E=2e5 MPa, I=2e6 mm^4, L=1000 mm -> EI/L^3 = 400 N/mm, tip load -960 N
+    ke = [[400 * x for x in row] for row in [[12, 6000, -12, 6000], [6000, 4000000, -6000, 2000000], [-12, -6000, 12, -6000], [6000, 2000000, -6000, 4000000]]]
+    u, r = beam(4, [((0, 1, 2, 3), ke)], {2: -960}, {0, 1})
+    near(u[2], -0.8), near(u[3], -0.0012), near(r[0], 960), near(r[1], 960000)
+    # fixed-fixed: two elements of 500 mm, midspan load -768 N
+    ke = [[3200 * x for x in row] for row in [[12, 3000, -12, 3000], [3000, 1000000, -3000, 500000], [-12, -3000, 12, -3000], [3000, 500000, -3000, 1000000]]]
+    u, r = beam(6, [((0, 1, 2, 3), ke), ((2, 3, 4, 5), ke)], {2: -768}, {0, 1, 4, 5})
+    near(u[2], -0.01), near(u[3], 0), near(r[0], 384), near(r[1], 96000), near(r[4], 384), near(r[5], -96000)
+    has(L3, '400 \\text{ N/mm}', '2{,}400{,}000', '1{,}600{,}000{,}000', '800{,}000{,}000',
+        '781.25 \\text{ N/mm}', '9375', '3{,}750{,}000', '2{,}000{,}000{,}000', '1{,}000{,}000{,}000',
+        '-0.8 \\text{ mm}', '-0.0012 \\text{ rad}', '960 \\text{ N}', '960{,}000 \\text{ N mm}',
+        '-0.01 \\text{ mm}', '96{,}000 \\text{ N mm}', '384 \\text{ N}')
+    # lesson 04: rigid elements
+    has(L4, '16{,}000 \\text{ N}', '-4{,}000 \\text{ N}', '40 \\text{ mm}', '0.013 \\text{ rad}', '53.3',
+        '16{,}000 \\text{ N}', '-8{,}000 \\text{ N}', '32 \\text{ mm}', '12{,}000 \\text{ N}',
+        '4{,}000 \\text{ N}', '30 \\text{ mm}', '10 \\text{ mm}', '0.005')
+    # lesson 05: complex structures - roof truss and bracket
+    nodes = {1: (0, 0), 2: (4000, 0), 3: (2000, 1500)}
+    U, R, N, S, _ = truss(nodes, [(1, 3, 2e5, 500), (2, 3, 2e5, 500)], {3: (0, -28800)},
+                          {(1, 0), (1, 1), (2, 0), (2, 1)})
+    near(U[3][0], 0), near(U[3][1], -1), near(N[0], -24000), near(N[1], -24000), near(S[0], -48), near(S[1], -48)
+    near(R[1][0], 19200), near(R[1][1], 14400), near(R[2][0], -19200), near(R[2][1], 14400)
+    B = {1: (0, 0), 2: (0, 1500), 3: (2000, 0)}
+    U, R, N, S, _ = truss(B, [(1, 3, 2e5, 400), (2, 3, 2e5, 625)], {3: (0, -12000)},
+                          {(1, 0), (1, 1), (2, 0), (2, 1)})
+    near(U[3][0], -.4), near(U[3][1], -1.2), near(N[0], -16000), near(N[1], 20000), near(S[0], -40), near(S[1], 32)
+    # lesson 06: ODEs
+    has(L6, '900', '-300', '300', '-450', '150', '100')
+    # lesson 07: dynamics
+    near(math.sqrt(4), 2), near(math.sqrt(16), 4), near(2 * math.pi / 2, 3.14, 0.01), near(2 * math.pi / 4, 1.57, 0.01)
+    has(L7, '2 \\text{ rad/s}', '4 \\text{ rad/s}', '3.14 \\text{ s}', '1.57 \\text{ s}', '(1, 1)', '(1, -1)',
+        '-3 \\text{ mm}', '0 \\text{ mm}', '1 \\text{ rad/s}', '3 \\text{ rad/s}')
     print('all numbers agree')
 
 
@@ -403,9 +450,169 @@ def lesson9():
     s.save('fem-nas-mistake.svg', OUT)
 
 
+def lesson3():
+    s = Pic(620, 230, 'A beam element: each node moves up or down and turns')
+    s.line(110, 140, 490, 140, BLUE, 6)
+    for x, n in ((110, '1'), (490, '2')):
+        s.circle(x, 140, 7, INK)
+        s.t(x + 14, 162, n, INK, 14)
+    s.arr(110, 95, 90, 40, 'v1', ORANGE)
+    s.arc(110, 140, 26, -40, 40, BLUE, 1.8, head=True)
+    s.t(75, 116, 'theta1', BLUE, 13, 'end')
+    s.arr(490, 95, 90, 40, 'v2', ORANGE)
+    s.arc(490, 140, 26, 140, 220, BLUE, 1.8, head=True)
+    s.t(490, 116, 'theta2', BLUE, 13)
+    s.dim(110, 182, 490, 182, 'L', 16)
+    s.save('fem-beam-element.svg', OUT)
+
+    s = Pic(600, 200, 'One beam: E, I and L')
+    s.line(110, 110, 490, 110, BLUE, 6)
+    s.circle(110, 110, 7, INK)
+    s.circle(490, 110, 7, INK)
+    s.t(110, 130, '1', INK, 14)
+    s.t(490, 130, '2', INK, 14)
+    s.dim(110, 155, 490, 155, 'L = 1000 mm', 16)
+    s.t(300, 70, 'E = 200,000 MPa', BLUE, 14)
+    s.t(300, 90, 'I = 2,000,000 mm⁴', BLUE, 14)
+    s.save('fem-beam-matrix.svg', OUT)
+
+    s = Pic(620, 250, 'Cantilever fixed at node 1, loaded at node 2')
+    s.wall(90, 40, 150)
+    s.line(90, 130, 490, 130, BLUE, 6)
+    s.circle(90, 130, 7, INK)
+    s.circle(490, 130, 7, INK)
+    s.t(70, 142, '1', INK, 14, 'end')
+    s.t(500, 142, '2', INK, 14)
+    s.arr(490, 165, 270, 50, '960 N', RED)
+    s.t(495, 205, 'down', RED, 13, 'start')
+    s.dim(90, 185, 490, 185, '1000 mm', 16)
+    s.t(105, 80, 'fixed: v1 = 0, theta1 = 0', INK, 13)
+    s.t(460, 80, 'v2 down, theta2 turns', ORANGE, 13, 'end')
+    s.save('fem-cantilever.svg', OUT)
+
+    s = Pic(620, 250, 'Fixed-fixed beam, loaded at midspan node 2')
+    s.wall(90, 40, 150)
+    s.wall(510, 40, 150)
+    s.line(150, 130, 450, 130, BLUE, 6)
+    s.circle(150, 130, 7, INK)
+    s.circle(450, 130, 7, INK)
+    s.circle(300, 130, 7, INK)
+    s.t(130, 142, '1', INK, 14, 'end')
+    s.t(460, 142, '3', INK, 14)
+    s.t(300, 142, '2', INK, 14)
+    s.arr(300, 160, 270, 45, '768 N', RED)
+    s.t(305, 195, 'down', RED, 13, 'start')
+    s.dim(150, 185, 450, 185, '1000 mm', 16)
+    s.save('fem-fixed-fixed.svg', OUT)
+
+
+def lesson4():
+    s = Pic(620, 230, 'A rigid bar pinned at A, held by a spring, loaded at the end')
+    s.wall(90, 95, 150)
+    s.line(150, 120, 510, 120, BLUE, 6)
+    s.circle(150, 120, 7, INK)
+    s.circle(510, 120, 7, INK)
+    s.t(130, 132, '1', INK, 14, 'end')
+    s.t(520, 132, '2', INK, 14)
+    s.line(420, 120, 420, 80, INK, 1.4)
+    s.line(420, 80, 430, 65, INK, 1.4)
+    s.line(430, 65, 410, 50, INK, 1.4)
+    s.line(410, 50, 430, 35, INK, 1.4)
+    s.line(430, 35, 420, 20, INK, 1.4)
+    s.line(390, 20, 450, 20, INK, 1.4)
+    s.t(425, 30, 'k = 400 N/mm', INK, 12)
+    s.arr(510, 148, 270, 45, '12,000 N', RED)
+    s.t(515, 183, 'down', RED, 13, 'start')
+    s.dim(150, 152, 510, 152, '4000 mm', 16)
+    s.t(230, 85, 'spring at 3000 mm from A', INK, 13)
+    s.save('fem-rigid-bar.svg', OUT)
+
+    s = Pic(620, 240, 'A rigid base on two springs, loaded off-centre')
+    s.line(110, 130, 490, 130, BLUE, 6)
+    for x in (110, 490):
+        s.line(x, 130, x, 75, INK, 1.4)
+        s.line(x, 75, x + 10, 60, INK, 1.4)
+        s.line(x + 10, 60, x - 10, 45, INK, 1.4)
+        s.line(x - 10, 45, x + 10, 30, INK, 1.4)
+        s.line(x + 10, 30, x - 20, 15, INK, 1.4)
+        s.line(x - 40, 15, x + 40, 15, INK, 1.4)
+        s.t(x - 30, 0, 'k = 400 N/mm', INK, 12)
+    s.circle(110, 130, 7, INK)
+    s.circle(490, 130, 7, INK)
+    s.t(90, 142, 'A', INK, 14, 'end')
+    s.t(500, 142, 'B', INK, 14)
+    s.arr(205, 160, 270, 40, '16,000 N', RED)
+    s.t(210, 190, 'down', RED, 13, 'start')
+    s.dim(110, 162, 490, 162, '4000 mm', 16)
+    s.t(260, 85, 'load 1000 mm from A', INK, 13)
+    s.save('fem-rigid-base.svg', OUT)
+
+
+def lesson5():
+    s = Pic(600, 250, 'Roof truss: two sloping bars hold a load at the apex')
+    s.line(150, 170, 300, 55, BLUE, 5)
+    s.line(300, 55, 450, 170, BLUE, 5)
+    s.line(150, 170, 450, 170, BLUE, 5)
+    s.circle(150, 170, 7, INK)
+    s.circle(450, 170, 7, INK)
+    s.circle(300, 55, 7, INK)
+    s.t(130, 182, '1', INK, 14, 'end')
+    s.t(470, 182, '2', INK, 14)
+    s.t(300, 25, '3', INK, 14)
+    s.arr(300, 78, 270, 25, '28,800 N', RED)
+    s.t(305, 93, 'down', RED, 13, 'start')
+    s.dim(150, 188, 450, 188, '4000 mm', 16)
+    s.save('fem-roof-truss.svg', OUT)
+
+
+def lesson6():
+    s = Pic(620, 220, 'Two masses between two walls')
+    s.wall(90, 95, 150)
+    s.wall(510, 95, 150)
+    s.line(150, 120, 220, 120, INK, 1.4)
+    s.rect(200, 100, 40, 40, SKY, INK, 1.6)
+    s.t(220, 120, 'm1', INK, 14)
+    s.line(240, 120, 360, 120, INK, 1.4)
+    s.rect(340, 100, 40, 40, SKY, INK, 1.6)
+    s.t(360, 120, 'm2', INK, 14)
+    s.line(380, 120, 450, 120, INK, 1.4)
+    s.t(95, 135, 'k1 = 600 N/m', INK, 12)
+    s.t(255, 135, 'k2 = 300 N/m', INK, 12)
+    s.t(460, 135, 'wall', INK, 12, 'start')
+    s.save('fem-two-masses.svg', OUT)
+
+
+def lesson7():
+    s = Pic(620, 260, 'Two mode shapes: in phase and out of phase')
+    for x0 in (110, 410):
+        s.line(x0, 140, x0 + 140, 140, INK, 1.4)
+        s.circle(x0 + 40, 140, 10, SKY, INK)
+        s.circle(x0 + 100, 140, 10, SKY, INK)
+        s.t(x0 + 40, 140, '1', INK, 13)
+        s.t(x0 + 100, 140, '2', INK, 13)
+    s.t(110, 165, 'mode 1: in phase', INK, 13)
+    s.t(410, 165, 'mode 2: out of phase', INK, 13)
+    s.circle(540, 105, 10, '#fee2e2', INK)
+    s.circle(540, 175, 10, '#fee2e2', INK)
+    s.t(530, 100, '2', INK, 13)
+    s.t(530, 170, '1', INK, 13)
+    s.save('fem-mode-shapes.svg', OUT)
+
+    s = Pic(560, 220, 'Response at t = pi/3: mass 1 down 3 mm, mass 2 at zero')
+    s.line(90, 130, 470, 130, INK, 1.4)
+    s.circle(220, 160, 10, '#fee2e2', INK)
+    s.circle(340, 130, 10, SKY, INK)
+    s.t(220, 160, '1', INK, 13)
+    s.t(340, 130, '2', INK, 13)
+    s.t(190, 175, '-3 mm', RED, 13)
+    s.t(315, 145, '0 mm', INK, 13)
+    s.dim(220, 140, 220, 160, '3 mm', 12, RED)
+    s.save('fem-response.svg', OUT)
+
+
 if __name__ == '__main__':
     check()
-    lesson1(), lesson2(), lesson9()
-    used = set(re.findall(r'images/(fem-[\w-]+\.svg)', L1 + L2 + L9))
+    lesson1(), lesson2(), lesson3(), lesson4(), lesson5(), lesson6(), lesson7(), lesson9()
+    used = set(re.findall(r'images/(fem-[\w-]+\.svg)', L1 + L2 + L3 + L4 + L5 + L6 + L7 + L9))
     made = {f for f in os.listdir(OUT) if f.startswith('fem-')}
     assert used == made, used ^ made
