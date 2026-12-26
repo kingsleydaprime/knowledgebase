@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img">
+<title>The ridge after each round</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="274.0" x2="60.0" y2="34.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="291.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="175.0" y1="274.0" x2="175.0" y2="34.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="175.0" y="291.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="290.0" y1="274.0" x2="290.0" y2="34.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="290.0" y="291.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="405.0" y1="274.0" x2="405.0" y2="34.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="405.0" y="291.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="520.0" y1="274.0" x2="520.0" y2="34.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="520.0" y="291.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="60.0" y1="274.0" x2="520.0" y2="274.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="226.0" x2="520.0" y2="226.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="230.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="178.0" x2="520.0" y2="178.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="182.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="130.0" x2="520.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="134.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="82.0" x2="520.0" y2="82.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="86.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="34.0" x2="520.0" y2="34.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="38.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="274.0" x2="520.0" y2="274.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="274.0" x2="60.0" y2="34.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="290.0" y="310.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<text x="54.0" y="22.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">height</text>
+<line x1="60.0" y1="226.0" x2="290.0" y2="82.0" stroke="#6b7280" stroke-width="2.8" stroke-dasharray="7 5"/>
+<line x1="290.0" y1="82.0" x2="520.0" y2="130.0" stroke="#6b7280" stroke-width="2.8" stroke-dasharray="7 5"/>
+<line x1="60.0" y1="226.0" x2="175.0" y2="178.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="175.0" y1="178.0" x2="290.0" y2="82.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="290.0" y1="82.0" x2="405.0" y2="58.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="405.0" y1="58.0" x2="520.0" y2="130.0" stroke="#dc2626" stroke-width="2.8"/>
+<circle cx="60.0" cy="226.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="290.0" cy="82.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="520.0" cy="130.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="175.0" cy="178.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="405.0" cy="58.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="183.0" y="198.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="405.0" y="47.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<text x="284.0" y="71.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<text x="152.0" y="115.6" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after round 1</text>
+<text x="258.4" y="163.6" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">after round 2</text>
+</svg>

@@ -115,6 +115,8 @@ Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 
 
 The 5 mock exams (three real papers and two of our own) are on the course page, [[old-unilag-systems-engineering/500l/ssg-511-computer-graphics|SSG 511 Computer Graphics]], because they follow that course's paper.
 
+Three more, on procedural modelling and animation, are on the page of [[old-unilag-systems-engineering/500l/ssg-529-systems-animation|SSG 529 Systems Animation]].
+
 ## Key ideas to remember
 
 Once you've read the notes, these are the points worth keeping. Each links to where it's explained.

@@ -115,6 +115,8 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 
 The mock exams are on the course pages, because they follow each course's paper: 3 for [[old-unilag-systems-engineering/400l/ssg-418-systems-simulation-i|SSG 418 Systems Simulation I]] (the real 2023/24 paper, then 2 of ours) and 4 for [[old-unilag-systems-engineering/500l/ssg-517-systems-simulation-ii|SSG 517 Systems Simulation II]] (the real 2025/26 and 2024/25 papers, then 2 of ours).
 
+The 3 mocks of [[old-unilag-systems-engineering/500l/ssg-529-systems-animation|SSG 529 Systems Animation]] test the animation lessons.
+
 ## Key ideas to remember
 
 Once you've read the lessons, these are the points worth keeping. Each links to where it's explained.

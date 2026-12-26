@@ -69,6 +69,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/46-proof-animation#Runnable check continued: what it prints|Runnable check continued: what it prints]]
    - [[systems-simulation/46-proof-animation#Worked example 2: customer 2's position as a step trace|Worked examples]] (4)
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-529-mock-exam-1|Mock Exam 1: bumpy ground, a sliding door and a barber]]
+- [[old-unilag-systems-engineering/500l/ssg-529-mock-exam-2|Mock Exam 2: a ridge of hills, a turntable and a dropped ball]]
+- [[old-unilag-systems-engineering/500l/ssg-529-mock-exam-3|Mock Exam 3: a string that draws, a walk and a run, and a clinic]]
+
 ## About this page
 
 The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic whose lesson isn't written yet opens its Coming soon page. A topic marked *coming soon* gets its parts listed once its lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
