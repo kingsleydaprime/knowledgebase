@@ -44,6 +44,12 @@ _M_P104 = "unilag-ccmas-systems-engineering/100l/lag-phy-104-mock-exam-"
 _M_C101 = "unilag-ccmas-systems-engineering/100l/chm-101-mock-exam-"
 _M_C102 = "unilag-ccmas-systems-engineering/100l/chm-102-mock-exam-"
 PAPERS = {
+  "SSG 518": [("Mock Exam 1: a gas delivery, a weather station and a tray of eggs", "unilag-ccmas-systems-engineering/500l/ssg-518-mock-exam-1"),
+              ("Mock Exam 2: a sliding puzzle, pruned branches and an unfair coin", "unilag-ccmas-systems-engineering/500l/ssg-518-mock-exam-2"),
+              ("Mock Exam 3: a farmer at a river, a longer game and a row of lights", "unilag-ccmas-systems-engineering/500l/ssg-518-mock-exam-3")],
+  "LAG-SSG 574": [("Mock Exam 1: cooking gas, petrol and solar panels", "unilag-ccmas-systems-engineering/500l/lag-ssg-574-mock-exam-1"),
+                  ("Mock Exam 2: charcoal, a power station and a street that wants light", "unilag-ccmas-systems-engineering/500l/lag-ssg-574-mock-exam-2"),
+                  ("Mock Exam 3: a long blackout, clean stoves and used generators", "unilag-ccmas-systems-engineering/500l/lag-ssg-574-mock-exam-3")],
   "CHM 102": [("Mock Exam 1: a metal under oil, the smell of rum, and blue cobalt", _M_C102 + "1"),
               ("Mock Exam 2: a football of carbon, a bottle without a label, and the Lucas test", _M_C102 + "2"),
               ("Mock Exam 3: a green gem, bromine in the sun, and yellow cloth", _M_C102 + "3")],

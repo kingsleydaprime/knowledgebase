@@ -101,6 +101,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[information-theory/01-what-information-is#What entropy is not|What entropy is not]]
    - [[information-theory/01-what-information-is#Where this goes|Where this goes]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1: a gas delivery, a weather station and a tray of eggs]]
+- [[unilag-ccmas-systems-engineering/500l/ssg-518-mock-exam-2|Mock Exam 2: a sliding puzzle, pruned branches and an unfair coin]]
+- [[unilag-ccmas-systems-engineering/500l/ssg-518-mock-exam-3|Mock Exam 3: a farmer at a river, a longer game and a row of lights]]
+
 ## About this page
 
 The details come from the University of Lagos Department of Systems Engineering student handbook for the B.Eng. Systems Engineering programme (2024–2026), which follows the CCMAS curriculum. Where one line of the course content named several topics, they are split or grouped so each line stands alone, and the topics are listed in the order you learn them. A topic whose lesson isn't written yet opens its Coming soon page.

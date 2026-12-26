@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" width="520" height="330" role="img">
+<title>Entropy of a coin</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="280.0" x2="60.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="144.0" y1="280.0" x2="144.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="144.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="270.0" y1="280.0" x2="270.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="270.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="396.0" y1="280.0" x2="396.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="396.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="480.0" y1="280.0" x2="480.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="480.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="60.0" y1="280.0" x2="480.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="284.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="165.0" x2="480.0" y2="165.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="169.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="60.0" y1="50.0" x2="480.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="60.0" y1="280.0" x2="480.0" y2="280.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="280.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="270.0" y="316.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">probability of heads</text>
+<text x="54.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">entropy (bits)</text>
+<path d="M 60.0 280.0 L 63.5 264.0 L 67.0 251.9 L 70.5 241.2 L 74.0 231.5 L 77.5 222.5 L 81.0 214.1 L 84.5 206.2 L 88.0 198.7 L 91.5 191.6 L 95.0 184.8 L 98.5 178.3 L 102.0 172.1 L 105.5 166.2 L 109.0 160.5 L 112.5 155.0 L 116.0 149.7 L 119.5 144.6 L 123.0 139.7 L 126.5 135.0 L 130.0 130.5 L 133.5 126.1 L 137.0 121.9 L 140.5 117.9 L 144.0 114.0 L 147.5 110.2 L 151.0 106.6 L 154.5 103.1 L 158.0 99.7 L 161.5 96.5 L 165.0 93.4 L 168.5 90.4 L 172.0 87.6 L 175.5 84.8 L 179.0 82.2 L 182.5 79.7 L 186.0 77.3 L 189.5 75.0 L 193.0 72.8 L 196.5 70.8 L 200.0 68.8 L 203.5 66.9 L 207.0 65.2 L 210.5 63.5 L 214.0 61.9 L 217.5 60.5 L 221.0 59.1 L 224.5 57.9 L 228.0 56.7 L 231.5 55.6 L 235.0 54.6 L 238.5 53.7 L 242.0 53.0 L 245.5 52.3 L 249.0 51.7 L 252.5 51.2 L 256.0 50.7 L 259.5 50.4 L 263.0 50.2 L 266.5 50.0 L 270.0 50.0 L 273.5 50.0 L 277.0 50.2 L 280.5 50.4 L 284.0 50.7 L 287.5 51.2 L 291.0 51.7 L 294.5 52.3 L 298.0 53.0 L 301.5 53.7 L 305.0 54.6 L 308.5 55.6 L 312.0 56.7 L 315.5 57.9 L 319.0 59.1 L 322.5 60.5 L 326.0 61.9 L 329.5 63.5 L 333.0 65.2 L 336.5 66.9 L 340.0 68.8 L 343.5 70.8 L 347.0 72.8 L 350.5 75.0 L 354.0 77.3 L 357.5 79.7 L 361.0 82.2 L 364.5 84.8 L 368.0 87.6 L 371.5 90.4 L 375.0 93.4 L 378.5 96.5 L 382.0 99.7 L 385.5 103.1 L 389.0 106.6 L 392.5 110.2 L 396.0 114.0 L 399.5 117.9 L 403.0 121.9 L 406.5 126.1 L 410.0 130.5 L 413.5 135.0 L 417.0 139.7 L 420.5 144.6 L 424.0 149.7 L 427.5 155.0 L 431.0 160.5 L 434.5 166.2 L 438.0 172.1 L 441.5 178.3 L 445.0 184.8 L 448.5 191.6 L 452.0 198.7 L 455.5 206.2 L 459.0 214.1 L 462.5 222.5 L 466.0 231.5 L 469.5 241.2 L 473.0 251.9 L 476.5 264.0 L 480.0 280.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="60.0" cy="280.0" r="5.5" fill="#dc2626" stroke="none"/>
+<circle cx="270.0" cy="50.0" r="5.5" fill="#dc2626" stroke="none"/>
+<circle cx="480.0" cy="280.0" r="5.5" fill="#dc2626" stroke="none"/>
+<text x="340.0" y="38.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">highest: 1 bit</text>
+</svg>
