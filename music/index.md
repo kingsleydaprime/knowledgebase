@@ -17,7 +17,7 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 - [[music/01-the-beat|01 — The Beat: Find It, Count It, Time It]]: the steady pulse, bars, and the speed of a song.
 - [[music/02-rhythm|02 — Rhythm]]: long and short sounds, and silences, on top of the beat, and a rhythm of your own.
 - [[music/03-writing-rhythm|03 — Writing Rhythm Down]]: the signs for long notes, short notes and rests. *Coming soon.*
-- [[music/04-off-beats-and-bell-patterns|04 — Off-Beats and Bell Patterns]]: sounds between the beats, and the bell patterns of West African music. *Coming soon.*
+- [[music/04-off-beats-and-bell-patterns|04 — Off-Beats, Syncopation and Bell Patterns]]: sounds between the beats, weight where you don't expect it, and the bell patterns of West African music. *Coming soon.*
 
 ### Part 2: pitch
 
