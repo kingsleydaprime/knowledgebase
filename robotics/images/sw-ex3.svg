@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img">
+<title>More drones, less time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="285.0" x2="60.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="123.8" y1="285.0" x2="123.8" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="123.8" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="187.5" y1="285.0" x2="187.5" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="187.5" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="251.2" y1="285.0" x2="251.2" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="251.2" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="315.0" y1="285.0" x2="315.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="315.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="378.8" y1="285.0" x2="378.8" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="378.8" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="442.5" y1="285.0" x2="442.5" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="442.5" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="506.2" y1="285.0" x2="506.2" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="506.2" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">35</text>
+<line x1="570.0" y1="285.0" x2="570.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="570.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="285.0" x2="570.0" y2="285.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="289.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="245.8" x2="570.0" y2="245.8" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="249.8" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="60.0" y1="206.7" x2="570.0" y2="206.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="210.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="167.5" x2="570.0" y2="167.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="171.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="60.0" y1="128.3" x2="570.0" y2="128.3" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="132.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="89.2" x2="570.0" y2="89.2" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="93.2" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="60.0" y1="50.0" x2="570.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="60.0" y1="285.0" x2="570.0" y2="285.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="285.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="315.0" y="321.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">number of drones</text>
+<text x="54.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">time (hours)</text>
+<path d="M 72.8 67.4 L 76.9 120.8 L 81.0 153.1 L 85.2 174.8 L 89.3 190.4 L 93.5 202.1 L 97.6 211.2 L 101.8 218.6 L 105.9 224.6 L 110.0 229.6 L 114.2 233.8 L 118.3 237.4 L 122.5 240.6 L 126.6 243.4 L 130.8 245.8 L 134.9 248.0 L 139.1 249.9 L 143.2 251.7 L 147.3 253.2 L 151.5 254.7 L 155.6 256.0 L 159.8 257.2 L 163.9 258.3 L 168.1 259.3 L 172.2 260.3 L 176.3 261.2 L 180.5 262.0 L 184.6 262.7 L 188.8 263.5 L 192.9 264.1 L 197.1 264.8 L 201.2 265.4 L 205.4 265.9 L 209.5 266.4 L 213.6 266.9 L 217.8 267.4 L 221.9 267.9 L 226.1 268.3 L 230.2 268.7 L 234.4 269.1 L 238.5 269.5 L 242.6 269.8 L 246.8 270.1 L 250.9 270.5 L 255.1 270.8 L 259.2 271.1 L 263.4 271.4 L 267.5 271.6 L 271.6 271.9 L 275.8 272.1 L 279.9 272.4 L 284.1 272.6 L 288.2 272.8 L 292.4 273.1 L 296.5 273.3 L 300.7 273.5 L 304.8 273.7 L 308.9 273.9 L 313.1 274.0 L 317.2 274.2 L 321.4 274.4 L 325.5 274.6 L 329.7 274.7 L 333.8 274.9 L 338.0 275.0 L 342.1 275.2 L 346.2 275.3 L 350.4 275.4 L 354.5 275.6 L 358.7 275.7 L 362.8 275.8 L 367.0 276.0 L 371.1 276.1 L 375.2 276.2 L 379.4 276.3 L 383.5 276.4 L 387.7 276.5 L 391.8 276.6 L 396.0 276.7 L 400.1 276.8 L 404.2 276.9 L 408.4 277.0 L 412.5 277.1 L 416.7 277.2 L 420.8 277.3 L 425.0 277.4 L 429.1 277.5 L 433.3 277.6 L 437.4 277.6 L 441.5 277.7 L 445.7 277.8 L 449.8 277.9 L 454.0 278.0 L 458.1 278.0 L 462.3 278.1 L 466.4 278.2 L 470.6 278.2 L 474.7 278.3 L 478.8 278.4 L 483.0 278.4 L 487.1 278.5 L 491.3 278.6 L 495.4 278.6 L 499.6 278.7 L 503.7 278.7 L 507.8 278.8 L 512.0 278.9 L 516.1 278.9 L 520.3 279.0 L 524.4 279.0 L 528.6 279.1 L 532.7 279.1 L 536.8 279.2 L 541.0 279.2 L 545.1 279.3 L 549.3 279.3 L 553.4 279.4 L 557.6 279.4 L 561.7 279.5 L 565.9 279.5 L 570.0 279.6" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="72.8" cy="67.4" r="6" fill="#dc2626" stroke="none"/>
+<text x="84.8" y="71.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 drone: 27.8 h</text>
+<circle cx="187.5" cy="263.2" r="6" fill="#dc2626" stroke="none"/>
+<text x="193.5" y="251.2" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">10 drones: 2.8 h</text>
+<circle cx="417.0" cy="277.2" r="6" fill="#dc2626" stroke="none"/>
+<text x="417.0" y="263.2" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">28 drones: 1 h</text>
+</svg>

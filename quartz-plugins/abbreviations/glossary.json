@@ -1362,6 +1362,8 @@
   "TWI": "The Welding Institute, a British research body for welding and joining",
   "TXT": "text (DNS record)",
   "UAF": "use-after-free, a bug where a program keeps using memory after giving it back",
+  "UAS": "unmanned aircraft system: a drone together with its ground station and the radio link between them",
+  "UAV": "unmanned aerial vehicle, a drone: an aircraft that flies without a pilot on board",
   "UART": "universal asynchronous receiver-transmitter",
   "UBO": "uniform buffer object: a small read-only buffer of per-draw or per-frame data for shaders",
   "UB": "undefined behaviour: a broken unsafe promise, where the optimiser assumed the promise held and behaviour is unspecified",

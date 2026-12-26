@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 240" width="740" height="240" role="img">
+<title>Loops inside loops</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="40.0" width="122.0" height="56.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="75.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">position</text>
+<text x="75.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10–50 a second</text>
+<line x1="136.0" y1="68.0" x2="158.0" y2="68.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 147.9 72.3 L 158.0 68.0 L 147.9 63.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="160.0" y="40.0" width="122.0" height="56.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="221.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">attitude</text>
+<text x="221.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">250 a second</text>
+<line x1="282.0" y1="68.0" x2="304.0" y2="68.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 293.9 72.3 L 304.0 68.0 L 293.9 63.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="306.0" y="40.0" width="122.0" height="56.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="367.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rate</text>
+<text x="367.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1,000 a second</text>
+<line x1="428.0" y1="68.0" x2="450.0" y2="68.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 439.9 72.3 L 450.0 68.0 L 439.9 63.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="452.0" y="40.0" width="122.0" height="56.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="513.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mixing</text>
+<text x="513.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<line x1="574.0" y1="68.0" x2="596.0" y2="68.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 585.9 72.3 L 596.0 68.0 L 585.9 63.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="598.0" y="40.0" width="122.0" height="56.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="659.0" y="73.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">motors</text>
+<text x="659.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<rect x="14.0" y="160.0" width="122.0" height="44.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="75.0" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">GPS, camera</text>
+<line x1="75.0" y1="160.0" x2="75.0" y2="99.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 79.3 109.1 L 75.0 99.0 L 70.7 109.1" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<rect x="160.0" y="160.0" width="122.0" height="44.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="221.0" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">accelerometer</text>
+<line x1="221.0" y1="160.0" x2="221.0" y2="99.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 225.3 109.1 L 221.0 99.0 L 216.7 109.1" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<rect x="306.0" y="160.0" width="122.0" height="44.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="367.0" y="187.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gyroscope</text>
+<line x1="367.0" y1="160.0" x2="367.0" y2="99.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 371.3 109.1 L 367.0 99.0 L 362.7 109.1" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="560.0" y="187.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the fastest loop keeps it from falling</text>
+</svg>

@@ -49,7 +49,7 @@ The rest of this page is about the first kind.
 - **engineering-materials-and-the-environment:** GET 202 (phase diagrams, NDT, fractography); **statics:** GET 208 composites.
 - **continuum-mechanics:** SSG 431, LAG-SSG 451 (symmetry, thermal stress, plasticity), 568.
 - **rigid-body-dynamics:** LAG-SSG 457 multibody dynamics (5 topics), LAG-GET virtual work, elastic string and pendulum.
-- **robotics:** SSG 415 trajectories, LAG-SSG 561 (UAVs, swarm robotics, mobile manipulation, visual servoing), LAG-SSG 556 HRI.
+- **robotics:** SSG 415 trajectories. (LAG-SSG 561 and LAG-SSG 556 topics written 2026-12-26.)
 - **control-theory:** compensators (LAG-EEG), H-infinity and intelligent control (557), digital and networked control (461).
 - **machine-learning / image-processing / computer-graphics:** compression and medical imaging (573), 3D imaging (558), animation (566, 6 topics), graphics APIs (SSG 532, LAG-SSG 571).
 - **operations-research, systems-simulation, statistical-quality-control, facility-planning, planning-and-scheduling:** LAG-SSG 355, 465 (AnyLogic), 467, 564, 565.

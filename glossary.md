@@ -207,6 +207,8 @@ everywhere at once.
 | **TSP** | travelling salesman problem |
 | **TTL** | time to live |
 | **TUN** | a virtual network interface carrying IP packets |
+| **UAS** | unmanned aircraft system: a drone together with its ground station and the radio link between them |
+| **UAV** | unmanned aerial vehicle, a drone: an aircraft that flies without a pilot on board |
 | **UART** | universal asynchronous receiver-transmitter |
 | **UDP** | user datagram protocol |
 | **UI** | user interface |

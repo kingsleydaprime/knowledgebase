@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 150" width="620" height="150" role="img">
+<title>Practice time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="170.0" y="24.0" width="400.0" height="38.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="170.0" y="84.0" width="0.2" height="38.0" fill="#86efac" stroke="#059669" stroke-width="3" fill-opacity="1"/>
+<text x="158.0" y="49.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">one real arm</text>
+<text x="158.0" y="109.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">500 fast copies</text>
+<text x="370.0" y="49.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 hours</text>
+<text x="184.0" y="109.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.1 hours, 6 minutes</text>
+</svg>

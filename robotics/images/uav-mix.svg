@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" width="620" height="430" role="img">
+<title>Everybody shares the lift</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="310.0" y1="85.0" x2="310.0" y2="345.0" stroke="#1f2933" stroke-width="6"/>
+<line x1="180.0" y1="215.0" x2="440.0" y2="215.0" stroke="#1f2933" stroke-width="6"/>
+<rect x="290.0" y="195.0" width="40.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 301.0 209.0 L 319.0 209.0 L 310.0 198.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="310" cy="85" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="310.0" y="90.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">front</text>
+<circle cx="310" cy="345" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="310.0" y="350.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">back</text>
+<circle cx="180" cy="215" r="36" fill="#ffedd5" stroke="#d97706" stroke-width="2.5"/>
+<text x="180.0" y="220.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">left</text>
+<circle cx="440" cy="215" r="36" fill="#ffedd5" stroke="#d97706" stroke-width="2.5"/>
+<text x="440.0" y="220.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">right</text>
+<text x="362.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lift</text>
+<text x="362.0" y="79.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">+ pitch part</text>
+<text x="362.0" y="98.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">+ yaw part</text>
+<text x="362.0" y="340.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lift</text>
+<text x="362.0" y="359.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">− pitch part</text>
+<text x="362.0" y="378.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">+ yaw part</text>
+<text x="132.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">lift</text>
+<text x="132.0" y="209.0" font-size="15" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">+ roll part</text>
+<text x="132.0" y="228.0" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">− yaw part</text>
+<text x="488.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lift</text>
+<text x="488.0" y="209.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">− roll part</text>
+<text x="488.0" y="228.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">− yaw part</text>
+<line x1="318.0" y1="238.0" x2="432.0" y2="238.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="318.0" y1="233.0" x2="318.0" y2="243.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="432.0" y1="233.0" x2="432.0" y2="243.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="375.0" y="258.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">l</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>What is learned, and what is not</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="60.0" width="124.0" height="62.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2" fill-opacity="1"/>
+<text x="92.0" y="88.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">see</text>
+<text x="92.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">learned</text>
+<line x1="154.0" y1="91.0" x2="199.0" y2="91.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 188.9 95.3 L 199.0 91.0 L 188.9 86.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="202.0" y="60.0" width="124.0" height="62.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2" fill-opacity="1"/>
+<text x="264.0" y="88.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">choose</text>
+<text x="264.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">learned</text>
+<line x1="326.0" y1="91.0" x2="371.0" y2="91.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 360.9 95.3 L 371.0 91.0 L 360.9 86.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="374.0" y="60.0" width="124.0" height="62.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="436.0" y="88.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plan</text>
+<text x="436.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">formula</text>
+<line x1="498.0" y1="91.0" x2="543.0" y2="91.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 532.9 95.3 L 543.0 91.0 L 532.9 86.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="546.0" y="60.0" width="124.0" height="62.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="608.0" y="88.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">move</text>
+<text x="608.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">formula</text>
+<rect x="528" y="30" width="180" height="122" rx="10" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="618.0" y="22.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fixed limits</text>
+<path d="M 608 152 L 608 195 L 92 195 L 92 128" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="92.0" y1="140.0" x2="92.0" y2="124.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 96.3 134.1 L 92.0 124.0 L 87.7 134.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<text x="350.0" y="188.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what happened</text>
+</svg>

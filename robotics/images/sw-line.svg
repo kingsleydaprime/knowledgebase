@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img">
+<title>Who hears whom</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="128.0" y1="60.0" x2="252.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="240.0" y1="60.0" x2="254.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 243.9 64.3 L 254.0 60.0 L 243.9 55.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="140.0" y1="60.0" x2="126.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 136.1 55.7 L 126.0 60.0 L 136.1 64.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="308.0" y1="60.0" x2="432.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="420.0" y1="60.0" x2="434.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 423.9 64.3 L 434.0 60.0 L 423.9 55.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="320.0" y1="60.0" x2="306.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 316.1 55.7 L 306.0 60.0 L 316.1 64.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<circle cx="100.0" cy="60.0" r="26" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="100.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10°</text>
+<text x="100.0" y="112.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">drone 1</text>
+<text x="100.0" y="134.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">1</tspan></text>
+<circle cx="280.0" cy="60.0" r="26" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="280.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20°</text>
+<text x="280.0" y="112.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">drone 2</text>
+<text x="280.0" y="134.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">2</tspan></text>
+<circle cx="460.0" cy="60.0" r="26" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="460.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60°</text>
+<text x="460.0" y="112.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">drone 3</text>
+<text x="460.0" y="134.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">3</tspan></text>
+</svg>

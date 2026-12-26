@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img">
+<title>Thrust grows with the square of the speed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="280.0" x2="70.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="70.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="140.0" y1="280.0" x2="140.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="140.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="210.0" y1="280.0" x2="210.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="210.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="280.0" y1="280.0" x2="280.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="280.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">600</text>
+<line x1="350.0" y1="280.0" x2="350.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="350.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="420.0" y1="280.0" x2="420.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="420.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<line x1="490.0" y1="280.0" x2="490.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="490.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1200</text>
+<line x1="560.0" y1="280.0" x2="560.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="560.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1400</text>
+<line x1="70.0" y1="280.0" x2="560.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="284.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="241.7" x2="560.0" y2="241.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="245.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="203.3" x2="560.0" y2="203.3" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="207.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="70.0" y1="165.0" x2="560.0" y2="165.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="169.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="70.0" y1="126.7" x2="560.0" y2="126.7" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="130.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="70.0" y1="88.3" x2="560.0" y2="88.3" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="92.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="70.0" y1="50.0" x2="560.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">24</text>
+<line x1="70.0" y1="280.0" x2="560.0" y2="280.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="280.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="315.0" y="316.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">speed ω (rad/s)</text>
+<text x="64.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">thrust of one rotor (N)</text>
+<path d="M 70.0 280.0 L 74.1 280.0 L 78.2 279.9 L 82.2 279.9 L 86.3 279.7 L 90.4 279.6 L 94.5 279.4 L 98.6 279.2 L 102.7 279.0 L 106.8 278.7 L 110.8 278.4 L 114.9 278.1 L 119.0 277.7 L 123.1 277.4 L 127.2 276.9 L 131.2 276.5 L 135.3 276.0 L 139.4 275.5 L 143.5 274.9 L 147.6 274.3 L 151.7 273.7 L 155.8 273.1 L 159.8 272.4 L 163.9 271.7 L 168.0 271.0 L 172.1 270.2 L 176.2 269.4 L 180.2 268.6 L 184.3 267.7 L 188.4 266.8 L 192.5 265.9 L 196.6 265.0 L 200.7 264.0 L 204.8 263.0 L 208.8 261.9 L 212.9 260.8 L 217.0 259.7 L 221.1 258.6 L 225.2 257.4 L 229.2 256.2 L 233.3 255.0 L 237.4 253.7 L 241.5 252.4 L 245.6 251.1 L 249.7 249.7 L 253.8 248.3 L 257.8 246.9 L 261.9 245.4 L 266.0 243.9 L 270.1 242.4 L 274.2 240.9 L 278.2 239.3 L 282.3 237.7 L 286.4 236.0 L 290.5 234.4 L 294.6 232.7 L 298.7 230.9 L 302.8 229.1 L 306.8 227.3 L 310.9 225.5 L 315.0 223.7 L 319.1 221.8 L 323.2 219.8 L 327.2 217.9 L 331.3 215.9 L 335.4 213.9 L 339.5 211.8 L 343.6 209.7 L 347.7 207.6 L 351.8 205.5 L 355.8 203.3 L 359.9 201.1 L 364.0 198.9 L 368.1 196.6 L 372.2 194.3 L 376.2 192.0 L 380.3 189.6 L 384.4 187.2 L 388.5 184.8 L 392.6 182.3 L 396.7 179.8 L 400.8 177.3 L 404.8 174.8 L 408.9 172.2 L 413.0 169.6 L 417.1 166.9 L 421.2 164.2 L 425.2 161.5 L 429.3 158.8 L 433.4 156.0 L 437.5 153.2 L 441.6 150.4 L 445.7 147.5 L 449.8 144.6 L 453.8 141.7 L 457.9 138.7 L 462.0 135.7 L 466.1 132.7 L 470.2 129.7 L 474.2 126.6 L 478.3 123.5 L 482.4 120.3 L 486.5 117.1 L 490.6 113.9 L 494.7 110.7 L 498.8 107.4 L 502.8 104.1 L 506.9 100.8 L 511.0 97.4 L 515.1 94.0 L 519.2 90.6 L 523.2 87.1 L 527.3 83.7 L 531.4 80.1 L 535.5 76.6 L 539.6 73.0 L 543.7 69.4 L 547.8 65.7 L 551.8 62.1 L 555.9 58.3 L 560.0 54.6" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="293.6" y1="233.0" x2="293.6" y2="280.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="293.6" cy="233.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="281.6" y="225.0" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">639, 4.9 N</text>
+<line x1="517.3" y1="92.2" x2="517.3" y2="280.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="517.3" cy="92.2" r="6" fill="#dc2626" stroke="none"/>
+<text x="505.3" y="84.2" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">1278, 19.6 N</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" width="620" height="250" role="img">
+<title>A seesaw over the front wheels</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="150.0" x2="560.0" y2="150.0" stroke="#1f2933" stroke-width="6"/>
+<path d="M 220.0 153.0 L 202.0 190.0 L 238.0 190.0 Z" fill="#94a3b8" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="76.0" y="85.0" width="88.0" height="62.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="120.0" y="75.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">base 30 kg</text>
+<line x1="220.0" y1="208.0" x2="120.0" y2="208.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="220.0" y1="213.0" x2="220.0" y2="203.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="120.0" y1="213.0" x2="120.0" y2="203.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="170.0" y="200.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.25 m</text>
+<rect x="302.0" y="117.0" width="76.0" height="30.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="340.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">arm 10 kg</text>
+<text x="340.0" y="172.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.3 m</text>
+<rect x="482.0" y="123.4" width="76.0" height="23.6" fill="#fee2e2" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="520.0" y="113.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">load 6 kg</text>
+<line x1="220.0" y1="208.0" x2="520.0" y2="208.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="220.0" y1="203.0" x2="220.0" y2="213.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="520.0" y1="203.0" x2="520.0" y2="213.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="370.0" y="226.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.75 m</text>
+<text x="120.0" y="243.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30 × 0.25 = 7.5</text>
+<text x="420.0" y="243.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 × 0.3 + 6 × 0.75 = 7.5</text>
+</svg>

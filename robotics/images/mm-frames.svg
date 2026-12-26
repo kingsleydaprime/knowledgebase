@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" role="img">
+<title>The hand, from the base and from the map</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="330.0" x2="530.0" y2="330.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 519.9 334.3 L 530.0 330.0 L 519.9 325.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="70.0" y1="330.0" x2="70.0" y2="30.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 74.3 40.1 L 70.0 30.0 L 65.7 40.1" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="520.0" y="354.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<text x="50.0" y="44.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">y</text>
+<path d="M 204.0 292.0 L 252.0 256.0 L 216.0 208.0 L 168.0 244.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 240.3 240.4 L 242.4 225.7 L 227.7 223.6 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="210.0" y1="250.0" x2="378.0" y2="124.0" stroke="#059669" stroke-width="3"/>
+<line x1="378.0" y1="124.0" x2="336.0" y2="68.0" stroke="#d97706" stroke-width="3"/>
+<circle cx="210.0" cy="250.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="336.0" cy="68.0" r="8" fill="#dc2626" stroke="none"/>
+<line x1="210.0" y1="250.0" x2="360.0" y2="250.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M 302.0 250.0 L 302.0 248.5 L 302.0 247.0 L 301.9 245.6 L 301.8 244.1 L 301.7 242.6 L 301.6 241.1 L 301.4 239.7 L 301.2 238.2 L 301.0 236.7 L 300.8 235.3 L 300.6 233.8 L 300.3 232.3 L 300.0 230.9 L 299.7 229.5 L 299.3 228.0 L 299.0 226.6 L 298.6 225.2 L 298.2 223.7 L 297.7 222.3 L 297.3 220.9 L 296.8 219.5 L 296.3 218.1 L 295.8 216.7 L 295.2 215.4 L 294.7 214.0 L 294.1 212.6 L 293.5 211.3 L 292.8 209.9 L 292.2 208.6 L 291.5 207.3 L 290.8 206.0 L 290.1 204.7 L 289.3 203.4 L 288.6 202.2 L 287.8 200.9 L 287.0 199.6 L 286.2 198.4 L 285.3 197.2 L 284.5 196.0 L 283.6 194.8" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="311.5" y="221.2" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<line x1="210.0" y1="250.0" x2="210.0" y2="330.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="210.0" y1="250.0" x2="70.0" y2="250.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="210.0" y="354.0" font-size="16" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">b</tspan></text>
+<text x="60.0" y="255.0" font-size="16" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">y<tspan dy="0.3em" font-size="75%">b</tspan></text>
+<text x="327.6" y="186.8" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="371.4" y="90.2" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">b</text>
+<text x="336.0" y="52.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hand</text>
+</svg>

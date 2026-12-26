@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" width="620" height="190" role="img">
+<title>Who moves more?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="210.0" y="40.0" width="72.0" height="38.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="282.0" y="40.0" width="288.0" height="38.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="198.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">wheels cost 4,</text>
+<text x="198.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">arm costs 1</text>
+<text x="246.0" y="65.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.1</text>
+<text x="426.0" y="65.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.4</text>
+<rect x="210.0" y="112.0" width="288.0" height="38.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="498.0" y="112.0" width="72.0" height="38.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="198.0" y="128.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">wheels cost 1,</text>
+<text x="198.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">arm costs 4</text>
+<text x="354.0" y="137.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.4</text>
+<text x="534.0" y="137.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.1</text>
+<text x="250.0" y="26.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wheels</text>
+<text x="420.0" y="26.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">arm</text>
+<text x="390.0" y="178.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">speed in m/s; each bar is 0.5 long</text>
+</svg>

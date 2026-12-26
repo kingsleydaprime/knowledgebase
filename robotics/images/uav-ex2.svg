@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" width="620" height="190" role="img">
+<title>What is left for climbing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="170.0" y="30.0" width="235.4" height="40.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="405.4" y="30.0" width="196.6" height="40.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="160.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">empty, 2 kg</text>
+<text x="287.7" y="56.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">19.6 N</text>
+<text x="503.7" y="56.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">16.4 N</text>
+<rect x="170.0" y="96.0" width="329.6" height="40.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="499.6" y="96.0" width="102.4" height="40.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="160.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">with the box, 2.8 kg</text>
+<text x="334.8" y="122.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">27.5 N</text>
+<text x="550.8" y="122.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8.5 N</text>
+<text x="288.0" y="176.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">holds the weight</text>
+<text x="566.0" y="176.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is left to climb</text>
+</svg>

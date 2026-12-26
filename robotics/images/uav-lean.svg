@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" role="img">
+<title>A lean splits the thrust</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="135.7" y1="206.0" x2="324.3" y2="294.0" stroke="#1f2933" stroke-width="6.5"/>
+<path d="M 192.2 251.0 L 253.5 279.6 L 267.8 249.0 L 206.5 220.4 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="135.7" y1="206.0" x2="144.0" y2="188.4" stroke="#1f2933" stroke-width="5.2"/>
+<line x1="104.5" y1="168.5" x2="184.6" y2="205.9" stroke="#2563eb" stroke-width="5.2"/>
+<line x1="324.3" y1="294.0" x2="332.5" y2="276.3" stroke="#1f2933" stroke-width="5.2"/>
+<line x1="293.0" y1="256.4" x2="373.1" y2="293.8" stroke="#2563eb" stroke-width="5.2"/>
+<line x1="230.0" y1="250.0" x2="310.3" y2="77.8" stroke="#dc2626" stroke-width="4"/>
+<path d="M 309.9 88.8 L 310.3 77.8 L 302.1 85.2" stroke="#dc2626" stroke-width="4" fill="none"/>
+<line x1="230.0" y1="250.0" x2="230.0" y2="77.8" stroke="#059669" stroke-width="3.4"/>
+<path d="M 234.3 87.9 L 230.0 77.8 L 225.7 87.9" stroke="#059669" stroke-width="3.4" fill="none"/>
+<line x1="230.0" y1="77.8" x2="310.3" y2="77.8" stroke="#d97706" stroke-width="3.4"/>
+<path d="M 300.2 82.1 L 310.3 77.8 L 300.2 73.5" stroke="#d97706" stroke-width="3.4" fill="none"/>
+<line x1="230.0" y1="250.0" x2="230.0" y2="355.0" stroke="#1f2933" stroke-width="4"/>
+<path d="M 225.7 344.9 L 230.0 355.0 L 234.3 344.9" stroke="#1f2933" stroke-width="4" fill="none"/>
+<path d="M 268.9 166.6 L 268.0 166.2 L 267.1 165.8 L 266.1 165.4 L 265.2 165.0 L 264.3 164.6 L 263.3 164.3 L 262.4 163.9 L 261.5 163.5 L 260.5 163.2 L 259.6 162.9 L 258.6 162.6 L 257.7 162.3 L 256.7 162.0 L 255.7 161.7 L 254.8 161.4 L 253.8 161.1 L 252.8 160.9 L 251.9 160.6 L 250.9 160.4 L 249.9 160.2 L 248.9 160.0 L 247.9 159.8 L 247.0 159.6 L 246.0 159.4 L 245.0 159.2 L 244.0 159.1 L 243.0 158.9 L 242.0 158.8 L 241.0 158.7 L 240.0 158.5 L 239.0 158.4 L 238.0 158.4 L 237.0 158.3 L 236.0 158.2 L 235.0 158.1 L 234.0 158.1 L 233.0 158.0 L 232.0 158.0 L 231.0 158.0 L 230.0 158.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="254.0" y="146.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">φ</text>
+<text x="320.3" y="127.8" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="220.0" y="147.8" font-size="16" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F cos φ</text>
+<text x="270.1" y="65.8" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F sin φ</text>
+<text x="244.0" y="350.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">m g</text>
+<line x1="400.0" y1="140.0" x2="500.0" y2="140.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 489.9 144.3 L 500.0 140.0 L 489.9 135.7" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="450.0" y="126.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">it moves this way</text>
+</svg>

@@ -64,11 +64,11 @@ Read in order. Notes 01–03 need little maths. Notes 05–09 are the mathematic
 19. [[robotics/19-trajectories-2-blended-paths-and-double-s-profiles|Trajectories 2: Blended Paths and Double-S Profiles]]: blended trajectories, and double-S velocity profiles. *Coming soon.*
 20. [[robotics/20-trajectory-optimisation|Trajectory Optimisation]]: choosing the best path for time, energy or smoothness. *Coming soon.*
 21. [[robotics/21-robot-vision-and-visual-servoing|Robot Vision and Visual Servoing]]: how a pixel becomes a place in metres, how two cameras give the distance, and how an arm steers by what its camera sees.
-22. [[robotics/22-mobile-manipulation|Mobile Manipulation]]: a robot arm on a moving base. *Coming soon.*
-23. [[robotics/23-unmanned-aerial-vehicles|Unmanned Aerial Vehicles]]: how drones fly and are controlled. *Coming soon.*
-24. [[robotics/24-swarm-robotics|Swarm Robotics]]: many simple robots working together. *Coming soon.*
+22. [[robotics/22-mobile-manipulation|Mobile Manipulation]]: where the hand is when the base moves, where to park, when the robot tips over, and how the wheels and the arm share one movement.
+23. [[robotics/23-unmanned-aerial-vehicles|Unmanned Aerial Vehicles]]: how four propellers lift, lean and turn a drone, what a parcel costs it, and how far it can go and still come home.
+24. [[robotics/24-swarm-robotics|Swarm Robotics]]: many simple robots that follow their neighbours, agree without a leader, and carry on when some of them fail.
 25. [[robotics/25-human-robot-interaction|Human-Robot Interaction]]: how far a robot must stay from people, how to share the steering, walls that you can feel but not see, and joint angles from a camera.
-26. [[robotics/26-machine-learning-in-robotics|Machine Learning in Robotics]]: AI, machine learning and optimisation for manipulation and advanced robots. *Coming soon.*
+26. [[robotics/26-machine-learning-in-robotics|Machine Learning in Robotics]]: learning from a person, from trying and from tuning, and which parts of a robot should never learn.
 
 
 ## Practice
@@ -108,6 +108,6 @@ These notes should only be trusted once something has actually been made to move
 
 ## About this course
 
-- **Size:** 14 notes, about 22,000 words, written in August 2026.
+- **Size:** 27 lessons. 23 are written; 04 and 18–20 are still to come.
 - **Where it came from:** standard reference sources, not from building a robot. Every note has a "what actually goes wrong" section, but those come from other people's experience. Read them as things to watch for.
-- **Not covered yet:** full worked examples with code, grasping objects, walking robots, many robots working together, and flying or underwater robots.
+- **Not covered yet:** walking robots and underwater robots.

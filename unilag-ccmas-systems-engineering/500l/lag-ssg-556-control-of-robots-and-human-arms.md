@@ -134,6 +134,21 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/21-robot-vision-and-visual-servoing#Worked example 5: one step of the loop|Worked examples]] (2)
    - [[robotics/21-robot-vision-and-visual-servoing#The same loop in code|The same loop in code]]
    - [[robotics/21-robot-vision-and-visual-servoing#What goes wrong|What goes wrong]]
+   - [[robotics/26-machine-learning-in-robotics#What machine learning in robotics is|What machine learning in robotics is]]
+   - [[robotics/26-machine-learning-in-robotics#Which part should learn?|Which part should learn?]]
+   - [[robotics/26-machine-learning-in-robotics#Worked example 1: learning what the formula missed|Worked example 1: learning what the formula missed]]
+   - [[robotics/26-machine-learning-in-robotics#Being shown: learning from demonstration|Being shown: learning from demonstration]]
+   - [[robotics/26-machine-learning-in-robotics#Worked example 2: what do they agree on?|Worked example 2: what do they agree on?]]
+   - [[robotics/26-machine-learning-in-robotics#Trying: what is a good result?|Trying: what is a good result?]]
+   - [[robotics/26-machine-learning-in-robotics#Worked example 3: quick or careful?|Worked example 3: quick or careful?]]
+   - [[robotics/26-machine-learning-in-robotics#Which grip is best?|Which grip is best?]]
+   - [[robotics/26-machine-learning-in-robotics#Worked example 4: one grip, and one step of a longer job|Worked example 4: one grip, and one step of a longer job]]
+   - [[robotics/26-machine-learning-in-robotics#The robot that finds its own grip|The robot that finds its own grip]]
+   - [[robotics/26-machine-learning-in-robotics#Practising in a dream|Practising in a dream]]
+   - [[robotics/26-machine-learning-in-robotics#Worked example 5: how long is the practice?|Worked example 5: how long is the practice?]]
+   - [[robotics/26-machine-learning-in-robotics#Tuning: optimisation by trying|Tuning: optimisation by trying]]
+   - [[robotics/26-machine-learning-in-robotics#Worked example 6: one step downhill|Worked example 6: one step downhill]]
+   - [[robotics/26-machine-learning-in-robotics#Is it really good? Test it honestly|Is it really good? Test it honestly]]
 
 ## Whole papers and mock exams
 

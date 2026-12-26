@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" width="620" height="210" role="img">
+<title>The error against what the gripper forgives</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="130.0" y="40.0" width="180.0" height="44.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="310.0" y="40.0" width="251.1" height="44.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="130.0" y="120.0" width="90.0" height="44.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="220.0" y="68.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 cm</text>
+<text x="436.0" y="68.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2.8 cm</text>
+<text x="571.1" y="68.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4.8</text>
+<text x="175.0" y="148.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 cm</text>
+<text x="220.0" y="30.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">from the place</text>
+<text x="436.0" y="30.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">from the direction</text>
+<text x="118.0" y="68.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">the error</text>
+<text x="118.0" y="148.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">forgiven</text>
+<text x="250.0" y="148.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the camera must take away the rest</text>
+</svg>

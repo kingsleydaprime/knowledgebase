@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img">
+<title>The slow way home</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="62.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">out, 16 m/s</text>
+<rect x="140.0" y="40.0" width="160.0" height="36.0" fill="#86efac" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="220.0" y="63.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">320 s</text>
+<text x="20.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">back, 8 m/s</text>
+<rect x="300.0" y="100.0" width="320.0" height="36.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="460.0" y="123.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">640 s</text>
+<line x1="380.0" y1="30.0" x2="380.0" y2="150.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="388.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">half of the battery</text>
+<text x="380.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5,120 m each way, 960 s in all</text>
+</svg>

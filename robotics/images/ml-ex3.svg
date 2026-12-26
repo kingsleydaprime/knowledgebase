@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" width="620" height="210" role="img">
+<title>One number changes the character</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="66.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">a bruise costs 5</text>
+<rect x="240.0" y="24.0" width="62.0" height="30.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="230.0" y="45.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">quick</text>
+<text x="312.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<rect x="240.0" y="60.0" width="186.0" height="30.0" fill="#86efac" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="230.0" y="81.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">careful</text>
+<text x="436.0" y="81.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="150.0" y="158.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">a bruise costs 1</text>
+<rect x="240.0" y="116.0" width="310.0" height="30.0" fill="#86efac" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="230.0" y="137.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">quick</text>
+<text x="560.0" y="137.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<rect x="240.0" y="152.0" width="186.0" height="30.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="230.0" y="173.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">careful</text>
+<text x="436.0" y="173.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3</text>
+</svg>

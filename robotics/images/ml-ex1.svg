@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 340" width="580" height="340" role="img">
+<title>The sag of the arm</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="285.0" x2="60.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="60.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="180.0" y1="285.0" x2="180.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="180.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="300.0" y1="285.0" x2="300.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="300.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="420.0" y1="285.0" x2="420.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="420.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="540.0" y1="285.0" x2="540.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="540.0" y="302.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="285.0" x2="540.0" y2="285.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="289.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="238.0" x2="540.0" y2="238.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="242.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="191.0" x2="540.0" y2="191.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="195.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="144.0" x2="540.0" y2="144.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="148.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="97.0" x2="540.0" y2="97.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="101.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="50.0" x2="540.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="285.0" x2="540.0" y2="285.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="285.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="300.0" y="321.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mass (kg)</text>
+<text x="54.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">sag (mm)</text>
+<path d="M 60.0 285.0 L 64.0 283.0 L 68.0 281.1 L 72.0 279.1 L 76.0 277.2 L 80.0 275.2 L 84.0 273.2 L 88.0 271.3 L 92.0 269.3 L 96.0 267.4 L 100.0 265.4 L 104.0 263.5 L 108.0 261.5 L 112.0 259.5 L 116.0 257.6 L 120.0 255.6 L 124.0 253.7 L 128.0 251.7 L 132.0 249.8 L 136.0 247.8 L 140.0 245.8 L 144.0 243.9 L 148.0 241.9 L 152.0 240.0 L 156.0 238.0 L 160.0 236.0 L 164.0 234.1 L 168.0 232.1 L 172.0 230.2 L 176.0 228.2 L 180.0 226.2 L 184.0 224.3 L 188.0 222.3 L 192.0 220.4 L 196.0 218.4 L 200.0 216.5 L 204.0 214.5 L 208.0 212.5 L 212.0 210.6 L 216.0 208.6 L 220.0 206.7 L 224.0 204.7 L 228.0 202.8 L 232.0 200.8 L 236.0 198.8 L 240.0 196.9 L 244.0 194.9 L 248.0 193.0 L 252.0 191.0 L 256.0 189.0 L 260.0 187.1 L 264.0 185.1 L 268.0 183.2 L 272.0 181.2 L 276.0 179.2 L 280.0 177.3 L 284.0 175.3 L 288.0 173.4 L 292.0 171.4 L 296.0 169.5 L 300.0 167.5 L 304.0 165.5 L 308.0 163.6 L 312.0 161.6 L 316.0 159.7 L 320.0 157.7 L 324.0 155.8 L 328.0 153.8 L 332.0 151.8 L 336.0 149.9 L 340.0 147.9 L 344.0 146.0 L 348.0 144.0 L 352.0 142.0 L 356.0 140.1 L 360.0 138.1 L 364.0 136.2 L 368.0 134.2 L 372.0 132.2 L 376.0 130.3 L 380.0 128.3 L 384.0 126.4 L 388.0 124.4 L 392.0 122.5 L 396.0 120.5 L 400.0 118.5 L 404.0 116.6 L 408.0 114.6 L 412.0 112.7 L 416.0 110.7 L 420.0 108.8 L 424.0 106.8 L 428.0 104.8 L 432.0 102.9 L 436.0 100.9 L 440.0 99.0 L 444.0 97.0 L 448.0 95.0 L 452.0 93.1 L 456.0 91.1 L 460.0 89.2 L 464.0 87.2 L 468.0 85.2 L 472.0 83.3 L 476.0 81.3 L 480.0 79.4 L 484.0 77.4 L 488.0 75.5 L 492.0 73.5 L 496.0 71.5 L 500.0 69.6 L 504.0 67.6 L 508.0 65.7 L 512.0 63.7 L 516.0 61.8 L 520.0 59.8 L 524.0 57.8 L 528.0 55.9 L 532.0 53.9 L 536.0 52.0 L 540.0 50.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="180.0" y1="238.0" x2="180.0" y2="226.2" stroke="#6b7280" stroke-width="2"/>
+<circle cx="180.0" cy="238.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="300.0" y1="144.0" x2="300.0" y2="167.5" stroke="#6b7280" stroke-width="2"/>
+<circle cx="300.0" cy="144.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="420.0" y1="120.5" x2="420.0" y2="108.8" stroke="#6b7280" stroke-width="2"/>
+<circle cx="420.0" cy="120.5" r="6" fill="#1f2933" stroke="none"/>
+<line x1="348.0" y1="144.0" x2="348.0" y2="285.0" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="348.0" y1="144.0" x2="60.0" y2="144.0" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="348.0" cy="144.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="360.0" y="164.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2.4 kg gives 6 mm</text>
+<text x="456.0" y="66.4" font-size="15" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">y = 2.5 x</text>
+</svg>

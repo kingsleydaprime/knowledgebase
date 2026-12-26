@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>A small turn moves the hand a lot</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 68.0 176.0 L 152.0 176.0 L 152.0 244.0 L 68.0 244.0 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" fill-opacity="0.7"/>
+<line x1="110.0" y1="210.0" x2="530.0" y2="210.0" stroke="#94a3b8" stroke-width="5"/>
+<circle cx="530.0" cy="210.0" r="8" fill="#94a3b8" stroke="none"/>
+<path d="M 60.3 188.9 L 141.0 165.7 L 159.7 231.1 L 79.0 254.3 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="0.7"/>
+<line x1="110.0" y1="210.0" x2="513.7" y2="94.2" stroke="#2563eb" stroke-width="5"/>
+<circle cx="513.7" cy="94.2" r="8" fill="#dc2626" stroke="none"/>
+<circle cx="110.0" cy="210.0" r="5" fill="#1f2933" stroke="none"/>
+<path d="M 280.0 210.0 L 280.0 208.8 L 280.0 207.6 L 280.0 206.4 L 279.9 205.3 L 279.9 204.1 L 279.9 202.9 L 279.8 201.7 L 279.7 200.5 L 279.7 199.3 L 279.6 198.1 L 279.5 197.0 L 279.4 195.8 L 279.3 194.6 L 279.2 193.4 L 279.1 192.2 L 278.9 191.1 L 278.8 189.9 L 278.7 188.7 L 278.5 187.5 L 278.3 186.3 L 278.2 185.2 L 278.0 184.0 L 277.8 182.8 L 277.6 181.6 L 277.4 180.5 L 277.2 179.3 L 277.0 178.1 L 276.8 177.0 L 276.5 175.8 L 276.3 174.7 L 276.0 173.5 L 275.8 172.3 L 275.5 171.2 L 275.2 170.0 L 275.0 168.9 L 274.7 167.7 L 274.4 166.6 L 274.1 165.4 L 273.7 164.3 L 273.4 163.1" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="293.2" y="189.3" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">δ</text>
+<path d="M 529.9 199.0 L 529.8 196.6 L 529.7 194.2 L 529.6 191.9 L 529.5 189.5 L 529.4 187.1 L 529.2 184.7 L 529.1 182.3 L 528.9 180.0 L 528.7 177.6 L 528.6 175.2 L 528.4 172.8 L 528.1 170.5 L 527.9 168.1 L 527.7 165.7 L 527.4 163.4 L 527.1 161.0 L 526.8 158.6 L 526.5 156.3 L 526.2 153.9 L 525.9 151.5 L 525.6 149.2 L 525.2 146.8 L 524.9 144.5 L 524.5 142.1 L 524.1 139.8 L 523.7 137.4 L 523.3 135.1 L 522.8 132.7 L 522.4 130.4 L 521.9 128.1 L 521.5 125.7 L 521.0 123.4 L 520.5 121.1 L 520.0 118.7 L 519.4 116.4 L 518.9 114.1 L 518.4 111.8 L 517.8 109.5 L 517.2 107.1 L 516.6 104.8" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="546.0" y="156.0" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">r δ</text>
+<text x="330.0" y="234.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r</text>
+<text x="530.0" y="240.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">where it thinks</text>
+<text x="530.0" y="258.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the hand is</text>
+<text x="500.0" y="76.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">where the hand is</text>
+</svg>
