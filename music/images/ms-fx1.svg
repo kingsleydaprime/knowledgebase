@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="640" height="150" role="img">
+<title>Example 1: G B D B G with doh on G is d m s m d</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="120.0" y="45.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<line x1="120.0" y1="60.0" x2="120.0" y2="86.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 115.7 75.9 L 120.0 86.0 L 124.3 75.9" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="120.0" y="122.0" font-size="24" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<text x="220.0" y="45.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<line x1="220.0" y1="60.0" x2="220.0" y2="86.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 215.7 75.9 L 220.0 86.0 L 224.3 75.9" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="220.0" y="122.0" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="320.0" y="45.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<line x1="320.0" y1="60.0" x2="320.0" y2="86.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 315.7 75.9 L 320.0 86.0 L 324.3 75.9" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="320.0" y="122.0" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">s</text>
+<text x="420.0" y="45.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<line x1="420.0" y1="60.0" x2="420.0" y2="86.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 415.7 75.9 L 420.0 86.0 L 424.3 75.9" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="420.0" y="122.0" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<text x="520.0" y="45.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<line x1="520.0" y1="60.0" x2="520.0" y2="86.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 515.7 75.9 L 520.0 86.0 L 524.3 75.9" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="520.0" y="122.0" font-size="24" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<text x="45.0" y="45.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">notes</text>
+<text x="45.0" y="122.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sol-fa</text>
+</svg>

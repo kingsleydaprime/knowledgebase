@@ -23,8 +23,8 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 - [[music/05-high-and-low|05 — High and Low]]: what makes a note high or low, and why some notes sound the same but higher.
 - [[music/06-the-keyboard|06 — The Keyboard]]: finding every note by its name on a piano app.
-- [[music/07-the-major-scale|07 — The Major Scale]]: the seven notes behind do, re, mi, and how to build them from any note. *Coming soon.*
-- [[music/08-tonic-sol-fa|08 — Tonic Sol-fa]]: reading and singing d, r, m the way many choirs do. *Coming soon.*
+- [[music/07-the-major-scale|07 — The Major Scale]]: the seven notes behind do, re, mi, and how to build them from any note.
+- [[music/08-tonic-sol-fa|08 — Tonic Sol-fa]]: reading and singing d, r, m the way many choirs do.
 - [[music/09-the-staff|09 — The Staff]]: reading notes on five lines. *Coming soon.*
 - [[music/10-intervals|10 — Intervals]]: measuring the distance between two notes, and hearing it. *Coming soon.*
 - [[music/11-the-minor-scale|11 — The Minor Scale]]: the scale that often sounds sad or serious. *Coming soon.*

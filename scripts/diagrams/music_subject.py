@@ -1003,3 +1003,217 @@ for k in range(8):
     s.t(100 + 55 * (k + .5), 256, str(k % 4 + 1), GREY, 14)
 s.line(320, 180, 320, 264, INK, 2.2), s.t(210, 285, 'bar 1', GREY, 13), s.t(430, 285, 'bar 2', GREY, 13)
 save(s, 'ms-keys-song.svg')
+
+
+# ==== lesson 07: the major scale
+MAJOR = [2, 2, 1, 2, 2, 2, 1]
+assert MAJOR == BELL_12 and sum(MAJOR) == 12                                  # the bell and the scale have the same gaps
+FLATS = {k: v[1] for k, v in SHARPS.items()}
+
+
+def scale(start, gaps=MAJOR):
+    """Half steps above C of the eight notes, from the home note to its octave."""
+    return [start + sum(gaps[:k]) for k in range(len(gaps) + 1)]
+
+
+def spell(vals, flat=False):
+    return [NAMES[v % 12] if v % 12 in NAMES else SHARPS[v % 12][1 if flat else 0] for v in vals]
+
+
+def white_from(start):
+    return [v for v in range(start, start + 13) if v % 12 in STEP.values()]
+
+
+D_WHITE = white_from(2)
+assert [b - a for a, b in zip(D_WHITE, D_WHITE[1:])] == [2, 1, 2, 2, 2, 1, 2] and [i for i in (0, 2, 4, 5, 7, 9, 11) if [b - a for a, b in zip(white_from(i), white_from(i)[1:])] == MAJOR] == [0]
+assert spell(scale(0)) == list('CDEFGABC') and spell(scale(2)) == ['D', 'E', 'F♯', 'G', 'A', 'B', 'C♯', 'D']
+assert spell(scale(7)) == ['G', 'A', 'B', 'C', 'D', 'E', 'F♯', 'G'] and spell(scale(5), True) == ['F', 'G', 'A', 'B♭', 'C', 'D', 'E', 'F']
+assert spell(scale(9)) == ['A', 'B', 'C♯', 'D', 'E', 'F♯', 'G♯', 'A'] and spell(scale(10), True) == ['B♭', 'C', 'D', 'E♭', 'F', 'G', 'A', 'B♭']
+assert spell(scale(4)) == ['E', 'F♯', 'G♯', 'A', 'B', 'C♯', 'D♯', 'E']
+assert scale(0)[4] == 7 and scale(0)[2] == 4 and scale(0)[5] == 9 and scale(0)[6] == 11 and spell([9 + 7, 4 + 7, 2 + 9]) == ['E', 'B', 'B']
+assert {midi(n) - 60 for bar in TUNE for n, _ in bar} == set(scale(0))                                 # the song uses exactly these notes
+
+
+def run(vals, d=.6, last=1.4):
+    return [(hz(60 + v), d, .5) for v in vals[:-1]] + [(hz(60 + vals[-1]), last, .5)]
+
+
+sounds('07', [(notes, 'unfinished', [(hz(60 + v), .6, .5) for v in scale(0)[:7]] + [(0, 2.5, 0), (hz(72), 2, .5)]),
+              (notes, 'scale-bell', [(hz(60 + v), .3 * g, .5) for _ in range(2) for v, g in zip(scale(0), MAJOR)] + [(hz(72), 1.6, .5)]),
+              (notes, 'd-white', run(D_WHITE)), (notes, 'd-major', run(scale(2))),
+              (notes, 'g-major', run(scale(-5))), (notes, 'f-major', run(scale(5))),
+              (notes, 'mystery-l', run(scale(-3)) + [(0, 1.4, 0)] + run(white_from(4)) + [(0, 1.4, 0)] + run(scale(3)))])
+
+
+def scale_keys(name, title, vals, names, bad=(), arcs=True):
+    """The notes of a scale on the keyboard, with the size of each gap in half steps above it."""
+    two = vals[-1] > 16
+    s = Pic(640, 245, title)
+    fill = {v: '#fca5a5' if v in bad else '#fdba74' if v in (vals[0], vals[-1]) else '#bfdbfe' for v in vals}
+    mid = keys(s, 20 if two else 60, 62, 2 if two else 1, 40 if two else 52, 150, fill, {v: n for v, n in zip(vals, names) if v in NAMES}, {v: (n,) for v, n in zip(vals, names) if v not in NAMES}, extra=1 if two else 3)
+    for a, b in zip(vals, vals[1:]):
+        x1, x2, c = mid[a][0] + 2, mid[b][0] - 2, BLUE if b - a == 1 else ORANGE
+        if arcs:
+            s.path(f'M {x1:.0f} 54 Q {(x1 + x2) / 2:.0f} 24 {x2:.0f} 54', c, 2.4), s.t((x1 + x2) / 2, 30, str(b - a), c, 16)
+    if arcs:
+        s.t(250, 236, 'orange 2: whole step', ORANGE, 13), s.t(420, 236, 'blue 1: half step', BLUE, 13)
+    save(s, name)
+
+
+scale_keys('ms-scale-c.svg', 'The major scale from C, with gaps of 2, 2, 1, 2, 2, 2 and 1 half steps', scale(0), list('CDEFGABC'))
+scale_keys('ms-scale-d-white.svg', 'From D to D on the white keys the gaps are 2, 1, 2, 2, 2, 1 and 2', D_WHITE, list('DEFGABCD'), (5, 12))
+scale_keys('ms-scale-d.svg', 'The major scale from D, with F sharp and C sharp', scale(2), spell(scale(2)))
+scale_keys('ms-sx1.svg', 'Example 1: the major scale from G, with F sharp', scale(7), spell(scale(7)))
+scale_keys('ms-sx2.svg', 'Example 2: the major scale from F, with B flat', scale(5), spell(scale(5), True))
+E_WRONG = [4, 6, 7, 9, 11, 13, 15, 16]
+assert [b - a for a, b in zip(E_WRONG, E_WRONG[1:])] == [2, 1, 2, 2, 2, 2, 1] and [k for k in range(8) if E_WRONG[k] != scale(4)[k]] == [2]
+scale_keys('ms-sx4.svg', 'Example 4: a scale from E with one wrong note, G', E_WRONG, spell(E_WRONG), (7,))
+scale_keys('ms-q-scale.svg', 'Eight marked keys from C to C with a black key, B flat', [0, 2, 4, 5, 7, 9, 10, 12], ['C', 'D', 'E', 'F', 'G', 'A', 'B♭', 'C'], arcs=False)
+
+s = Pic(660, 260, 'Twelve pulses of the bell above the twelve half steps of an octave: the same boxes are filled')
+for y, lab, words in ((50, 'the bell: 12 pulses', [str(k + 1) for k in range(12)]), (150, 'the scale: 12 half steps', [NAMES.get(k, SHARPS.get(k, ('',))[0]) for k in range(12)])):
+    s.t(30, y - 14, lab, INK, 14, 'start')
+    for k in range(12):
+        hit = k in scale(0)
+        s.rect(30 + 50 * k + 2, y, 46, 40, BLUE if hit else '#f1f5f9', '#94a3b8', 1.2), s.t(30 + 50 * (k + .5), y + 26, words[k], '#ffffff' if hit else GREY, 15)
+for a, g in zip(scale(0), MAJOR):
+    x1, x2 = 30 + 50 * a + 6, 30 + 50 * (a + g) - 6
+    s.line(x1, 208, x2, 208, ORANGE if g == 2 else BLUE, 4), s.t((x1 + x2) / 2, 230, str(g), ORANGE if g == 2 else BLUE, 16)
+s.t(330, 252, 'the gaps', GREY, 13)
+save(s, 'ms-scale-bell.svg')
+
+s = Pic(640, 270, 'The scale as stairs: five tall steps and two low ones')
+x, y = 30, 240
+for k, g in enumerate(MAJOR + [0]):
+    s.rect(x, y, 70, 250 - y, '#fdba74' if k in (0, 7) else '#bfdbfe', INK, 1.6), s.t(x + 35, y - 8, list('CDEFGABC')[k], size=16)
+    if k and MAJOR[k - 1] == 1:
+        s.t(x + 8, y - 24, 'low step', BLUE, 12, 'start')
+    x, y = x + 72, y - 16 * g
+save(s, 'ms-scale-stairs.svg')
+
+
+def blocks_to(name, title, n):
+    """The gaps from home to note n, as blocks in a row."""
+    s = Pic(640, 130, title)
+    x, u = 50, 540 / sum(MAJOR[:n - 1])
+    for k, g in enumerate(MAJOR[:n - 1]):
+        s.rect(x, 50, u * g, 36, '#fed7aa' if g == 2 else '#bfdbfe', INK, 1.5), s.t(x + u * g / 2, 74, str(g), size=17), s.t(x, 38, str(k + 1), BLUE, 16)
+        x += u * g
+    s.t(x, 38, str(n), BLUE, 16), s.t(320, 112, 'above: which note of the scale. Inside: half steps', GREY, 13)
+    save(s, name)
+
+
+blocks_to('ms-sx3.svg', 'Example 3: from home to the fifth note is 2 + 2 + 1 + 2 = 7 half steps', 5)
+blocks_to('ms-q-six.svg', 'From home to the sixth note is 2 + 2 + 1 + 2 + 2 = 9 half steps', 6)
+
+
+# ==== lesson 08: tonic sol-fa. The octave marks are a small 1 above or below, as in Curwen's Standard Course
+def solfa(vals, doh=0):
+    """Sol-fa letters for half steps above C, with doh on the given key."""
+    out = []
+    for v in vals:
+        o, k = divmod(v - doh, 12)
+        out.append('drmfslt'[scale(0).index(k)] + {0: '', 1: '¹', -1: '₁'}[o])
+    return out
+
+
+up = lambda names: [midi(n) - 60 for n in names]  # noqa: E731
+SONG_SOLFA = [solfa(up([n for n, _ in bar])) for bar in TUNE]
+assert ' | '.join(' '.join(b) for b in SONG_SOLFA) == 'm s s l s | r m r | d m l s m | f s l | s d¹ d¹ l s | t l s | l l s f r | m r d'
+START = up(['E4', 'G4', 'G4', 'A4', 'G4'])                                    # bar 1, and the same bar with doh on D, F and A
+assert [spell([v + h for v in START]) for h in (2, 5, 9)] == [['F♯', 'A', 'A', 'B', 'A'], ['A', 'C', 'C', 'D', 'C'], ['C♯', 'E', 'E', 'F♯', 'E']]
+assert solfa(up(['G4', 'B4', 'D5', 'B4', 'G4']), 7) == ['d', 'm', 's', 'm', 'd'] and solfa(up(['F4', 'A4', 'C5', 'A4']), 5) == ['d', 'm', 's', 'm']     # example 1 and its turn
+FX3 = up(['C4', 'F4', 'G4', 'A4', 'F4'])
+assert solfa(FX3, 5) == ['s₁', 'd', 'r', 'm', 'd']
+assert solfa([7, 6, 7], 7) == ['d', 't₁', 'd'] and solfa(up(['D4', 'G4', 'B4', 'G4']), 7) == ['s₁', 'd', 'm', 'd'] and solfa(up(['A4']), 2) == ['s'] and solfa(up(['E4']), 0) == ['m']
+MYST_M = {'drmd': [0, 2, 4, 0], 'smd': [7, 4, 0], 'dt₁dr': [0, -1, 0, 2]}
+for k, v in MYST_M.items():
+    assert ''.join(solfa(v)) == k
+
+
+def homes(name):
+    """Bars 1 and 2 of the tune with doh on C, D and G."""
+    b, t = 60 / BPM, Track(27 * 60 / BPM + 1)
+    for k, h in enumerate((0, 2, 7)):
+        at = k * 9 * b
+        for n, d in TUNE[0] + TUNE[1]:
+            t.put(at, tone(hz(midi(n) + h), d * b * .97, .5, fade=1.8))
+            at += d * b
+    t.save(name)
+
+
+def echo(name, lines, doh):
+    """Doh, then each line, with a silence after it that is long enough to sing it back."""
+    seq = []
+    for ln in lines:
+        seq += [(hz(60 + doh), 1.4, .3), (0, .6, 0)] + [(hz(60 + doh + v), .7, .5) for v in ln] + [(0, .7 * len(ln) + .8, 0)]
+    notes(name, seq)
+
+
+LINES = [[0, 2, 4, 2, 0], [0, 4, 7, 4, 0], [0, -1, 0, 0], [0, -5, 0, 4, 0]]
+assert [' '.join(solfa(v)) for v in LINES] == ['d r m r d', 'd m s m d', 'd t₁ d d', 'd s₁ d m d']
+sounds('08', [(homes, 'solfa-homes'), (echo, 'solfa-echo', LINES, 0), (notes, 'solfa-marks', run([0, 4, 7, 12, 7, 4, 0, -5, 0])),
+              (notes, 'solfa-fx3', run([5, 5]) + [(0, .6, 0)] + run(FX3)), (echo, 'mystery-m', list(MYST_M.values()), -3)])
+
+s = Pic(420, 390, 'The sol-fa ladder: d, r, m, f, s, l, t and d again, with two small gaps')
+for v, a, b in zip(scale(0), solfa(scale(0)), ('doh', 'ray', 'me', 'fah', 'soh', 'lah', 'te', 'doh')):
+    y = 355 - 27 * v
+    s.line(130, y, 290, y, ORANGE if v % 12 == 0 else BLUE, 6), s.t(100, y + 6, a, size=20), s.t(310, y + 5, b, GREY, 15, 'start')
+s.line(130, 370, 130, 20, INK, 3), s.line(290, 370, 290, 20, INK, 3)
+for v in (4, 11):
+    s.t(210, 355 - 27 * v - 9, 'small step', BLUE, 13)
+save(s, 'ms-solfa-ladder.svg')
+
+
+def solfa_keys(s, y, doh, vals, w=40, h=110, x=20, two=2, ask=None):
+    """Sol-fa letters on two octaves of keys from a C. doh is orange."""
+    lab = {v: '?' if v == ask else n for v, n in zip(vals, solfa(vals, doh))}
+    fill = {v: '#86efac' if v == ask else '#fdba74' if (v - doh) % 12 == 0 else '#bfdbfe' for v in vals}
+    return keys(s, x, y, two, w, h, fill, {v: n for v, n in lab.items() if v % 12 in STEP.values()}, {v: (n,) for v, n in lab.items() if v % 12 not in STEP.values()})
+
+
+s = Pic(640, 460, 'Doh on C, on D and on G. The letters move together')
+for k, (doh, n) in enumerate(((0, 'doh is C'), (2, 'doh is D'), (7, 'doh is G'))):
+    s.t(20, 24 + 150 * k, n, ORANGE, 15, 'start'), solfa_keys(s, 32 + 150 * k, doh, scale(doh))
+save(s, 'ms-solfa-move.svg')
+
+s = Pic(640, 215, 'Three octaves of marks around doh on middle C')
+vals = [v - 12 for v in scale(0)[4:7]] + scale(0) + [14, 16]
+lab = dict(zip(vals, solfa(vals)))
+W3 = [v for v in range(-12, 24) if v % 12 in STEP.values()][3:18]
+for i, v in enumerate(W3):
+    f = '#fdba74' if v in (0, 12) else '#e9d5ff' if v < 0 else '#bfdbfe' if v < 12 else '#bbf7d0'
+    s.rect(20 + 40 * i, 20, 40, 130, f if v in lab else '#ffffff', INK, 1.6)
+    if v in lab:
+        s.t(40 + 40 * i, 138, lab[v], size=17)
+for i, (a, b) in enumerate(zip(W3, W3[1:])):
+    if b - a == 2:
+        s.rect(20 + 40 * (i + 1) - 12, 20, 24, 78, INK, INK, 1)
+xs = {v: 40 + 40 * i for i, v in enumerate(W3)}
+for a, b, t_, c in ((-5, -1, 'below: small 1 low', '#7e22ce'), (0, 11, 'no mark', BLUE), (12, 16, 'above: small 1 high', GREEN)):
+    s.line(xs[a] - 14, 168, xs[b] + 14, 168, c, 3), s.t((xs[a] + xs[b]) / 2, 192, t_, c, 13)
+save(s, 'ms-solfa-marks.svg')
+
+s = Pic(640, 150, 'Example 1: G B D B G with doh on G is d m s m d')
+for i, (a, b) in enumerate(zip('GBDBG', solfa(up(['G4', 'B4', 'D5', 'B4', 'G4']), 7))):
+    x = 120 + 100 * i
+    s.t(x, 45, a, size=22), s.arr(x, 60, 270, 26, None, GREY), s.t(x, 122, b, ORANGE if b == 'd' else BLUE, 24)
+s.t(45, 45, 'notes', GREY), s.t(45, 122, 'sol-fa', GREY)
+save(s, 'ms-fx1.svg')
+for n, title, doh, vals, ask in (('ms-fx2.svg', 'Example 2: the major scale from D with its sol-fa letters', 2, scale(2), None), ('ms-fx3.svg', 'Example 3: doh on F, with soh below it on C', 5, [0, 2, 4] + scale(5), None),
+                                 ('ms-fx4.svg', 'Example 4: doh on A, with its octave at the next A', 9, scale(9), None), ('ms-q-solfa.svg', 'Doh is on G, and one key further up is marked with a question mark', 7, [7, 16], 16)):
+    s = Pic(640, 180, title)
+    solfa_keys(s, 20, doh, vals, h=140, ask=ask)
+    save(s, n)
+assert solfa([16], 7) == ['l']
+
+s = Pic(640, 420, 'The eight bars of the song in sol-fa, two bars in a row')
+for k, bar in enumerate(TUNE):
+    x, y = 30 + 290 * (k % 2), 30 + 98 * (k // 2)
+    s.t(x + 4, y - 6, f'bar {k + 1}', GREY, 12, 'start')
+    for (n, d), a in zip(bar, SONG_SOLFA[k]):
+        s.rect(x + 2, y, 71 * d - 4, 44, '#fed7aa' if a[0] == 'd' else '#bfdbfe', BLUE, 1.5), s.t(x + 71 * d / 2, y + 29, a, size=20)
+        x += 71 * d
+    for i in range(4):
+        s.t(30 + 290 * (k % 2) + 71 * (i + .5), y + 62, str(i + 1), GREY, 12)
+save(s, 'ms-solfa-song.svg')
