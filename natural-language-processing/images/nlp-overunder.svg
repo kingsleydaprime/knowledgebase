@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img">
+<title>Two ways to go wrong</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="26.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">over-stemming</text>
+<text x="450.0" y="26.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">under-stemming</text>
+<line x1="300.0" y1="12.0" x2="300.0" y2="188.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="20.0" y="46.0" width="120.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="80.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">universe</text>
+<rect x="160.0" y="46.0" width="120.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="220.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">university</text>
+<line x1="80.0" y1="86.0" x2="135.0" y2="120.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 124.1 118.3 L 135.0 120.0 L 128.6 111.0" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="220.0" y1="86.0" x2="165.0" y2="120.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 171.4 111.0 L 165.0 120.0 L 175.9 118.3" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="90.0" y="126.0" width="120.0" height="36.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="150.0" y="149.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">univers</text>
+<text x="150.0" y="185.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">strangers joined</text>
+<rect x="335.0" y="46.0" width="100.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="385.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">go</text>
+<line x1="385.0" y1="86.0" x2="385.0" y2="120.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 380.7 109.9 L 385.0 120.0 L 389.3 109.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="335.0" y="126.0" width="100.0" height="36.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="385.0" y="149.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">go</text>
+<rect x="465.0" y="46.0" width="100.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="515.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">went</text>
+<line x1="515.0" y1="86.0" x2="515.0" y2="120.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 510.7 109.9 L 515.0 120.0 L 519.3 109.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="465.0" y="126.0" width="100.0" height="36.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="515.0" y="149.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">went</text>
+<text x="450.0" y="185.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one family kept apart</text>
+</svg>

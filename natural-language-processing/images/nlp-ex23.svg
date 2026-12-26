@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="600" height="170" role="img">
+<title>Two of eight tokens are lost</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="300.0" y="22.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what the customer wrote</text>
+<rect x="78.7" y="32.0" width="26.6" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="92.0" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<rect x="112.3" y="32.0" width="48.7" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="136.6" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">want</text>
+<rect x="168.0" y="32.0" width="57.4" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="196.7" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ofada</text>
+<rect x="232.4" y="32.0" width="48.7" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="256.7" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<rect x="288.1" y="32.0" width="40.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="308.1" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<rect x="335.1" y="32.0" width="57.4" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="363.8" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fried</text>
+<rect x="399.5" y="32.0" width="48.7" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="423.9" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fish</text>
+<rect x="455.3" y="32.0" width="66.1" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="488.3" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">please</text>
+<text x="300.0" y="98.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">what the kitchen reads</text>
+<rect x="78.7" y="108.0" width="26.6" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="92.0" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<rect x="112.3" y="108.0" width="48.7" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="136.6" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">want</text>
+<rect x="168.0" y="108.0" width="57.4" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="196.7" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">&lt;UNK&gt;</text>
+<rect x="232.4" y="108.0" width="48.7" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="256.7" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<rect x="288.1" y="108.0" width="40.0" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="308.1" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<rect x="335.1" y="108.0" width="57.4" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="363.8" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">&lt;UNK&gt;</text>
+<rect x="399.5" y="108.0" width="48.7" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="423.9" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fish</text>
+<rect x="455.3" y="108.0" width="66.1" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="488.3" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">please</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 110" width="640" height="110" role="img">
+<title>Seven tokens, seven tags</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="56.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<line x1="56.0" y1="37.0" x2="56.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 51.7 42.9 L 56.0 53.0 L 60.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="16.0" y="56.0" width="80.0" height="32.0" fill="#ede9fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="56.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PROPN</text>
+<text x="144.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">quickly</text>
+<line x1="144.0" y1="37.0" x2="144.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 139.7 42.9 L 144.0 53.0 L 148.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="104.0" y="56.0" width="80.0" height="32.0" fill="#cffafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="144.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADV</text>
+<text x="232.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ate</text>
+<line x1="232.0" y1="37.0" x2="232.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 227.7 42.9 L 232.0 53.0 L 236.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="192.0" y="56.0" width="80.0" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="232.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<text x="320.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two</text>
+<line x1="320.0" y1="37.0" x2="320.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 315.7 42.9 L 320.0 53.0 L 324.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="280.0" y="56.0" width="80.0" height="32.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="320.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NUM</text>
+<text x="408.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hot</text>
+<line x1="408.0" y1="37.0" x2="408.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 403.7 42.9 L 408.0 53.0 L 412.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="368.0" y="56.0" width="80.0" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="408.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADJ</text>
+<text x="496.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">puffs</text>
+<line x1="496.0" y1="37.0" x2="496.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 491.7 42.9 L 496.0 53.0 L 500.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="456.0" y="56.0" width="80.0" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="496.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+<text x="584.0" y="30.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">.</text>
+<line x1="584.0" y1="37.0" x2="584.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 579.7 42.9 L 584.0 53.0 L 588.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="544.0" y="56.0" width="80.0" height="32.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="584.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PUNCT</text>
+</svg>

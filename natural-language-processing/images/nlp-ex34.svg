@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" role="img">
+<title>Stem and lemma side by side</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="80.0" y="42.0" font-size="15" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">stem</text>
+<text x="80.0" y="100.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">word</text>
+<text x="80.0" y="158.0" font-size="15" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">lemma</text>
+<rect x="96.0" y="20.0" width="88.0" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="140.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mice</text>
+<rect x="96.0" y="78.0" width="88.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="140.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mice</text>
+<rect x="96.0" y="136.0" width="88.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="140.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mouse</text>
+<line x1="140.0" y1="76.0" x2="140.0" y2="58.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 144.3 68.1 L 140.0 58.0 L 135.7 68.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="140.0" y1="114.0" x2="140.0" y2="132.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 135.7 121.9 L 140.0 132.0 L 144.3 121.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="196.0" y="20.0" width="88.0" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="240.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">were</text>
+<rect x="196.0" y="78.0" width="88.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="240.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">were</text>
+<rect x="196.0" y="136.0" width="88.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="240.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">be</text>
+<line x1="240.0" y1="76.0" x2="240.0" y2="58.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 244.3 68.1 L 240.0 58.0 L 235.7 68.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="240.0" y1="114.0" x2="240.0" y2="132.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 235.7 121.9 L 240.0 132.0 L 244.3 121.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="296.0" y="20.0" width="88.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="340.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">run</text>
+<rect x="296.0" y="78.0" width="88.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="340.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">running</text>
+<rect x="296.0" y="136.0" width="88.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="340.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">run</text>
+<line x1="340.0" y1="76.0" x2="340.0" y2="58.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 344.3 68.1 L 340.0 58.0 L 335.7 68.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="340.0" y1="114.0" x2="340.0" y2="132.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 335.7 121.9 L 340.0 132.0 L 344.3 121.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="396.0" y="20.0" width="88.0" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="440.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">saw</text>
+<rect x="396.0" y="78.0" width="88.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="440.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">saw</text>
+<rect x="396.0" y="136.0" width="88.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="440.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">see</text>
+<line x1="440.0" y1="76.0" x2="440.0" y2="58.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 444.3 68.1 L 440.0 58.0 L 435.7 68.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="440.0" y1="114.0" x2="440.0" y2="132.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 435.7 121.9 L 440.0 132.0 L 444.3 121.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="496.0" y="20.0" width="88.0" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="540.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leave</text>
+<rect x="496.0" y="78.0" width="88.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="540.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leaves</text>
+<rect x="496.0" y="136.0" width="88.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="540.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leaf</text>
+<line x1="540.0" y1="76.0" x2="540.0" y2="58.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 544.3 68.1 L 540.0 58.0 L 535.7 68.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="540.0" y1="114.0" x2="540.0" y2="132.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 535.7 121.9 L 540.0 132.0 L 544.3 121.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img">
+<title>Two jobs for can</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="65.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I</text>
+<line x1="65.0" y1="73.0" x2="65.0" y2="89.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 60.7 78.9 L 65.0 89.0 L 69.3 78.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="22.0" y="92.0" width="86.0" height="32.0" fill="#fce7f3" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="65.0" y="113.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PRON</text>
+<text x="159.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">can</text>
+<line x1="159.0" y1="73.0" x2="159.0" y2="89.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 154.7 78.9 L 159.0 89.0 L 163.3 78.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="116.0" y="92.0" width="86.0" height="32.0" fill="#ffedd5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="159.0" y="113.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AUX</text>
+<text x="253.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">open</text>
+<line x1="253.0" y1="73.0" x2="253.0" y2="89.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 248.7 78.9 L 253.0 89.0 L 257.3 78.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="210.0" y="92.0" width="86.0" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="253.0" y="113.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<text x="347.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<line x1="347.0" y1="73.0" x2="347.0" y2="89.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 342.7 78.9 L 347.0 89.0 L 351.3 78.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="304.0" y="92.0" width="86.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="347.0" y="113.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DET</text>
+<text x="441.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">can</text>
+<line x1="441.0" y1="73.0" x2="441.0" y2="89.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 436.7 78.9 L 441.0 89.0 L 445.3 78.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="398.0" y="92.0" width="86.0" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="441.0" y="113.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+<text x="535.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">.</text>
+<line x1="535.0" y1="73.0" x2="535.0" y2="89.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 530.7 78.9 L 535.0 89.0 L 539.3 78.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="492.0" y="92.0" width="86.0" height="32.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="535.0" y="113.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PUNCT</text>
+<path d="M 253.0 48 Q 206.0 22 167.0 42" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<line x1="171.0" y1="39.0" x2="162.0" y2="48.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 166.1 37.8 L 162.0 48.0 L 172.2 43.9" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="206.0" y="22.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before a verb</text>
+<path d="M 347.0 48 Q 394.0 22 433.0 42" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<line x1="429.0" y1="39.0" x2="438.0" y2="48.0" stroke="#d97706" stroke-width="2.4"/>
+<path d="M 427.8 43.9 L 438.0 48.0 L 433.9 37.8" stroke="#d97706" stroke-width="2.4" fill="none"/>
+<text x="394.0" y="22.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after the</text>
+</svg>

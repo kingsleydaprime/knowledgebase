@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>Twelve tags</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="22.0" y="14.0" width="130.0" height="60.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="87.0" y="38.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+<text x="87.0" y="61.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<rect x="164.0" y="14.0" width="130.0" height="60.0" fill="#ede9fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="229.0" y="38.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PROPN</text>
+<text x="229.0" y="61.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Lagos</text>
+<rect x="306.0" y="14.0" width="130.0" height="60.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="371.0" y="38.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<text x="371.0" y="61.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eat</text>
+<rect x="448.0" y="14.0" width="130.0" height="60.0" fill="#ffedd5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="513.0" y="38.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AUX</text>
+<text x="513.0" y="61.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">can</text>
+<rect x="22.0" y="86.0" width="130.0" height="60.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="87.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADJ</text>
+<text x="87.0" y="133.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hot</text>
+<rect x="164.0" y="86.0" width="130.0" height="60.0" fill="#cffafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="229.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADV</text>
+<text x="229.0" y="133.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">quickly</text>
+<rect x="306.0" y="86.0" width="130.0" height="60.0" fill="#fce7f3" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="371.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PRON</text>
+<text x="371.0" y="133.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">she</text>
+<rect x="448.0" y="86.0" width="130.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="513.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DET</text>
+<text x="513.0" y="133.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="22.0" y="158.0" width="130.0" height="60.0" fill="#ecfccb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="87.0" y="182.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADP</text>
+<text x="87.0" y="205.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">in</text>
+<rect x="164.0" y="158.0" width="130.0" height="60.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="229.0" y="182.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NUM</text>
+<text x="229.0" y="205.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two</text>
+<rect x="306.0" y="158.0" width="130.0" height="60.0" fill="#e0e7ff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="371.0" y="182.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CCONJ</text>
+<text x="371.0" y="205.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<rect x="448.0" y="158.0" width="130.0" height="60.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="513.0" y="182.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PUNCT</text>
+<text x="513.0" y="205.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+</svg>

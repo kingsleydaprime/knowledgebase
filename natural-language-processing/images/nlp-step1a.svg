@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img">
+<title>The first rule that fits</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="235.0" y="16.0" width="130.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sses → ss</text>
+<rect x="40.0" y="16.0" width="120.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="100.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dresses</text>
+<line x1="166.0" y1="35.0" x2="229.0" y2="35.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 218.9 39.3 L 229.0 35.0 L 218.9 30.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="371.0" y1="35.0" x2="434.0" y2="35.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 423.9 39.3 L 434.0 35.0 L 423.9 30.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<rect x="440.0" y="16.0" width="120.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="500.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dress</text>
+<line x1="300.0" y1="56.0" x2="300.0" y2="72.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 295.7 61.9 L 300.0 72.0 L 304.3 61.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="235.0" y="74.0" width="130.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ies → i</text>
+<rect x="40.0" y="74.0" width="120.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="100.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">berries</text>
+<line x1="166.0" y1="93.0" x2="229.0" y2="93.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 218.9 97.3 L 229.0 93.0 L 218.9 88.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="371.0" y1="93.0" x2="434.0" y2="93.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 423.9 97.3 L 434.0 93.0 L 423.9 88.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<rect x="440.0" y="74.0" width="120.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="500.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">berri</text>
+<line x1="300.0" y1="114.0" x2="300.0" y2="130.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 295.7 119.9 L 300.0 130.0 L 304.3 119.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="235.0" y="132.0" width="130.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="156.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ss → ss</text>
+<rect x="40.0" y="132.0" width="120.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="100.0" y="156.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">class</text>
+<line x1="166.0" y1="151.0" x2="229.0" y2="151.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 218.9 155.3 L 229.0 151.0 L 218.9 146.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="371.0" y1="151.0" x2="434.0" y2="151.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 423.9 155.3 L 434.0 151.0 L 423.9 146.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<rect x="440.0" y="132.0" width="120.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="500.0" y="156.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">class</text>
+<line x1="300.0" y1="172.0" x2="300.0" y2="188.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 295.7 177.9 L 300.0 188.0 L 304.3 177.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="235.0" y="190.0" width="130.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">s → nothing</text>
+<rect x="40.0" y="190.0" width="120.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="100.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plates</text>
+<line x1="166.0" y1="209.0" x2="229.0" y2="209.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 218.9 213.3 L 229.0 209.0 L 218.9 204.7" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="371.0" y1="209.0" x2="434.0" y2="209.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 423.9 213.3 L 434.0 209.0 L 423.9 204.7" stroke="#059669" stroke-width="2.6" fill="none"/>
+<rect x="440.0" y="190.0" width="120.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="500.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plate</text>
+</svg>

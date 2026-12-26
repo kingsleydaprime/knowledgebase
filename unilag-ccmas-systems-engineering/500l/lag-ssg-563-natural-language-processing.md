@@ -24,15 +24,59 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings#Why embeddings matter downstream|Why embeddings matter downstream]]
    - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings#Modern NLP|Modern NLP]]
 2. **[[natural-language-processing/02-tokenisation|Text preprocessing: tokenisation, stop words, stemming and lemmatisation]]**
-3. **[[natural-language-processing/04-part-of-speech-tagging|Part-of-speech tagging and named entity recognition]]**
-4. **[[natural-language-processing/06-n-gram-language-models|Language models: n-grams, evaluation and smoothing]]**
-5. **[[compilers/index|Parsing: context-free grammars, dependency and constituency parsing]]**
-   - [[compilers/index#What a compiler is|What a compiler is]]
-   - [[compilers/index#What you'll be able to do|What you'll be able to do]]
-   - [[compilers/index#Where to start|Where to start]]
-   - [[compilers/index#If you're building your own language|If you're building your own language]]
-6. **[[natural-language-processing/09-word-senses-and-disambiguation|Semantics: word sense disambiguation and similarity]]**
-7. **[[natural-language-processing/11-sentiment-and-emotion|Sentiment analysis, emotion detection and topic modelling]]**
+   - [[natural-language-processing/02-tokenisation#What tokenisation is|What tokenisation is]]
+   - [[natural-language-processing/02-tokenisation#Spaces are not enough|Spaces are not enough]]
+   - [[natural-language-processing/02-tokenisation#Hard cases|Hard cases]]
+   - [[natural-language-processing/02-tokenisation#Worked example 1: tokens, types and their ratio|Worked examples]] (2)
+   - [[natural-language-processing/02-tokenisation#The word nobody has seen|The word nobody has seen]]
+   - [[natural-language-processing/02-tokenisation#Worked example 3: how much of a message is lost?|Worked example 3: how much of a message is lost?]]
+   - [[natural-language-processing/02-tokenisation#Subwords: pieces between a letter and a word|Subwords: pieces between a letter and a word]]
+   - [[natural-language-processing/02-tokenisation#Byte-pair encoding: the method|Byte-pair encoding: the method]]
+   - [[natural-language-processing/02-tokenisation#Worked example 4: learn five merges|Worked examples]] (2)
+   - [[natural-language-processing/02-tokenisation#How big is the vocabulary?|How big is the vocabulary?]]
+   - [[natural-language-processing/02-tokenisation#The same thing in code|The same thing in code]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#What normalising words is|What normalising words is]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Stop words|Stop words]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Worked example 1: remove the stop words|Worked example 1: remove the stop words]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#When you must keep them|When you must keep them]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Parts of a word|Parts of a word]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Stemming|Stemming]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Step 1a: plurals|Step 1a: plurals]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Counting the size of a stem|Counting the size of a stem]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Worked example 2: find three measures|Worked example 2: find three measures]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Step 1b: words in -ed and -ing|Step 1b: words in -ed and -ing]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Worked example 3: four words in -ing|Worked example 3: four words in -ing]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Where stemming goes wrong|Where stemming goes wrong]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Lemmatisation|Lemmatisation]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Worked example 4: stem against lemma|Worked example 4: stem against lemma]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Which one should you use?|Which one should you use?]]
+   - [[natural-language-processing/03-stop-words-stemming-and-lemmatisation#Step 1 in code|Step 1 in code]]
+3. **[[natural-language-processing/04-part-of-speech-tagging-1|Part-of-speech tagging and named entity recognition]]**
+   - [[natural-language-processing/04-part-of-speech-tagging-1#What part-of-speech tagging is|What part-of-speech tagging is]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#The tags|The tags]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#Open and closed classes|Open and closed classes]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#Worked example 1: tag a sentence by hand|Worked examples]] (2)
+   - [[natural-language-processing/04-part-of-speech-tagging-1#The simplest tagger that learns|The simplest tagger that learns]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#Worked example 3: which tag wins for "can"?|Worked example 3: which tag wins for "can"?]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#How good is a tagger?|How good is a tagger?]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#Worked example 4: tag a sentence and mark it|Worked examples]] (2)
+   - [[natural-language-processing/04-part-of-speech-tagging-1#Words nobody has tagged before|Words nobody has tagged before]]
+   - [[natural-language-processing/04-part-of-speech-tagging-1#The tagger in code|The tagger in code]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#What a hidden Markov model tagger is|What a hidden Markov model tagger is]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#The two kinds of clue|The two kinds of clue]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#The model and its two promises|The model and its two promises]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Worked example 1: count the two kinds of clue|Worked example 1: count the two kinds of clue]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Score a row of tags|Score a row of tags]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Worked example 2: two rows for one sentence|Worked example 2: two rows for one sentence]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Too many rows to try|Too many rows to try]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#The Viterbi algorithm|The Viterbi algorithm]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Worked example 3: Viterbi on "water the plants"|Worked examples]] (3)
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Viterbi in code|Viterbi in code]]
+   - [[natural-language-processing/05-part-of-speech-tagging-2#Where this model stops|Where this model stops]]
+4. **[[natural-language-processing/07-n-gram-language-models|Language models: n-grams, evaluation and smoothing]]**
+5. **[[natural-language-processing/10-parsing-1|Parsing: context-free grammars, dependency and constituency parsing]]**
+6. **[[natural-language-processing/12-word-senses-and-disambiguation|Semantics: word sense disambiguation and similarity]]**
+7. **[[natural-language-processing/14-sentiment-and-emotion|Sentiment analysis, emotion detection and topic modelling]]**
 8. **[[machine-learning/06-classical-ml/17-naive-bayes-1|Naive Bayes classifiers]]**
    - [[machine-learning/06-classical-ml/17-naive-bayes-1#What naive Bayes is|What naive Bayes is]]
    - [[machine-learning/06-classical-ml/17-naive-bayes-1#Why naive Bayes is fast|Why naive Bayes is fast]]
@@ -68,7 +112,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention#The full transformer block|The full transformer block]]
    - [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention#Why transformers won|Why transformers won]]
    - [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention#The families|The families]]
-13. **[[natural-language-processing/13-machine-translation|Applications: translation, speech recognition, question answering, retrieval and generation]]**
+13. **[[natural-language-processing/16-machine-translation|Applications: translation, speech recognition, question answering, retrieval and generation]]**
 
 ## About this page
 

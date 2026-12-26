@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="600" height="210" role="img">
+<title>Three sizes of token</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="100.0" y="40.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">word</text>
+<rect x="120.0" y="18.0" width="118.2" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="179.1" y="39.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">unfollowable</text>
+<text x="420.0" y="40.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">never seen: lost</text>
+<text x="100.0" y="102.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">subword</text>
+<rect x="120.0" y="80.0" width="31.4" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="135.7" y="101.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">un</text>
+<rect x="156.4" y="80.0" width="66.1" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="189.4" y="101.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">follow</text>
+<rect x="227.4" y="80.0" width="48.7" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="251.8" y="101.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">able</text>
+<text x="420.0" y="102.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">three known pieces</text>
+<text x="100.0" y="164.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">character</text>
+<rect x="120.0" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="133.3" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">u</text>
+<rect x="151.6" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="164.9" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">n</text>
+<rect x="183.2" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="196.5" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">f</text>
+<rect x="214.8" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="228.1" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">o</text>
+<rect x="246.4" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="259.7" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">l</text>
+<rect x="278.0" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="291.3" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">l</text>
+<rect x="309.6" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="322.9" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">o</text>
+<rect x="341.2" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="354.5" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">w</text>
+<rect x="372.8" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="386.1" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<rect x="404.4" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="417.7" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">b</text>
+<rect x="436.0" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="449.3" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">l</text>
+<rect x="467.6" y="142.0" width="26.6" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="480.9" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">e</text>
+<text x="420.0" y="164.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="320.0" y="200.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">twelve letters: known, but the text gets long</text>
+</svg>

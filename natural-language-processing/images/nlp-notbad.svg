@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" width="600" height="130" role="img">
+<title>Not bad is not bad</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="44.0" width="43.8" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="61.9" y="68.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">not</text>
+<rect x="90.8" y="44.0" width="43.8" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="112.6" y="68.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bad</text>
+<circle cx="215.0" cy="63.0" r="24" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="207.0" cy="57.0" r="3" fill="#1f2933" stroke="none"/>
+<circle cx="223.0" cy="57.0" r="3" fill="#1f2933" stroke="none"/>
+<path d="M 205 70 Q 215 80 225 70" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="262.0" y1="63.0" x2="352.0" y2="63.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 341.9 67.3 L 352.0 63.0 L 341.9 58.7" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="306.0" y="46.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stop list</text>
+<rect x="385.0" y="44.0" width="43.8" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="406.9" y="68.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bad</text>
+<circle cx="490.0" cy="63.0" r="24" fill="#fee2e2" stroke="#1f2933" stroke-width="2"/>
+<circle cx="482.0" cy="57.0" r="3" fill="#1f2933" stroke="none"/>
+<circle cx="498.0" cy="57.0" r="3" fill="#1f2933" stroke="none"/>
+<path d="M 480 76 Q 490 66 500 76" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+</svg>

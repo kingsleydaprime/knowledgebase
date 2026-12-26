@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 110" width="600" height="110" role="img">
+<title>Every token gets a tag</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="135.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<line x1="135.0" y1="37.0" x2="135.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 130.7 42.9 L 135.0 53.0 L 139.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="84.0" y="56.0" width="102.0" height="32.0" fill="#ede9fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="135.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PROPN</text>
+<text x="245.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ate</text>
+<line x1="245.0" y1="37.0" x2="245.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 240.7 42.9 L 245.0 53.0 L 249.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="194.0" y="56.0" width="102.0" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="245.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<text x="355.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hot</text>
+<line x1="355.0" y1="37.0" x2="355.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 350.7 42.9 L 355.0 53.0 L 359.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="304.0" y="56.0" width="102.0" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="355.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADJ</text>
+<text x="465.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">puffs</text>
+<line x1="465.0" y1="37.0" x2="465.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 460.7 42.9 L 465.0 53.0 L 469.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="414.0" y="56.0" width="102.0" height="32.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="465.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+</svg>

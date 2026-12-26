@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img">
+<title>Two mistakes, both after the</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="65.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<line x1="65.0" y1="37.0" x2="65.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 60.7 42.9 L 65.0 53.0 L 69.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="22.0" y="56.0" width="86.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="65.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DET</text>
+<text x="159.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cook</text>
+<line x1="159.0" y1="37.0" x2="159.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 154.7 42.9 L 159.0 53.0 L 163.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="116.0" y="56.0" width="86.0" height="32.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" fill-opacity="1"/>
+<text x="159.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<text x="253.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">can</text>
+<line x1="253.0" y1="37.0" x2="253.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 248.7 42.9 L 253.0 53.0 L 257.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="210.0" y="56.0" width="86.0" height="32.0" fill="#ffedd5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="253.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AUX</text>
+<text x="347.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wash</text>
+<line x1="347.0" y1="37.0" x2="347.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 342.7 42.9 L 347.0 53.0 L 351.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="304.0" y="56.0" width="86.0" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="347.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<text x="441.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<line x1="441.0" y1="37.0" x2="441.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 436.7 42.9 L 441.0 53.0 L 445.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="398.0" y="56.0" width="86.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="441.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DET</text>
+<text x="535.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">can</text>
+<line x1="535.0" y1="37.0" x2="535.0" y2="53.0" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 530.7 42.9 L 535.0 53.0 L 539.3 42.9" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<rect x="492.0" y="56.0" width="86.0" height="32.0" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8" fill-opacity="1"/>
+<text x="535.0" y="77.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AUX</text>
+<path d="M 56.0 106 L 62.0 113 L 75.0 97" stroke="#059669" stroke-width="3.6" fill="none"/>
+<line x1="150.0" y1="97.0" x2="168.0" y2="115.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="150.0" y1="115.0" x2="168.0" y2="97.0" stroke="#dc2626" stroke-width="3.5"/>
+<text x="159.0" y="140.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">it is NOUN</text>
+<path d="M 244.0 106 L 250.0 113 L 263.0 97" stroke="#059669" stroke-width="3.6" fill="none"/>
+<path d="M 338.0 106 L 344.0 113 L 357.0 97" stroke="#059669" stroke-width="3.6" fill="none"/>
+<path d="M 432.0 106 L 438.0 113 L 451.0 97" stroke="#059669" stroke-width="3.6" fill="none"/>
+<line x1="526.0" y1="97.0" x2="544.0" y2="115.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="526.0" y1="115.0" x2="544.0" y2="97.0" stroke="#dc2626" stroke-width="3.5"/>
+<text x="535.0" y="140.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">it is NOUN</text>
+</svg>

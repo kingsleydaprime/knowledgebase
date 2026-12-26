@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<title>Yam for the pot, text for the computer</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="105.0" y="24.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">too big</text>
+<path d="M 50 90 L 57 165 Q 105 182 153 165 L 160 90" stroke="#1f2933" stroke-width="3" fill="#e5e7eb"/>
+<line x1="39.0" y1="90.0" x2="171.0" y2="90.0" stroke="#1f2933" stroke-width="4"/>
+<rect x="27.0" y="50.0" width="156.0" height="32.0" fill="#b45309" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="105.0" y="212.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a whole sentence</text>
+<text x="105.0" y="233.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">never seen twice</text>
+<text x="300.0" y="24.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">good</text>
+<path d="M 245 90 L 252 165 Q 300 182 348 165 L 355 90" stroke="#1f2933" stroke-width="3" fill="#e5e7eb"/>
+<line x1="234.0" y1="90.0" x2="366.0" y2="90.0" stroke="#1f2933" stroke-width="4"/>
+<rect x="262.0" y="104.0" width="22.0" height="21.0" fill="#ffffff" stroke="#b45309" stroke-width="2.5" fill-opacity="1"/>
+<rect x="289.0" y="104.0" width="22.0" height="21.0" fill="#ffffff" stroke="#b45309" stroke-width="2.5" fill-opacity="1"/>
+<rect x="316.0" y="104.0" width="22.0" height="21.0" fill="#ffffff" stroke="#b45309" stroke-width="2.5" fill-opacity="1"/>
+<rect x="262.0" y="132.0" width="22.0" height="21.0" fill="#ffffff" stroke="#b45309" stroke-width="2.5" fill-opacity="1"/>
+<rect x="289.0" y="132.0" width="22.0" height="21.0" fill="#ffffff" stroke="#b45309" stroke-width="2.5" fill-opacity="1"/>
+<text x="300.0" y="212.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">words, or pieces</text>
+<text x="300.0" y="233.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">they still mean something</text>
+<text x="495.0" y="24.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">too small</text>
+<path d="M 440 90 L 447 165 Q 495 182 543 165 L 550 90" stroke="#1f2933" stroke-width="3" fill="#e5e7eb"/>
+<line x1="429.0" y1="90.0" x2="561.0" y2="90.0" stroke="#1f2933" stroke-width="4"/>
+<path d="M 449 120 Q 472 108 495 120 T 541 120 L 537 158 Q 495 170 453 158 Z" stroke="#b45309" stroke-width="2" fill="#ffffff"/>
+<text x="495.0" y="212.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">single letters</text>
+<text x="495.0" y="233.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mean nothing alone</text>
+</svg>

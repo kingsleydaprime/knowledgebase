@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img">
+<title>Three names, one boy</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.0" y="20.0" width="130.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="135.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Chinedu</text>
+<line x1="206.0" y1="37.0" x2="408.0" y2="78.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 397.2 80.2 L 408.0 78.0 L 398.9 71.8" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="70.0" y="68.0" width="130.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="135.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Nedu</text>
+<line x1="206.0" y1="85.0" x2="408.0" y2="86.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 397.8 90.2 L 408.0 86.0 L 397.9 81.7" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="70.0" y="116.0" width="130.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="135.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Edu</text>
+<line x1="206.0" y1="133.0" x2="408.0" y2="94.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 398.9 100.1 L 408.0 94.0 L 397.2 91.7" stroke="#6b7280" stroke-width="2" fill="none"/>
+<circle cx="445.0" cy="65.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 425 113 Q 445 67 465 113 Z" stroke="#1f2933" stroke-width="2" fill="#dcfce7"/>
+<text x="445.0" y="140.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one boy</text>
+</svg>

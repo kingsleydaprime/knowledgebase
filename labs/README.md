@@ -188,6 +188,10 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[systems-simulation/50-gpss-3\|GPSS/H 3]] | run the clinic model; the doctor's utilisation should be near 0.58, then remove its Not run yet line | GPSS/H |
 | [[fluid-mechanics/16-seeing-flow\|Seeing Flow]] | save `flow_lab.py` from the lesson, then `python3 flow_lab.py`; compare the three lines with the lesson (2.563 and 1.025 with 20 steps), then remove its Not run yet line | only Python |
 | [[facility-planning/05-computerised-layout-approaches\|Computerised Layout Approaches]] | save `layout_swap.py` from the lesson, then `python3 layout_swap.py`; the first line should end with 2400 and the second with 2300, then remove its Not run yet line | only Python |
+| [[natural-language-processing/02-tokenisation\|Tokenisation]] | save `bpe.py` from the lesson, then `python3 bpe.py`; compare the five merges and the two cut words, then remove its Not run yet line | only Python |
+| [[natural-language-processing/03-stop-words-stemming-and-lemmatisation\|Stop Words, Stemming and Lemmatisation]] | save `stem.py` from the lesson, then `python3 stem.py`; compare the eleven stems, then remove its Not run yet line | only Python |
+| [[natural-language-processing/04-part-of-speech-tagging-1\|Part-of-Speech Tagging 1: Tags and the Most-Frequent-Tag Tagger]] | save `tagger.py` from the lesson, then `python3 tagger.py`; look for `4 of 6 right: 66.7%`, then remove its Not run yet line | only Python |
+| [[natural-language-processing/05-part-of-speech-tagging-2\|Part-of-Speech Tagging 2: Hidden Markov Models and Viterbi]] | save `viterbi.py` from the lesson, then `python3 viterbi.py`; look for `V D N 0.000400` and `N V N 0.000045`, then remove its Not run yet line | only Python |
 
 ## Live runs still to do
 

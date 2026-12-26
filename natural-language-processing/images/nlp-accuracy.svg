@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img">
+<title>Compare with the gold tags</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="120.0" y="42.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">tagger</text>
+<text x="120.0" y="98.0" font-size="15" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">gold</text>
+<rect x="140.0" y="20.0" width="92.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="186.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DET</text>
+<rect x="140.0" y="76.0" width="92.0" height="34.0" fill="#dbeafe" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="186.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DET</text>
+<path d="M 177 138 L 183 145 L 196 129" stroke="#059669" stroke-width="3.6" fill="none"/>
+<rect x="246.0" y="20.0" width="92.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="292.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+<rect x="246.0" y="76.0" width="92.0" height="34.0" fill="#dcfce7" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="292.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+<path d="M 283 138 L 289 145 L 302 129" stroke="#059669" stroke-width="3.6" fill="none"/>
+<rect x="352.0" y="20.0" width="92.0" height="34.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="398.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<rect x="352.0" y="76.0" width="92.0" height="34.0" fill="#fee2e2" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="398.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">VERB</text>
+<path d="M 389 138 L 395 145 L 408 129" stroke="#059669" stroke-width="3.6" fill="none"/>
+<rect x="458.0" y="20.0" width="92.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="504.0" y="42.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOUN</text>
+<rect x="458.0" y="76.0" width="92.0" height="34.0" fill="#cffafe" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="504.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ADV</text>
+<line x1="495.0" y1="129.0" x2="513.0" y2="147.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="495.0" y1="147.0" x2="513.0" y2="129.0" stroke="#dc2626" stroke-width="3.5"/>
+<text x="300.0" y="172.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 of 4 tokens are right</text>
+</svg>

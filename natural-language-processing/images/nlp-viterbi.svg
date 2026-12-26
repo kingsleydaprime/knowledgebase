@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<title>One box of the Viterbi grid</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="90.0" y="24.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">word 1</text>
+<text x="270.0" y="24.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">word 2</text>
+<line x1="112.4" y1="68.7" x2="244.8" y2="120.2" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 233.8 120.5 L 244.8 120.2 L 236.9 112.5" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="114.0" y1="130.0" x2="243.0" y2="130.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 232.9 134.3 L 243.0 130.0 L 232.9 125.7" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="112.4" y1="191.3" x2="244.8" y2="139.8" stroke="#059669" stroke-width="5"/>
+<path d="M 236.9 147.5 L 244.8 139.8 L 233.8 139.5" stroke="#059669" stroke-width="5" fill="none"/>
+<text x="450.0" y="24.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">word 3</text>
+<circle cx="90.0" cy="60.0" r="22" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="90.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<circle cx="90.0" cy="130.0" r="22" fill="#dcfce7" stroke="#1f2933" stroke-width="2"/>
+<text x="90.0" y="136.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="90.0" cy="200.0" r="22" fill="#fee2e2" stroke="#1f2933" stroke-width="2"/>
+<text x="90.0" y="206.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<circle cx="270.0" cy="60.0" r="22" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="270.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<circle cx="270.0" cy="130.0" r="22" fill="#dcfce7" stroke="#059669" stroke-width="4"/>
+<text x="270.0" y="136.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="270.0" cy="200.0" r="22" fill="#fee2e2" stroke="#1f2933" stroke-width="2"/>
+<text x="270.0" y="206.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<circle cx="450.0" cy="60.0" r="22" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="450.0" y="66.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">D</text>
+<circle cx="450.0" cy="130.0" r="22" fill="#dcfce7" stroke="#1f2933" stroke-width="2"/>
+<text x="450.0" y="136.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="450.0" cy="200.0" r="22" fill="#fee2e2" stroke="#1f2933" stroke-width="2"/>
+<text x="450.0" y="206.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<text x="300.0" y="250.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">three ways in, and only the best one is kept</text>
+</svg>

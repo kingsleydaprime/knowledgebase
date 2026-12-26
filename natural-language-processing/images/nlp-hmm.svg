@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img">
+<title>Two clues for one tag</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="130.0" cy="50.0" r="28" fill="#fee2e2" stroke="#1f2933" stroke-width="2"/>
+<text x="130.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<text x="130.0" y="104.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the tag before</text>
+<circle cx="330.0" cy="50.0" r="28" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="330.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">?</text>
+<rect x="275.0" y="120.0" width="110.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="330.0" y="145.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<line x1="161.0" y1="50.0" x2="296.0" y2="50.0" stroke="#2563eb" stroke-width="3.4"/>
+<path d="M 285.9 54.3 L 296.0 50.0 L 285.9 45.7" stroke="#2563eb" stroke-width="3.4" fill="none"/>
+<line x1="330.0" y1="117.0" x2="330.0" y2="83.0" stroke="#d97706" stroke-width="3.4"/>
+<path d="M 334.3 93.1 L 330.0 83.0 L 325.7 93.1" stroke="#d97706" stroke-width="3.4" fill="none"/>
+<text x="400.0" y="146.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the word itself</text>
+<text x="372.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the tag we want</text>
+</svg>
