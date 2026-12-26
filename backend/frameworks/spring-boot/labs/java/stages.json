@@ -938,5 +938,34 @@
       "src/main/java/com/mamaput/mamaput/events/Bus.java",
       "src/main/java/com/mamaput/mamaput/events/RabbitBus.java"
     ]
+  },
+  "068": {
+    "base": "067",
+    "remove": [],
+    "embedded": [
+      "DECISIONS.md",
+      "notifications/src/main/resources/db/migration/V004__latest_news.sql"
+    ]
+  },
+  "069": {
+    "base": "068",
+    "remove": [],
+    "embedded": []
+  },
+  "070": {
+    "base": "069",
+    "remove": [
+      "src/main/protobuf/menu.proto"
+    ],
+    "embedded": []
+  },
+  "071": {
+    "base": "070",
+    "remove": [],
+    "embedded": [
+      "notifications/src/main/resources/application-tls.properties",
+      "scripts/make-keys.sh",
+      "src/main/resources/application-tls.properties"
+    ]
   }
 }

@@ -52,7 +52,7 @@ SUBJECT = HERE.parent.parent
 STAGES = HERE / "stages"
 SPEC = HERE / "stages.json"
 BUILD = HERE / "target"
-SKIP = {"target", ".git", "HELP.md"}
+SKIP = {"target", ".git", "HELP.md", "keys"}
 SEED = "stages/012/seed.sql"
 KEY = {"X-Staff-Key": "jollof123"}
 PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
@@ -225,6 +225,70 @@ def rabbit(port: int | None = None, folder: pathlib.Path | None = None):
             os.killpg(program.pid, signal.SIGKILL)
             program.wait()
         wait_for(lambda: subprocess.run(["epmd", "-kill"], env=env, capture_output=True, text=True).returncode == 0, 5)   # it would stay for ever
+        if not folder:
+            shutil.rmtree(home, ignore_errors=True)
+
+
+KAFKA = pathlib.Path(os.environ.get("KAFKA_HOME", pathlib.Path.home() / ".local/share/kafka-4.4.0"))
+
+
+class Kafka:
+    """A throwaway Kafka on 127.0.0.1."""
+
+    def __init__(self, port: int, env: dict, program):
+        self.servers, self.env, self.program = f"127.0.0.1:{port}", env, program
+
+    def run(self, script: str, *options: str, limit=60) -> str:
+        done = subprocess.run([KAFKA / f"bin/{script}.sh", "--bootstrap-server", self.servers, *options], env=self.env, capture_output=True, text=True, timeout=limit)
+        if done.returncode:
+            raise RuntimeError(f"{script} {options}: {done.stdout[-500:]} {done.stderr[-500:]}")
+        return done.stdout.strip()
+
+    def group(self, name="notifications") -> list[dict]:
+        """One row for each partition: PARTITION, CURRENT-OFFSET, LAG, CONSUMER-ID and so on."""
+        rows = [line.split() for line in self.run("kafka-consumer-groups", "--describe", "--group", name).splitlines() if line.strip()]
+        head = next((i for i, row in enumerate(rows) if row[0] == "GROUP"), None)
+        return [] if head is None else [dict(zip(rows[head], row)) for row in rows[head + 1:]]
+
+
+@contextlib.contextmanager
+def kafka(port: int | None = None, folder: pathlib.Path | None = None):
+    """With a folder it keeps its data there, so a second start finds them again."""
+    home, port, inside = folder or pathlib.Path(tempfile.mkdtemp(prefix="mama-put-mq-")), port or free_port(), free_port()
+    settings = home / "server.properties"
+    settings.write_text(f"""process.roles=broker,controller
+node.id=1
+controller.quorum.voters=1@127.0.0.1:{inside}
+listeners=PLAINTEXT://127.0.0.1:{port},CONTROLLER://127.0.0.1:{inside}
+advertised.listeners=PLAINTEXT://127.0.0.1:{port}
+controller.listener.names=CONTROLLER
+log.dirs={home}/data
+offsets.topic.replication.factor=1
+offsets.topic.num.partitions=1
+transaction.state.log.replication.factor=1
+transaction.state.log.min.isr=1
+group.initial.rebalance.delay.ms=0
+""")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("KAFKA_")} | {"KAFKA_HEAP_OPTS": "-Xmx384m -Xms64m", "LOG_DIR": str(home / "log")}
+    if not (home / "data").exists():
+        subprocess.run([KAFKA / "bin/kafka-storage.sh", "format", "-t", "MkU3OEVBNTcwNTJENDM2Qk", "-c", settings], env=env, check=True, capture_output=True, timeout=60)
+    log = home / "printed.txt"
+    with log.open("w") as out:
+        program = subprocess.Popen([KAFKA / "bin/kafka-server-start.sh", settings], env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        wait_for(lambda: "Kafka Server started" in log.read_text() or program.poll() is not None, 60)
+        if "Kafka Server started" not in log.read_text():
+            raise RuntimeError(f"Kafka did not start: {log.read_text()[-1500:]}")
+        yield Kafka(port, env, program)
+    finally:
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(program.pid, signal.SIGCONT)
+            os.killpg(program.pid, signal.SIGTERM)
+        try:
+            program.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            os.killpg(program.pid, signal.SIGKILL)
+            program.wait()
         if not folder:
             shutil.rmtree(home, ignore_errors=True)
 
@@ -1054,10 +1118,11 @@ def graphql_requests(stage, ok, sql, same, port) -> None:
         same("too greedy", ask(greedy(5))["errors"][0]["message"], "This query costs 1005. The most is 1000.")
 
 
-def grpc_requests(stage, sql, same, port) -> None:
+def grpc_requests(stage, sql, same, port, keys) -> None:
     """Protocol Buffers by hand, sent with curl: a zero, the length in four bytes, then the message."""
     def command(method, body):
         return ["curl", "-sN", "--http2-prior-knowledge", "-H", "content-type: application/grpc", "-H", "te: trailers", "--data-binary", "@-",
+                *(["-H", f"authorization: Bearer {service_token(keys)}"] if stage >= "071" else []),
                 "-D", "-", f"http://127.0.0.1:{port}/mamaput.menu.v1.MenuLookup/{method}"], b"\0" + len(body).to_bytes(4, "big") + body
 
     def ask(method, body) -> bytes:
@@ -1629,6 +1694,175 @@ def rabbit_requests(ok, sql, same, pg, name, start, pay_for) -> None:
         shutil.rmtree(folder, ignore_errors=True)
 
 
+def kafka_requests(ok, sql, same, pg, name, start, pay_for) -> None:
+    """The same events through Kafka: we listen too late, our database is away, an event that can't be read, two copies, Kafka dies, and all of it again."""
+    db = f"run_{name}_notifications"
+    ours = lambda query: psql(pg, db, "-c", query)
+    tunde = bearer(make_token(sub="100"))
+    waiting = lambda: int(sql.look("SELECT count(*) FROM outbox WHERE passed_on_at IS NULL"))
+    receipt = lambda order: ours(f"SELECT count(*) FROM messages WHERE kind = 'RECEIPT' AND about = '{order}' AND status = 'sent'") == "1"
+    kinds = lambda order: ours(f"SELECT string_agg(kind || ' ' || status, ', ' ORDER BY kind) FROM messages WHERE about = '{order}'")
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql("UPDATE outbox SET passed_on_at = now() WHERE passed_on_at IS NULL", "")
+    port, folder = free_port(), pathlib.Path(tempfile.mkdtemp(prefix="mama-put-mq-"))
+    there = {"EVENT_BUS": "kafka", "KAFKA_SERVERS": f"127.0.0.1:{port}", "SPRING_KAFKA_CONSUMER_PROPERTIES_SESSION_TIMEOUT_MS": "6000"}   # instead of 45 s
+
+    def end(program, how=signal.SIGTERM) -> None:
+        program.send_signal(how)
+        program.wait(timeout=40)
+
+    try:
+        worker, worker_log = start("worker-topic", **there)
+        early = pay_for()
+        wait_for(lambda: "Kafka is away" in worker_log.read_text())
+        same("without Kafka, the event waits in the outbox", waiting(), 1)
+        with kafka(port, folder) as broker:
+            same("it's in Kafka", wait_for(lambda: waiting() == 0), True)
+            same("six partitions", broker.run("kafka-topics", "--describe", "--topic", "mama-put.orders").count("Partition: "), 6)
+            one, one_log = start("notifications-topic", **there)
+            same("we listened too late, and hear it", wait_for(lambda: receipt(early), 40), True)
+            for status in ("ready", "collected"):
+                ok("PATCH", f"/orders/{early}/status", 200, b={"status": status}, h=tunde)
+            same("and all the rest", wait_for(lambda: "REVIEW waiting" in (kinds(early) or "")), True)
+
+            sql("""INSERT INTO outbox (event) VALUES ('{"type": "order.paid", "version": 1, "data": {"orderId": 77}}')""", "")
+            dead = lambda: broker.run("kafka-get-offsets", "--topic", "mama-put.notifications-dead").split(":")[-1]
+            same("it can't be read", (wait_for(lambda: "order 77 goes to mama-put.notifications-dead" in one_log.read_text()), wait_for(lambda: dead() == "1")), (True, True))
+
+            order = pay_for()
+            wait_for(lambda: receipt(order))
+            psql(pg, "postgres", "-c", f"ALTER DATABASE {db} ALLOW_CONNECTIONS false", "-c", f"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '{db}'")
+            for status in ("ready", "collected"):
+                ok("PATCH", f"/orders/{order}/status", 200, b={"status": status}, h=tunde)
+            same("our database is away", wait_for(lambda: f"order {order}, try 2 didn't work" in one_log.read_text()), True)
+            psql(pg, "postgres", "-c", f"ALTER DATABASE {db} ALLOW_CONNECTIONS true")
+            same("first ready, and then collected", wait_for(lambda: "REVIEW waiting" in (kinds(order) or ""), 30), True)
+            same("both are there", "READY" in kinds(order), True)
+
+            two, two_log = start("notifications-topic-2", **there)
+            same("two copies share the partitions", wait_for(lambda: len({row["CONSUMER-ID"] for row in broker.group()}) == 6 and "partitions assigned: [mama" in two_log.read_text(), 40), True)
+            shared = [pay_for() for _ in range(6)]
+            same("one receipt for each", (wait_for(lambda: all(receipt(o) for o in shared)), [(one_log.read_text() + two_log.read_text()).count(f"receipt for order {o} ") for o in shared]), (True, [1] * 6))
+            end(one, signal.SIGKILL)
+            missed = [pay_for() for _ in range(3)]
+            same("the other copy has it all", wait_for(lambda: all(receipt(o) for o in missed), 40), True)
+            os.killpg(broker.program.pid, signal.SIGKILL)
+            late = pay_for()
+            time.sleep(1.5)
+            same("Kafka is dead, and the event waits", waiting(), 1)
+        with kafka(port, folder) as broker:
+            same("nothing is lost", wait_for(lambda: receipt(late), 60), True)
+            end(two)
+            before = ours("SELECT count(*), max(sent_at) FROM deliveries")
+            broker.run("kafka-consumer-groups", "--group", "notifications", "--topic", "mama-put.orders", "--reset-offsets", "--to-earliest", "--execute")
+            one, one_log = start("notifications-topic", **there)
+            same("all of it again", (wait_for(lambda: [row["LAG"] for row in broker.group()] == ["0"] * 6, 60), "order 77 goes to" in one_log.read_text()), (True, True))
+            time.sleep(1)
+            same("and nobody gets a second message", ours("SELECT count(*), max(sent_at) FROM deliveries"), before)
+            end(one)
+            end(worker)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def service_token(folder: pathlib.Path, **changes) -> str:
+    """Like notifications makes one, but with openssl. With key=…, another private key signs it."""
+    part = lambda data: base64.urlsafe_b64encode(data).rstrip(b"=")
+    key = changes.pop("key", folder / "notifications-private.pem")
+    claims = {"iss": "notifications", "aud": "mama-put-api", "exp": int(time.time()) + 60} | changes
+    text = part(json.dumps({"alg": "ES256"}).encode()) + b"." + part(json.dumps(claims).encode())
+    der = subprocess.run(["openssl", "dgst", "-sha256", "-sign", key], input=text, capture_output=True, check=True).stdout
+    size = der[3]   # openssl writes two numbers with their lengths, a token wants 32 bytes for each
+    r, s = der[4:4 + size], der[6 + size:]
+    return (text + b"." + part(b"".join(int.from_bytes(n, "big").to_bytes(32, "big") for n in (r, s)))).decode()
+
+
+def careful_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for) -> None:
+    """The app freezes while notifications needs it. Then the breakers, the name of the dish, and who may call."""
+    ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
+    ada, tunde = bearer(make_token(sub="1")), bearer(make_token(sub="100"))
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    say = lambda first, many: sql("INSERT INTO outbox (event) SELECT json_build_object('id', gen_random_uuid(), 'type', 'order.paid', 'version', 1, 'occurredAt', now(), "
+                                  f"'data', json_build_object('orderId', n, 'customerId', 1, 'totalNaira', 3000)) FROM generate_series({first}, {first + many - 1}) n", "")
+    sent = lambda first, many: int(ours(f"SELECT count(*) FROM messages WHERE kind = 'RECEIPT' AND about BETWEEN '{first}' AND '{first + many - 1}' AND status = 'sent'"))
+    with redis(limits_port, *KEEP_ALL):
+        worker, _ = start("worker")
+        program, log = start("notifications")
+        same("it has made its group", wait_for(lambda: "notifications" in redis_cli(limits_port, "xinfo", "groups", "orders")), True)
+        same("a receipt", (say(700_000, 1), wait_for(lambda: sent(700_000, 1) == 1))[1], True)
+
+        start.app.send_signal(signal.SIGSTOP)   # it's there, it takes calls, and it never answers
+        try:
+            began = time.monotonic()
+            say(700_100, 12)
+            late = lambda: log.read_text().count("DEADLINE_EXCEEDED")
+            same("we don't wait long", (wait_for(lambda: late() >= 3), time.monotonic() - began < 6), (True, True))
+            if stage >= "070":
+                same("then we stop asking", wait_for(lambda: "the app doesn't answer. We ask again in 2 s" in log.read_text()), True)
+                before = late()
+                time.sleep(1.2)
+                same("not even once", late() - before <= 1, True)
+                same("the others are as they were", int(ours("SELECT count(*) FROM messages WHERE about BETWEEN '700100' AND '700111' AND tries = 0")) >= 4, True)
+        finally:
+            start.app.send_signal(signal.SIGCONT)
+        same("all of them come later", wait_for(lambda: sent(700_100, 12) == 12, 40), True)
+        if stage >= "070":
+            same("we said that it's back", "the app is back" in log.read_text(), True)
+            there = start.port("notifications")
+            got = send(there, "POST", "/texts/READY/EMAIL", {"subject": "Order {{order}}", "body": "{{name}}, {{dish}} is ready!"})
+            send(there, "POST", f"/texts/READY/EMAIL/{json.loads(got[1])['version']}/use")
+            ours("INSERT INTO preferences VALUES (1, '{EMAIL}', false) ON CONFLICT (customer_id) DO UPDATE SET channels = '{EMAIL}'")
+            order = pay_for()
+            ok("PATCH", f"/orders/{order}/status", 200, b={"status": "ready"}, h=tunde)
+            same("with the name of the dish", wait_for(lambda: f"Order {order} | Ada, Jollof rice is ready!" in log.read_text()), True)
+            order = json.loads(ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 2}, h=ada))["data"]["id"]
+            pay = lambda status: ok("POST", f"/orders/{order}/payments", status, h=ada | {"Idempotency-Key": str(uuid.uuid4())})
+            visit(f"{start.paystack}/mood/broken")
+            for _ in range(5):
+                pay(502)
+            visit(f"{start.paystack}/mood/slow")
+            began = time.monotonic()
+            pay(502)
+            same("we say no at once, and not after ten seconds", time.monotonic() - began < 1, True)
+            visit(f"{start.paystack}/mood/normal")
+            time.sleep(2.1)
+            pay(201)
+        program.send_signal(signal.SIGTERM)
+        program.wait(timeout=40)
+        if stage >= "071":
+            secret = start.keys
+            subprocess.run(["openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", secret / "stranger.pem"], check=True, capture_output=True)
+
+            def status(where, token=None, *options, method="mamaput.customers.v1.CustomerLookup/GetContact") -> bytes:
+                line = ["curl", "-s", "-m", "5", "-H", "content-type: application/grpc", "-H", "te: trailers", "--data-binary", "@-", "-D", "-", *options, f"{where}/{method}"]
+                got = subprocess.run([*line, *(["-H", f"authorization: Bearer {token}"] if token else [])], input=b"\0\0\0\0\x02\x08\x01", capture_output=True)
+                found = re.search(rb"grpc-status: (\d+)", got.stdout)
+                return int(found[1]) if found else f"no answer, curl {got.returncode}"
+
+            plain = f"http://127.0.0.1:{start.grpc}"
+            h2 = "--http2-prior-knowledge"
+            same("who may ask", [status(plain, token, h2) for token in (service_token(secret), None, service_token(secret, key=secret / "stranger.pem"),
+                 service_token(secret, exp=int(time.time()) - 120), service_token(secret, aud="somebody-else"), service_token(secret, iss="kitchen-tv"))], [0, 16, 16, 16, 16, 16])
+            grpc = free_port()
+            copy, _ = start("copy", SPRING_PROFILES_ACTIVE="postgres,tls", GRPC_PORT=str(grpc))
+            program, log = start("notifications", SPRING_PROFILES_ACTIVE="tls", APP_GRPC=f"static://localhost:{grpc}")
+            time.sleep(1)
+            say(700_200, 3)
+            same("through TLS", wait_for(lambda: sent(700_200, 3) == 3, 30), True)
+            tls, card = f"https://localhost:{grpc}", ("--cert", secret / "tls/notifications.crt", "--key", secret / "tls/notifications.key")
+            office = ("--cacert", secret / "tls/office.crt")
+            same("with a certificate and a token", status(tls, service_token(secret), "--http2", *office, *card), 0)
+            same("only a certificate", status(tls, None, "--http2", *office, *card), 16)
+            same("only a token", str(status(tls, service_token(secret), "--http2", *office)).startswith("no answer"), True)
+            same("without TLS", str(status(f"http://localhost:{grpc}", service_token(secret), h2)).startswith("no answer"), True)
+            same("we don't know their office", str(status(tls, service_token(secret), "--http2", *card)).startswith("no answer"), True)
+            for one in (program, copy):
+                one.send_signal(signal.SIGTERM)
+                one.wait(timeout=40)
+        worker.send_signal(signal.SIGTERM)
+        worker.wait(timeout=40)
+
+
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
@@ -1928,7 +2162,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066", "067"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066", "067", "068", "069", "070", "071"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1981,7 +2215,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61, "067": 61}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61, "067": 61, "068": 61, "069": 61, "070": 61, "071": 61}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1995,7 +2229,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35, "067": 35}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35, "067": 35, "068": 35, "069": 35, "070": 35, "071": 35}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -2036,7 +2270,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
         if stage >= "054":
             graphql_requests(stage, ok, sql, same, port)
         if stage >= "056":
-            grpc_requests(stage, sql, same, grpc_port)
+            grpc_requests(stage, sql, same, grpc_port, start.keys)
         if stage >= "058":
             mcp_requests(stage, ok, sql, same, port, start, limits_port)
         if stage >= "064":
@@ -2047,13 +2281,17 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for)
         if stage >= "067":
             rabbit_requests(ok, sql, same, pg, name, start, pay_for)
+        if stage >= "068":
+            kafka_requests(ok, sql, same, pg, name, start, pay_for)
+        if stage >= "069":
+            careful_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
 
-def check(stage: str, pg: int, broker: Rabbit | None = None) -> tuple[int, list[str]]:
+def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | None = None) -> tuple[int, list[str]]:
     count, problems, database = 0, [], stage[:3] >= "012"
     project, name = BUILD / stage, stage.replace("-", "_")
     assemble(stage, project)
@@ -2063,8 +2301,10 @@ def check(stage: str, pg: int, broker: Rabbit | None = None) -> tuple[int, list[
     env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
     if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
         env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"
-    if stage >= "067":   # all stages may use it at once, so each gets its own virtual host
+    if stage >= "067":   # all stages may use it at once, "068":   # all stages may use it at once, "069":   # all stages may use it at once, "070":   # all stages may use it at once, "071":   # all stages may use it at once, so each gets its own virtual host
         env |= {"TEST_RABBIT_URL": broker.url(f"test-{stage}"), "TEST_RABBIT_ASKS_SOON": "yes"}   # rabbit() sets that
+    if stage >= "068":   # here each test makes its own topics
+        env["TEST_KAFKA_SERVERS"] = topics.servers
     if "TEST_LIMITS_REDIS_URL" in env:   # each stage gets its own shelf, because some tests empty the stream
         env["TEST_LIMITS_REDIS_URL"] += f"/{int(stage[:3]) % 16}"
     if database:
@@ -2072,6 +2312,10 @@ def check(stage: str, pg: int, broker: Rabbit | None = None) -> tuple[int, list[
             psql(pg, "postgres", "-c", f"CREATE DATABASE {db}")
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/test_{name}"
         env["TEST_DATABASE_URL"] = env["DATABASE_URL"]   # from 037 on, the tests only look at this one
+    if (project / "scripts/make-keys.sh").exists():   # new keys each time, and only in our build folder
+        shutil.rmtree(project / "keys", ignore_errors=True)
+        subprocess.run(["scripts/make-keys.sh"], cwd=project, check=True, capture_output=True)
+        env |= {"CALLERS_FOLDER": str(project / "keys/callers"), "TLS_FOLDER": str(project / "keys/tls"), "PRIVATE_KEY_FILE": str(project / "keys/notifications-private.pem")}
     # `package` compiles, runs the stage's own tests, and makes the jar.
     built = subprocess.run(["./mvnw", "-B", "-ntp", "-q", "package"], cwd=project, env=env,
                            capture_output=True, text=True, timeout=600)
@@ -2114,7 +2358,7 @@ def check(stage: str, pg: int, broker: Rabbit | None = None) -> tuple[int, list[
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
     env["CACHE_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # nobody listens there until cache_requests starts one
     env["LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # the same, until limits_requests
-    env |= {"MCP_STATE_SECRET": "only-for-these-checks-9876543210-9876543210", "WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms", "STUCK_AFTER": "2s", "REVIEW_PAUSE": "500ms"}   # so that these checks wait less
+    env |= {"MCP_STATE_SECRET": "only-for-these-checks-9876543210-9876543210", "WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms", "STUCK_AFTER": "2s", "REVIEW_PAUSE": "500ms", "BREAKER_REST": "2s"}   # so that these checks wait less
     others = []
     if database:
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}"
@@ -2160,6 +2404,7 @@ def check(stage: str, pg: int, broker: Rabbit | None = None) -> tuple[int, list[
         return program, output
 
     start.port = lambda name: int(env["NOTIFICATIONS_PORT"])
+    start.app, start.keys, start.grpc, start.paystack = app, project / "keys", env["GRPC_PORT"], env["PAYSTACK_URL"]
 
     def sql(query, want):
         nonlocal count
@@ -2236,12 +2481,13 @@ def main(args: list[str]) -> int:
         wanted = args or list(spec())
         BUILD.mkdir(exist_ok=True)
         broker = rabbit() if max(wanted) >= "067" else contextlib.nullcontext()
-        with postgres() as pg, redis() as cache, redis(None, *KEEP_ALL) as limits, broker as mq, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
+        topics = kafka() if max(wanted) >= "068" else contextlib.nullcontext()
+        with postgres() as pg, redis() as cache, redis(None, *KEEP_ALL) as limits, broker as mq, topics as ka, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
             os.environ["TEST_REDIS_URL"] = f"redis://127.0.0.1:{cache}"   # for the tests of a stage
             os.environ["TEST_LIMITS_REDIS_URL"] = f"redis://127.0.0.1:{limits}"
             if max(wanted) >= "063":
                 psql(pg, "postgres", "-c", "CREATE ROLE notifications LOGIN PASSWORD 'only-on-your-computer'")
-            for stage, (count, found) in zip(wanted, pool.map(lambda s: check(s, pg, mq), wanted)):
+            for stage, (count, found) in zip(wanted, pool.map(lambda s: check(s, pg, mq, ka), wanted)):
                 total += count
                 problems += found
     print("\n".join(problems) or f"ok: {total} checks, and the lessons match the files")

@@ -1,0 +1,47 @@
+<svg role="img" width="414pt" height="135pt"
+ viewBox="0.00 0.00 414.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>A hundred calls each second. If the answer takes 5 ms, half a call is open at any moment. If it takes 4 seconds, 400 calls are open, and each one holds a place.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 395.8,-117.08 395.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M86.1,-68.08C86.1,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 86.1,-31 86.1,-31 92.1,-31 98.1,-37 98.1,-43 98.1,-43 98.1,-56.08 98.1,-56.08 98.1,-62.08 92.1,-68.08 86.1,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="49.05" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">100 calls</text>
+<text xml:space="preserve" text-anchor="middle" x="49.05" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each second</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M201.2,-99.08C201.2,-99.08 142.1,-99.08 142.1,-99.08 136.1,-99.08 130.1,-93.08 130.1,-87.08 130.1,-87.08 130.1,-74 130.1,-74 130.1,-68 136.1,-62 142.1,-62 142.1,-62 201.2,-62 201.2,-62 207.2,-62 213.2,-68 213.2,-74 213.2,-74 213.2,-87.08 213.2,-87.08 213.2,-93.08 207.2,-99.08 201.2,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="171.65" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an answer</text>
+<text xml:space="preserve" text-anchor="middle" x="171.65" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after 5 ms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M98.41,-61.97C105.69,-63.84 113.21,-65.78 120.53,-67.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.74,-70.34 128.18,-69.62 121.13,-64.92 119.74,-70.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M201.2,-37.08C201.2,-37.08 142.1,-37.08 142.1,-37.08 136.1,-37.08 130.1,-31.08 130.1,-25.08 130.1,-25.08 130.1,-12 130.1,-12 130.1,-6 136.1,0 142.1,0 142.1,0 201.2,0 201.2,0 207.2,0 213.2,-6 213.2,-12 213.2,-12 213.2,-25.08 213.2,-25.08 213.2,-31.08 207.2,-37.08 201.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="171.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an answer</text>
+<text xml:space="preserve" text-anchor="middle" x="171.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after 4 s</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M98.41,-37.11C105.69,-35.24 113.21,-33.3 120.53,-31.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.13,-34.16 128.18,-29.46 119.74,-28.74 121.13,-34.16"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M351.93,-98.54C351.93,-98.54 271.07,-98.54 271.07,-98.54 265.07,-98.54 259.07,-92.54 259.07,-86.54 259.07,-86.54 259.07,-74.54 259.07,-74.54 259.07,-68.54 265.07,-62.54 271.07,-62.54 271.07,-62.54 351.93,-62.54 351.93,-62.54 357.93,-62.54 363.93,-68.54 363.93,-74.54 363.93,-74.54 363.93,-86.54 363.93,-86.54 363.93,-92.54 357.93,-98.54 351.93,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="311.5" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0.5 calls open</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M213.64,-80.54C224.89,-80.54 237.35,-80.54 249.47,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="249.14,-83.34 257.14,-80.54 249.14,-77.74 249.14,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M365.8,-37.08C365.8,-37.08 257.2,-37.08 257.2,-37.08 251.2,-37.08 245.2,-31.08 245.2,-25.08 245.2,-25.08 245.2,-12 245.2,-12 245.2,-6 251.2,0 257.2,0 257.2,0 365.8,0 365.8,0 371.8,0 377.8,-6 377.8,-12 377.8,-12 377.8,-25.08 377.8,-25.08 377.8,-31.08 371.8,-37.08 365.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="311.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 calls open,</text>
+<text xml:space="preserve" text-anchor="middle" x="311.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">800 times as many</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M213.64,-18.54C220.5,-18.54 227.81,-18.54 235.22,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.11,-21.34 243.11,-18.54 235.11,-15.74 235.11,-21.34"/>
+</g>
+</g>
+</svg>

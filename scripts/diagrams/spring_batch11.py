@@ -1,4 +1,4 @@
-"""Diagrams for Spring Boot 063 to 067: more than one service.
+"""Diagrams for Spring Boot 063 to 071: more than one service.
 
 Run: python3 scripts/diagrams/spring_batch11.py  -> backend/images/sb11-*.svg
 """
@@ -125,6 +125,62 @@ def tries_in_a_queue():
       a -> b [label="10 s\\n "]; b -> c [label="1 min\\n "]; c -> d [label="10 min\\n "];''')
 
 
+def partitions():
+    share = lambda copies: [len(range(c, 6, copies)) for c in range(copies)]
+    assert share(2) == [3, 3]
+    graph('partitions', 'One topic with six partitions. All events of order 42 go into the same partition, one behind the other. '
+          'With two copies of notifications, each copy reads three partitions', f'''
+      app [label="the app"]; q [label="partition 2\\n42 paid | 48 paid | 42 ready", fillcolor="{YELLOW}"]; r [label="partitions 0 and 1\\nother orders"]; s [label="partitions 3, 4 and 5\\nother orders"];
+      a [label="notifications,\\ncopy 1", fillcolor="{FILL['ok']}"]; b [label="notifications,\\ncopy 2", fillcolor="{FILL['ok']}"];
+      app -> r -> a; app -> q -> a; app -> s -> b;''')
+
+
+def overtaken():
+    graph('overtaken', 'Two ways after a failed event. With a waiting room, ready waits, collected overtakes it, and Bayo gets the text after he has eaten. '
+          'In a partition, collected waits behind ready, and so does the order of somebody else', f'''
+      a1 [label="42 ready\\nfails", fillcolor="{RED}"]; a2 [label="42 collected\\nis heard"]; a3 [label="42 ready\\ncomes back", fillcolor="{RED}"]; a0 [label="a waiting room", fillcolor="{YELLOW}"];
+      b1 [label="42 ready\\nfails", fillcolor="{RED}"]; b2 [label="42 ready\\nagain, and it works", fillcolor="{FILL['ok']}"]; b3 [label="42 collected", fillcolor="{FILL['ok']}"]; b4 [label="48 paid\\nhad to wait, too", fillcolor="{YELLOW}"]; b0 [label="a partition", fillcolor="{YELLOW}"];
+      a0 -> a1 -> a2 -> a3; b0 -> b1 -> b2 -> b3 -> b4;''')
+
+
+def waiting_calls():
+    fast, slow = 100 * 5 / 1000, 100 * 4
+    assert (fast, slow, slow / fast) == (0.5, 400, 800)
+    graph('waiting-calls', 'A hundred calls each second. If the answer takes 5 ms, half a call is open at any moment. '
+          'If it takes 4 seconds, 400 calls are open, and each one holds a place', f'''
+      c [label="100 calls\\neach second"]; f [label="an answer\\nafter 5 ms"]; s [label="an answer\\nafter 4 s"];
+      g [label="0.5 calls open", fillcolor="{FILL['ok']}"]; b [label="400 calls open,\\n800 times as many", fillcolor="{RED}"]; c -> f -> g; c -> s -> b;''')
+
+
+def tries_multiply():
+    assert 3 ** 3 == 27
+    graph('tries-multiply', 'Three programs in a row, and each one tries three times. One request at the top becomes 27 calls at the bottom', f'''
+      a [label="1 request"]; b [label="program A\\n3 tries"]; c [label="program B\\n9 tries"]; d [label="program C\\n27 tries", fillcolor="{YELLOW}"]; e [label="a database that\\nis already ill", fillcolor="{RED}"];
+      a -> b -> c -> d -> e;''')
+
+
+def breaker():
+    graph('breaker', 'The three states of a breaker. Closed: all calls go through. After five failures in a row it opens, and every call fails at once. '
+          'After 15 seconds, one call may try. If it works, the breaker closes. If not, it stays open for another 15 seconds', f'''
+      c [label="closed\\nall may ask", fillcolor="{FILL['ok']}"]; o [label="open\\nnobody asks", fillcolor="{RED}"]; h [label="half open\\none may try", fillcolor="{YELLOW}"];
+      c -> o [label="5 failures\\nin a row"]; o -> h [label="after 15 s"]; h -> o [label="it failed"]; h -> c [label="it worked"];''')
+
+
+def layers_of_a_call():
+    graph('layers-of-a-call', 'One question for the name of a dish, from the outside to the inside. First our own memory, then the breaker, then up to three tries, '
+          'and each try has half a second. If all of it fails, we write your food', f'''
+      q [label="the name\\nof dish 1?"]; m [label="do we know it?\\ngood for 10 min"]; b [label="breaker"]; r [label="up to\\n3 tries"]; d [label="0.5 s\\nfor each"]; a [label="the app", fillcolor="{FILL['ok']}"]; f [label="\\"your food\\"", fillcolor="{YELLOW}"];
+      q -> m -> b -> r -> d -> a; b -> f [label="open, or\\nit failed"];''')
+
+
+def the_gate():
+    graph('the-gate', 'What happens to a call at the gate. No good token: UNAUTHENTICATED. A good token, but this program may not do it: PERMISSION DENIED. '
+          'Otherwise it goes on to the method, and we write down who it was', f'''
+      n [label="notifications\\nsigns with its\\nprivate key"]; t [label="is the token good?\\nour public key fits,\\nit's for us, not too old", fillcolor="{YELLOW}"]; m [label="may this program\\ndo that?", fillcolor="{YELLOW}"]; c [label="GetContact", fillcolor="{FILL['ok']}"];
+      u [label="UNAUTHENTICATED", fillcolor="{RED}"]; p [label="PERMISSION_DENIED", fillcolor="{RED}"];
+      n -> t -> m -> c; t -> u [label="no"]; m -> p [label="no"];''')
+
+
 if __name__ == '__main__':
     where_to_cut()
     who_owns_what()
@@ -138,3 +194,10 @@ if __name__ == '__main__':
     bayos_week()
     rabbit_queues()
     tries_in_a_queue()
+    partitions()
+    overtaken()
+    waiting_calls()
+    tries_multiply()
+    breaker()
+    layers_of_a_call()
+    the_gate()

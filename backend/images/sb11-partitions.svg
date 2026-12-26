@@ -1,0 +1,60 @@
+<svg role="img" width="446pt" height="197pt"
+ viewBox="0.00 0.00 446.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>One topic with six partitions. All events of order 42 go into the same partition, one behind the other. With two copies of notifications, each copy reads three partitions.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 428.05,-179.08 428.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M54.6,-98.54C54.6,-98.54 12,-98.54 12,-98.54 6,-98.54 0,-92.54 0,-86.54 0,-86.54 0,-74.54 0,-74.54 0,-68.54 6,-62.54 12,-62.54 12,-62.54 54.6,-62.54 54.6,-62.54 60.6,-62.54 66.6,-68.54 66.6,-74.54 66.6,-74.54 66.6,-86.54 66.6,-86.54 66.6,-92.54 60.6,-98.54 54.6,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="33.3" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the app</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M271.7,-161.08C271.7,-161.08 110.6,-161.08 110.6,-161.08 104.6,-161.08 98.6,-155.08 98.6,-149.08 98.6,-149.08 98.6,-136 98.6,-136 98.6,-130 104.6,-124 110.6,-124 110.6,-124 271.7,-124 271.7,-124 277.7,-124 283.7,-130 283.7,-136 283.7,-136 283.7,-149.08 283.7,-149.08 283.7,-155.08 277.7,-161.08 271.7,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="191.15" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">partition 2</text>
+<text xml:space="preserve" text-anchor="middle" x="191.15" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">42 paid | 48 paid | 42 ready</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M66.99,-97.26C77.02,-102.12 88.16,-107.27 98.6,-111.54 105.94,-114.54 113.68,-117.48 121.43,-120.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="120.27,-122.85 128.75,-122.9 122.15,-117.58 120.27,-122.85"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M241.7,-99.08C241.7,-99.08 140.6,-99.08 140.6,-99.08 134.6,-99.08 128.6,-93.08 128.6,-87.08 128.6,-87.08 128.6,-74 128.6,-74 128.6,-68 134.6,-62 140.6,-62 140.6,-62 241.7,-62 241.7,-62 247.7,-62 253.7,-68 253.7,-74 253.7,-74 253.7,-87.08 253.7,-87.08 253.7,-93.08 247.7,-99.08 241.7,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="191.15" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">partitions 0 and 1</text>
+<text xml:space="preserve" text-anchor="middle" x="191.15" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">other orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M66.97,-80.54C82.1,-80.54 100.7,-80.54 118.83,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="118.73,-83.34 126.73,-80.54 118.73,-77.74 118.73,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M249.2,-37.08C249.2,-37.08 133.1,-37.08 133.1,-37.08 127.1,-37.08 121.1,-31.08 121.1,-25.08 121.1,-25.08 121.1,-12 121.1,-12 121.1,-6 127.1,0 133.1,0 133.1,0 249.2,0 249.2,0 255.2,0 261.2,-6 261.2,-12 261.2,-12 261.2,-25.08 261.2,-25.08 261.2,-31.08 255.2,-37.08 249.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="191.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">partitions 3, 4 and 5</text>
+<text xml:space="preserve" text-anchor="middle" x="191.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">other orders</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M66.99,-63.82C77.02,-58.96 88.16,-53.81 98.6,-49.54 105.94,-46.54 113.68,-43.6 121.43,-40.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="122.15,-43.5 128.75,-38.18 120.27,-38.23 122.15,-43.5"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M398.05,-130.08C398.05,-130.08 327.7,-130.08 327.7,-130.08 321.7,-130.08 315.7,-124.08 315.7,-118.08 315.7,-118.08 315.7,-105 315.7,-105 315.7,-99 321.7,-93 327.7,-93 327.7,-93 398.05,-93 398.05,-93 404.05,-93 410.05,-99 410.05,-105 410.05,-105 410.05,-118.08 410.05,-118.08 410.05,-124.08 404.05,-130.08 398.05,-130.08"/>
+<text xml:space="preserve" text-anchor="middle" x="362.88" y="-112.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications,</text>
+<text xml:space="preserve" text-anchor="middle" x="362.88" y="-99.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy 1</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M283.97,-125.77C291.55,-124.39 299.05,-123.01 306.24,-121.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="306.29,-124.54 313.66,-120.35 305.29,-119.03 306.29,-124.54"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M253.9,-91.82C270.94,-94.93 289.32,-98.29 306,-101.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="305.21,-104.04 313.58,-102.72 306.22,-98.53 305.21,-104.04"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M398.05,-37.08C398.05,-37.08 327.7,-37.08 327.7,-37.08 321.7,-37.08 315.7,-31.08 315.7,-25.08 315.7,-25.08 315.7,-12 315.7,-12 315.7,-6 321.7,0 327.7,0 327.7,0 398.05,0 398.05,0 404.05,0 410.05,-6 410.05,-12 410.05,-12 410.05,-25.08 410.05,-25.08 410.05,-31.08 404.05,-37.08 398.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="362.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications,</text>
+<text xml:space="preserve" text-anchor="middle" x="362.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy 2</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M261.67,-18.54C276.47,-18.54 291.9,-18.54 306.11,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="305.73,-21.34 313.73,-18.54 305.73,-15.74 305.73,-21.34"/>
+</g>
+</g>
+</svg>
