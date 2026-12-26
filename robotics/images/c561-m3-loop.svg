@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" role="img">
+<title>A loop before and after it is closed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="100.0" y="115.0" width="110.0" height="110.0" fill="#e2e8f0" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="155.0" y="175.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">offices</text>
+<path d="M 55.0 270.0 L 75.0 270.0 L 95.0 270.0 L 115.0 270.0 L 135.0 270.0 L 155.0 270.0 L 175.0 270.0 L 195.0 270.0 L 215.0 270.0 L 235.0 270.0 L 255.0 270.0 L 257.1 250.1 L 259.2 230.2 L 261.3 210.3 L 263.4 190.4 L 265.5 170.5 L 267.5 150.7 L 269.6 130.8 L 271.7 110.9 L 273.8 91.0 L 275.9 71.1 L 256.3 66.9 L 236.8 62.8 L 217.2 58.6 L 197.7 54.5 L 178.1 50.3 L 158.5 46.1 L 139.0 42.0 L 119.4 37.8 L 99.8 33.7 L 80.3 29.5 L 74.1 48.5 L 67.9 67.6 L 61.7 86.6 L 55.6 105.6 L 49.4 124.6 L 43.2 143.6 L 37.0 162.7 L 30.8 181.7 L 24.7 200.7 L 18.5 219.7" stroke="#2563eb" stroke-width="4" fill="none"/>
+<circle cx="55.0" cy="270.0" r="9" fill="#86efac" stroke="#1f2933" stroke-width="2"/>
+<text x="55.0" y="298.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start</text>
+<text x="155.0" y="26.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<circle cx="18.5" cy="219.7" r="9" fill="#fca5a5" stroke="#1f2933" stroke-width="2"/>
+<text x="34.5" y="207.7" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">end</text>
+<rect x="445.0" y="115.0" width="110.0" height="110.0" fill="#e2e8f0" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="500.0" y="175.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">offices</text>
+<path d="M 400.0 270.0 L 600.0 270.0 L 600.0 70.0 L 400.0 70.0 L 400.0 270.0" stroke="#2563eb" stroke-width="4" fill="none"/>
+<circle cx="400.0" cy="270.0" r="9" fill="#86efac" stroke="#1f2933" stroke-width="2"/>
+<text x="400.0" y="298.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start</text>
+<text x="500.0" y="26.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after</text>
+<text x="434.0" y="298.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">= end</text>
+</svg>

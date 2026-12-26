@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>Which rotors turn which way, and how it leans to the left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="280.0" y1="80.0" x2="280.0" y2="330.0" stroke="#1f2933" stroke-width="6"/>
+<line x1="155.0" y1="205.0" x2="405.0" y2="205.0" stroke="#1f2933" stroke-width="6"/>
+<rect x="260.0" y="185.0" width="40.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 271.0 199.0 L 289.0 199.0 L 280.0 188.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="280" cy="80" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="280.0" y="85.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">front</text>
+<circle cx="280" cy="330" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="280.0" y="335.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">back</text>
+<circle cx="155" cy="205" r="36" fill="#ffedd5" stroke="#d97706" stroke-width="2.5"/>
+<text x="155.0" y="210.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">left</text>
+<circle cx="405" cy="205" r="36" fill="#ffedd5" stroke="#d97706" stroke-width="2.5"/>
+<text x="405.0" y="210.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">right</text>
+<path d="M 238.4 56.0 L 239.7 53.9 L 241.2 51.8 L 242.7 49.8 L 244.3 47.9 L 246.1 46.1 L 247.9 44.3 L 249.8 42.7 L 251.8 41.2 L 253.9 39.7 L 256.0 38.4 L 258.2 37.2 L 260.5 36.1 L 262.8 35.2 L 265.2 34.3 L 267.6 33.6 L 270.0 33.0 L 272.5 32.6 L 275.0 32.3 L 277.5 32.1 L 280.0 32.0 L 282.5 32.1 L 285.0 32.3 L 287.5 32.6 L 290.0 33.0 L 292.4 33.6 L 294.8 34.3 L 297.2 35.2 L 299.5 36.1 L 301.8 37.2 L 304.0 38.4 L 306.1 39.7 L 308.2 41.2 L 310.2 42.7 L 312.1 44.3 L 313.9 46.1 L 315.7 47.9 L 317.3 49.8 L 318.8 51.8 L 320.3 53.9 L 321.6 56.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="318.8" y1="51.8" x2="321.6" y2="56.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 312.5 49.8 L 321.6 56.0 L 319.6 45.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 238.4 306.0 L 239.7 303.9 L 241.2 301.8 L 242.7 299.8 L 244.3 297.9 L 246.1 296.1 L 247.9 294.3 L 249.8 292.7 L 251.8 291.2 L 253.9 289.7 L 256.0 288.4 L 258.2 287.2 L 260.5 286.1 L 262.8 285.2 L 265.2 284.3 L 267.6 283.6 L 270.0 283.0 L 272.5 282.6 L 275.0 282.3 L 277.5 282.1 L 280.0 282.0 L 282.5 282.1 L 285.0 282.3 L 287.5 282.6 L 290.0 283.0 L 292.4 283.6 L 294.8 284.3 L 297.2 285.2 L 299.5 286.1 L 301.8 287.2 L 304.0 288.4 L 306.1 289.7 L 308.2 291.2 L 310.2 292.7 L 312.1 294.3 L 313.9 296.1 L 315.7 297.9 L 317.3 299.8 L 318.8 301.8 L 320.3 303.9 L 321.6 306.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="318.8" y1="301.8" x2="321.6" y2="306.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 312.5 299.8 L 321.6 306.0 L 319.6 295.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 196.6 181.0 L 195.3 178.9 L 193.8 176.8 L 192.3 174.8 L 190.7 172.9 L 188.9 171.1 L 187.1 169.3 L 185.2 167.7 L 183.2 166.2 L 181.1 164.7 L 179.0 163.4 L 176.8 162.2 L 174.5 161.1 L 172.2 160.2 L 169.8 159.3 L 167.4 158.6 L 165.0 158.0 L 162.5 157.6 L 160.0 157.3 L 157.5 157.1 L 155.0 157.0 L 152.5 157.1 L 150.0 157.3 L 147.5 157.6 L 145.0 158.0 L 142.6 158.6 L 140.2 159.3 L 137.8 160.2 L 135.5 161.1 L 133.2 162.2 L 131.0 163.4 L 128.9 164.7 L 126.8 166.2 L 124.8 167.7 L 122.9 169.3 L 121.1 171.1 L 119.3 172.9 L 117.7 174.8 L 116.2 176.8 L 114.7 178.9 L 113.4 181.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="116.2" y1="176.8" x2="113.4" y2="181.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 115.4 170.2 L 113.4 181.0 L 122.5 174.8" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 446.6 181.0 L 445.3 178.9 L 443.8 176.8 L 442.3 174.8 L 440.7 172.9 L 438.9 171.1 L 437.1 169.3 L 435.2 167.7 L 433.2 166.2 L 431.1 164.7 L 429.0 163.4 L 426.8 162.2 L 424.5 161.1 L 422.2 160.2 L 419.8 159.3 L 417.4 158.6 L 415.0 158.0 L 412.5 157.6 L 410.0 157.3 L 407.5 157.1 L 405.0 157.0 L 402.5 157.1 L 400.0 157.3 L 397.5 157.6 L 395.0 158.0 L 392.6 158.6 L 390.2 159.3 L 387.8 160.2 L 385.5 161.1 L 383.2 162.2 L 381.0 163.4 L 378.9 164.7 L 376.8 166.2 L 374.8 167.7 L 372.9 169.3 L 371.1 171.1 L 369.3 172.9 L 367.7 174.8 L 366.2 176.8 L 364.7 178.9 L 363.4 181.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="366.2" y1="176.8" x2="363.4" y2="181.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 365.4 170.2 L 363.4 181.0 L 372.5 174.8" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="155.0" y="280.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slower</text>
+<text x="405.0" y="280.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">faster</text>
+<line x1="80.0" y1="205.0" x2="25.0" y2="205.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 35.1 200.7 L 25.0 205.0 L 35.1 209.3" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="55.0" y="188.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">leans</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 290" width="660" height="290" role="img">
+<title>The tin in the picture</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="280.0" height="190.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2.5" fill-opacity="1"/>
+<line x1="170.0" y1="40.0" x2="170.0" y2="230.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="170.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at the start</text>
+<circle cx="170.0" cy="135.0" r="24" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="170.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tin</text>
+<text x="170.0" y="252.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0 pixels</text>
+<rect x="350.0" y="40.0" width="280.0" height="190.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2.5" fill-opacity="1"/>
+<line x1="490.0" y1="40.0" x2="490.0" y2="230.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="490.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">half a second later</text>
+<circle cx="430.0" cy="135.0" r="24" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="430.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tin</text>
+<text x="430.0" y="252.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−60 pixels</text>
+<line x1="490.0" y1="90.0" x2="430.0" y2="90.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 440.1 85.7 L 430.0 90.0 L 440.1 94.3" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="500.0" y="95.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">60 pixels</text>
+<text x="330.0" y="278.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the hand moves to the right, so the tin moves to the left</text>
+</svg>

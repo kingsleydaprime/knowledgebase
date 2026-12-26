@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" width="520" height="400" role="img">
+<title>Where the base must stand</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="330.0" x2="70.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="70.0" y="347.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="170.0" y1="330.0" x2="170.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="170.0" y="347.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4.5</text>
+<line x1="270.0" y1="330.0" x2="270.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="270.0" y="347.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="370.0" y1="330.0" x2="370.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="370.0" y="347.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5.5</text>
+<line x1="470.0" y1="330.0" x2="470.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="470.0" y="347.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="330.0" x2="470.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="334.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="230.0" x2="470.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="234.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2.5</text>
+<line x1="70.0" y1="130.0" x2="470.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="62.0" y="134.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="330.0" x2="470.0" y2="330.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="70.0" y1="330.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="270.0" y="366.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x (m)</text>
+<text x="64.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">y (m)</text>
+<rect x="258.0" y="238.0" width="64.0" height="64.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 279.0 238.0 L 301.0 238.0 L 290.0 225.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="290.0" y1="270.0" x2="290.0" y2="130.0" stroke="#059669" stroke-width="3.5"/>
+<line x1="290.0" y1="130.0" x2="270.0" y2="130.0" stroke="#d97706" stroke-width="3.5"/>
+<circle cx="290.0" cy="270.0" r="6" fill="#1f2933" stroke="none"/>
+<circle cx="270.0" cy="130.0" r="9" fill="#dc2626" stroke="none"/>
+<text x="332.0" y="275.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">base (5.1, 2.3)</text>
+<text x="256.0" y="135.0" font-size="15" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">towel (5.0, 3.0)</text>
+<text x="302.0" y="192.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.7 m</text>
+<text x="280.0" y="116.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.1 m</text>
+</svg>

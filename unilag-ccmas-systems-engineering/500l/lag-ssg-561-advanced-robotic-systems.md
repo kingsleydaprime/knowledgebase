@@ -131,6 +131,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/26-machine-learning-in-robotics#Worked example 6: one step downhill|Worked example 6: one step downhill]]
    - [[robotics/26-machine-learning-in-robotics#Is it really good? Test it honestly|Is it really good? Test it honestly]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-561-mock-exam-1|Mock Exam 1: a drone that sprays beans, towels in a hotel, and robots that agree]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-561-mock-exam-2|Mock Exam 2: a pipeline in the wind, a robot that may fall over, and boats on a lagoon]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-561-mock-exam-3|Mock Exam 3: a map that closes, a child lost in a forest, and wheels that slip]]
+
 ## About this page
 
 The details come from the University of Lagos Department of Systems Engineering student handbook for the B.Eng. Systems Engineering programme (2024–2026), which follows the CCMAS curriculum. Where one line of the course content named several topics, they are split or grouped so each line stands alone, and the topics are listed in the order you learn them. A topic whose lesson isn't written yet opens its Coming soon page.

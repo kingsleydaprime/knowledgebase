@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" width="520" height="440" role="img">
+<title>One boat and its three neighbours</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="370.0" x2="100.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="100.0" y="387.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="180.0" y1="370.0" x2="180.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="180.0" y="387.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="260.0" y1="370.0" x2="260.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="260.0" y="387.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="340.0" y1="370.0" x2="340.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="340.0" y="387.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="420.0" y1="370.0" x2="420.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="420.0" y="387.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="330.0" x2="460.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="334.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="250.0" x2="460.0" y2="250.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="254.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="170.0" x2="460.0" y2="170.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="174.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="90.0" x2="460.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="52.0" y="94.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="370.0" x2="460.0" y2="370.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="60.0" y1="370.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="260.0" y="406.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x (m)</text>
+<text x="54.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">y (m)</text>
+<line x1="100.0" y1="330.0" x2="140.0" y2="330.0" stroke="#059669" stroke-width="3"/>
+<path d="M 129.9 334.3 L 140.0 330.0 L 129.9 325.7" stroke="#059669" stroke-width="3" fill="none"/>
+<path d="M 113.8 330.0 L 92.2 322.2 L 94.5 330.0 L 92.2 337.8 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="100.0" y="358.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(0, 0)</text>
+<text x="104.0" y="312.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">our boat</text>
+<line x1="260.0" y1="330.0" x2="260.0" y2="290.0" stroke="#059669" stroke-width="3"/>
+<path d="M 264.3 300.1 L 260.0 290.0 L 255.7 300.1" stroke="#059669" stroke-width="3" fill="none"/>
+<path d="M 260.0 316.2 L 252.2 337.8 L 260.0 335.5 L 267.8 337.8 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="260.0" y="358.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(4, 0)</text>
+<line x1="180.0" y1="90.0" x2="220.0" y2="50.0" stroke="#059669" stroke-width="3"/>
+<path d="M 215.9 60.2 L 220.0 50.0 L 209.8 54.1" stroke="#059669" stroke-width="3" fill="none"/>
+<path d="M 189.7 80.3 L 169.0 90.0 L 176.1 93.9 L 180.0 101.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="180.0" y="118.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(2, 6)</text>
+<line x1="340.0" y1="90.0" x2="420.0" y2="50.0" stroke="#059669" stroke-width="3"/>
+<path d="M 412.9 58.4 L 420.0 50.0 L 409.0 50.7" stroke="#059669" stroke-width="3" fill="none"/>
+<path d="M 352.3 83.9 L 329.6 86.5 L 335.1 92.5 L 336.5 100.4 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="340.0" y="118.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(6, 6)</text>
+<text x="300.0" y="40.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the arrows show one second of movement</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>Four thrusts that lean the drone forward and to the right</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="280.0" y1="80.0" x2="280.0" y2="330.0" stroke="#1f2933" stroke-width="6"/>
+<line x1="155.0" y1="205.0" x2="405.0" y2="205.0" stroke="#1f2933" stroke-width="6"/>
+<rect x="260.0" y="185.0" width="40.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 271.0 199.0 L 289.0 199.0 L 280.0 188.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="280" cy="80" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="280.0" y="76.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">front</text>
+<text x="280.0" y="94.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 N</text>
+<circle cx="280" cy="330" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="280.0" y="326.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">back</text>
+<text x="280.0" y="344.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7 N</text>
+<circle cx="155" cy="205" r="36" fill="#ffedd5" stroke="#d97706" stroke-width="2.5"/>
+<text x="155.0" y="201.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">left</text>
+<text x="155.0" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7 N</text>
+<circle cx="405" cy="205" r="36" fill="#ffedd5" stroke="#d97706" stroke-width="2.5"/>
+<text x="405.0" y="201.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">right</text>
+<text x="405.0" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 N</text>
+<line x1="345.0" y1="140.0" x2="430.0" y2="55.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 425.9 65.2 L 430.0 55.0 L 419.8 59.1" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="440.0" y="48.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">it moves this way</text>
+</svg>
