@@ -34,6 +34,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/19-computational-methods-and-fem#Tools|Tools]]
    - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 2. **[[finite-element-method/02-truss-elements|Truss elements]]**
+   - [[finite-element-method/02-truss-elements#What a truss element is|What a truss element is]]
+   - [[finite-element-method/02-truss-elements#The stiffness of a bar|The stiffness of a bar]]
+   - [[finite-element-method/02-truss-elements#How much of a movement stretches the bar?|How much of a movement stretches the bar?]]
+   - [[finite-element-method/02-truss-elements#The matrix of a sloping bar|The matrix of a sloping bar]]
+   - [[finite-element-method/02-truss-elements#A truss on one page|A truss on one page]]
+   - [[finite-element-method/02-truss-elements#Worked example 1: the matrix of one sloping bar|Worked example 1: the matrix of one sloping bar]]
+   - [[finite-element-method/02-truss-elements#Your turn: a flatter bar|Your turn: a flatter bar]]
+   - [[finite-element-method/02-truss-elements#Worked example 2: a wall bracket|Worked examples]] (2)
+   - [[finite-element-method/02-truss-elements#What a truss element can't tell you|What a truss element can't tell you]]
 3. **[[finite-element-method/03-beam-elements|Beam elements]]**
 4. **[[finite-element-method/04-rigid-elements-in-an-elastic-environment|Rigid elements in an elastic environment]]**
 5. **[[finite-element-method/05-static-analysis-of-complex-structures|Static analysis of complex structures]]**

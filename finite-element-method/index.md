@@ -4,11 +4,11 @@
 
 **The finite element method is solving for the stresses, movements or temperatures in a complex part by splitting it into many small simple pieces and solving them together.**
 
-Every lesson here is planned but not written yet, so each one shows as Coming soon.
+Have you ever seen a car body on a screen, painted from blue to red? That is this method, showing where the metal works hardest. Start with springs and trusses, which you can solve by hand, then give the same truss to a real program. The lessons marked Coming soon are not written yet.
 
 ## Where to start
 
-0. [[finite-element-method/00-introduction|00 — Introduction to Finite Element Method]]: what the finite element method is and the planned route through this subject, before lesson 01.
+0. [[finite-element-method/00-introduction|00 — Introduction to Finite Element Method]]: what the finite element method is, and the route through this subject.
 1. [[finite-element-method/01-what-the-finite-element-method-is|01 — What the Finite Element Method Is]]: elements, nodes, the stiffness matrix and the steps of every analysis.
 2. [[finite-element-method/02-truss-elements|02 — Truss Elements]]: the bar element and solving a truss by hand.
 3. [[finite-element-method/03-beam-elements|03 — Beam Elements]]: the beam element and its stiffness matrix.
@@ -21,4 +21,4 @@ Every lesson here is planned but not written yet, so each one shows as Coming so
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the SSG 533 (Computational Methods I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Every lesson is a stub for now.
+- **Status:** planned on 2026-12-05 from the SSG 533 (Computational Methods I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01, 02 and 09 were written on 2026-12-26; 03 to 08 are stubs.

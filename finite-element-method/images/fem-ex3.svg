@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" width="620" height="190" role="img">
+<title>Three springs between two walls with two loads</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 85.0 L 74.0 85.0 L 79.1 94.0 L 89.2 76.0 L 99.4 94.0 L 109.5 76.0 L 119.6 94.0 L 129.8 76.0 L 139.9 94.0 L 150.1 76.0 L 160.2 94.0 L 170.4 76.0 L 180.5 94.0 L 190.6 76.0 L 200.8 94.0 L 210.9 76.0 L 216.0 85.0 L 230.0 85.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="145.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 N/mm</text>
+<path d="M 230.0 85.0 L 244.0 85.0 L 249.1 94.0 L 259.2 76.0 L 269.4 94.0 L 279.5 76.0 L 289.6 94.0 L 299.8 76.0 L 309.9 94.0 L 320.1 76.0 L 330.2 94.0 L 340.4 76.0 L 350.5 94.0 L 360.6 76.0 L 370.8 94.0 L 380.9 76.0 L 386.0 85.0 L 400.0 85.0" stroke="#059669" stroke-width="2.2" fill="none"/>
+<text x="315.0" y="121.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 N/mm</text>
+<path d="M 400.0 85.0 L 414.0 85.0 L 419.1 94.0 L 429.2 76.0 L 439.4 94.0 L 449.5 76.0 L 459.6 94.0 L 469.8 76.0 L 479.9 94.0 L 490.1 76.0 L 500.2 94.0 L 510.4 76.0 L 520.5 94.0 L 530.6 76.0 L 540.8 94.0 L 550.9 76.0 L 556.0 85.0 L 570.0 85.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="485.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 N/mm</text>
+<line x1="60.0" y1="45.0" x2="60.0" y2="125.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="60.0" y1="45.0" x2="51.0" y2="55.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="59.0" x2="51.0" y2="69.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="73.0" x2="51.0" y2="83.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="87.0" x2="51.0" y2="97.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="101.0" x2="51.0" y2="111.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="570.0" y1="45.0" x2="570.0" y2="125.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="570.0" y1="45.0" x2="579.0" y2="55.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="570.0" y1="59.0" x2="579.0" y2="69.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="570.0" y1="73.0" x2="579.0" y2="83.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="570.0" y1="87.0" x2="579.0" y2="97.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="570.0" y1="101.0" x2="579.0" y2="111.0" stroke="#6b7280" stroke-width="1"/>
+<circle cx="60.0" cy="85.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="74.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<circle cx="230.0" cy="85.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="230.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<circle cx="400.0" cy="85.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="400.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<circle cx="570.0" cy="85.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="556.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<line x1="230.0" y1="47.0" x2="282.0" y2="47.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 271.9 51.3 L 282.0 47.0 L 271.9 42.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="291.0" y="52.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="400.0" y1="47.0" x2="452.0" y2="47.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 441.9 51.3 L 452.0 47.0 L 441.9 42.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="461.0" y="52.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">300 N</text>
+<text x="230.0" y="160.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 mm</text>
+<text x="400.0" y="160.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 mm</text>
+</svg>

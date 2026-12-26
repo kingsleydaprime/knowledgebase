@@ -201,7 +201,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/26-geometry-and-meshes#Rendering implicit surfaces: sphere tracing|Rendering implicit surfaces: sphere tracing]]
    - [[computer-graphics/26-geometry-and-meshes#Where SDFs are used|Where SDFs are used]]
 9. **Procedural modelling**
-   - [[computer-graphics/27-procedural-modelling|Procedural Modelling]] *(lesson not written yet)*
+   - [[computer-graphics/27-procedural-modelling|Procedural Modelling]]
 10. **[[computer-graphics/28-the-transform-pipeline|Projective transformations]]**
     - [[computer-graphics/28-the-transform-pipeline#The chain|The transform chain]]
     - [[computer-graphics/28-the-transform-pipeline#Projection|Projection]]
@@ -255,7 +255,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
     - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 7–9: initial conditions, mesh and study|The model build, steps 7–9: initial conditions, mesh and study]]
     - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 10–12: calibrate, post-process and validate|Mesh, study and validation]] *(asked in past papers)*
 15. **Adobe packages**
-    - [[computer-graphics/39-adobe-graphics-packages|Adobe Graphics Packages]] *(lesson not written yet)*
+    - [[computer-graphics/39-adobe-graphics-packages|Adobe Graphics Packages]]
 16. **[[engineering-design-and-prototyping/20-cad-and-simulation|3D solid modelling and design]]**
     - [[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]
     - [[engineering-design-and-prototyping/20-cad-and-simulation#Assemblies and outputs|Assemblies and outputs]]
@@ -265,9 +265,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
     - [[engineering-design-and-prototyping/20-cad-and-simulation#From stress to a factor of safety|From stress to a factor of safety]]
     - [[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]
 18. **Autodesk packages**
-    - [[engineering-design-and-prototyping/21-cad-packages|CAD Packages]] *(lesson not written yet)*
-19. **NASTRAN**
-    - [[finite-element-method/09-nastran|NASTRAN]] *(lesson not written yet)*
+    - [[engineering-design-and-prototyping/21-cad-packages|CAD Packages]]
+19. **[[finite-element-method/09-nastran|NASTRAN]]**
+    - [[finite-element-method/09-nastran#What NASTRAN is|What NASTRAN is]]
+    - [[finite-element-method/09-nastran#Which NASTRAN?|Which NASTRAN?]]
+    - [[finite-element-method/09-nastran#The three parts of a deck|The three parts of a deck]]
+    - [[finite-element-method/09-nastran#The cards on one page|The cards on one page]]
+    - [[finite-element-method/09-nastran#How the cards point at each other|How the cards point at each other]]
+    - [[finite-element-method/09-nastran#Directions 1 to 6|Directions 1 to 6]]
+    - [[finite-element-method/09-nastran#Reading the deck line by line|Reading the deck line by line]]
+    - [[finite-element-method/09-nastran#Running it|Running it]]
+    - [[finite-element-method/09-nastran#Reading the results|Reading the results]]
+    - [[finite-element-method/09-nastran#Three checks before you believe it|Three checks before you believe it]]
+    - [[finite-element-method/09-nastran#Worked example 1: the wall bracket|Worked examples]] (3)
 
 ## Whole papers and mock exams
 

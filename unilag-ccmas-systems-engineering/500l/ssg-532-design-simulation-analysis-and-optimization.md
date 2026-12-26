@@ -48,6 +48,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/21-cad-packages#Do it now: one bracket, any package|Do it now: one bracket, any package]]
 3. **[[computer-graphics/48-graphics-api-programming|API graphics programming in Python or C++]]**
 4. **[[finite-element-method/01-what-the-finite-element-method-is|Finite element design applications]]**
+   - [[finite-element-method/01-what-the-finite-element-method-is#What the finite element method is|What the finite element method is]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The rule for one spring|The rule for one spring]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The forces at the two ends|The forces at the two ends]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The stiffness matrix of one spring|The stiffness matrix of one spring]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Joining the springs: assembly|Joining the springs: assembly]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The method on one page|The method on one page]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Worked example 1: two springs in a row|Worked example 1: two springs in a row]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Your turn: two softer springs|Your turn: two softer springs]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Worked example 2: a load between two walls|Worked examples]] (2)
+   - [[finite-element-method/01-what-the-finite-element-method-is#More pieces, better answers|More pieces, better answers]]
 5. **[[continuum-mechanics/19-computational-methods-and-fem|CFD and multiphysical simulation for linear and non-linear constitutive models]]**
    - [[continuum-mechanics/19-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
    - [[continuum-mechanics/19-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
@@ -68,6 +78,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/19-computational-methods-and-fem#Tools|Tools]]
    - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 6. **[[finite-element-method/09-nastran|Simulation and analysis tools: Fusion 360, NASTRAN, ANSYS and SolidWorks]]**
+   - [[finite-element-method/09-nastran#What NASTRAN is|What NASTRAN is]]
+   - [[finite-element-method/09-nastran#Which NASTRAN?|Which NASTRAN?]]
+   - [[finite-element-method/09-nastran#The three parts of a deck|The three parts of a deck]]
+   - [[finite-element-method/09-nastran#The cards on one page|The cards on one page]]
+   - [[finite-element-method/09-nastran#How the cards point at each other|How the cards point at each other]]
+   - [[finite-element-method/09-nastran#Directions 1 to 6|Directions 1 to 6]]
+   - [[finite-element-method/09-nastran#Worked example 1: the wall bracket|Worked example 1: the wall bracket]]
+   - [[finite-element-method/09-nastran#Reading the deck line by line|Reading the deck line by line]]
+   - [[finite-element-method/09-nastran#Running it|Running it]]
+   - [[finite-element-method/09-nastran#Reading the results|Reading the results]]
+   - [[finite-element-method/09-nastran#Three checks before you believe it|Three checks before you believe it]]
+   - [[finite-element-method/09-nastran#Worked example 2: change the deck for three bars|Worked examples]] (2)
 7. **[[engineering-design-and-prototyping/22-multi-objective-design-optimisation|Graphics for scenario analysis, automation and optimisation]]**
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#What multi-objective design optimisation is|What multi-objective design optimisation is]]
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Why one goal is not enough|Why one goal is not enough]]

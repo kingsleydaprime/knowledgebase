@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>How the cards name each other</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="250.0" y="20.0" width="140.0" height="58.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="320.0" y="42.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">case control</text>
+<text x="320.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">SPC = 1, LOAD = 2</text>
+<rect x="20.0" y="125.0" width="140.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="90.0" y="147.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">SPC1</text>
+<text x="90.0" y="167.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">held nodes</text>
+<rect x="250.0" y="125.0" width="140.0" height="58.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="320.0" y="147.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">GRID</text>
+<text x="320.0" y="167.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">nodes</text>
+<rect x="480.0" y="125.0" width="140.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="147.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">FORCE</text>
+<text x="550.0" y="167.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">loaded node</text>
+<rect x="20.0" y="235.0" width="140.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="90.0" y="257.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">MAT1</text>
+<text x="90.0" y="277.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">material</text>
+<rect x="250.0" y="235.0" width="140.0" height="58.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="320.0" y="257.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CROD</text>
+<text x="320.0" y="277.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bars</text>
+<line x1="250.0" y1="60.0" x2="110.0" y2="122.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 117.5 114.0 L 110.0 122.0 L 121.0 121.8" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="390.0" y1="60.0" x2="530.0" y2="122.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 519.0 121.8 L 530.0 122.0 L 522.5 114.0" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="162.0" y1="154.0" x2="247.0" y2="154.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 236.9 158.3 L 247.0 154.0 L 236.9 149.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="478.0" y1="154.0" x2="393.0" y2="154.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 403.1 149.7 L 393.0 154.0 L 403.1 158.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="320.0" y1="233.0" x2="320.0" y2="186.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 324.3 196.1 L 320.0 186.0 L 315.7 196.1" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="480.0" y="235.0" width="140.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="550.0" y="257.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PROD</text>
+<text x="550.0" y="277.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">area</text>
+<line x1="392.0" y1="264.0" x2="477.0" y2="264.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 466.9 268.3 L 477.0 264.0 L 466.9 259.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<path d="M 550 295 Q 550 312 520 312 L 120 312 Q 90 312 90 297" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="90.0" y1="306.0" x2="90.0" y2="296.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 94.3 306.1 L 90.0 296.0 L 85.7 306.1" stroke="#1f2933" stroke-width="2" fill="none"/>
+</svg>

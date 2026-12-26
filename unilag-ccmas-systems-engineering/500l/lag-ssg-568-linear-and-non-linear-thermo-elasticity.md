@@ -114,10 +114,41 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/25-simple-anisotropic-materials#Strength depends on direction too|Strength depends on direction too]]
    - [[continuum-mechanics/25-simple-anisotropic-materials#Direction on one page|Direction on one page]]
 7. **[[finite-element-method/01-what-the-finite-element-method-is|Finite element formulation: weighted residuals, stiffness and thermoelastic matrices]]**
+   - [[finite-element-method/01-what-the-finite-element-method-is#What the finite element method is|What the finite element method is]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The rule for one spring|The rule for one spring]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The forces at the two ends|The forces at the two ends]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The stiffness matrix of one spring|The stiffness matrix of one spring]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Joining the springs: assembly|Joining the springs: assembly]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#The method on one page|The method on one page]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Worked example 1: two springs in a row|Worked example 1: two springs in a row]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Your turn: two softer springs|Your turn: two softer springs]]
+   - [[finite-element-method/01-what-the-finite-element-method-is#Worked example 2: a load between two walls|Worked examples]] (2)
+   - [[finite-element-method/01-what-the-finite-element-method-is#More pieces, better answers|More pieces, better answers]]
 8. **[[finite-element-method/02-truss-elements|Thermoelastic truss elements and thermal body loads]]**
+   - [[finite-element-method/02-truss-elements#What a truss element is|What a truss element is]]
+   - [[finite-element-method/02-truss-elements#The stiffness of a bar|The stiffness of a bar]]
+   - [[finite-element-method/02-truss-elements#How much of a movement stretches the bar?|How much of a movement stretches the bar?]]
+   - [[finite-element-method/02-truss-elements#The matrix of a sloping bar|The matrix of a sloping bar]]
+   - [[finite-element-method/02-truss-elements#A truss on one page|A truss on one page]]
+   - [[finite-element-method/02-truss-elements#Worked example 1: the matrix of one sloping bar|Worked example 1: the matrix of one sloping bar]]
+   - [[finite-element-method/02-truss-elements#Your turn: a flatter bar|Your turn: a flatter bar]]
+   - [[finite-element-method/02-truss-elements#Worked example 2: a wall bracket|Worked examples]] (2)
+   - [[finite-element-method/02-truss-elements#What a truss element can't tell you|What a truss element can't tell you]]
 9. **[[finite-element-method/08-fea-of-heat-transfer|Thermal conductivity and heat transfer by finite elements]]**
 10. **[[finite-element-method/07-dynamic-analysis-of-complex-structures|Thermoelastic modal analysis: eigenvalues, mode shapes and participation factors]]**
 11. **[[finite-element-method/09-nastran|Simulation and optimal design with commercial software]]**
+   - [[finite-element-method/09-nastran#What NASTRAN is|What NASTRAN is]]
+   - [[finite-element-method/09-nastran#Which NASTRAN?|Which NASTRAN?]]
+   - [[finite-element-method/09-nastran#The three parts of a deck|The three parts of a deck]]
+   - [[finite-element-method/09-nastran#The cards on one page|The cards on one page]]
+   - [[finite-element-method/09-nastran#How the cards point at each other|How the cards point at each other]]
+   - [[finite-element-method/09-nastran#Directions 1 to 6|Directions 1 to 6]]
+   - [[finite-element-method/09-nastran#Worked example 1: the wall bracket|Worked example 1: the wall bracket]]
+   - [[finite-element-method/09-nastran#Reading the deck line by line|Reading the deck line by line]]
+   - [[finite-element-method/09-nastran#Running it|Running it]]
+   - [[finite-element-method/09-nastran#Reading the results|Reading the results]]
+   - [[finite-element-method/09-nastran#Three checks before you believe it|Three checks before you believe it]]
+   - [[finite-element-method/09-nastran#Worked example 2: change the deck for three bars|Worked examples]] (2)
 
 ## About this page
 

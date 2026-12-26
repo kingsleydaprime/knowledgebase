@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" role="img">
+<title>The stretch of a spring is the difference between its two end movements</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90.0 60.0 L 104.0 60.0 L 111.6 69.0 L 126.7 51.0 L 141.9 69.0 L 157.0 51.0 L 172.1 69.0 L 187.3 51.0 L 202.4 69.0 L 217.6 51.0 L 232.7 69.0 L 247.9 51.0 L 263.0 69.0 L 278.1 51.0 L 293.3 69.0 L 308.4 51.0 L 316.0 60.0 L 330.0 60.0" stroke="#6b7280" stroke-width="2.2" fill="none"/>
+<circle cx="90.0" cy="60.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="90.0" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<circle cx="330.0" cy="60.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="330.0" y="44.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="560.0" y="65.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<path d="M 150.0 160.0 L 164.0 160.0 L 174.8 169.0 L 196.4 151.0 L 217.9 169.0 L 239.5 151.0 L 261.1 169.0 L 282.6 151.0 L 304.2 169.0 L 325.8 151.0 L 347.4 169.0 L 368.9 151.0 L 390.5 169.0 L 412.1 151.0 L 433.6 169.0 L 455.2 151.0 L 466.0 160.0 L 480.0 160.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<circle cx="150.0" cy="160.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="150.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<circle cx="480.0" cy="160.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="480.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="560.0" y="165.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after</text>
+<line x1="90.0" y1="70.0" x2="90.0" y2="200.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="90.0" y1="195.0" x2="150.0" y2="195.0" stroke="#d97706" stroke-width="1.5"/>
+<line x1="90.0" y1="190.0" x2="90.0" y2="200.0" stroke="#d97706" stroke-width="1.5"/>
+<line x1="150.0" y1="190.0" x2="150.0" y2="200.0" stroke="#d97706" stroke-width="1.5"/>
+<text x="120.0" y="218.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 mm</text>
+<line x1="330.0" y1="70.0" x2="330.0" y2="200.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="330.0" y1="195.0" x2="480.0" y2="195.0" stroke="#d97706" stroke-width="1.5"/>
+<line x1="330.0" y1="190.0" x2="330.0" y2="200.0" stroke="#d97706" stroke-width="1.5"/>
+<line x1="480.0" y1="190.0" x2="480.0" y2="200.0" stroke="#d97706" stroke-width="1.5"/>
+<text x="405.0" y="218.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 mm</text>
+</svg>

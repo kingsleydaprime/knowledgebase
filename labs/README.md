@@ -176,6 +176,7 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[game-development/libraries/pygame/27-shipping-market-maze\|Pygame: Shipping Market Maze (27)]] | assembled async `main.py` + resource_path; `pygbag --build --width 640 --height 480 .`, serve and win/lose a round in the build, `--archive` → web.zip to itch.io (draft first); PyInstaller one-folder with `--add-data "market.txt:."` | same project; builds re-run 2026-12-12, still to do: play the web build and upload (itch.io account) |
 | [[frontend/07-practices/05-the-four-ui-checks-1\|The Four UI Checks 1]] | do checks 1–2 by hand on the menu page from lesson 00 (break it, see it, fix it), then remove its Not run yet line | a browser with DevTools |
 | [[frontend/07-practices/06-the-four-ui-checks-2\|The Four UI Checks 2]] | do checks 3–4 by hand, then `npx playwright test` with the lesson's `ui-checks.spec.ts` and config: 9 runs pass, and the 320 px test fails with the 600 px picture put back | the menu page served on port 5500, Node, network for npm (`@playwright/test`) and `npx playwright install` |
+| [[finite-element-method/09-nastran\|NASTRAN]] | `mystran finite-element-method/data/bracket.bdf`, then the three-bar deck of example 2; compare the `.f06` tables with the lesson, then remove its Not run yet line | MYSTRAN (not installed; a release from its GitHub page) |
 
 ## Live runs still to do
 

@@ -1,0 +1,27 @@
+$ Wall bracket. Units: N, mm, MPa
+SOL 101
+CEND
+TITLE = WALL BRACKET
+SUBCASE 1
+  SPC = 1
+  LOAD = 2
+  DISPLACEMENT = ALL
+  SPCFORCES = ALL
+  STRESS = ALL
+BEGIN BULK
+$ nodes
+GRID,1,,0.0,0.0,0.0
+GRID,2,,0.0,1500.0,0.0
+GRID,3,,2000.0,0.0,0.0
+$ bars, their areas, and the steel
+CROD,1,10,1,3
+CROD,2,20,2,3
+PROD,10,1,400.0
+PROD,20,1,625.0
+MAT1,1,200000.0,,0.3
+$ supports
+SPC1,1,123456,1,2
+SPC1,1,3456,3
+$ load
+FORCE,2,3,,12000.0,0.0,-1.0,0.0
+ENDDATA

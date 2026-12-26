@@ -132,6 +132,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/24-plasticity-and-rheology#Worked example 5: a little more stress|Worked example 5: a little more stress]]
    - [[continuum-mechanics/24-plasticity-and-rheology#Which model do I need?|Which model do I need?]]
 10. **[[finite-element-method/09-nastran|Commercial software and virtual laboratories]]**
+   - [[finite-element-method/09-nastran#What NASTRAN is|What NASTRAN is]]
+   - [[finite-element-method/09-nastran#Which NASTRAN?|Which NASTRAN?]]
+   - [[finite-element-method/09-nastran#The three parts of a deck|The three parts of a deck]]
+   - [[finite-element-method/09-nastran#The cards on one page|The cards on one page]]
+   - [[finite-element-method/09-nastran#How the cards point at each other|How the cards point at each other]]
+   - [[finite-element-method/09-nastran#Directions 1 to 6|Directions 1 to 6]]
+   - [[finite-element-method/09-nastran#Worked example 1: the wall bracket|Worked example 1: the wall bracket]]
+   - [[finite-element-method/09-nastran#Reading the deck line by line|Reading the deck line by line]]
+   - [[finite-element-method/09-nastran#Running it|Running it]]
+   - [[finite-element-method/09-nastran#Reading the results|Reading the results]]
+   - [[finite-element-method/09-nastran#Three checks before you believe it|Three checks before you believe it]]
+   - [[finite-element-method/09-nastran#Worked example 2: change the deck for three bars|Worked examples]] (2)
 
 ## About this page
 
