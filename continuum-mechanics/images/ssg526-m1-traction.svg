@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 330" width="470" height="330" role="img">
+<title>Traction on a cut</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M78,296 L222,104 L18,104 L18,296 Z" fill="#e5e7eb"/>
+<line x1="78.0" y1="296.0" x2="222.0" y2="104.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="150.0" y1="200.0" x2="270.0" y2="132.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 263.3 140.7 L 270.0 132.0 L 259.1 133.3" stroke="#dc2626" stroke-width="3" fill="none"/>
+<line x1="150.0" y1="200.0" x2="259.4" y2="117.9" stroke="#059669" stroke-width="2.6"/>
+<path d="M 253.9 127.4 L 259.4 117.9 L 248.8 120.6" stroke="#059669" stroke-width="2.6" fill="none"/>
+<line x1="259.4" y1="117.9" x2="270.0" y2="132.0" stroke="#2563eb" stroke-width="2.6"/>
+<path d="M 260.5 126.5 L 270.0 132.0 L 267.3 121.3" stroke="#2563eb" stroke-width="2.6" fill="none"/>
+<text x="261.4" y="107.9" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">normal part 68.4</text>
+<text x="284.0" y="150.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">traction (60, 34)</text>
+<text x="284.0" y="128.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">shear 8.8</text>
+<text x="62.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the body</text>
+<text x="92.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the cut</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" width="680" height="270" role="img">
+<title>Two ways to watch a river</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="150.0" width="640.0" height="70.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="60.0" y1="168.0" x2="105.0" y2="168.0" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 94.9 172.3 L 105.0 168.0 L 94.9 163.7" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="480.0" y1="168.0" x2="525.0" y2="168.0" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 514.9 172.3 L 525.0 168.0 L 514.9 163.7" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="575.0" y1="168.0" x2="620.0" y2="168.0" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 609.9 172.3 L 620.0 168.0 L 609.9 163.7" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="60.0" y1="208.0" x2="105.0" y2="208.0" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 94.9 212.3 L 105.0 208.0 L 94.9 203.7" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="480.0" y1="208.0" x2="525.0" y2="208.0" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 514.9 212.3 L 525.0 208.0 L 514.9 203.7" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="575.0" y1="208.0" x2="620.0" y2="208.0" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 609.9 212.3 L 620.0 208.0 L 609.9 203.7" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<path d="M82,176 Q120,204 158,176 Z" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+<circle cx="120.0" cy="138.0" r="8" fill="#1f2933" stroke="none"/>
+<line x1="120.0" y1="146.0" x2="120.0" y2="164.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="120.0" y1="164.0" x2="113.0" y2="178.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="120.0" y1="164.0" x2="127.0" y2="178.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="111.0" y1="154.0" x2="129.0" y2="154.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M252,176 Q290,204 328,176 Z" fill="none" stroke="#6b7280" stroke-width="2"/>
+<circle cx="290.0" cy="138.0" r="8" fill="#6b7280" stroke="none"/>
+<line x1="290.0" y1="146.0" x2="290.0" y2="164.0" stroke="#6b7280" stroke-width="3"/>
+<line x1="290.0" y1="164.0" x2="283.0" y2="178.0" stroke="#6b7280" stroke-width="3"/>
+<line x1="290.0" y1="164.0" x2="297.0" y2="178.0" stroke="#6b7280" stroke-width="3"/>
+<line x1="281.0" y1="154.0" x2="299.0" y2="154.0" stroke="#6b7280" stroke-width="3"/>
+<line x1="170.0" y1="158.0" x2="240.0" y2="158.0" stroke="#d97706" stroke-width="2.2"/>
+<path d="M 229.9 162.3 L 240.0 158.0 L 229.9 153.7" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<text x="205.0" y="60.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Lagrangian: rides with</text>
+<text x="205.0" y="80.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the same water</text>
+<rect x="420.0" y="112.0" width="24.0" height="118.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="370.0" y="100.0" width="124.0" height="14.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<circle cx="432.0" cy="58.0" r="8" fill="#1f2933" stroke="none"/>
+<line x1="432.0" y1="66.0" x2="432.0" y2="84.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="432.0" y1="84.0" x2="425.0" y2="98.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="432.0" y1="84.0" x2="439.0" y2="98.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="423.0" y1="74.0" x2="441.0" y2="74.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="432.0" y1="116.0" x2="432.0" y2="190.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="432.0" cy="192.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="560.0" y="60.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Eulerian: stays at</text>
+<text x="560.0" y="80.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one place</text>
+<text x="340.0" y="252.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the water flows this way</text>
+</svg>

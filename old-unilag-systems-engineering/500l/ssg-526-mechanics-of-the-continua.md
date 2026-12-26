@@ -87,6 +87,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/12-conservation-laws#Counting: the six missing equations|Counting: the six missing equations]]
    - [[continuum-mechanics/12-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-526-mock-exam-1|Mock Exam 1: a thermometer in a river, a block of rubber and a borehole]]
+- [[old-unilag-systems-engineering/500l/ssg-526-mock-exam-2|Mock Exam 2: a nozzle, a wire that gets thinner and a stick of chalk]]
+- [[old-unilag-systems-engineering/500l/ssg-526-mock-exam-3|Mock Exam 3: a strip of rubber, a turning wheel and oil that heats itself]]
+
 ## About this page
 
 The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic whose lesson isn't written yet opens its Coming soon page. A topic marked *coming soon* gets its parts listed once its lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.

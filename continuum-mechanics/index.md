@@ -67,6 +67,8 @@ Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwa
 
 - [[continuum-mechanics/ssg-431-question-bank|SSG 431 question bank]]: the 2025/26 paper and Class Assignment 2, with model answers.
 
+The 3 mock exams are on the course page, [[old-unilag-systems-engineering/500l/ssg-526-mechanics-of-the-continua|SSG 526 Mechanics of the Continua]], because they follow that course's paper.
+
 ## Key ideas to remember
 
 1. **The laws every material obeys are certain; the model of a particular material is a guess.** That's where large errors come from. → [[continuum-mechanics/13-constitutive-models|13]]
