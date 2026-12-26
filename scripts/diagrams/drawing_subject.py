@@ -208,8 +208,18 @@ def turn(x, y, cx, cy, a):
     return cx + (x - cx) * c - (y - cy) * q, cy + (x - cx) * q + (y - cy) * c
 
 
-def put(s, sh, ox=0, oy=0, k=1.0, color=INK, w=2.6, fill='#ffffff'):
+PENCIL = [False]       # lesson 11 turns this on: then every flat grey is drawn with pencil strokes
+
+
+def put(s, sh, ox=0, oy=0, k=1.0, color=INK, w=2.6, fill='#ffffff', round_=False):
     kind, a = sh[0], sh[1:]
+    if PENCIL[0] and kind == 'p' and fill in TONE:
+        pencil_poly(s, [(ox + x * k, oy + y * k) for x, y in a[0]], fill, round_)
+        if w < 1:
+            return
+        fill = 'none'
+    if PENCIL[0]:
+        color, w = LEAD if color == INK else color, w * .6
     if kind == 'r':
         s.rect(ox + a[0] * k, oy + a[1] * k, a[2] * k, a[3] * k, fill, color, w)
     elif kind == 'e':
@@ -2066,6 +2076,11 @@ def shaded_top(s, v, poly, z, w):
     """A level surface: white, with the shade of the umbrella on the part it reaches."""
     clips[0] += 1
     put(s, ('p', poly), color='none', w=0, fill=T1)
+    if PENCIL[0]:
+        sh = [v.pt(*q, z) for q in shade_at(z)]
+        pencil(s, lambda x, y: TONE[T3] if in_poly((x, y), poly) and in_poly((x, y), sh) else 0, box_of(poly))
+        put(s, ('p', poly), w=w, fill='none')
+        return
     s.add(f'<clipPath id="t{clips[0]}"><path d="M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in poly) + ' Z"/></clipPath>')
     s.add(f'<path clip-path="url(#t{clips[0]})" d="M ' + ' L '.join('{:.1f} {:.1f}'.format(*v.pt(*q, z)) for q in shade_at(z)) + f' Z" fill="{T3}"/>')
     put(s, ('p', poly), w=w, fill='none')
@@ -2097,7 +2112,10 @@ def stall(s, v, flat):
         assert not in_poly((x, y), shade_at(0))
         fl += [cast_shape(v, NOON, ring3(x, y, STOOL, 17) + ring3(x, y, STOOL - 5, 17))] + [cast_shape(v, NOON, [q for f in turned(box_faces(4, 4, STOOL - 5, (9.5 * i, 9.5 * j, 0)), a, x, y) for q in f]) for i in (-1, 1) for j in (-1, 1)]
     if flat:
-        for p in fl:
+        if PENCIL[0]:                                  # one layer of strokes for all the shadows together
+            bs = [(box_of(p), p) for p in fl]
+            pencil(s, lambda x, y: TONE[T4] if any(b[0] <= x <= b[2] and b[1] <= y <= b[3] and in_poly((x, y), p) for b, p in bs) else 0, box_of([q for p in fl for q in p]))
+        for p in fl if not PENCIL[0] else ():
             lay(s, p)
     else:
         for p in (fl[0], fl[1], fl[6], *fl[11::5]):
@@ -2114,7 +2132,7 @@ def stall(s, v, flat):
         inside = in_poly((x, y), shade_at(z))
         shadows.append(inside)
         if flat:
-            put(s, body, w=2, fill=T3 if inside else T1), shaded_top(s, v, mouth[1], z, 2)
+            put(s, body, w=2, fill=T3 if inside else T1, round_=True), shaded_top(s, v, mouth[1], z, 2)
         else:
             put(s, body, w=2), put(s, mouth, w=2)
     draw(s, um[:1], w=2.6), put(s, um[1], w=2.6, fill=T3 if flat else '#ffffff'), draw(s, um[2:], w=2.2)
@@ -2177,5 +2195,318 @@ F = turned(box_faces(62, 62, 62), 40, 0, 430)
 lay(s, cast_shape(v, LL, [q for f in F for q in f])), lit_solid(s, v, F, LL, 3)
 rays(s, 40, 80, 15)
 save(s, 'dr-ans-li-low.svg')
+
+
+# ==== lesson 11: shading. A grey is many thin strokes: where it is darker, more of them are drawn
+TONE = {T2: .3, T3: .58, T4: .86}
+RANK = [(int(f'{k:03b}'[::-1], 2) + .5) / 8 for k in range(8)]          # 1/16, 9/16, 5/16 ...: at a grey of 0.5 every second stroke is left
+assert sum(q < .5 for q in RANK) == 4 and sorted(RANK) == [(k + .5) / 8 for k in range(8)]
+LEAD = '#3f4a57'
+
+
+def box_of(poly):
+    return min(p[0] for p in poly), min(p[1] for p in poly), max(p[0] for p in poly), max(p[1] for p in poly)
+
+
+def one_stroke(pts):
+    x, y = pts[0]
+    out = f'M{x:.1f} {y:.1f}'
+    for a, b in pts[1:]:
+        out += f'l{a - x:.1f} {b - y:.1f}'
+        x, y = x + round(a - x, 1), y + round(b - y, 1)
+    return out
+
+
+def layer(dark, box, ang, pitch, w=1.0, op=.62, color=LEAD, ds=2.5, shake=.45):
+    """Parallel strokes at one angle. dark(x, y) from 0 to 1 decides at every place how many of them are drawn."""
+    ux, uy = math.cos(math.radians(ang)), -math.sin(math.radians(ang))
+    nx, ny = -uy, ux
+    cs = [(box[i], box[j]) for i in (0, 2) for j in (1, 3)]
+    S_, N_ = [x * ux + y * uy for x, y in cs], [x * nx + y * ny for x, y in cs]
+    d = []
+    for k in range(math.floor(min(N_) / pitch), math.ceil(max(N_) / pitch) + 1):
+        rr = random.Random(k * 7919 + int(ang * 10))
+        thr, off, ph = RANK[k % 8] + rr.uniform(-.05, .05), k * pitch + rr.uniform(-.16, .16) * pitch, rr.uniform(0, 6)
+        run = []
+        for i in range(math.floor(min(S_) / ds), math.ceil(max(S_) / ds) + 2):
+            t_ = i * ds
+            o = off + shake * math.sin(t_ / 19 + ph)
+            x, y = t_ * ux + o * nx, t_ * uy + o * ny
+            if dark(x, y) > thr:
+                run.append((x, y))
+            else:
+                if len(run) > 1:
+                    d.append(one_stroke(run[:-1][::6] + run[-1:]))
+                run = []
+    return f'<path d="{"".join(d)}" fill="none" stroke="{color}" stroke-width="{w}" stroke-opacity="{op}" stroke-linecap="round"/>'
+
+
+def pencil(s, dark, box, angs=(56, 38, 20), pitch=1.9, w=1.1, op=.4):
+    for a in angs:
+        s.add(layer(dark, box, a, pitch, w, op))
+
+
+def pencil_poly(s, poly, tone, round_=False):
+    """White paper first, and then the strokes. A round thing gets darker away from the light."""
+    s.add('<path d="M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in poly) + ' Z" fill="#ffffff"/>')
+    b = box_of(poly)
+    q = (lambda x: min(1, TONE[tone] - .25 + .5 * (x - b[0]) / (b[2] - b[0]))) if round_ else (lambda x: TONE[tone])
+    pencil(s, lambda x, y: q(x) if in_poly((x, y), poly) else 0, b)
+
+
+def grey_of(nl, best):
+    """How dark a place is. nl: how much it faces the light, best: the most that any place of this thing does. Behind the edge the floor throws a little light back."""
+    return .78 * (1 - nl / best) ** 1.15 if nl > 0 else .78 + .3 * nl
+
+
+near_ = lambda a, b: abs(a - b) < 1e-9  # noqa: E731
+assert near_(grey_of(.6, .6), 0) and near_(grey_of(0, .6), .78) and grey_of(-.5, .6) < grey_of(0, .6)
+
+
+def eye_ray(v, x, y):
+    return (x - v.cx) / v.f, 1, (v.hy - y) / v.f
+
+
+def tube_dark(v, x0, y0, z, r, h, li):
+    side, top = hull(ring(v, x0, y0, z, r) + ring(v, x0, y0, z + h, r)), ring(v, x0, y0, z + h, r)
+    best = math.hypot(li.d[0], li.d[1])
+
+    def dark(x, y):
+        if not in_poly((x, y), side) or in_poly((x, y), top):
+            return 0
+        d = eye_ray(v, x, y)
+        a, b, c = d[0] ** 2 + 1, -(d[0] * x0 + y0), x0 ** 2 + y0 ** 2 - r * r
+        t_ = (-b - math.sqrt(max(0, b * b - a * c))) / a
+        n = ((d[0] * t_ - x0) / r, (t_ - y0) / r, 0)
+        return grey_of(dotp(n, li.to(None)), best)
+    return dark, side, top
+
+
+def ball_dark(v, c, r, li):
+    out = ball_parts(v, c, r, li)[0]
+
+    def dark(x, y):
+        if not in_poly((x, y), out):
+            return 0
+        d = eye_ray(v, x, y)
+        m_ = sub((0, 0, v.eye), c)
+        a, b, q = dotp(d, d), dotp(d, m_), dotp(m_, m_) - r * r
+        t_ = (-b - math.sqrt(max(0, b * b - a * q))) / a
+        n = tuple((d[i] * t_ + m_[i]) / r for i in range(3))
+        return grey_of(dotp(n, li.to(None)), 1)
+    return dark, out
+
+
+def shadow_dark(poly, start, reach, hi=.95, lo=.6):
+    """The shadow on the floor: darkest where the thing stands, a little lighter further out."""
+    return lambda x, y: (hi - (hi - lo) * min(1, math.dist((x, y), start) / reach)) if in_poly((x, y), poly) else 0
+
+
+def soft_tube(s, v, x, y, r, h, li, cap=1, shadow=True, w=1.4, **kw):
+    dark, side, top = tube_dark(v, x, y, 0, r, h, li)
+    if shadow:
+        sh = cast_shape(v, li, ring3(x, y, 0, r) + ring3(x, y, h, r))
+        pencil(s, shadow_dark(sh, v.pt(x, y), 130), box_of(sh))
+        s.add('<path d="M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in side) + ' Z" fill="#ffffff"/>')
+    pencil(s, lambda a, b: min(cap, dark(a, b)), box_of(side), **kw)
+    put(s, ('p', side), w=w, fill='none', color=LEAD), put(s, ('p', top), w=w, fill='#ffffff', color=LEAD)
+
+
+def soft_ball(s, v, c, r, li, cap=1, shadow=True, w=1.4, **kw):
+    dark, out = ball_dark(v, c, r, li)
+    if shadow:
+        sh = ball_parts(v, c, r, li)[2]
+        pencil(s, shadow_dark(sh, v.pt(c[0], c[1]), 110), box_of(sh))
+        s.add('<path d="M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in out) + ' Z" fill="#ffffff"/>')
+    pencil(s, lambda a, b: min(cap, dark(a, b)), box_of(out), **kw)
+    put(s, ('p', out), w=w, fill='none', color=LEAD)
+
+
+def soft_box(s, v, faces, li, w=1.4):
+    pts = [q for f in faces for q in f]
+    sh = cast_shape(v, li, pts)
+    fl = [v.pt(*q) for q in pts if q[2] == 0]
+    pencil(s, shadow_dark(sh, (sum(a for a, _ in fl) / len(fl), sum(b for _, b in fl) / len(fl)), 150), box_of(sh))
+    for c, p in lit_solid(Pic(10, 10, 'x'), v, faces, li):
+        b = box_of(p)
+        s.add('<path d="M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in p) + ' Z" fill="#ffffff"/>')
+        g = {T1: 0, T2: .32, T3: .72}[c]
+        pencil(s, lambda x, y: g - (.14 * (y - b[1]) / (b[3] - b[1]) if g > .5 else 0) if in_poly((x, y), p) else 0, b)
+        put(s, ('p', p), w=w, fill='none', color=LEAD)
+
+
+inside = lambda x0, y0, x1, y1, g: (lambda x, y: g(x, y) if x0 <= x <= x1 and y0 <= y <= y1 else 0)  # noqa: E731
+
+# five greys
+s = Pic(640, 175, 'Five boxes from white to very dark, drawn with pencil strokes and numbered 1 to 5')
+GREYS = [0, .25, .5, .75, 1]
+for i, g in enumerate(GREYS):
+    x = 20 + 122 * i
+    pencil(s, inside(x, 20, x + 112, 130, lambda *_: g), (x, 20, x + 112, 130))
+    s.rect(x, 20, 112, 110, 'none', LEAD, 1.4), s.t(x + 56, 160, str(i + 1), INK, 20)
+save(s, 'dr-sh-greys.svg')
+
+# a fade in three layers
+s = Pic(640, 330, 'A fade in three layers. First a light grey that thins out to the right, then a second layer over the darker part, then a third at the dark end')
+for i, (cap, lab) in enumerate(((.25, '1. one light layer, thinning out'), (.55, '2. a second one, not so far'), (1, '3. a third one at the dark end'))):
+    y = 15 + 105 * i
+    pencil(s, inside(20, y, 620, y + 66, lambda x, _: min(cap, 1.02 * (1 - (x - 20) / 600))), (20, y, 620, y + 66))
+    s.t(320, y + 88, lab, INK, 15)
+save(s, 'dr-sh-fade.svg')
+
+# hatching and cross-hatching
+s = Pic(640, 400, 'Hatching: lines far apart, closer and very close. Cross-hatching: one direction, two directions and three directions')
+full = lambda *_: 1  # noqa: E731
+for j, row in enumerate((((13, (45,), 'far apart'), (7, (45,), 'closer'), (3.6, (45,), 'very close')), ((8, (45,), 'one direction'), (8, (45, -45), 'two'), (8, (45, -45, 0), 'three')))):
+    for i, (p_, angs, lab) in enumerate(row):
+        x, y = 20 + 207 * i, 15 + 195 * j
+        for a in angs:
+            s.add(layer(inside(x, y, x + 186, y + 140, full), (x, y, x + 186, y + 140), a, p_, 1.5, .85, shake=.7))
+        s.t(x + 93, y + 166, lab, INK, 15)
+save(s, 'dr-sh-hatch.svg')
+
+# flat and soft
+SL = Sun(.85, .1, -1)
+s = Pic(640, 250, 'Two tins. The left one has a hard line between white and grey. On the right one the grey fades')
+v = View(125, -110, 560, 200)
+lay(s, cast_shape(v, SL, ring3(0, 420, 0, 38) + ring3(0, 420, 90, 38))), lit_tube(s, v, 0, 420, 0, 38, 90, SL, 2.6)
+v = View(430, -110, 560, 200)
+soft_tube(s, v, 0, 420, 38, 90, SL)
+s.t(150, 240, 'flat', GREY, 15), s.t(455, 240, 'soft', INK, 15)
+save(s, 'dr-sh-soft.svg')
+
+# the box, the tin and the ball
+s = Pic(640, 260, 'A box in pencil greys: the top is white, the left side light, the right side dark, and the shadow on the floor darkest at the foot of the box')
+v = View(290, -80, 560, 170)
+soft_box(s, v, turned(box_faces(100, 100, 85), 40, 0, 400), LB)
+save(s, 'dr-sh-box.svg')
+
+
+def tin_step(s, i, cx):
+    v = View(cx - 28, -80, 480, 190)
+    soft_tube(s, v, 0, 420, 33, 84, SL, (.28, .55, 1)[i], i == 2)
+
+
+def ball_soft_step(s, i, cx):
+    v = View(cx - 22, -70, 500, 190)
+    soft_ball(s, v, (0, 420, 41), 41, SL, (.28, .55, 1)[i], i == 2)
+
+
+three('dr-sh-tin.svg', 'A tin in three layers: a light grey that thins out towards the light, a second layer, and the darkest band with the shadow', ['1. light, thinning out', '2. a second layer', '3. darkest band, shadow'], tin_step)
+three('dr-sh-ball.svg', 'A ball in three layers: a light grey, a second layer in the shape of a moon, and the darkest band with the shadow', ['1. light, thinning out', '2. a second layer', '3. darkest band, shadow'], ball_soft_step)
+
+# where the darkest place is
+s = Pic(640, 290, 'A big ball. The bright spot faces the light, the darkest band is not at the edge, and near the edge it gets a little lighter again')
+v = View(270, -70, 640, 190)
+c_, r_ = (0, 420, 62), 62
+soft_ball(s, v, c_, r_, SL)
+dk_, out_ = ball_dark(v, c_, r_, SL)
+b_ = box_of(out_)
+ym = (b_[1] + b_[3]) / 2 + 22
+line_x = [(dk_(x, ym), x) for x in range(int(b_[0]) + 2, int(b_[2]))]
+core, last_ = max(line_x), max((q for q in line_x if q[0] > 0), key=lambda q: q[1])
+assert core[1] < last_[1] - 8 and core[0] > last_[0] + .03                   # the darkest place lies inside the edge
+hot = min((dk_(x, y), x, y) for x in range(int(b_[0]) + 4, int(b_[2]), 3) for y in range(int(b_[1]) + 4, int(b_[3]), 3) if in_poly((x, y), out_))
+for (x, y), (tx, ty), lab, an in (((hot[1], hot[2]), (118, 60), 'faces the light: paper', 'middle'), ((core[1], ym), (520, 40), 'the darkest band', 'middle'), ((last_[1] - 3, ym + 8), (540, 120), 'a little lighter again', 'middle')):
+    s.line(*((200, ty - 4) if tx < 200 else (tx - 20, ty + 8)), x, y, ORANGE, 2), s.circle(x, y, 4, ORANGE), s.t(tx, ty, lab, INK, 15, an)
+save(s, 'dr-sh-band.svg')
+
+# strokes that go round the thing
+def curves(s, v, rows_, li, best, w=1.3):
+    d = []
+    for k, (pts, nrm) in enumerate(rows_):
+        thr, run = RANK[k % 8], []
+        for p, n in zip(pts + [None], nrm + [None]):
+            ok = p is not None and dotp(n, sub((0, 0, v.eye), p)) > 0 and grey_of(dotp(n, li.to(None)), best) * 1.05 > thr
+            if ok:
+                run.append(v.pt(*p))
+            else:
+                if len(run) > 2:
+                    d.append(one_stroke(run))
+                run = []
+    s.add(f'<path d="{"".join(d)}" fill="none" stroke="{LEAD}" stroke-width="{w}" stroke-opacity=".8" stroke-linecap="round"/>')
+
+
+s = Pic(640, 250, 'Two tins and a ball. On the first tin the strokes are straight and slanted. On the second they bend round the tin, and on the ball they bend round the ball')
+v = View(85, -90, 520, 200)
+dk_, side, top = tube_dark(v, 0, 420, 0, 40, 96, SL)
+s.add(layer(dk_, box_of(side), 45, 3.4, 1.3, .8)), put(s, ('p', side), w=1.6, fill='none', color=LEAD), put(s, ('p', top), w=1.6, color=LEAD)
+v = View(300, -90, 520, 200)
+dk_, side, top = tube_dark(v, 0, 420, 0, 40, 96, SL)
+AZ = [math.pi + math.pi * i / 60 for i in range(61)]
+curves(s, v, [([(40 * math.cos(b), 420 + 40 * math.sin(b), 96 * k / 40) for b in AZ], [(math.cos(b), math.sin(b), 0) for b in AZ]) for k in range(1, 40)], SL, math.hypot(*SL.d[:2]))
+put(s, ('p', side), w=1.6, fill='none', color=LEAD), put(s, ('p', top), w=1.6, color=LEAD)
+v = View(525, -80, 520, 200)
+c_, r_, L_ = (0, 420, 48), 48, SL.to(None)
+rows_ = []
+for k in range(1, 46):
+    a = math.pi * k / 46
+    cc = tuple(c_[i] + r_ * math.cos(a) * L_[i] for i in range(3))
+    pts = around(cc, r_ * math.sin(a), L_, 120)
+    far_ = next((i for i, p in enumerate(pts) if dotp(sub(p, c_), sub((0, 0, v.eye), p)) <= 0), 0)
+    pts = pts[far_:] + pts[:far_]
+    rows_.append((pts, [tuple(q / r_ for q in sub(p, c_)) for p in pts]))
+curves(s, v, rows_, SL, 1)
+put(s, ('p', ball_parts(v, c_, r_, SL)[0]), w=1.6, fill='none', color=LEAD)
+for x, lab, c in ((85, 'straight strokes', GREY), (300, 'round the tin', INK), (525, 'round the ball', INK)):
+    s.t(x, 238, lab, c, 15)
+save(s, 'dr-sh-round.svg')
+
+# the stall in pencil
+PENCIL[0], shadows = True, []
+s = Pic(660, 470, 'The stall in pencil strokes: a dark floor under the umbrella, a grey underside, the table top half in the shade, and pots that get darker away from the light')
+stall(s, View(320, 170, 960, EYES), True)
+save(s, 'dr-sh-stall.svg')
+PENCIL[0] = False
+
+# mistakes
+s = Pic(640, 230, 'Three mistakes: strokes in every direction, one grey all over the ball, and a thick black line round the ball')
+rr = random.Random(5)
+for i, lab in enumerate(('scribbled', 'one grey all over', 'a black outline')):
+    v = View(105 + 215 * i, -84, 560, 190)
+    c_, r_ = (0, 420, 44), 44
+    dk_, out_ = ball_dark(v, c_, r_, SL)
+    if i == 0:
+        b_ = box_of(out_)
+        d = []
+        for _ in range(170):
+            x, y, a, n_ = rr.uniform(b_[0], b_[2]), rr.uniform(b_[1], b_[3]), rr.uniform(0, 3.14), rr.uniform(6, 16)
+            if dk_(x, y) > .25:
+                d.append(one_stroke([(x - n_ * math.cos(a), y - n_ * math.sin(a)), (x + 3, y - 3), (x + n_ * math.cos(a), y + n_ * math.sin(a))]))
+        s.add(f'<path d="{"".join(d)}" fill="none" stroke="{LEAD}" stroke-width="1.4" stroke-opacity=".8"/>'), put(s, ('p', out_), w=1.4, fill='none', color=LEAD)
+    elif i == 1:
+        pencil(s, lambda x, y: .5 if in_poly((x, y), out_) else 0, box_of(out_)), put(s, ('p', out_), w=1.4, fill='none', color=LEAD)
+    else:
+        soft_ball(s, v, c_, r_, SL, shadow=False, w=6)
+    s.t(105 + 215 * i, 215, lab, RED, 15)
+save(s, 'dr-sh-wrong.svg')
+
+# questions and answers
+SR_ = Sun(-.85, .1, -1)
+s = Pic(640, 220, 'Three balls called A, B and C. A is dark on the right, B is grey all over, and C is dark on the left')
+for i, lab in enumerate('ABC'):
+    v = View(105 + 215 * i, -84, 560, 190)
+    c_, r_ = (0, 420, 44), 44
+    if i == 1:
+        out_ = ball_dark(v, c_, r_, SL)[1]
+        pencil(s, lambda x, y: .5 if in_poly((x, y), out_) else 0, box_of(out_)), put(s, ('p', out_), w=1.4, fill='none', color=LEAD)
+    else:
+        soft_ball(s, v, c_, r_, SL if i == 0 else SR_, shadow=False)
+    s.t(105 + 215 * i, 208, lab, INK, 20)
+save(s, 'dr-sh-q1.svg')
+s = Pic(640, 200, 'Three boxes called A, B and C. A has close lines in one direction, B has wide lines in one direction, C has close lines in two directions')
+for i, (p_, angs) in enumerate(((6, (45,)), (12, (45,)), (6, (45, -45)))):
+    x = 20 + 207 * i
+    for a in angs:
+        s.add(layer(inside(x, 15, x + 186, 150, full), (x, 15, x + 186, 150), a, p_, 1.5, .85, shake=.7))
+    s.t(x + 93, 184, 'ABC'[i], INK, 20)
+save(s, 'dr-sh-q2.svg')
+s = Pic(520, 260, 'Answer: a tin with the light from the right. It is darkest left of the middle, a little lighter at the left edge, and its shadow falls to the left')
+soft_tube(s, View(310, -100, 600, 210), 0, 420, 38, 90, SR_)
+save(s, 'dr-ans-sh-tin.svg')
+s = Pic(640, 130, 'Answer: a strip that fades evenly from dark on the left to white on the right')
+pencil(s, inside(20, 20, 620, 100, lambda x, _: 1.02 * (1 - (x - 20) / 600)), (20, 20, 620, 100))
+s.rect(20, 20, 600, 80, 'none', LEAD, 1.2)
+save(s, 'dr-ans-sh-fade.svg')
 
 print(len(made), 'pictures')
