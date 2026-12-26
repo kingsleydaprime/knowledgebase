@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" role="img">
+<title>The borehole loop</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 120 90 L 120 50 L 580 50 L 580 90 M 580 160 L 580 210 L 120 210 L 120 160" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="190.0" y1="50.0" x2="226.0" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 215.9 54.3 L 226.0 50.0 L 215.9 45.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="460.0" y1="50.0" x2="496.0" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 485.9 54.3 L 496.0 50.0 L 485.9 45.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="370.0" y1="210.0" x2="334.0" y2="210.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 344.1 205.7 L 334.0 210.0 L 344.1 214.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="50.0" y="90.0" width="140.0" height="70.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="120.0" y="123.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pump</text>
+<text x="120.0" y="142.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">up 90 kPa</text>
+<rect x="275.0" y="18.0" width="150.0" height="64.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="350.0" y="48.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pipe, R = 3</text>
+<text x="350.0" y="67.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down 18 kPa</text>
+<rect x="490.0" y="90.0" width="180.0" height="70.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="580.0" y="123.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sprinkler, R = 12</text>
+<text x="580.0" y="142.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down 72 kPa</text>
+<text x="350.0" y="145.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">q = 6 litres a minute</text>
+</svg>

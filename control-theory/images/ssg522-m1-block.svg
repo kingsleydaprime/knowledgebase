@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" height="220" role="img">
+<title>The loop to draw</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="80.0" x2="121.0" y2="80.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 110.9 84.3 L 121.0 80.0 L 110.9 75.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<circle cx="140.0" cy="80.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="140.0" y="86.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Σ</text>
+<text x="113.0" y="72.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="154.0" y="116.0" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−</text>
+<line x1="158.0" y1="80.0" x2="226.0" y2="80.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 215.9 84.3 L 226.0 80.0 L 215.9 75.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<rect x="228.0" y="53.0" width="104.0" height="54.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="86.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<line x1="334.0" y1="80.0" x2="396.0" y2="80.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 385.9 84.3 L 396.0 80.0 L 385.9 75.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<rect x="400.0" y="49.0" width="100.0" height="62.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="422.0" y1="80.0" x2="478.0" y2="80.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="450.0" y="71.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="450.0" y="101.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">s + 3</text>
+<line x1="502.0" y1="80.0" x2="650.0" y2="80.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 639.9 84.3 L 650.0 80.0 L 639.9 75.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<circle cx="580.0" cy="80.0" r="5" fill="#1f2933" stroke="none"/>
+<path d="M 580 80 L 580 170 L 140 170 L 140 110" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="380.0" y1="170.0" x2="340.0" y2="170.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 350.1 165.7 L 340.0 170.0 L 350.1 174.3" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="140.0" y1="122.0" x2="140.0" y2="98.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 144.3 108.1 L 140.0 98.0 L 135.7 108.1" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="44.0" y="66.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<text x="636.0" y="66.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="192.0" y="68.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+</svg>

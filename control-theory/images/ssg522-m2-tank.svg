@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>The tank and its level</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="130.0" width="150.0" height="130.0" fill="#bfdbfe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 60 80 L 60 260 L 210 260 L 210 80" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="60.0" y1="130.0" x2="210.0" y2="130.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="100.0" y1="24.0" x2="100.0" y2="118.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 95.7 107.9 L 100.0 118.0 L 104.3 107.9" stroke="#2563eb" stroke-width="4" fill="none"/>
+<text x="114.0" y="44.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">q in</text>
+<line x1="212.0" y1="246.0" x2="280.0" y2="246.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 269.9 250.3 L 280.0 246.0 L 269.9 241.7" stroke="#2563eb" stroke-width="4" fill="none"/>
+<text x="250.0" y="232.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">out</text>
+<text x="250.0" y="274.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pipe, R</text>
+<line x1="34.0" y1="260.0" x2="34.0" y2="132.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 38.3 142.1 L 34.0 132.0 L 29.7 142.1" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="20.0" y="200.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">h</text>
+<text x="135.0" y="290.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">area A</text>
+<line x1="370.0" y1="265.0" x2="370.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="370.0" y="282.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="440.0" y1="265.0" x2="440.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="440.0" y="282.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="510.0" y1="265.0" x2="510.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="510.0" y="282.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="580.0" y1="265.0" x2="580.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="580.0" y="282.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="650.0" y1="265.0" x2="650.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="650.0" y="282.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="720.0" y1="265.0" x2="720.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="720.0" y="282.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="370.0" y1="265.0" x2="720.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="362.0" y="269.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="370.0" y1="167.3" x2="720.0" y2="167.3" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="362.0" y="171.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="370.0" y1="69.5" x2="720.0" y2="69.5" stroke="#cbd2d9" stroke-width="0.9"/>
+<text x="362.0" y="73.5" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="370.0" y1="265.0" x2="720.0" y2="265.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="370.0" y1="265.0" x2="370.0" y2="50.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="545.0" y="301.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">time, minutes</text>
+<text x="364.0" y="38.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">level h, metres</text>
+<path d="M 370.0 265.0 L 372.9 257.0 L 375.8 249.4 L 378.8 242.0 L 381.7 235.0 L 384.6 228.2 L 387.5 221.8 L 390.4 215.6 L 393.3 209.6 L 396.2 203.9 L 399.2 198.4 L 402.1 193.1 L 405.0 188.1 L 407.9 183.3 L 410.8 178.6 L 413.8 174.2 L 416.7 169.9 L 419.6 165.8 L 422.5 161.9 L 425.4 158.1 L 428.3 154.5 L 431.2 151.0 L 434.2 147.7 L 437.1 144.5 L 440.0 141.4 L 442.9 138.5 L 445.8 135.7 L 448.8 133.0 L 451.7 130.4 L 454.6 127.9 L 457.5 125.5 L 460.4 123.3 L 463.3 121.1 L 466.2 119.0 L 469.2 116.9 L 472.1 115.0 L 475.0 113.2 L 477.9 111.4 L 480.8 109.7 L 483.8 108.0 L 486.7 106.5 L 489.6 105.0 L 492.5 103.5 L 495.4 102.1 L 498.3 100.8 L 501.2 99.5 L 504.2 98.3 L 507.1 97.1 L 510.0 96.0 L 512.9 94.9 L 515.8 93.9 L 518.8 92.9 L 521.7 91.9 L 524.6 91.0 L 527.5 90.1 L 530.4 89.3 L 533.3 88.5 L 536.2 87.7 L 539.2 87.0 L 542.1 86.3 L 545.0 85.6 L 547.9 84.9 L 550.8 84.3 L 553.8 83.7 L 556.7 83.1 L 559.6 82.6 L 562.5 82.0 L 565.4 81.5 L 568.3 81.0 L 571.2 80.6 L 574.2 80.1 L 577.1 79.7 L 580.0 79.3 L 582.9 78.9 L 585.8 78.5 L 588.8 78.1 L 591.7 77.8 L 594.6 77.4 L 597.5 77.1 L 600.4 76.8 L 603.3 76.5 L 606.2 76.2 L 609.2 76.0 L 612.1 75.7 L 615.0 75.4 L 617.9 75.2 L 620.8 75.0 L 623.8 74.8 L 626.7 74.5 L 629.6 74.3 L 632.5 74.1 L 635.4 74.0 L 638.3 73.8 L 641.2 73.6 L 644.2 73.4 L 647.1 73.3 L 650.0 73.1 L 652.9 73.0 L 655.8 72.8 L 658.8 72.7 L 661.7 72.6 L 664.6 72.5 L 667.5 72.3 L 670.4 72.2 L 673.3 72.1 L 676.2 72.0 L 679.2 71.9 L 682.1 71.8 L 685.0 71.7 L 687.9 71.6 L 690.8 71.5 L 693.8 71.5 L 696.7 71.4 L 699.6 71.3 L 702.5 71.2 L 705.4 71.2 L 708.3 71.1 L 711.2 71.0 L 714.2 71.0 L 717.1 70.9 L 720.0 70.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="370.0" y1="69.5" x2="720.0" y2="69.5" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 4"/>
+<circle cx="440.0" cy="141.4" r="6" fill="#dc2626" stroke="none"/>
+<text x="452.0" y="157.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1.26 m at 10 minutes</text>
+</svg>

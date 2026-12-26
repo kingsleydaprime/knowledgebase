@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img">
+<title>A fountain as a system</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="150" y="16" width="460" height="300" rx="16" fill="#ffffff" stroke="#6b7280" stroke-width="2.4" stroke-dasharray="9 6"/>
+<text x="380.0" y="340.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the boundary: we choose it</text>
+<path d="M 240 130 L 240 80 L 300 80 M 460 80 L 520 80 L 520 130 M 520 206 L 520 250 L 462 250 M 298 250 L 240 250 L 240 206" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="262.0" y1="80.0" x2="297.0" y2="80.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="297.0" y1="80.0" x2="288.4" y2="85.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="297.0" y1="80.0" x2="288.4" y2="74.8" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="100.0" x2="520.0" y2="127.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="127.0" x2="514.8" y2="118.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="520.0" y1="127.0" x2="525.2" y2="118.4" stroke="#1f2933" stroke-width="3"/>
+<line x1="500.0" y1="250.0" x2="464.0" y2="250.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="464.0" y1="250.0" x2="472.6" y2="244.8" stroke="#1f2933" stroke-width="3"/>
+<line x1="464.0" y1="250.0" x2="472.6" y2="255.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="240.0" y1="230.0" x2="240.0" y2="209.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="240.0" y1="209.0" x2="245.2" y2="217.6" stroke="#1f2933" stroke-width="3"/>
+<line x1="240.0" y1="209.0" x2="234.8" y2="217.6" stroke="#1f2933" stroke-width="3"/>
+<rect x="165.0" y="130.0" width="155.0" height="76.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="242.5" y="162.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Pump</text>
+<text x="242.5" y="184.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lifts the pressure</text>
+<rect x="302.0" y="42.0" width="155.0" height="76.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="379.5" y="74.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Filter</text>
+<text x="379.5" y="96.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cleans the water</text>
+<rect x="440.0" y="130.0" width="155.0" height="76.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="517.5" y="162.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Spout</text>
+<text x="517.5" y="184.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">throws it up</text>
+<rect x="302.0" y="212.0" width="155.0" height="76.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="379.5" y="235.5" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Pool</text>
+<text x="379.5" y="257.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the water starts and</text>
+<text x="379.5" y="275.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ends here</text>
+<text x="72.0" y="95.4" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">electricity</text>
+<text x="72.0" y="245.8" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the person who</text>
+<text x="72.0" y="265.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cleans it</text>
+<text x="690.0" y="95.4" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wind</text>
+<text x="690.0" y="255.4" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">visitors</text>
+<line x1="118.0" y1="90.0" x2="146.0" y2="90.0" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="146.0" y1="90.0" x2="137.4" y2="95.2" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="146.0" y1="90.0" x2="137.4" y2="84.8" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="128.0" y1="250.0" x2="146.0" y2="250.0" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="146.0" y1="250.0" x2="137.4" y2="255.2" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="146.0" y1="250.0" x2="137.4" y2="244.8" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="660.0" y1="90.0" x2="614.0" y2="90.0" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="614.0" y1="90.0" x2="622.6" y2="84.8" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="614.0" y1="90.0" x2="622.6" y2="95.2" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="650.0" y1="250.0" x2="614.0" y2="250.0" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="614.0" y1="250.0" x2="622.6" y2="244.8" stroke="#6b7280" stroke-width="2.4"/>
+<line x1="614.0" y1="250.0" x2="622.6" y2="255.2" stroke="#6b7280" stroke-width="2.4"/>
+<text x="380.0" y="372.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">outside it: the environment</text>
+</svg>

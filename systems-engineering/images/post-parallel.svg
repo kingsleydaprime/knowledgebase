@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Two spouts side by side</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 110 100 L 110 50 L 590 50 L 590 100 M 350 50 L 350 100 M 110 190 L 110 250 L 590 250 L 590 190 M 350 190 L 350 250" stroke="#1f2933" stroke-width="3" fill="none"/>
+<circle cx="350.0" cy="50.0" r="6" fill="#1f2933" stroke="none"/>
+<circle cx="350.0" cy="250.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="200.0" y1="50.0" x2="250.0" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="250.0" y1="50.0" x2="241.4" y2="55.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="250.0" y1="50.0" x2="241.4" y2="44.8" stroke="#1f2933" stroke-width="3"/>
+<line x1="440.0" y1="50.0" x2="490.0" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="490.0" y1="50.0" x2="481.4" y2="55.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="490.0" y1="50.0" x2="481.4" y2="44.8" stroke="#1f2933" stroke-width="3"/>
+<line x1="260.0" y1="250.0" x2="210.0" y2="250.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="210.0" y1="250.0" x2="218.6" y2="244.8" stroke="#1f2933" stroke-width="3"/>
+<line x1="210.0" y1="250.0" x2="218.6" y2="255.2" stroke="#1f2933" stroke-width="3"/>
+<rect x="30.0" y="100.0" width="160.0" height="90.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="110.0" y="139.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Pump</text>
+<text x="110.0" y="161.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60 kPa</text>
+<rect x="270.0" y="100.0" width="160.0" height="90.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="350.0" y="139.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Spout A, R = 10</text>
+<text x="350.0" y="161.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60 kPa across</text>
+<rect x="510.0" y="100.0" width="160.0" height="90.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="590.0" y="139.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Spout B, R = 15</text>
+<text x="590.0" y="161.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60 kPa across</text>
+<text x="226.0" y="36.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10</text>
+<text x="466.0" y="36.0" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="366.0" y="82.0" font-size="18" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<text x="236.0" y="278.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 L/min back</text>
+</svg>

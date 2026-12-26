@@ -16,6 +16,22 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[systems-engineering/02-the-postulates-of-systems-analysis|The fundamental postulates of systems analysis]]**
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#What the postulates are|What the postulates are]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#The system, its components and its boundary|The system, its components and its boundary]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Two things to measure|Two things to measure]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Postulate 1: the component postulate|Postulate 1: the component postulate]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 1: test it on the table, use it in the fountain|Worked example 1: test it on the table, use it in the fountain]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Postulate 2: the continuity postulate|Postulate 2: the continuity postulate]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 2: where the pipe splits|Worked example 2: where the pipe splits]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Postulate 3: the compatibility postulate|Postulate 3: the compatibility postulate]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 3: once around the loop|Worked example 3: once around the loop]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#The whole method on one page|The whole method on one page]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 4: the whole fountain|Worked example 4: the whole fountain]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Your turn: a smaller fountain|Your turn: a smaller fountain]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 5: two spouts side by side|Worked examples]] (2)
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Four assumptions that keep the sums easy|Four assumptions that keep the sums easy]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Worked example 7: is this pipe linear?|Worked example 7: is this pipe linear?]]
+   - [[systems-engineering/02-the-postulates-of-systems-analysis#Mistakes to avoid|Mistakes to avoid]]
 2. **[[digital-signal-processing/01-signals-and-systems|Signals]]**
    - [[digital-signal-processing/01-signals-and-systems#What a signal is, precisely|What a signal is]]
    - [[digital-signal-processing/01-signals-and-systems#The building-block signals|The building-block signals]]
@@ -195,6 +211,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#Worked example 1: S and T at several frequencies|Worked examples]] (4)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-522-mock-exam-1|Mock Exam 1: a borehole, four weather messages, and a warm room]]
+- [[old-unilag-systems-engineering/500l/ssg-522-mock-exam-2|Mock Exam 2: a lamp that may fail, a tank with an outlet, and a boat in the weeds]]
+- [[old-unilag-systems-engineering/500l/ssg-522-mock-exam-3|Mock Exam 3: two lamps, a cup of tea, and a thermometer that lies]]
 
 ## About this page
 

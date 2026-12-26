@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>Through and across</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="130.0" width="660.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="330.0" y="106.0" width="130.0" height="82.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="395.0" y="152.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">filter</text>
+<circle cx="130.0" cy="147.0" r="36" fill="#ffffff" stroke="#1f2933"/>
+<text x="130.0" y="144.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<text x="130.0" y="162.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L/min</text>
+<text x="130.0" y="212.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one meter, in the pipe</text>
+<text x="130.0" y="236.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">THROUGH</text>
+<line x1="270.0" y1="130.0" x2="270.0" y2="92.0" stroke="#1f2933" stroke-width="2.4"/>
+<circle cx="270.0" cy="62.0" r="32" fill="#ffffff" stroke="#1f2933"/>
+<text x="270.0" y="62.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<text x="270.0" y="78.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">kPa</text>
+<line x1="520.0" y1="130.0" x2="520.0" y2="92.0" stroke="#1f2933" stroke-width="2.4"/>
+<circle cx="520.0" cy="62.0" r="32" fill="#ffffff" stroke="#1f2933"/>
+<text x="520.0" y="62.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30</text>
+<text x="520.0" y="78.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">kPa</text>
+<line x1="306.0" y1="62.0" x2="484.0" y2="62.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="395.0" y="50.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50 − 30 = 20 kPa</text>
+<text x="395.0" y="212.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">two gauges, one at each end</text>
+<text x="395.0" y="236.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ACROSS</text>
+<line x1="590.0" y1="147.0" x2="650.0" y2="147.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="650.0" y1="147.0" x2="641.4" y2="152.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="650.0" y1="147.0" x2="641.4" y2="141.8" stroke="#1f2933" stroke-width="3"/>
+</svg>

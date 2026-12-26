@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 380" width="620" height="380" role="img">
+<title>Three systems on the s-plane</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="330.0" y="22.0" width="168.0" height="336.0" fill="#fee2e2" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="414.0" y="348.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">unstable</text>
+<line x1="78.0" y1="190.0" x2="512.0" y2="190.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 501.9 194.3 L 512.0 190.0 L 501.9 185.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="330.0" y1="358.0" x2="330.0" y2="8.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 334.3 18.1 L 330.0 8.0 L 325.7 18.1" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="516.0" y="212.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">real</text>
+<text x="338.0" y="18.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">imaginary</text>
+<path d="M 238 182 L 254 198 M 254 182 L 238 198" stroke="#2563eb" stroke-width="3.6" fill="none"/>
+<text x="246.0" y="174.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="246.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−2</text>
+<path d="M 112 182 L 128 198 M 128 182 L 112 198" stroke="#2563eb" stroke-width="3.6" fill="none"/>
+<text x="120.0" y="174.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="120.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−5</text>
+<path d="M 364 182 L 380 198 M 380 182 L 364 198" stroke="#dc2626" stroke-width="3.6" fill="none"/>
+<text x="372.0" y="174.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="372.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<path d="M 322 56 L 338 72 M 338 56 L 322 72" stroke="#d97706" stroke-width="3.6" fill="none"/>
+<text x="348.0" y="70.0" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="316.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">+3j</text>
+<path d="M 322 308 L 338 324 M 338 308 L 322 324" stroke="#d97706" stroke-width="3.6" fill="none"/>
+<text x="348.0" y="322.0" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="316.0" y="322.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">−3j</text>
+<text x="180.0" y="340.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stable</text>
+</svg>

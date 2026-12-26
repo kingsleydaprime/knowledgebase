@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img">
+<title>Rare messages carry more information</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="190.0" y="26.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">probability</text>
+<line x1="50.0" y1="240.0" x2="340.0" y2="240.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="60.0" y="70.0" width="54.0" height="170.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.8"/>
+<text x="87.0" y="62.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.5</text>
+<text x="87.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sunny</text>
+<rect x="130.0" y="155.0" width="54.0" height="85.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.8"/>
+<text x="157.0" y="147.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.25</text>
+<text x="157.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cloudy</text>
+<rect x="200.0" y="197.5" width="54.0" height="42.5" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.8"/>
+<text x="227.0" y="189.5" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.125</text>
+<text x="227.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rain</text>
+<rect x="270.0" y="197.5" width="54.0" height="42.5" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.8"/>
+<text x="297.0" y="189.5" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.125</text>
+<text x="297.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">storm</text>
+<text x="540.0" y="26.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">self-information, bits</text>
+<line x1="400.0" y1="240.0" x2="690.0" y2="240.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="410.0" y="183.3" width="54.0" height="56.7" fill="#d97706" stroke="#d97706" stroke-width="1" fill-opacity="0.8"/>
+<text x="437.0" y="175.3" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="437.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sunny</text>
+<rect x="480.0" y="126.7" width="54.0" height="113.3" fill="#d97706" stroke="#d97706" stroke-width="1" fill-opacity="0.8"/>
+<text x="507.0" y="118.7" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="507.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cloudy</text>
+<rect x="550.0" y="70.0" width="54.0" height="170.0" fill="#d97706" stroke="#d97706" stroke-width="1" fill-opacity="0.8"/>
+<text x="577.0" y="62.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="577.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rain</text>
+<rect x="620.0" y="70.0" width="54.0" height="170.0" fill="#d97706" stroke="#d97706" stroke-width="1" fill-opacity="0.8"/>
+<text x="647.0" y="62.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="647.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">storm</text>
+</svg>

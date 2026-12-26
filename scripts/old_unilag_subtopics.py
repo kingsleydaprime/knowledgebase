@@ -1432,3 +1432,10 @@ PAPERS.update({
              ("Mock Exam 2: a microscope, a fire engine, and one block under another", _M122P + "2"),
              ("Mock Exam 3: the resonance tube, rice on a sieve, and Grandma's glasses", _M122P + "3")],
 })
+
+_M_522 = "old-unilag-systems-engineering/500l/ssg-522-mock-exam-"
+PAPERS.update({
+ "SSG 522": [("Mock Exam 1: a borehole, four weather messages, and a warm room", _M_522 + "1"),
+             ("Mock Exam 2: a lamp that may fail, a tank with an outlet, and a boat in the weeds", _M_522 + "2"),
+             ("Mock Exam 3: two lamps, a cup of tea, and a thermometer that lies", _M_522 + "3")],
+})

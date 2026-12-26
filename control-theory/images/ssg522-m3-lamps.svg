@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 290" width="620" height="290" role="img">
+<title>Two lamps side by side</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90 100 L 90 50 L 510 50 L 510 100 M 300 50 L 300 100 M 90 170 L 90 235 L 510 235 L 510 170 M 300 170 L 300 235" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="30.0" y="100.0" width="120.0" height="70.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="133.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12 V</text>
+<text x="90.0" y="152.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">battery</text>
+<rect x="245.0" y="100.0" width="110.0" height="70.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="300.0" y="133.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 Ω</text>
+<text x="300.0" y="152.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lamp 1</text>
+<rect x="455.0" y="100.0" width="110.0" height="70.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="510.0" y="133.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 Ω</text>
+<text x="510.0" y="152.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lamp 2</text>
+<circle cx="300.0" cy="50.0" r="6" fill="#1f2933" stroke="none"/>
+<circle cx="300.0" cy="235.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="170.0" y1="50.0" x2="215.0" y2="50.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 204.9 54.3 L 215.0 50.0 L 204.9 45.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="390.0" y1="50.0" x2="435.0" y2="50.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 424.9 54.3 L 435.0 50.0 L 424.9 45.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="215.0" y1="235.0" x2="170.0" y2="235.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 180.1 230.7 L 170.0 235.0 L 180.1 239.3" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="195.0" y="36.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 A</text>
+<text x="412.0" y="36.0" font-size="17" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 A</text>
+<text x="314.0" y="84.0" font-size="17" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2 A</text>
+<text x="195.0" y="262.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 A</text>
+</svg>
