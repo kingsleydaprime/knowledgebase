@@ -21,8 +21,8 @@ You have done it already: a map scratched in the sand, a face in the corner of a
 
 ### Part 2: seeing and distance
 
-- [[drawing/05-proportion|05 — Proportion]]: measuring with your eye and your pencil, so that sizes come out right. *Coming soon.*
-- [[drawing/06-edges-and-gaps|06 — Edges and Gaps]]: following an edge slowly, and drawing the empty spaces around a thing. *Coming soon.*
+- [[drawing/05-proportion|05 — Proportion]]: measuring with your eye and your pencil, so that sizes come out right.
+- [[drawing/06-edges-and-gaps|06 — Edges and Gaps]]: following an edge slowly, and drawing the empty spaces around a thing.
 - [[drawing/07-perspective-1|07 — Perspective 1: One Vanishing Point]]: why a road gets narrower as it goes away, and how to draw it. *Coming soon.*
 - [[drawing/08-perspective-2|08 — Perspective 2: Two Vanishing Points]]: drawing a table, a bench or a house from its corner. *Coming soon.*
 - [[drawing/09-circles-in-perspective|09 — Circles in Perspective]]: pots, wheels and bowls that sit properly on a table. *Coming soon.*

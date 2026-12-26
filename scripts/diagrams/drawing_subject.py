@@ -627,4 +627,327 @@ put(s, ('l', [(120 + 9 * math.cos(math.radians(b)), 85 + 26 * math.sin(math.radi
 put(s, ('p', [(58, 85), (73, 85 - 6.2), (75, 85), (73, 85 + 6.2)]), w=2, fill=INK)
 save(s, 'dr-ans-pencil.svg')
 
+# ==== lesson 05: proportion. Heights in cm: stool 45, table 75, person sitting 130, person standing 170, rim of the umbrella 200
+STOOL, TABLE_H, SITTING, STANDING, SHADE_H = 45, 75, 130, 170, 200
+assert [round(v / STOOL, 1) for v in (STOOL, TABLE_H, SITTING, STANDING, SHADE_H)] == [1, 1.7, 2.9, 3.8, 4.4]
+SKIN = '#e2e8f0'
+
+
+def stool(s, x, g, k, h=STOOL, w=2.6, fill='#ffffff'):
+    r = 17 * k * h / STOOL
+    y, q = g - h * k, r * .26
+    for a in (-.8, .8, .1):
+        put(s, ('p', [(x + r * a - 2.4 * k, y + 3), (x + r * a + 2.4 * k, y + 3), (x + r * a * 1.15 + 2 * k, g + (3 if a == .1 else 0)), (x + r * a * 1.15 - 2 * k, g + (3 if a == .1 else 0))]), w=w * .8, fill=fill)
+    put(s, ('p', arc(x, y, r, q, 180, 360)[1] + arc(x, y + 5 * k, r, q, 0, 180)[1]), w=w, fill=fill)
+    put(s, arc(x, y, r, q), w=w * .8)
+
+
+def umbrella(s, x, g, k, rim=SHADE_H, r=105, top=48):
+    ry, y = r * k * .14, g - rim * k
+    put(s, ('r', x - 2 * k, y, 4 * k, rim * k), w=2.2)
+    e = math.degrees(math.atan2((tangent(x, y, r * k, ry, top * k)[1][1] - y) / ry, (tangent(x, y, r * k, ry, top * k)[1][0] - x) / (r * k)))
+    edge = arc(x, y, r * k, ry, e, 180 - e)[1]
+    put(s, ('p', [(x, y - top * k)] + edge), w=2.8)
+    for i in (12, 24, 36):
+        put(s, ('l', [(x, y - top * k), edge[i]]), w=1.6)
+
+
+def person(s, x, g, k, sit=False, side=1):
+    """A plain stand-in made of simple shapes, 170 tall, or 130 on a stool of 45."""
+    top = (SITTING if sit else STANDING) * k
+    if sit:
+        put(s, ('p', [(x - 9 * k, g - 50 * k), (x + side * 40 * k, g - 52 * k), (x + side * 40 * k, g - 40 * k), (x - 9 * k, g - 38 * k)]), w=2, fill=SKIN)
+        put(s, ('p', [(x + side * 30 * k, g - 46 * k), (x + side * 40 * k, g - 46 * k), (x + side * 40 * k, g), (x + side * 30 * k, g)]), w=2, fill=SKIN)
+        put(s, ('p', [(x - 13 * k, g - 104 * k), (x + 13 * k, g - 104 * k), (x + 11 * k, g - 42 * k), (x - 11 * k, g - 42 * k)]), w=2, fill=SKIN)
+    else:
+        for a in (-1, 1):
+            put(s, ('p', [(x + a * 1 * k, g - 84 * k), (x + a * 14 * k, g - 84 * k), (x + a * 12 * k, g), (x + a * 3 * k, g)]), w=2, fill=SKIN)
+        put(s, ('p', [(x - 20 * k, g - 143 * k), (x + 20 * k, g - 143 * k), (x + 15 * k, g - 80 * k), (x - 15 * k, g - 80 * k)]), w=2, fill=SKIN)
+    put(s, ('e', x, g - top + 12 * k, 9.5 * k, 12 * k), w=2, fill=SKIN)
+
+
+def bench(s, x, g, k, h=TABLE_H, wd=100):
+    """A table from the front, with a little of its top showing."""
+    a = wd * k / 2
+    for q in (-1, 1):
+        put(s, ('r', x + q * (a - 6 * k) - 3 * k, g - h * k + 4 * k, 6 * k, (h - 4) * k), w=2)
+    put(s, ('p', [(x - a, g - h * k), (x + a, g - h * k), (x + a - 10 * k, g - (h + 10) * k), (x - a + 10 * k, g - (h + 10) * k)]), w=2.4)
+    put(s, ('r', x - a, g - h * k, 2 * a, 6 * k), w=2.4)
+
+
+s = Pic(660, 270, 'Three stalls with the same shapes. In the first the stool is huge, in the second the umbrella is too low, in the third the sizes fit')
+for i, (st, rim, lab, c) in enumerate(((110, SHADE_H, 'a stool for a giant', RED), (STOOL, 95, 'mind your head!', RED), (STOOL, SHADE_H, 'now it works', GREEN))):
+    x = 115 + 215 * i
+    s.line(x - 95, 230, x + 95, 230, GREY, 2)
+    umbrella(s, x, 230, .85, rim, 100), stool(s, x + 45, 230, .85, st), s.t(x, 258, lab, c, 15)
+save(s, 'dr-prop-stalls.svg')
+
+s = Pic(640, 250, 'Lines cut into halves, quarters and thirds by eye')
+for i, (n, lab) in enumerate(((2, 'halves'), (4, 'quarters'), (3, 'thirds'))):
+    y = 45 + 80 * i
+    s.line(110, y, 610, y, INK, 3), s.t(55, y + 5, lab, GREY)
+    for j in range(n + 1):
+        x = 110 + 500 * j / n
+        s.line(x, y - 12, x, y + 12, ORANGE if 0 < j < n else INK, 3)
+        if j:
+            s.t(x - 250 / n, y + 28, f'1/{n}', BLUE, 13)
+save(s, 'dr-prop-cut.svg')
+
+s = Pic(660, 250, 'Four oblongs: as tall as wide, twice as tall, one and a half times as tall, and three times as wide as tall')
+for x, w, h, u, lab in ((40, 90, 90, (1, 1), '1 wide, 1 tall'), (190, 90, 180, (1, 2), '1 wide, 2 tall'), (340, 80, 120, (2, 3), '2 wide, 3 tall'), (475, 165, 55, (3, 1), '3 wide, 1 tall')):
+    s.rect(x, 210 - h, w, h, '#ffffff', INK, 3)
+    assert abs(w / u[0] - h / u[1]) < 1e-9
+    for j in range(1, u[0]):
+        s.line(x + w * j / u[0], 210 - h, x + w * j / u[0], 210, ORANGE, 1.6, '5 4')
+    for j in range(1, u[1]):
+        s.line(x, 210 - h * j / u[1], x + w, 210 - h * j / u[1], ORANGE, 1.6, '5 4')
+    s.t(x + w / 2, 236, lab, GREY, 13)
+save(s, 'dr-prop-oblongs.svg')
+
+
+def bottle(s, cx, top, u, w=3):
+    """A bottle 2 units wide and 6 tall: the neck is 2 tall and the body 4."""
+    put(s, ('p', [(cx - .45 * u, top), (cx + .45 * u, top), (cx + .45 * u, top + 1.2 * u), (cx + .8 * u, top + 1.7 * u), (cx + u, top + 2.2 * u), (cx + u, top + 6 * u), (cx - u, top + 6 * u), (cx - u, top + 2.2 * u), (cx - .8 * u, top + 1.7 * u), (cx - .45 * u, top + 1.2 * u)]), w=w)
+    s.line(cx - .45 * u, top + .5 * u, cx + .45 * u, top + .5 * u, INK, 2)
+
+
+s = Pic(660, 250, 'From the side: the eye, a straight arm with an upright pencil, and a bottle far away. Two lines of sight touch the ends of the bottle and cross the pencil')
+ex, ey, px = 60, 120, 230
+bottle(s, 560, 40, 26, 2.6)
+top, low = 40, 40 + 6 * 26
+f = (px - ex) / (560 - ex)
+y1, y2 = ey + (top - ey) * f, ey + (low - ey) * f
+s.line(ex, ey, 560, top, ORANGE, 1.8, '6 4'), s.line(ex, ey, 560, low, ORANGE, 1.8, '6 4')
+put(s, ('p', [(px - 4, y1 + 14), (px + 4, y1 + 14), (px + 4, y2 + 62), (px - 4, y2 + 62)]), w=2, fill='#fde68a'), put(s, ('p', [(px - 4, y1 + 14), (px + 4, y1 + 14), (px, y1)]), w=2)
+s.line(ex + 12, y2 + 34, px - 6, y2 + 14, INK, 9), put(s, ('e', px, y2 + 12, 11, 11), w=2, fill=SKIN), put(s, ('e', px + 3, y2, 5, 5), w=2, fill=SKIN)
+put(s, ('e', ex - 6, ey, 13, 8), w=2), s.circle(ex, ey, 4, INK)
+s.t(ex, ey - 22, 'one eye open'), s.t(140, y2 + 66, 'arm straight', INK), s.t(px, y1 - 14, 'tip: top of the bottle', ORANGE, 13), s.t(px + 18, y2 + 52, 'thumbnail: bottom of the bottle', ORANGE, 13, 'start')
+s.t(560, 226, 'the real bottle', GREY)
+save(s, 'dr-prop-pencil.svg')
+
+s = Pic(560, 290, 'A bottle measured with its own width: it is 3 widths tall, and the neck takes one of them')
+bottle(s, 170, 30, 38)
+s.line(132, 270, 208, 270, ORANGE, 5)
+s.t(170, 286, '1 width', ORANGE, 13)
+for j in range(3):
+    s.line(250, 30 + 76 * j + 3, 250, 30 + 76 * (j + 1) - 3, ORANGE if j % 2 == 0 else BLUE, 5), s.t(266, 30 + 76 * (j + .5) + 5, str(j + 1), ORANGE if j % 2 == 0 else BLUE, 17, 'start')
+    s.line(126, 30 + 76 * (j + 1), 246, 30 + 76 * (j + 1), LIGHT, 1.3, '5 4')
+s.t(320, 90, 'the neck and shoulders', GREY, 14, 'start'), s.t(320, 110, 'take 1 width', GREY, 14, 'start'), s.t(320, 180, 'the body', GREY, 14, 'start'), s.t(320, 200, 'takes 2 widths', GREY, 14, 'start')
+save(s, 'dr-prop-unit.svg')
+
+# a cooking pot, 3 wide and 2 tall without its ears
+PX, PY, PU = 25, 40, 44
+POT = [arc(PX + 1.5 * PU, PY + 10, 1.5 * PU, 10), ('l', [(PX, PY + 10)] + [(PX + 1.5 * PU - 1.5 * PU * math.cos(math.radians(a)) ** .5, PY + 1.1 * PU + .9 * PU * math.sin(math.radians(a))) for a in range(0, 90, 6)] + [(PX + 1.5 * PU + 1.5 * PU * math.cos(math.radians(a)) ** .5, PY + 1.1 * PU + .9 * PU * math.sin(math.radians(a))) for a in range(90, -1, -6)] + [(PX + 3 * PU, PY + 10)])]
+EARS = [('l', [(PX, PY + 22), (PX - 14, PY + 22), (PX - 14, PY + 40), (PX, PY + 40)]), ('l', [(PX + 3 * PU, PY + 22), (PX + 3 * PU + 14, PY + 22), (PX + 3 * PU + 14, PY + 40), (PX + 3 * PU, PY + 40)])]
+strip('dr-prop-frame.svg', 'A cooking pot in steps: a light frame 3 wide and 2 tall, its middle lines, and then the pot that touches the frame on every side',
+      [[('r', PX, PY, 3 * PU, 2 * PU)], [('l', [(PX + 1.5 * PU, PY - 8), (PX + 1.5 * PU, PY + 2 * PU + 8)]), ('l', [(PX - 8, PY + PU), (PX + 3 * PU + 8, PY + PU)])], POT, EARS], 200, 150,
+      labels=['1. frame: 3 by 2', '2. the middle', '3. the big shape', '4. small parts', 'finished'], final=EARS + POT)
+
+
+def kettle(s, w=3):
+    put(s, ('p', [(150, 120), (120, 215), (300, 215), (270, 120)]), w=w), put(s, ('p', arc(210, 120, 60, 14)[1]), w=w)
+    put(s, ('p', [(277, 142), (350, 100), (362, 112), (290, 186)]), w=w), put(s, ('e', 210, 104, 9, 7), w=w)
+    put(s, ('l', [(153, 116), (160, 60), (260, 60), (267, 116)]), w=w + 3)
+
+
+s = Pic(660, 260, 'A kettle with a level line from the spout to the lid, and upright lines from the ends of the handle')
+kettle(s)
+s.line(90, 106, 400, 106, ORANGE, 2, '6 4'), s.line(160, 40, 160, 240, BLUE, 2, '6 4'), s.line(260, 40, 260, 240, BLUE, 2, '6 4')
+s.t(412, 102, 'level: the tip of the spout', ORANGE, 14, 'start'), s.t(412, 120, 'is as high as the lid', ORANGE, 14, 'start'), s.t(412, 200, 'upright: the handle is', BLUE, 14, 'start'), s.t(412, 218, 'narrower than the bottom', BLUE, 14, 'start')
+save(s, 'dr-prop-line-up.svg')
+
+s = Pic(640, 230, 'A roof edge compared with an upright pencil and a level pencil, and with the hands of a clock')
+put(s, ('p', [(60, 110), (240, 110), (240, 205), (60, 205)]), w=3), put(s, ('p', [(40, 110), (150, 40), (260, 110)]), w=3)
+a = math.atan2(70, 110)
+put(s, ('p', [(150 + math.cos(a) * d + math.sin(a) * q, 40 + math.sin(a) * d - math.cos(a) * q) for d, q in ((-20, 6), (125, 6), (125, 15), (-20, 15))]), w=2, fill='#fde68a')
+s.t(262, 60, 'lay the pencil on it', ORANGE, 14, 'start')
+put(s, ('e', 500, 115, 74, 74), w=2.4)
+for h in range(12):
+    q = math.radians(30 * h)
+    s.line(500 + 66 * math.sin(q), 115 - 66 * math.cos(q), 500 + 73 * math.sin(q), 115 - 73 * math.cos(q), GREY, 2)
+s.line(500, 115, 500 + 60 * math.cos(a), 115 + 60 * math.sin(a), ORANGE, 5), s.circle(500, 115, 5, INK)
+s.t(500, 215, 'about "4 o\'clock"', ORANGE, 15)
+assert 115 < 90 + math.degrees(a) < 125
+save(s, 'dr-prop-slant.svg')
+
+s = Pic(660, 330, 'The stall measured in stools: the table is under 2, a sitting person about 3, a standing person nearly 4, and the rim of the umbrella about 4 and a half')
+k, g = 1.15, 300
+s.line(30, g, 640, g, GREY, 2)
+for j in range(1, 6):
+    y = g - STOOL * k * j
+    s.line(70, y, 640, y, '#cbd2d9', 1.4, '5 5'), s.t(48, y + 5, str(j), ORANGE, 16), s.line(66, y + 2, 66, y + STOOL * k - 2, ORANGE if j % 2 else BLUE, 5)
+umbrella(s, 350, g, k, SHADE_H, 130, 45), bench(s, 420, g, k), stool(s, 250, g, k), person(s, 250, g, k, True, 1), stool(s, 130, g, k), person(s, 575, g, k)
+s.t(130, 322, 'stool', GREY, 13), s.t(262, 322, 'sitting', GREY, 13), s.t(420, 322, 'table', GREY, 13), s.t(575, 322, 'standing', GREY, 13)
+save(s, 'dr-prop-heights.svg')
+
+s = Pic(560, 260, 'The same cup at three sizes: 3 by 4 small squares, then 6 by 8, then 9 by 12')
+for x, m in ((70, 1), (200, 2), (420, 3)):
+    u, w_, h_ = 16, 3 * 16 * m, 4 * 16 * m
+    s.rect(x - w_ / 2, 215 - h_, w_, h_, 'none', LIGHT, 1.4)
+    ry = w_ * .13
+    put(s, ('l', arc(x + w_ * .42, 215 - h_ * .52, w_ * .3, h_ * .25, -90, 90)[1]), w=3)
+    put(s, ('p', [(x - w_ / 2, 215 - h_ + ry)] + arc(x, 215 - ry, w_ * .4, ry, 180, 0)[1] + [(x + w_ / 2, 215 - h_ + ry)]), w=3), put(s, ('e', x, 215 - h_ + ry, w_ / 2, ry), w=3), s.t(x, 245, f'{3 * m} by {4 * m}', GREY)
+save(s, 'dr-prop-sizes.svg')
+
+s = Pic(320, 270, 'Answer: an oblong three times as tall as wide, cut into three squares')
+s.rect(125, 20, 72, 216, '#ffffff', INK, 3)
+for j in (1, 2):
+    s.line(125, 20 + 72 * j, 197, 20 + 72 * j, ORANGE, 1.8, '5 4')
+s.t(161, 258, '1 wide, 3 tall', GREY)
+save(s, 'dr-ans-three.svg')
+
+s = Pic(420, 300, 'Answer: a door 200 tall, a person 170 tall and a stool 45 tall')
+s.line(20, 270, 400, 270, GREY, 2), s.rect(60, 270 - 200 * 1.2, 80 * 1.2, 200 * 1.2, '#ffffff', INK, 3), s.circle(144, 270 - 95 * 1.2, 4, INK)
+person(s, 230, 270, 1.2), stool(s, 335, 270, 1.2)
+for h, x in ((200, 156), (170, 262), (45, 370)):
+    s.line(x, 270 - 1.2 * h, x, 270, ORANGE, 2.4)
+save(s, 'dr-ans-door.svg')
+
+# ==== lesson 06: edges and gaps
+GAP = '#fdba74'
+
+
+FINGERS = list(zip((-150, -104, -52, 0, 52, 104, 150), (62, 92, 112, 122, 112, 92, 62)))
+
+
+def leaf_edge():
+    """The edge of a cassava leaf: seven fingers from one middle, listed in order from the stem round to the stem."""
+    at_ = lambda a, d: (d * math.sin(math.radians(a)), -d * math.cos(math.radians(a)))  # noqa: E731
+    mid = [-176] + [(a + b) / 2 for (a, _), (b, _) in zip(FINGERS, FINGERS[1:])] + [176]
+    out = []
+    for i, (a, n) in enumerate(FINGERS):
+        tip = at_(a, n)
+        for p0, side, back in ((at_(mid[i], 16), -1, False), (at_(mid[i + 1], 16), 1, True)):
+            w_ = math.degrees(math.atan2(.3 * n, .62 * n))
+            c = at_(a + side * w_, .62 * n)
+            run = [tuple((1 - u) ** 2 * p0[k] + 2 * u * (1 - u) * c[k] + u * u * tip[k] for k in (0, 1)) for u in (v / 12 for v in range(13))]
+            out += run[::-1] if back else run
+    return out
+
+
+LEAF = leaf_edge()
+STEM = [(3, 14), (6, 92)]
+
+
+def leaf(s, x, y, k=1.0, w=3, fill='#ffffff', veins=True, color=INK):
+    put(s, ('l', STEM), x, y, k, color, w + 1), put(s, ('p', LEAF), x, y, k, color, w, fill)
+    if veins:
+        for a, n in FINGERS:
+            put(s, ('l', [(0, 0), (n * .8 * math.sin(math.radians(a)), -n * .8 * math.cos(math.radians(a)))]), x, y, k, GREY, 1.2)
+
+
+s = Pic(640, 290, 'Left, the sign for a leaf that everybody carries in the head. Right, a real cassava leaf with seven fingers')
+put(s, ('p', [(160 + 48 * math.sin(math.pi * i / 20), 45 + 160 * i / 20) for i in range(21)] + [(160 - 48 * math.sin(math.pi * i / 20), 205 - 160 * i / 20) for i in range(1, 20)]), w=3), s.line(160, 45, 160, 240, INK, 2.4)
+leaf(s, 460, 145), s.t(160, 275, 'what your brain says', RED, 15), s.t(460, 275, 'what is in your hand', GREEN, 15)
+save(s, 'dr-edge-know.svg')
+
+s = Pic(520, 270, 'An ant walks round the edge of the leaf. The part behind it is orange')
+leaf(s, 260, 135, 1.05, 2, veins=False, color=LIGHT)
+walk = LEAF[:96]
+put(s, ('l', STEM[::-1] + walk), 260, 135, 1.05, ORANGE, 4)
+ax, ay = 260 + walk[-1][0] * 1.05, 135 + walk[-1][1] * 1.05
+s.circle(ax, ay, 6, INK), s.t(ax + 14, ay + 5, 'the ant, and your pencil', INK, 14, 'start')
+save(s, 'dr-edge-walk.svg')
+
+s = Pic(640, 290, 'The leaf drawn while looking, and the leaf drawn without looking at the paper: bent, and its ends do not meet')
+leaf(s, 160, 140, veins=False)
+blind = [(x * (1 + .22 * math.sin(i / 23)) + 34 * (i / len(LEAF)) ** 1.5 + 5 * math.sin(i / 7), y * (1 + .2 * math.cos(i / 19)) - 26 * i / len(LEAF) + 5 * math.cos(i / 9)) for i, (x, y) in enumerate(LEAF)]
+put(s, ('l', [(-6, 95), (-2, 40)] + blind), 455, 145, w=3)
+s.t(160, 275, 'the leaf', GREY, 15), s.t(460, 275, 'drawn blind: perfect!', GREEN, 15)
+save(s, 'dr-edge-blind.svg')
+
+s = Pic(560, 270, 'A mug in front of a bottle. The edges of the bottle stop where the mug begins, at two marked places')
+bottle(s, 300, 30, 31)
+MUG = ('p', [(170, 120)] + arc(225, 232, 48, 10, 180, 0)[1] + [(280, 120)])
+put(s, ('l', arc(174, 172, 30, 30, 90, 270)[1]), w=3), put(s, ('l', arc(176, 172, 18, 19, 90, 270)[1]), w=3), put(s, MUG, w=3), put(s, ('e', 225, 120, 55, 11), w=3)
+yy = 120 - 11 * math.sqrt(1 - ((269 - 225) / 55) ** 2)
+s.add(f'<circle cx="269" cy="{yy:.1f}" r="13" fill="none" stroke="{ORANGE}" stroke-width="3"/>'), s.add(f'<circle cx="272" cy="216" r="13" fill="none" stroke="{ORANGE}" stroke-width="3"/>')
+s.t(350, 120, 'the bottle stops here,', ORANGE, 14, 'start'), s.t(350, 140, 'and goes on behind the mug', ORANGE, 14, 'start')
+save(s, 'dr-edge-stops.svg')
+
+
+def chair(s, x, y, w=2.6, color=INK, k=1.0, yaw=32, pitch=16):
+    """A plain chair, 45 to the seat and 95 to the top of its back. The parts go from far to near."""
+    b = lambda a, c, z, dx, dy, dz: solid(s, [[tuple(k * v for v in q) for q in f] for f in box_faces(dx, dy, dz, (a, c, z))], x, y, yaw, pitch, w, color=color)  # noqa: E731
+    for a, c in ((20, 20), (-20, 20), (20, -20), (-20, -20)):
+        b(a, c, 0, 5, 5, 42)
+    b(0, 0, 42, 46, 46, 5)
+    b(20, 20, 47, 5, 5, 50)
+    for z in (60, 82):
+        b(0, 20, z, 36, 3, 10)
+    b(-20, 20, 47, 5, 5, 50)
+
+
+def mug_gap(s, x, y, k=1.0, w=3, color=INK, gap=GAP):
+    """A mug whose handle leaves a coloured gap."""
+    put(s, ('p', arc(52, 0, 34, 36, -90, 90)[1] + [(40, 36), (40, -36)]), x, y, k, color, w), put(s, ('p', arc(52, 0, 21, 23, -90, 90)[1] + [(40, 23), (40, -23)]), x, y, k, color, w, gap)
+    put(s, ('p', [(-55, -62)] + arc(0, 58, 48, 11, 180, 0)[1] + [(55, -62)]), x, y, k, color, w), put(s, ('e', 0, -62, 55, 12), x, y, k, color, w)
+
+
+s = Pic(640, 285, 'The gap in the handle of a mug, and the gaps between the parts of a chair, coloured orange')
+mug_gap(s, 140, 130)
+s.rect(365, 18, 190, 230, GAP, 'none', 0), chair(s, 458, 205, k=1.7)
+s.t(140, 272, 'one gap', ORANGE, 15), s.t(460, 272, 'many gaps', ORANGE, 15)
+save(s, 'dr-gap-find.svg')
+
+s = Pic(660, 270, 'A chair from its gaps: a frame, then only the gaps in orange, and then the edges between them')
+for i, lab in enumerate(('1. a frame', '2. only the gaps', '3. edges at the end')):
+    x = 20 + 215 * i
+    s.rect(x, 20, 190, 210, GAP if i else '#ffffff', GREY, 1.6)
+    if i:
+        chair(s, x + 95, 195, 2.4, 'none' if i == 1 else INK, 1.6)
+    s.t(x + 95, 256, lab, GREY, 14)
+save(s, 'dr-gap-chair.svg')
+
+FACE = [(0, 0), (8, 16), (4, 40), (6, 58), (34, 80), (30, 88), (16, 94), (24, 106), (18, 113), (24, 122), (16, 136), (22, 152), (4, 166), (-14, 176), (-16, 200)]      # forehead, nose, lips, chin and neck, looking right
+
+
+def smooth(ps, n=8):
+    """A smooth line through the points (Catmull-Rom)."""
+    q, out = [ps[0]] + ps + [ps[-1]], []
+    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
+        for i in range(n):
+            u = i / n
+            out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3) for j in (0, 1)))
+    return out + [ps[-1]]
+
+
+s = Pic(400, 260, 'Two faces that look at each other, or a white vase between them')
+s.rect(40, 25, 320, 200, '#ffffff', INK, 2)
+lf = [(148 + x, 25 + y) for x, y in smooth(FACE)]
+put(s, ('p', [(40, 25)] + lf + [(40, 225)]), w=2, fill='#334155'), put(s, ('p', [(360, 25)] + [(400 - x, y) for x, y in lf] + [(360, 225)]), w=2, fill='#334155')
+save(s, 'dr-gap-faces.svg')
+
+s = Pic(640, 260, 'A bottle, a mug and a pot in a frame. All the space around and between them is orange')
+s.rect(30, 20, 580, 200, GAP, INK, 2)
+bottle(s, 130, 52, 28), mug_gap(s, 275, 170, .72)
+for sh in [('p', q[1]) for q in EARS] + [('p', POT[1][1]), ('e', PX + 1.5 * PU, PY + 10, 1.5 * PU, 10)]:
+    put(s, sh, 400, 92, 1.0, w=3)
+save(s, 'dr-gap-between.svg')
+
+s = Pic(320, 250, 'A line picture standing on its head')
+for st in (HEN[0], HEN[1], HEN[2], HEN[3]):
+    for sh in st:
+        if sh[0] == 'e':
+            q = ('e', 180 - sh[1], 160 - sh[2], *sh[3:])
+        else:
+            q = (sh[0], [(180 - x_, 160 - y_) for x_, y_ in sh[1]])
+        put(s, q, 25, 20, 1.4, w=3)
+save(s, 'dr-edge-upside.svg')
+
+s = Pic(560, 270, 'Answer: a ladder, first as orange gaps and then with its edges')
+for i in (0, 1):
+    x = 110 + 260 * i
+    ink, w = (INK, 2.6) if i else ('none', 0)
+    s.rect(x - 35, 15, 150, 210, GAP, GREY, 1.6)
+    for y in (45, 85, 125, 165):
+        s.rect(x + 11, y, 58, 10, '#ffffff', ink, w)
+    s.rect(x, 25, 11, 190, '#ffffff', ink, w), s.rect(x + 69, 25, 11, 190, '#ffffff', ink, w)
+    s.t(x + 40, 254, 'the gaps' if i == 0 else 'the ladder', GREY, 15)
+save(s, 'dr-ans-ladder.svg')
+
+s = Pic(460, 240, 'Answer: two balls, one in front of the other')
+put(s, ('e', 265, 115, 78, 78), w=3), put(s, ('e', 175, 150, 58, 58), w=3)
+save(s, 'dr-ans-overlap.svg')
+
 print(len(made), 'pictures')

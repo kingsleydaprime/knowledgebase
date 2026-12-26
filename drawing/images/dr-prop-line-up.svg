@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="660" height="260" role="img">
+<title>A kettle with a level line from the spout to the lid, and upright lines from the ends of the handle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 150.0 120.0 L 120.0 215.0 L 300.0 215.0 L 270.0 120.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 270.0 120.0 L 269.5 121.8 L 268.0 123.6 L 265.4 125.4 L 262.0 127.0 L 257.6 128.5 L 252.4 129.9 L 246.5 131.1 L 240.0 132.1 L 233.0 132.9 L 225.5 133.5 L 217.8 133.9 L 210.0 134.0 L 202.2 133.9 L 194.5 133.5 L 187.0 132.9 L 180.0 132.1 L 173.5 131.1 L 167.6 129.9 L 162.4 128.5 L 158.0 127.0 L 154.6 125.4 L 152.0 123.6 L 150.5 121.8 L 150.0 120.0 L 150.5 118.2 L 152.0 116.4 L 154.6 114.6 L 158.0 113.0 L 162.4 111.5 L 167.6 110.1 L 173.5 108.9 L 180.0 107.9 L 187.0 107.1 L 194.5 106.5 L 202.2 106.1 L 210.0 106.0 L 217.8 106.1 L 225.5 106.5 L 233.0 107.1 L 240.0 107.9 L 246.5 108.9 L 252.4 110.1 L 257.6 111.5 L 262.0 113.0 L 265.4 114.6 L 268.0 116.4 L 269.5 118.2 L 270.0 120.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 277.0 142.0 L 350.0 100.0 L 362.0 112.0 L 290.0 186.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<ellipse cx="210.0" cy="104.0" rx="9.0" ry="7.0" fill="#ffffff" stroke="#1f2933" stroke-width="3"/>
+<path d="M 153.0 116.0 L 160.0 60.0 L 260.0 60.0 L 267.0 116.0" stroke="#1f2933" stroke-width="6" fill="none"/>
+<line x1="90.0" y1="106.0" x2="400.0" y2="106.0" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="160.0" y1="40.0" x2="160.0" y2="240.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="260.0" y1="40.0" x2="260.0" y2="240.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="412.0" y="102.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">level: the tip of the spout</text>
+<text x="412.0" y="120.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">is as high as the lid</text>
+<text x="412.0" y="200.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">upright: the handle is</text>
+<text x="412.0" y="218.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">narrower than the bottom</text>
+</svg>

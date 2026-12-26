@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>From the side: the eye, a straight arm with an upright pencil, and a bottle far away. Two lines of sight touch the ends of the bottle and cross the pencil</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 548.3 40.0 L 571.7 40.0 L 571.7 71.2 L 580.8 84.2 L 586.0 97.2 L 586.0 196.0 L 534.0 196.0 L 534.0 97.2 L 539.2 84.2 L 548.3 71.2 Z" stroke="#1f2933" stroke-width="2.6" fill="#ffffff"/>
+<line x1="548.3" y1="53.0" x2="571.7" y2="53.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="60.0" y1="120.0" x2="560.0" y2="40.0" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="60.0" y1="120.0" x2="560.0" y2="196.0" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M 226.0 106.8 L 234.0 106.8 L 234.0 207.8 L 226.0 207.8 Z" stroke="#1f2933" stroke-width="2" fill="#fde68a"/>
+<path d="M 226.0 106.8 L 234.0 106.8 L 230.0 92.8 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="72.0" y1="179.8" x2="224.0" y2="159.8" stroke="#1f2933" stroke-width="9"/>
+<ellipse cx="230.0" cy="157.8" rx="11.0" ry="11.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="233.0" cy="145.8" rx="5.0" ry="5.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="54.0" cy="120.0" rx="13.0" ry="8.0" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="60.0" cy="120.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="60.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one eye open</text>
+<text x="140.0" y="211.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">arm straight</text>
+<text x="230.0" y="78.8" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tip: top of the bottle</text>
+<text x="248.0" y="197.8" font-size="13" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">thumbnail: bottom of the bottle</text>
+<text x="560.0" y="226.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the real bottle</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
+<title>A roof edge compared with an upright pencil and a level pencil, and with the hands of a clock</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 110.0 L 240.0 110.0 L 240.0 205.0 L 60.0 205.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 40.0 110.0 L 150.0 40.0 L 260.0 110.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 136.3 24.2 L 258.7 102.0 L 263.5 94.5 L 141.2 16.6 Z" stroke="#1f2933" stroke-width="2" fill="#fde68a"/>
+<text x="262.0" y="60.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lay the pencil on it</text>
+<ellipse cx="500.0" cy="115.0" rx="74.0" ry="74.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="500.0" y1="49.0" x2="500.0" y2="42.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="533.0" y1="57.8" x2="536.5" y2="51.8" stroke="#6b7280" stroke-width="2"/>
+<line x1="557.2" y1="82.0" x2="563.2" y2="78.5" stroke="#6b7280" stroke-width="2"/>
+<line x1="566.0" y1="115.0" x2="573.0" y2="115.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="557.2" y1="148.0" x2="563.2" y2="151.5" stroke="#6b7280" stroke-width="2"/>
+<line x1="533.0" y1="172.2" x2="536.5" y2="178.2" stroke="#6b7280" stroke-width="2"/>
+<line x1="500.0" y1="181.0" x2="500.0" y2="188.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="467.0" y1="172.2" x2="463.5" y2="178.2" stroke="#6b7280" stroke-width="2"/>
+<line x1="442.8" y1="148.0" x2="436.8" y2="151.5" stroke="#6b7280" stroke-width="2"/>
+<line x1="434.0" y1="115.0" x2="427.0" y2="115.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="442.8" y1="82.0" x2="436.8" y2="78.5" stroke="#6b7280" stroke-width="2"/>
+<line x1="467.0" y1="57.8" x2="463.5" y2="51.8" stroke="#6b7280" stroke-width="2"/>
+<line x1="500.0" y1="115.0" x2="550.6" y2="147.2" stroke="#d97706" stroke-width="5"/>
+<circle cx="500.0" cy="115.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="500.0" y="215.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">about "4 o'clock"</text>
+</svg>
