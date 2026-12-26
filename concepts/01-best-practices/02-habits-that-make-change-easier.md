@@ -141,4 +141,4 @@ Every habit serves the same goal:
 
 **Level:** Beginner → Intermediate. **Covers:** seven small coding habits that separate code that merely works from code that survives fifty more changes. The kind of thing you absorb working alongside experienced engineers.
 
-*Source: distilled from a "7 coding habits" talk (in [[sources/index|sources/]]). [reference] — Sep 2026.*
+*Source: distilled from a "7 coding habits" talk. [reference] — Sep 2026.*

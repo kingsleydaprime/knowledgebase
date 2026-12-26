@@ -53,4 +53,3 @@ Later collections, not yet numbered:
 
 - [[tools/index|Tools]] — setup notes for software used to do the work.
 - [[using-ai/index|Using AI]] — how to use AI chatbots well.
-- [[sources/index|Sources]] — raw reference material used to make knowledge.
