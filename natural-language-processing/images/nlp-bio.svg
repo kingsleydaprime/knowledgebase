@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" width="600" height="150" role="img">
+<title>Beginning, inside, outside</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="80.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fish</text>
+<rect x="28.0" y="66.0" width="104.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="80.0" y="86.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="190.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">in</text>
+<rect x="138.0" y="66.0" width="104.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="190.0" y="86.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="300.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Port</text>
+<rect x="248.0" y="66.0" width="104.0" height="30.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="86.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B-LOC</text>
+<text x="410.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Harcourt</text>
+<rect x="358.0" y="66.0" width="104.0" height="30.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="410.0" y="86.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I-LOC</text>
+<text x="520.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">today</text>
+<rect x="468.0" y="66.0" width="104.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="520.0" y="86.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<path d="M 250.0 38 v -10 H 460.0 v 10" stroke="#059669" stroke-width="2.4" fill="none"/>
+<text x="355.0" y="20.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one span</text>
+<text x="80.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">outside</text>
+<text x="300.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">beginning</text>
+<text x="410.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">inside</text>
+<text x="520.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">outside</text>
+<text x="190.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">outside</text>
+</svg>

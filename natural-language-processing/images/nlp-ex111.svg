@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img">
+<title>Five words, five arrows</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="76.0" y="176.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<text x="188.0" y="176.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cook</text>
+<text x="300.0" y="176.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<text x="412.0" y="176.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<text x="524.0" y="176.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<path d="M 180.0 156 V 126 Q 180.0 114 168.0 114 H 88.0 Q 76.0 114 76.0 126 V 150" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="76.0" y1="148.0" x2="76.0" y2="156.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 71.7 145.9 L 76.0 156.0 L 80.3 145.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="110.8" y="106.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="128.0" y="119.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 292.0 156 V 126 Q 292.0 114 280.0 114 H 204.0 Q 192.0 114 192.0 126 V 150" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="192.0" y1="148.0" x2="192.0" y2="156.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 187.7 145.9 L 192.0 156.0 L 196.3 145.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="216.0" y="106.0" width="52.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="242.0" y="119.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nsubj</text>
+<line x1="300.0" y1="48.0" x2="300.0" y2="156.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 295.7 145.9 L 300.0 156.0 L 304.3 145.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="309.0" y="58.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<path d="M 516.0 156 V 126 Q 516.0 114 504.0 114 H 424.0 Q 412.0 114 412.0 126 V 150" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="412.0" y1="148.0" x2="412.0" y2="156.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 407.7 145.9 L 412.0 156.0 L 416.3 145.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="446.8" y="106.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="464.0" y="119.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 308.0 156 V 84 Q 308.0 72 320.0 72 H 508.0 Q 520.0 72 520.0 84 V 150" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="520.0" y1="148.0" x2="520.0" y2="156.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 515.7 145.9 L 520.0 156.0 L 524.3 145.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="396.8" y="64.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="414.0" y="77.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">obj</text>
+</svg>

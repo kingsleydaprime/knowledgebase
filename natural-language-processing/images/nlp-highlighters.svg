@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>Three highlighters and a page</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="34.0" width="100.0" height="30.0" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="140.0" y="39.0" width="22.0" height="20.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 162.0 42.0 L 178.0 45.0 L 178.0 53.0 L 162.0 56.0 Z" fill="#2563eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="196.0" y="55.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">people</text>
+<rect x="40.0" y="96.0" width="100.0" height="30.0" fill="#86efac" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="140.0" y="101.0" width="22.0" height="20.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 162.0 104.0 L 178.0 107.0 L 178.0 115.0 L 162.0 118.0 Z" fill="#059669" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="196.0" y="117.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">places</text>
+<rect x="40.0" y="158.0" width="100.0" height="30.0" fill="#fdba74" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="140.0" y="163.0" width="22.0" height="20.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 162.0 166.0 L 178.0 169.0 L 178.0 177.0 L 162.0 180.0 Z" fill="#d97706" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="196.0" y="179.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">organisations</text>
+<rect x="350.0" y="14.0" width="220.0" height="204.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="460.0" y="42.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">DAILY NEWS</text>
+<line x1="368.0" y1="66.0" x2="552.0" y2="66.0" stroke="#9ca3af" stroke-width="3"/>
+<rect x="368.0" y="57.0" width="60.0" height="18.0" fill="#93c5fd" stroke="none" stroke-width="0" fill-opacity="0.75"/>
+<line x1="368.0" y1="96.0" x2="552.0" y2="96.0" stroke="#9ca3af" stroke-width="3"/>
+<rect x="458.0" y="87.0" width="80.0" height="18.0" fill="#86efac" stroke="none" stroke-width="0" fill-opacity="0.75"/>
+<line x1="368.0" y1="126.0" x2="552.0" y2="126.0" stroke="#9ca3af" stroke-width="3"/>
+<rect x="398.0" y="117.0" width="95.0" height="18.0" fill="#fdba74" stroke="none" stroke-width="0" fill-opacity="0.75"/>
+<line x1="368.0" y1="156.0" x2="552.0" y2="156.0" stroke="#9ca3af" stroke-width="3"/>
+<rect x="488.0" y="147.0" width="50.0" height="18.0" fill="#93c5fd" stroke="none" stroke-width="0" fill-opacity="0.75"/>
+<line x1="368.0" y1="186.0" x2="552.0" y2="186.0" stroke="#9ca3af" stroke-width="3"/>
+<rect x="378.0" y="177.0" width="70.0" height="18.0" fill="#86efac" stroke="none" stroke-width="0" fill-opacity="0.75"/>
+</svg>

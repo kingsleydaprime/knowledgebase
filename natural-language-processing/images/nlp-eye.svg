@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="600" height="170" role="img">
+<title>Same sound, two sentences</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="75.0" x2="30.0" y2="95.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="43.0" y1="59.0" x2="43.0" y2="111.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="56.0" y1="45.0" x2="56.0" y2="125.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="69.0" y1="67.0" x2="69.0" y2="103.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="82.0" y1="51.0" x2="82.0" y2="119.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="95.0" y1="35.0" x2="95.0" y2="135.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="108.0" y1="61.0" x2="108.0" y2="109.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="121.0" y1="47.0" x2="121.0" y2="123.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="134.0" y1="71.0" x2="134.0" y2="99.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="147.0" y1="57.0" x2="147.0" y2="113.0" stroke="#2563eb" stroke-width="5"/>
+<line x1="160.0" y1="77.0" x2="160.0" y2="93.0" stroke="#2563eb" stroke-width="5"/>
+<text x="95.0" y="158.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one sound</text>
+<line x1="176.0" y1="73.3" x2="246.0" y2="46.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 238.1 53.7 L 246.0 46.0 L 235.0 45.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<rect x="252.0" y="24.0" width="170.0" height="44.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="337.0" y="51.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">I want rice</text>
+<path d="M 441 46 L 447 53 L 460 37" stroke="#059669" stroke-width="3.6" fill="none"/>
+<text x="474.0" y="51.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">likely</text>
+<line x1="176.0" y1="96.7" x2="246.0" y2="124.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 235.0 124.3 L 246.0 124.0 L 238.1 116.3" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<rect x="252.0" y="102.0" width="170.0" height="44.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="337.0" y="129.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eye want rice</text>
+<line x1="441.0" y1="115.0" x2="459.0" y2="133.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="441.0" y1="133.0" x2="459.0" y2="115.0" stroke="#dc2626" stroke-width="3.5"/>
+<text x="474.0" y="129.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">very unlikely</text>
+</svg>

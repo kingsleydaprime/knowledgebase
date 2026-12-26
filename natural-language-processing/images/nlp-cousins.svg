@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" role="img">
+<title>Strangers and cousins</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="26.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">homonymy: strangers</text>
+<text x="470.0" y="26.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">polysemy: cousins</text>
+<line x1="312.0" y1="14.0" x2="312.0" y2="216.0" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M 76 100 Q 50 70 20 92 Q 36 96 38 112 Q 54 104 62 116 L 76 124 L 90 116 Q 98 104 114 112 Q 116 96 132 92 Q 102 70 76 100 Z" stroke="#1f2933" stroke-width="2" fill="#64748b"/>
+<circle cx="71.0" cy="104.0" r="2.5" fill="#ffffff" stroke="none"/>
+<circle cx="81.0" cy="104.0" r="2.5" fill="#ffffff" stroke="none"/>
+<path d="M 200 146 L 262 84" stroke="#1f2933" stroke-width="18" fill="none"/>
+<path d="M 200 146 L 262 84" stroke="#fde68a" stroke-width="13" fill="none"/>
+<path d="M 192 154 L 204 142" stroke="#1f2933" stroke-width="6" fill="none"/>
+<circle cx="224.0" cy="82.0" r="9" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<rect x="150.0" y="60.0" width="10.0" height="104.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="76.0" y="192.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bat (animal)</text>
+<text x="232.0" y="192.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bat (stick)</text>
+<circle cx="380.0" cy="104.0" r="34" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="372.0" cy="98.0" r="3" fill="#1f2933" stroke="none"/>
+<circle cx="388.0" cy="98.0" r="3" fill="#1f2933" stroke="none"/>
+<path d="M 370 111 Q 380 121 390 111" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<ellipse cx="380" cy="116" rx="11" ry="8" fill="#dc2626" stroke="#1f2933" stroke-width="2"/>
+<path d="M 500 60 Q 520 90 508 116 Q 496 132 480 146 L 600 146 Q 560 130 548 110 Q 540 90 540 60 Z" stroke="#2563eb" stroke-width="2" fill="#bfdbfe"/>
+<rect x="480.0" y="146.0" width="120.0" height="20.0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<line x1="420.0" y1="116.0" x2="486.0" y2="136.0" stroke="#059669" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="380.0" y="192.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mouth (face)</text>
+<text x="540.0" y="192.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mouth (river)</text>
+<text x="470.0" y="218.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">both are openings</text>
+</svg>

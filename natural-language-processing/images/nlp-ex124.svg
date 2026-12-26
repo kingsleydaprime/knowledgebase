@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>The bird wins</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="96.0" y1="106.0" x2="92.0" y2="140.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="108.0" y1="106.0" x2="106.0" y2="140.0" stroke="#1f2933" stroke-width="2.4"/>
+<ellipse cx="100" cy="90" rx="30" ry="17" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 122 82 Q 148 76 134 44" stroke="#1f2933" stroke-width="4" fill="none"/>
+<circle cx="134.0" cy="40.0" r="8" fill="#dc2626" stroke="#1f2933" stroke-width="2"/>
+<path d="M 141.0 37.0 L 162.0 42.0 L 141.0 44.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 78 86 Q 98 104 116 86" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 20 160 q 20 -12 40 0 t 40 0 t 40 0 t 40 0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="100.0" y="198.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flew over the water</text>
+<text x="266.0" y="85.0" font-size="16" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">bird</text>
+<rect x="276.0" y="60.0" width="250.0" height="40.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="534.0" y="85.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.02</text>
+<text x="266.0" y="151.0" font-size="16" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">machine</text>
+<rect x="276.0" y="126.0" width="12.0" height="40.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="296.0" y="151.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.00096</text>
+</svg>

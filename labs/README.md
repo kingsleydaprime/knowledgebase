@@ -192,6 +192,13 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[natural-language-processing/03-stop-words-stemming-and-lemmatisation\|Stop Words, Stemming and Lemmatisation]] | save `stem.py` from the lesson, then `python3 stem.py`; compare the eleven stems, then remove its Not run yet line | only Python |
 | [[natural-language-processing/04-part-of-speech-tagging-1\|Part-of-Speech Tagging 1: Tags and the Most-Frequent-Tag Tagger]] | save `tagger.py` from the lesson, then `python3 tagger.py`; look for `4 of 6 right: 66.7%`, then remove its Not run yet line | only Python |
 | [[natural-language-processing/05-part-of-speech-tagging-2\|Part-of-Speech Tagging 2: Hidden Markov Models and Viterbi]] | save `viterbi.py` from the lesson, then `python3 viterbi.py`; look for `V D N 0.000400` and `N V N 0.000045`, then remove its Not run yet line | only Python |
+| [[natural-language-processing/06-named-entity-recognition\|Named Entity Recognition]] | save `ner.py` from the lesson, then `python3 ner.py`; compare the seven tags and look for `F1 0.667`, then remove its Not run yet line | only Python |
+| [[natural-language-processing/07-n-gram-language-models\|N-gram Language Models]] | save `ngram.py` from the lesson, then `python3 ngram.py`; look for 0.50, 0.150, 0.050, 0.000 and `i want jollof rice`, then remove its Not run yet line | only Python |
+| [[natural-language-processing/08-evaluating-language-models\|Evaluating Language Models]] | save `perplexity.py` from the lesson, then `python3 perplexity.py`; look for 10.00, 2.11, inf and 4.00, then remove its Not run yet line | only Python |
+| [[natural-language-processing/09-smoothing\|Smoothing]] | save `smooth.py` from the lesson, then `python3 smooth.py`; compare V = 8, the two rows of four numbers, and look for 4.43, then remove its Not run yet line | only Python |
+| [[natural-language-processing/10-parsing-1\|Parsing 1: Grammars and Constituency Trees]] | save `cky.py` from the lesson, then `python3 cky.py`; look for 1, 0, 2 and 5 trees, then remove its Not run yet line | only Python |
+| [[natural-language-processing/11-parsing-2\|Parsing 2: Dependency Trees]] | save `arrows.py` from the lesson, then `python3 arrows.py`; compare the eight moves with the table, then remove its Not run yet line | only Python |
+| [[natural-language-processing/12-word-senses-and-disambiguation\|Word Senses and Disambiguation]] | save `lesk.py` from the lesson, then `python3 lesk.py`; look for money, river, money and the overlaps 2, 1, 0, then remove its Not run yet line | only Python |
 
 ## Live runs still to do
 

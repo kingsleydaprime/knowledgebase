@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img">
+<title>Holes and small bars</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="16.0" y1="188.0" x2="46.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="31.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<line x1="52.0" y1="188.0" x2="82.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="67.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you</text>
+<rect x="88.0" y="50.0" width="30.0" height="140.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="103.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">want</text>
+<line x1="124.0" y1="188.0" x2="154.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="139.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eat</text>
+<line x1="160.0" y1="188.0" x2="190.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="175.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">jollof</text>
+<line x1="196.0" y1="188.0" x2="226.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="211.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<line x1="232.0" y1="188.0" x2="262.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="247.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">beans</text>
+<line x1="268.0" y1="188.0" x2="298.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<text x="283.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">end</text>
+<line x1="10.0" y1="190.0" x2="304.0" y2="190.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="346.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="361.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<rect x="382.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="397.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you</text>
+<rect x="418.0" y="139.1" width="30.0" height="50.9" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="433.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">want</text>
+<rect x="454.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="469.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eat</text>
+<rect x="490.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="505.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">jollof</text>
+<rect x="526.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="541.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<rect x="562.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="577.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">beans</text>
+<rect x="598.0" y="177.3" width="30.0" height="12.7" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="613.0" y="208.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">end</text>
+<line x1="340.0" y1="190.0" x2="634.0" y2="190.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="306.0" y1="120.0" x2="336.0" y2="120.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 325.9 124.3 L 336.0 120.0 L 325.9 115.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="160.0" y="26.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before: one tower, seven holes</text>
+<text x="484.0" y="26.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after: no holes</text>
+<text x="320.0" y="232.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">which word comes after i?</text>
+</svg>

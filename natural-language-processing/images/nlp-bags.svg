@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Two bags of clue words</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 110 78 Q 10 250 160 250 Q 310 250 210 78 Z" stroke="#1f2933" stroke-width="2.4" fill="#dbeafe"/>
+<line x1="104.0" y1="78.0" x2="216.0" y2="78.0" stroke="#1f2933" stroke-width="5"/>
+<text x="160.0" y="60.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">crane: bird</text>
+<text x="160.0" y="108.0" font-size="16.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flew × 4</text>
+<text x="130.0" y="138.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water × 3</text>
+<text x="204.0" y="166.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wings × 1</text>
+<text x="124.0" y="194.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nest × 1</text>
+<text x="200.0" y="218.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tree × 1</text>
+<path d="M 430 78 Q 330 250 480 250 Q 630 250 530 78 Z" stroke="#1f2933" stroke-width="2.4" fill="#fde68a"/>
+<line x1="424.0" y1="78.0" x2="536.0" y2="78.0" stroke="#1f2933" stroke-width="5"/>
+<text x="480.0" y="60.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">crane: machine</text>
+<text x="480.0" y="108.0" font-size="16.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lifted × 4</text>
+<text x="450.0" y="138.0" font-size="17.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">heavy × 5</text>
+<text x="524.0" y="166.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">steel × 3</text>
+<text x="444.0" y="194.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">driver × 2</text>
+<text x="520.0" y="218.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">road × 1</text>
+</svg>

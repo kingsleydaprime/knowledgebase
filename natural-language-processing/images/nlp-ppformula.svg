@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="600" height="170" role="img">
+<title>Turn it round, then share it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="54.0" width="130.0" height="50.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="79.0" y="84.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P = 1/16</text>
+<text x="79.0" y="130.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a small probability</text>
+<rect x="234.0" y="54.0" width="110.0" height="50.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="289.0" y="84.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">16</text>
+<text x="289.0" y="130.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a big puzzle</text>
+<rect x="434.0" y="54.0" width="150.0" height="50.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="509.0" y="84.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 for each word</text>
+<text x="509.0" y="130.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the perplexity</text>
+<line x1="148.0" y1="79.0" x2="228.0" y2="79.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 217.9 83.3 L 228.0 79.0 L 217.9 74.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="188.0" y="28.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one divided</text>
+<text x="188.0" y="46.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">by P</text>
+<line x1="348.0" y1="79.0" x2="428.0" y2="79.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 417.9 83.3 L 428.0 79.0 L 417.9 74.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="388.0" y="28.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fourth root</text>
+<text x="388.0" y="46.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(N = 4)</text>
+<text x="509.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 × 2 × 2 × 2 = 16</text>
+</svg>

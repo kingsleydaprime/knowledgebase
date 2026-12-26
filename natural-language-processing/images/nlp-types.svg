@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img">
+<title>Person, place and organisation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="10.0" width="180.0" height="160.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="105.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">PER</text>
+<text x="105.0" y="156.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada Obi</text>
+<rect x="210.0" y="10.0" width="180.0" height="160.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="300.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">LOC</text>
+<text x="300.0" y="156.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">River Niger</text>
+<rect x="405.0" y="10.0" width="180.0" height="160.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="495.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ORG</text>
+<text x="495.0" y="156.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">First Bank</text>
+<circle cx="105.0" cy="72.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 85 120 Q 105 74 125 120 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<path d="M 230 112 q 20 -34 40 -14 t 40 -14 t 50 -18" stroke="#2563eb" stroke-width="12" fill="none"/>
+<path d="M 240.0 72.0 L 258.0 48.0 L 276.0 72.0 Z" fill="#059669" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 445.0 78.0 L 495.0 48.0 L 545.0 78.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="450.0" y="78.0" width="90.0" height="46.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="462.0" y="84.0" width="8.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="482.0" y="84.0" width="8.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="502.0" y="84.0" width="8.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="522.0" y="84.0" width="8.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+</svg>

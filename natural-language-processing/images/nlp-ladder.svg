@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img">
+<title>From easy to good</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="182.0" width="118.0" height="44.0" fill="#fee2e2" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="74.0" y="209.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">add-one</text>
+<rect x="138.0" y="146.0" width="118.0" height="80.0" fill="#ffedd5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="197.0" y="173.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">add-k</text>
+<rect x="261.0" y="110.0" width="118.0" height="116.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="320.0" y="137.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">backoff</text>
+<rect x="384.0" y="74.0" width="118.0" height="152.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="443.0" y="101.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">interpolation</text>
+<rect x="507.0" y="38.0" width="118.0" height="188.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="566.0" y="65.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Kneser-Ney</text>
+<text x="20.0" y="40.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">better for n-grams</text>
+<line x1="160.0" y1="36.0" x2="250.0" y2="20.0" stroke="#059669" stroke-width="3"/>
+<path d="M 240.8 26.0 L 250.0 20.0 L 239.3 17.6" stroke="#059669" stroke-width="3" fill="none"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
+<title>Stack, buffer and three moves</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="130.0" width="110.0" height="36.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="95.0" y="153.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="40.0" y="90.0" width="110.0" height="36.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="95.0" y="113.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<rect x="40.0" y="50.0" width="110.0" height="36.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="95.0" y="73.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<path d="M 30 40 V 172 H 160 V 40" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="95.0" y="198.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stack</text>
+<rect x="250.0" y="90.0" width="90.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="295.0" y="115.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<path d="M 240 80 H 350 M 240 140 H 350" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="295.0" y="168.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">buffer</text>
+<path d="M 246 100 Q 200 30 150 28" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="158.0" y1="29.0" x2="112.0" y2="34.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 121.6 28.6 L 112.0 34.0 L 122.5 37.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="222.0" y="30.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Shift</text>
+<rect x="400.0" y="40.0" width="224.0" height="56.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="512.0" y="63.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Left</text>
+<text x="512.0" y="85.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">top → the one below</text>
+<rect x="400.0" y="110.0" width="224.0" height="56.0" fill="#ede9fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="512.0" y="133.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Right</text>
+<text x="512.0" y="155.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the one below → top</text>
+<text x="512.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and the dependent goes away</text>
+</svg>

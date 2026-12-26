@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>The stack after every move</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="10.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="22.0" y="32.0" font-size="15.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1. Shift</text>
+<rect x="22.0" y="128.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="59.0" y="145.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="22.0" y="100.0" width="74.0" height="25.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="59.0" y="117.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<rect x="189.0" y="10.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="199.0" y="32.0" font-size="15.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2. Shift</text>
+<rect x="199.0" y="128.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="236.0" y="145.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="199.0" y="100.0" width="74.0" height="25.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="236.0" y="117.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<rect x="199.0" y="72.0" width="74.0" height="25.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="236.0" y="89.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<rect x="366.0" y="10.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="376.0" y="32.0" font-size="15.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3. Left</text>
+<rect x="376.0" y="128.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="413.0" y="145.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="376.0" y="100.0" width="74.0" height="25.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="413.0" y="117.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<text x="492.0" y="102.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<line x1="492.0" y1="108.0" x2="492.0" y2="126.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 487.7 115.9 L 492.0 126.0 L 496.3 115.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="492.0" y="142.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<rect x="543.0" y="10.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="553.0" y="32.0" font-size="15.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4. Shift</text>
+<rect x="553.0" y="128.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="590.0" y="145.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="553.0" y="100.0" width="74.0" height="25.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="590.0" y="117.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<rect x="553.0" y="72.0" width="74.0" height="25.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="590.0" y="89.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="12.0" y="170.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="22.0" y="192.0" font-size="15.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5. Shift</text>
+<rect x="22.0" y="288.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="59.0" y="305.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="22.0" y="260.0" width="74.0" height="25.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="59.0" y="277.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<rect x="22.0" y="232.0" width="74.0" height="25.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="59.0" y="249.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="22.0" y="204.0" width="74.0" height="25.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="59.0" y="221.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<rect x="189.0" y="170.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="199.0" y="192.0" font-size="15.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6. Left</text>
+<rect x="199.0" y="288.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="236.0" y="305.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="199.0" y="260.0" width="74.0" height="25.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="236.0" y="277.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<rect x="199.0" y="232.0" width="74.0" height="25.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="236.0" y="249.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<text x="315.0" y="262.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<line x1="315.0" y1="268.0" x2="315.0" y2="286.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 310.7 275.9 L 315.0 286.0 L 319.3 275.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="315.0" y="302.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="366.0" y="170.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="376.0" y="192.0" font-size="15.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">7. Right</text>
+<rect x="376.0" y="288.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="413.0" y="305.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<rect x="376.0" y="260.0" width="74.0" height="25.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="413.0" y="277.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<text x="492.0" y="262.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<line x1="492.0" y1="268.0" x2="492.0" y2="286.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 487.7 275.9 L 492.0 286.0 L 496.3 275.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="492.0" y="302.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<rect x="543.0" y="170.0" width="166.0" height="150.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.6" fill-opacity="1"/>
+<text x="553.0" y="192.0" font-size="15.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8. Right</text>
+<rect x="553.0" y="288.0" width="74.0" height="25.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="590.0" y="305.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<text x="669.0" y="262.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<line x1="669.0" y1="268.0" x2="669.0" y2="286.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 664.7 275.9 L 669.0 286.0 L 673.3 275.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="669.0" y="302.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+</svg>

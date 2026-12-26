@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img">
+<title>One word, two meanings</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="245.0" y="76.0" width="110.0" height="46.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="104.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bank</text>
+<line x1="240.0" y1="99.0" x2="178.0" y2="99.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 188.1 94.7 L 178.0 99.0 L 188.1 103.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="360.0" y1="99.0" x2="418.0" y2="99.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 407.9 103.3 L 418.0 99.0 L 407.9 94.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 45.0 76.0 L 105.0 40.0 L 165.0 76.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="51.0" y="76.0" width="108.0" height="60.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="105.0" y="67.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">BANK</text>
+<rect x="65.0" y="84.0" width="9.0" height="52.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="89.0" y="84.0" width="9.0" height="52.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="113.0" y="84.0" width="9.0" height="52.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="137.0" y="84.0" width="9.0" height="52.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="105.0" cy="154.0" r="11" fill="#facc15" stroke="#1f2933" stroke-width="2"/>
+<text x="105.0" y="159.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦</text>
+<text x="105.0" y="190.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the money sense</text>
+<path d="M 425 132 V 92 H 491 Q 519 96 529 132 Z" stroke="#1f2933" stroke-width="2" fill="#dcfce7"/>
+<path d="M 519 110 q 9 -8 18 0 t 18 0 t 18 0 t 18 0 V 132 H 529 Z" stroke="#2563eb" stroke-width="2.4" fill="#bfdbfe"/>
+<text x="457.0" y="118.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bank</text>
+<line x1="462.0" y1="92.0" x2="462.0" y2="62.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="462.0" cy="54.0" r="9" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 464 72 L 530 48 V 100" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="500.0" y="190.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the river sense</text>
+</svg>

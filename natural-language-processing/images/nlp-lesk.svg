@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" role="img">
+<title>Count the shared words</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="220" cy="130" rx="150" ry="88" fill="#dbeafe" fill-opacity="0.55" stroke="#1f2933" stroke-width="2.2"/>
+<text x="160.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the context</text>
+<ellipse cx="380" cy="130" rx="150" ry="88" fill="#fde68a" fill-opacity="0.55" stroke="#1f2933" stroke-width="2.2"/>
+<text x="440.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the entry</text>
+<text x="140.0" y="136.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">farmers</text>
+<text x="300.0" y="118.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lends</text>
+<text x="300.0" y="148.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">money</text>
+<text x="456.0" y="94.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">place</text>
+<text x="456.0" y="122.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">keeps</text>
+<text x="456.0" y="150.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">people</text>
+<text x="456.0" y="178.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">went, save</text>
+<text x="300.0" y="234.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">overlap: 2</text>
+</svg>

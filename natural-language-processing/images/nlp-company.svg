@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img">
+<title>One boss for everybody</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="130.0" y1="60.0" x2="80.0" y2="102.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 85.0 92.2 L 80.0 102.0 L 90.5 98.8" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="170.0" y1="60.0" x2="220.0" y2="102.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 209.5 98.8 L 220.0 102.0 L 215.0 92.2" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="80.0" y1="145.0" x2="80.0" y2="187.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 75.7 176.9 L 80.0 187.0 L 84.3 176.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="220.0" y1="145.0" x2="220.0" y2="187.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 215.7 176.9 L 220.0 187.0 L 224.3 176.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="102.0" y="20.0" width="96.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="150.0" y="45.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">boss</text>
+<rect x="32.0" y="105.0" width="96.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="80.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">transport</text>
+<rect x="172.0" y="105.0" width="96.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="220.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">kitchen</text>
+<rect x="32.0" y="190.0" width="96.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="80.0" y="215.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">driver</text>
+<rect x="172.0" y="190.0" width="96.0" height="40.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="220.0" y="215.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cleaner</text>
+<line x1="430.0" y1="60.0" x2="380.0" y2="102.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 385.0 92.2 L 380.0 102.0 L 390.5 98.8" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="470.0" y1="60.0" x2="520.0" y2="102.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 509.5 98.8 L 520.0 102.0 L 515.0 92.2" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="380.0" y1="145.0" x2="380.0" y2="187.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 375.7 176.9 L 380.0 187.0 L 384.3 176.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="520.0" y1="145.0" x2="520.0" y2="187.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 515.7 176.9 L 520.0 187.0 L 524.3 176.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<rect x="402.0" y="20.0" width="96.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="450.0" y="45.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">washed</text>
+<rect x="332.0" y="105.0" width="96.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="380.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cook</text>
+<rect x="472.0" y="105.0" width="96.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="520.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pot</text>
+<rect x="332.0" y="190.0" width="96.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="380.0" y="215.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="472.0" y="190.0" width="96.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="520.0" y="215.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<line x1="300.0" y1="14.0" x2="300.0" y2="236.0" stroke="#cbd5e1" stroke-width="2"/>
+</svg>

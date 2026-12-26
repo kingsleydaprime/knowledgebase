@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>One sense comes out</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.9" y="20.0" width="41.9" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="91.9" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="119.8" y="20.0" width="51.2" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="145.4" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">boys</text>
+<rect x="178.0" y="20.0" width="69.8" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="212.9" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fished</text>
+<rect x="254.8" y="20.0" width="51.2" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="280.4" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">from</text>
+<rect x="313.0" y="20.0" width="41.9" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="333.9" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="361.9" y="20.0" width="51.2" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="387.5" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bank</text>
+<rect x="420.1" y="20.0" width="32.6" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="436.4" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">of</text>
+<rect x="459.7" y="20.0" width="41.9" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="480.6" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<rect x="508.6" y="20.0" width="60.5" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="538.8" y="42.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">river</text>
+<text x="120.0" y="82.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">white: the context</text>
+<text x="520.0" y="82.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yellow: the target word</text>
+<line x1="320.0" y1="60.0" x2="320.0" y2="100.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 315.7 89.9 L 320.0 100.0 L 324.3 89.9" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="220.0" y="106.0" width="200.0" height="66.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="320.0" y="133.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bank₁: money</text>
+<text x="320.0" y="154.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bank₂: river</text>
+<line x1="426.0" y1="139.0" x2="480.0" y2="139.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 469.9 143.3 L 480.0 139.0 L 469.9 134.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="486.0" y="116.0" width="110.0" height="46.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="541.0" y="144.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bank₂</text>
+<text x="206.0" y="144.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">the list of senses</text>
+</svg>

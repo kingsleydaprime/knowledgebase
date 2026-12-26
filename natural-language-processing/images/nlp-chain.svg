@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" role="img">
+<title>Each word looks back at all the others</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="90.0" width="100.0" height="44.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="110.0" y="117.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<text x="110.0" y="164.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P(i)</text>
+<rect x="250.0" y="90.0" width="100.0" height="44.0" fill="#ede9fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="117.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">want</text>
+<text x="300.0" y="164.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P(want | i)</text>
+<path d="M 288 86 Q 205.0 36 132 82" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<line x1="137.0" y1="77.0" x2="130.0" y2="86.0" stroke="#d97706" stroke-width="2.2"/>
+<path d="M 132.8 75.4 L 130.0 86.0 L 139.6 80.6" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<rect x="440.0" y="90.0" width="100.0" height="44.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="490.0" y="117.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rice</text>
+<text x="490.0" y="164.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P(rice | i want)</text>
+<path d="M 478 86 Q 300.0 -16 132 82" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<line x1="137.0" y1="77.0" x2="130.0" y2="86.0" stroke="#d97706" stroke-width="2.2"/>
+<path d="M 132.8 75.4 L 130.0 86.0 L 139.6 80.6" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<path d="M 492 86 Q 395.0 36 322 82" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<line x1="327.0" y1="77.0" x2="320.0" y2="86.0" stroke="#d97706" stroke-width="2.2"/>
+<path d="M 322.8 75.4 L 320.0 86.0 L 329.6 80.6" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<text x="205.0" y="170.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">×</text>
+<text x="395.0" y="170.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">×</text>
+</svg>

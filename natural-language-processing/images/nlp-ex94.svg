@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>Three sizes of spoon</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="176.0" x2="290.0" y2="176.0" stroke="#1f2933" stroke-width="2"/>
+<text x="170.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">want after i</text>
+<rect x="70.0" y="60.0" width="54.0" height="116.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="97.0" y="52.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="97.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">none</text>
+<rect x="142.0" y="81.4" width="54.0" height="94.6" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="169.0" y="73.4" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.816</text>
+<text x="169.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k = 0.1</text>
+<rect x="214.0" y="133.8" width="54.0" height="42.2" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="241.0" y="125.8" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.364</text>
+<text x="241.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k = 1</text>
+<line x1="330.0" y1="176.0" x2="570.0" y2="176.0" stroke="#1f2933" stroke-width="2"/>
+<text x="450.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">eat after i</text>
+<rect x="350.0" y="176.0" width="54.0" height="0.5" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="377.0" y="168.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0</text>
+<text x="377.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">none</text>
+<rect x="422.0" y="172.9" width="54.0" height="3.1" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="449.0" y="164.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.026</text>
+<text x="449.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k = 0.1</text>
+<rect x="494.0" y="165.5" width="54.0" height="10.5" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="521.0" y="157.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.091</text>
+<text x="521.0" y="198.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k = 1</text>
+</svg>

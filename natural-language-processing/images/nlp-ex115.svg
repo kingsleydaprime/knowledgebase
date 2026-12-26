@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>True arrows and found arrows</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="70.0" y="170.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<text x="170.0" y="170.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gave</text>
+<text x="270.0" y="170.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<text x="370.0" y="170.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">boy</text>
+<text x="470.0" y="170.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="570.0" y="170.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mango</text>
+<path d="M 162.0 150 V 128 Q 162.0 116 150.0 116 H 82.0 Q 70.0 116 70.0 128 V 144" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="70.0" y1="142.0" x2="70.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 65.7 139.9 L 70.0 150.0 L 74.3 139.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="90.0" y="108.0" width="52.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="116.0" y="121.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nsubj</text>
+<path d="M 362.0 150 V 128 Q 362.0 116 350.0 116 H 282.0 Q 270.0 116 270.0 128 V 144" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="270.0" y1="142.0" x2="270.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 265.7 139.9 L 270.0 150.0 L 274.3 139.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="298.8" y="108.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="316.0" y="121.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 184.0 150 V 94 Q 184.0 82 196.0 82 H 354.0 Q 366.0 82 366.0 94 V 144" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="366.0" y1="142.0" x2="366.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 361.7 139.9 L 366.0 150.0 L 370.3 139.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="253.4" y="74.0" width="43.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="87.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">iobj</text>
+<path d="M 562.0 150 V 128 Q 562.0 116 550.0 116 H 482.0 Q 470.0 116 470.0 128 V 144" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="470.0" y1="142.0" x2="470.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 465.7 139.9 L 470.0 150.0 L 474.3 139.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="498.8" y="108.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="516.0" y="121.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 178.0 150 V 60 Q 178.0 48 190.0 48 H 554.0 Q 566.0 48 566.0 60 V 144" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="566.0" y1="142.0" x2="566.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 561.7 139.9 L 566.0 150.0 L 570.3 139.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="354.8" y="40.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="372.0" y="53.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">obj</text>
+<path d="M 162.0 190 V 212 Q 162.0 224 150.0 224 H 82.0 Q 70.0 224 70.0 212 V 196" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="70.0" y1="198.0" x2="70.0" y2="190.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 74.3 200.1 L 70.0 190.0 L 65.7 200.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="90.0" y="216.0" width="52.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="116.0" y="229.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nsubj</text>
+<path d="M 362.0 190 V 212 Q 362.0 224 350.0 224 H 282.0 Q 270.0 224 270.0 212 V 196" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="270.0" y1="198.0" x2="270.0" y2="190.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 274.3 200.1 L 270.0 190.0 L 265.7 200.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="298.8" y="216.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="316.0" y="229.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 178.0 190 V 246 Q 178.0 258 190.0 258 H 354.0 Q 366.0 258 366.0 246 V 196" stroke="#d97706" stroke-width="3.4" fill="none"/>
+<line x1="366.0" y1="198.0" x2="366.0" y2="190.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 370.3 200.1 L 366.0 190.0 L 361.7 200.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<rect x="254.8" y="250.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="272.0" y="263.0" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">obj</text>
+<path d="M 562.0 190 V 212 Q 562.0 224 550.0 224 H 482.0 Q 470.0 224 470.0 212 V 196" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="470.0" y1="198.0" x2="470.0" y2="190.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 474.3 200.1 L 470.0 190.0 L 465.7 200.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="498.8" y="216.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="516.0" y="229.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 378.0 190 V 246 Q 378.0 258 390.0 258 H 554.0 Q 566.0 258 566.0 246 V 196" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<line x1="566.0" y1="198.0" x2="566.0" y2="190.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 570.3 200.1 L 566.0 190.0 L 561.7 200.1" stroke="#dc2626" stroke-width="3" fill="none"/>
+<rect x="450.4" y="250.0" width="43.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="472.0" y="263.0" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nmod</text>
+<text x="14.0" y="30.0" font-size="16" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">true</text>
+<text x="14.0" y="300.0" font-size="16" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the parser</text>
+<text x="460.0" y="316.0" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">red: wrong head</text>
+<text x="270.0" y="316.0" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">orange: wrong label</text>
+</svg>

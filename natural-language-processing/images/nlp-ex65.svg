@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img">
+<title>True names and found names</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="8.0" y="45.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">true</text>
+<text x="8.0" y="155.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">found</text>
+<rect x="62.0" y="22.0" width="112.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="118.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada Obi</text>
+<rect x="182.0" y="22.0" width="112.0" height="36.0" fill="#ffedd5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="238.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">First Bank</text>
+<rect x="310.0" y="22.0" width="112.0" height="36.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="366.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Port Harcourt</text>
+<rect x="530.0" y="22.0" width="84.0" height="36.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="572.0" y="45.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Kano</text>
+<rect x="88.0" y="132.0" width="60.0" height="36.0" fill="#dbeafe" stroke="#dc2626" stroke-width="1.8" fill-opacity="1"/>
+<text x="118.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<line x1="109.0" y1="86.0" x2="127.0" y2="104.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="109.0" y1="104.0" x2="127.0" y2="86.0" stroke="#dc2626" stroke-width="3.5"/>
+<rect x="182.0" y="132.0" width="112.0" height="36.0" fill="#ffedd5" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="238.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">First Bank</text>
+<line x1="238.0" y1="62.0" x2="238.0" y2="128.0" stroke="#059669" stroke-width="4"/>
+<rect x="310.0" y="132.0" width="112.0" height="36.0" fill="#dcfce7" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="366.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Port Harcourt</text>
+<line x1="366.0" y1="62.0" x2="366.0" y2="128.0" stroke="#059669" stroke-width="4"/>
+<rect x="447.0" y="132.0" width="62.0" height="36.0" fill="#dbeafe" stroke="#dc2626" stroke-width="1.8" fill-opacity="1"/>
+<text x="478.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fish</text>
+<line x1="469.0" y1="101.0" x2="487.0" y2="119.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="469.0" y1="119.0" x2="487.0" y2="101.0" stroke="#dc2626" stroke-width="3.5"/>
+<rect x="530.0" y="132.0" width="84.0" height="36.0" fill="#dcfce7" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="572.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Kano</text>
+<line x1="572.0" y1="62.0" x2="572.0" y2="128.0" stroke="#059669" stroke-width="4"/>
+</svg>

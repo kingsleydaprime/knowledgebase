@@ -20,22 +20,22 @@ It builds on [[machine-learning/index|Machine Learning]].
 
 - [[natural-language-processing/04-part-of-speech-tagging-1|04 — Part-of-Speech Tagging 1: Tags and the Most-Frequent-Tag Tagger]]: labelling each word as a noun, verb and so on, with a tagger that only counts.
 - [[natural-language-processing/05-part-of-speech-tagging-2|05 — Part-of-Speech Tagging 2: Hidden Markov Models and Viterbi]]: using the tag before as a clue, and finding the best tags for a whole sentence.
-- [[natural-language-processing/06-named-entity-recognition|06 — Named Entity Recognition]]: finding names of people, places and organisations. *Coming soon.*
+- [[natural-language-processing/06-named-entity-recognition|06 — Named Entity Recognition]]: finding the names of people, places and organisations, with BIO tags, and scoring the finder with F1.
 
 ### Part 3: language models
 
-- [[natural-language-processing/07-n-gram-language-models|07 — N-gram Language Models]]: predicting the next word from the last few. *Coming soon.*
-- [[natural-language-processing/08-evaluating-language-models|08 — Evaluating Language Models]]: perplexity, and testing a model fairly. *Coming soon.*
-- [[natural-language-processing/09-smoothing|09 — Smoothing]]: giving unseen word sequences a chance. *Coming soon.*
+- [[natural-language-processing/07-n-gram-language-models|07 — N-gram Language Models]]: predicting the next word from the last one or two, by counting, and scoring whole sentences.
+- [[natural-language-processing/08-evaluating-language-models|08 — Evaluating Language Models]]: testing a model fairly on new text, and perplexity: how puzzled the model was at each word.
+- [[natural-language-processing/09-smoothing|09 — Smoothing]]: giving word pairs that were never seen a small chance: add-one, add-k, backoff and interpolation.
 
 ### Part 4: the shape of a sentence
 
-- [[natural-language-processing/10-parsing-1|10 — Parsing 1: Grammars and Constituency Trees]]: splitting a sentence into phrases with a context-free grammar. *Coming soon.*
-- [[natural-language-processing/11-parsing-2|11 — Parsing 2: Dependency Trees]]: joining each word to the word it belongs to. *Coming soon.*
+- [[natural-language-processing/10-parsing-1|10 — Parsing 1: Grammars and Constituency Trees]]: splitting a sentence into phrases with a context-free grammar, choosing between two trees, and the CKY table.
+- [[natural-language-processing/11-parsing-2|11 — Parsing 2: Dependency Trees]]: joining each word to the word it belongs to, a parser with three moves, and scoring it with UAS and LAS.
 
 ### Part 5: meaning
 
-- [[natural-language-processing/12-word-senses-and-disambiguation|12 — Word Senses and Disambiguation]]: words with many meanings, and picking the right one. *Coming soon.*
+- [[natural-language-processing/12-word-senses-and-disambiguation|12 — Word Senses and Disambiguation]]: words with many meanings, and picking the right one with a dictionary (Lesk) or by counting (naive Bayes).
 - [[natural-language-processing/13-word-similarity|13 — Word Similarity]]: measuring how alike two words are, and word embeddings. *Coming soon.*
 - [[natural-language-processing/14-sentiment-and-emotion|14 — Sentiment and Emotion]]: sentiment analysis and emotion detection. *Coming soon.*
 - [[natural-language-processing/15-topic-modelling|15 — Topic Modelling]]: finding the topics in a pile of documents. *Coming soon.*
@@ -53,4 +53,4 @@ It builds on [[machine-learning/index|Machine Learning]].
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from LAG-SSG 563 that nothing in the vault taught yet. Lessons 02 to 05 are written (2026-12-26); the others are still stubs. The two parsing lessons and the second tagging lesson were added on 2026-12-26.
+Planned on 2026-12-17 to cover topics from LAG-SSG 563 that nothing in the vault taught yet. Lessons 02 to 12 are written (2026-12-26); the others are still stubs. The two parsing lessons and the second tagging lesson were added on 2026-12-26.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>A spoon from every plate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="172.0" width="380.0" height="12.0" fill="#b45309" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="80.0" cy="74.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 60 122 Q 80 76 100 122 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<ellipse cx="80" cy="150" rx="44" ry="18.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<ellipse cx="80" cy="150" rx="28.0" ry="10.6" fill="#f59e0b" stroke="#1f2933" stroke-width="1.4"/>
+<path d="M 102 132 Q 300.0 -10.0 508 128" stroke="#d97706" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<circle cx="210.0" cy="74.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 190 122 Q 210 76 230 122 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<ellipse cx="210" cy="150" rx="44" ry="18.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<ellipse cx="210" cy="150" rx="28.0" ry="10.6" fill="#f59e0b" stroke="#1f2933" stroke-width="1.4"/>
+<path d="M 232 132 Q 365.0 16.0 508 128" stroke="#d97706" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<circle cx="340.0" cy="74.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 320 122 Q 340 76 360 122 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<ellipse cx="340" cy="150" rx="44" ry="18.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<ellipse cx="340" cy="150" rx="28.0" ry="10.6" fill="#f59e0b" stroke="#1f2933" stroke-width="1.4"/>
+<path d="M 362 132 Q 430.0 42.0 508 128" stroke="#d97706" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<line x1="500.0" y1="116.0" x2="510.0" y2="130.0" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 500.6 124.2 L 510.0 130.0 L 507.6 119.3" stroke="#d97706" stroke-width="2.6" fill="none"/>
+<rect x="478.0" y="172.0" width="104.0" height="12.0" fill="#b45309" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<ellipse cx="530" cy="150" rx="44" ry="18.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<ellipse cx="530" cy="150" rx="19.5" ry="7.4" fill="#f59e0b" stroke="#1f2933" stroke-width="1.4"/>
+<circle cx="566.0" cy="74.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 546 122 Q 566 76 586 122 Z" stroke="#1f2933" stroke-width="2" fill="#dcfce7"/>
+<text x="210.0" y="212.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the pairs that we have seen</text>
+<text x="530.0" y="212.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the visitor</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" role="img">
+<title>Who has the torch?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 114.0 68.0 L 212.0 44.0 L 212.0 104.0 L 114.0 80.0 Z" fill="#fef9c3" stroke="none" stroke-width="0" fill-opacity="1"/>
+<rect x="92.0" y="70.0" width="16.0" height="9.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 108.0 70.0 L 116.0 65.0 L 116.0 84.0 L 108.0 79.0 Z" fill="#dc2626" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="70.0" cy="54.0" r="13.0" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 53.0 100.0 Q 70 58.0 87.0 100.0 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<text x="70.0" y="118.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the boy</text>
+<circle cx="232.0" cy="54.0" r="13.0" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 215.0 100.0 Q 232 58.0 249.0 100.0 Z" stroke="#1f2933" stroke-width="2" fill="#dcfce7"/>
+<text x="232.0" y="118.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the man</text>
+<text x="150.0" y="170.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the boy has it</text>
+<text x="150.0" y="194.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">he sees with the torch</text>
+<line x1="300.0" y1="16.0" x2="300.0" y2="204.0" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="392.0" y1="50.0" x2="498.0" y2="50.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="370.0" cy="54.0" r="13.0" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 353.0 100.0 Q 370 58.0 387.0 100.0 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<text x="370.0" y="118.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the boy</text>
+<circle cx="520.0" cy="54.0" r="13.0" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 503.0 100.0 Q 520 58.0 537.0 100.0 Z" stroke="#1f2933" stroke-width="2" fill="#dcfce7"/>
+<text x="520.0" y="118.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the man</text>
+<rect x="540.0" y="72.0" width="16.0" height="9.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 556.0 72.0 L 564.0 67.0 L 564.0 86.0 L 556.0 81.0 Z" fill="#dc2626" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="450.0" y="170.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the man has it</text>
+<text x="450.0" y="194.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the boy sees that man</text>
+</svg>

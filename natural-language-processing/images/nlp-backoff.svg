@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>Two ways to use the unigram</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="145.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">backoff</text>
+<text x="450.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">interpolation</text>
+<line x1="300.0" y1="16.0" x2="300.0" y2="214.0" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="20.0" y="46.0" width="110.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="75.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bigram</text>
+<line x1="151.0" y1="56.0" x2="169.0" y2="74.0" stroke="#dc2626" stroke-width="3.5"/>
+<line x1="151.0" y1="74.0" x2="169.0" y2="56.0" stroke="#dc2626" stroke-width="3.5"/>
+<text x="180.0" y="70.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">never seen</text>
+<line x1="75.0" y1="88.0" x2="75.0" y2="146.0" stroke="#d97706" stroke-width="3.4"/>
+<path d="M 70.7 135.9 L 75.0 146.0 L 79.3 135.9" stroke="#d97706" stroke-width="3.4" fill="none"/>
+<text x="90.0" y="122.0" font-size="14.5" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">step back</text>
+<rect x="20.0" y="152.0" width="110.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="75.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">unigram</text>
+<path d="M 151 170 L 157 177 L 170 161" stroke="#059669" stroke-width="3.6" fill="none"/>
+<rect x="325.0" y="46.0" width="110.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="380.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bigram</text>
+<rect x="465.0" y="46.0" width="110.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="520.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">unigram</text>
+<line x1="380.0" y1="88.0" x2="430.0" y2="134.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 419.6 130.3 L 430.0 134.0 L 425.4 124.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<line x1="520.0" y1="88.0" x2="470.0" y2="134.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 474.6 124.0 L 470.0 134.0 L 480.4 130.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<rect x="395.0" y="140.0" width="110.0" height="50.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="450.0" y="170.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">both</text>
+</svg>

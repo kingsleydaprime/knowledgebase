@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="600" height="170" role="img">
+<title>Training, development, test</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="400.0" height="60.0" fill="#dcfce7" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="220.0" y="76.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">training set</text>
+<text x="220.0" y="128.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">count here</text>
+<rect x="420.0" y="40.0" width="80.0" height="60.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="460.0" y="76.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dev</text>
+<text x="452.0" y="150.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">try ideas here</text>
+<rect x="500.0" y="40.0" width="80.0" height="60.0" fill="#fee2e2" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="540.0" y="76.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">test</text>
+<text x="548.0" y="128.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">open once</text>
+<line x1="460.0" y1="103.0" x2="455.0" y2="134.0" stroke="#6b7280" stroke-width="1.6"/>
+<path d="M 532 28 v -7 a 8 8 0 0 1 16 0 v 7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<rect x="527.0" y="26.0" width="26.0" height="19.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+</svg>

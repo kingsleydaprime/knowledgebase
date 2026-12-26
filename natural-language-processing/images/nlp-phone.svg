@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img">
+<title>The keyboard guesses</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="170" y="8" width="260" height="234" rx="20" fill="#f8fafc" stroke="#1f2933" stroke-width="3"/>
+<rect x="188.0" y="30.0" width="224.0" height="44.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="202.0" y="58.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">good|</text>
+<rect x="188.0" y="86.0" width="72.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="224.0" y="108.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">night</text>
+<rect x="264.0" y="86.0" width="72.0" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="300.0" y="108.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">morning</text>
+<rect x="340.0" y="86.0" width="72.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="376.0" y="108.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">luck</text>
+<rect x="191.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="201.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">q</text>
+<rect x="213.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="223.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">w</text>
+<rect x="235.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="245.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">e</text>
+<rect x="257.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="267.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r</text>
+<rect x="279.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="289.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">t</text>
+<rect x="301.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="311.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">y</text>
+<rect x="323.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="333.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">u</text>
+<rect x="345.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="355.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<rect x="367.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="377.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">o</text>
+<rect x="389.5" y="134.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="399.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">p</text>
+<rect x="202.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="212.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<rect x="224.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="234.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">s</text>
+<rect x="246.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="256.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<rect x="268.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="278.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">f</text>
+<rect x="290.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="300.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">g</text>
+<rect x="312.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="322.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">h</text>
+<rect x="334.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="344.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">j</text>
+<rect x="356.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="366.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">k</text>
+<rect x="378.5" y="166.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="388.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">l</text>
+<rect x="224.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="234.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">z</text>
+<rect x="246.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="256.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<rect x="268.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="278.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">c</text>
+<rect x="290.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="300.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">v</text>
+<rect x="312.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="322.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">b</text>
+<rect x="334.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="344.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">n</text>
+<rect x="356.5" y="198.0" width="19.0" height="26.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2" fill-opacity="1"/>
+<text x="366.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<line x1="500.0" y1="103.0" x2="424.0" y2="103.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 434.1 98.7 L 424.0 103.0 L 434.1 107.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="510.0" y="98.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">its three</text>
+<text x="510.0" y="118.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">guesses</text>
+</svg>

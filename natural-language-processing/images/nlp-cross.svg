@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200" role="img">
+<title>Two arrows cross</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="54.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<text x="128.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">saw</text>
+<text x="202.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="276.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">goat</text>
+<text x="350.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yesterday</text>
+<text x="424.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">that</text>
+<text x="498.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wore</text>
+<text x="572.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="646.0" y="176.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hat</text>
+<path d="M 120.0 156 V 138 Q 120.0 126 108.0 126 H 66.0 Q 54.0 126 54.0 138 V 150" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="54.0" y1="148.0" x2="54.0" y2="156.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 49.7 145.9 L 54.0 156.0 L 58.3 145.9" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<path d="M 268.0 156 V 138 Q 268.0 126 256.0 126 H 214.0 Q 202.0 126 202.0 138 V 150" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="202.0" y1="148.0" x2="202.0" y2="156.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 197.7 145.9 L 202.0 156.0 L 206.3 145.9" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<path d="M 142.0 156 V 108 Q 142.0 96 154.0 96 H 260.0 Q 272.0 96 272.0 108 V 150" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="272.0" y1="148.0" x2="272.0" y2="156.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 267.7 145.9 L 272.0 156.0 L 276.3 145.9" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<path d="M 136.0 156 V 78 Q 136.0 66 148.0 66 H 338.0 Q 350.0 66 350.0 78 V 150" stroke="#2563eb" stroke-width="3.4" fill="none"/>
+<line x1="350.0" y1="148.0" x2="350.0" y2="156.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 345.7 145.9 L 350.0 156.0 L 354.3 145.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 490.0 156 V 138 Q 490.0 126 478.0 126 H 436.0 Q 424.0 126 424.0 138 V 150" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="424.0" y1="148.0" x2="424.0" y2="156.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 419.7 145.9 L 424.0 156.0 L 428.3 145.9" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<path d="M 284.0 156 V 108 Q 284.0 96 296.0 96 H 482.0 Q 494.0 96 494.0 108 V 150" stroke="#d97706" stroke-width="3.4" fill="none"/>
+<line x1="494.0" y1="148.0" x2="494.0" y2="156.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 489.7 145.9 L 494.0 156.0 L 498.3 145.9" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 638.0 156 V 138 Q 638.0 126 626.0 126 H 584.0 Q 572.0 126 572.0 138 V 150" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="572.0" y1="148.0" x2="572.0" y2="156.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 567.7 145.9 L 572.0 156.0 L 576.3 145.9" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<path d="M 506.0 156 V 108 Q 506.0 96 518.0 96 H 630.0 Q 642.0 96 642.0 108 V 150" stroke="#9ca3af" stroke-width="2" fill="none"/>
+<line x1="642.0" y1="148.0" x2="642.0" y2="156.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 637.7 145.9 L 642.0 156.0 L 646.3 145.9" stroke="#9ca3af" stroke-width="2" fill="none"/>
+</svg>

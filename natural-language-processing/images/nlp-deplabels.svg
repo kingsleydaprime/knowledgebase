@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" role="img">
+<title>Who did what to whom</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="65.0" y="196.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ada</text>
+<text x="167.0" y="196.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gave</text>
+<text x="269.0" y="196.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the</text>
+<text x="371.0" y="196.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">boy</text>
+<text x="473.0" y="196.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="575.0" y="196.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mango</text>
+<path d="M 159.0 176 V 148 Q 159.0 136 147.0 136 H 77.0 Q 65.0 136 65.0 148 V 170" stroke="#059669" stroke-width="3.4" fill="none"/>
+<line x1="65.0" y1="168.0" x2="65.0" y2="176.0" stroke="#059669" stroke-width="3"/>
+<path d="M 60.7 165.9 L 65.0 176.0 L 69.3 165.9" stroke="#059669" stroke-width="3" fill="none"/>
+<rect x="86.0" y="128.0" width="52.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="112.0" y="141.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nsubj</text>
+<line x1="167.0" y1="32.0" x2="167.0" y2="176.0" stroke="#1f2933" stroke-width="2.4"/>
+<path d="M 162.7 165.9 L 167.0 176.0 L 171.3 165.9" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="176.0" y="42.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">root</text>
+<path d="M 363.0 176 V 148 Q 363.0 136 351.0 136 H 281.0 Q 269.0 136 269.0 148 V 170" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="269.0" y1="168.0" x2="269.0" y2="176.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 264.7 165.9 L 269.0 176.0 L 273.3 165.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="298.8" y="128.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="316.0" y="141.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 181.0 176 V 108 Q 181.0 96 193.0 96 H 355.0 Q 367.0 96 367.0 108 V 170" stroke="#d97706" stroke-width="3.4" fill="none"/>
+<line x1="367.0" y1="168.0" x2="367.0" y2="176.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 362.7 165.9 L 367.0 176.0 L 371.3 165.9" stroke="#d97706" stroke-width="3" fill="none"/>
+<rect x="252.4" y="88.0" width="43.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="274.0" y="101.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">iobj</text>
+<path d="M 567.0 176 V 148 Q 567.0 136 555.0 136 H 485.0 Q 473.0 136 473.0 148 V 170" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="473.0" y1="168.0" x2="473.0" y2="176.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 468.7 165.9 L 473.0 176.0 L 477.3 165.9" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="502.8" y="128.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="520.0" y="141.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">det</text>
+<path d="M 175.0 176 V 68 Q 175.0 56 187.0 56 H 559.0 Q 571.0 56 571.0 68 V 170" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<line x1="571.0" y1="168.0" x2="571.0" y2="176.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 566.7 165.9 L 571.0 176.0 L 575.3 165.9" stroke="#dc2626" stroke-width="3" fill="none"/>
+<rect x="355.8" y="48.0" width="34.4" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="373.0" y="61.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">obj</text>
+</svg>
