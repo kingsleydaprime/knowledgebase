@@ -15,9 +15,9 @@ You have done it already: a map scratched in the sand, a face in the corner of a
 ### Part 1: shapes, and plenty of them
 
 - [[drawing/01-lines-and-shapes|01 — Lines and Shapes: Draw a Cup]]: a steady line, the squashed circle, and a cup built in four steps.
-- [[drawing/02-flat-shapes|02 — Flat Shapes]]: pages of squares, triangles and circles, and pictures built only from them. *Coming soon.*
-- [[drawing/03-solid-shapes-1|03 — Solid Shapes 1: Boxes]]: turning a square into a box, at every angle. *Coming soon.*
-- [[drawing/04-solid-shapes-2|04 — Solid Shapes 2: Tubes, Cones and Balls]]: the round solids, and everyday things joined from solid shapes. *Coming soon.*
+- [[drawing/02-flat-shapes|02 — Flat Shapes]]: pages of squares, triangles and circles, and pictures built only from them.
+- [[drawing/03-solid-shapes-1|03 — Solid Shapes 1: Boxes]]: turning a square into a box, at every angle.
+- [[drawing/04-solid-shapes-2|04 — Solid Shapes 2: Tubes, Cones and Balls]]: the round solids, and everyday things joined from solid shapes.
 
 ### Part 2: seeing and distance
 
@@ -63,4 +63,4 @@ You have done it already: a map scratched in the sand, a face in the corner of a
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 and 01. The others are stubs. Shapes, sizes and perspective are drawn by `scripts/diagrams/drawing_subject.py`. Shading, surfaces, hands and faces need photos of real pencil drawings, and no picture that teaches drawing is made by AI.
+Started on 2026-12-26 with lessons 00 to 04. The others are stubs. Shapes, sizes and perspective are drawn by `scripts/diagrams/drawing_subject.py`. Shading, surfaces, hands and faces need photos of real pencil drawings, and no picture that teaches drawing is made by AI.

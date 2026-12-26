@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>A box with its width, height and depth, and a face, an edge and a corner</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 70.0 90.0 L 132.0 42.0 L 262.0 42.0 L 200.0 90.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffedd5"/>
+<path d="M 200.0 90.0 L 262.0 42.0 L 262.0 172.0 L 200.0 220.0 Z" stroke="#1f2933" stroke-width="3" fill="#dcfce7"/>
+<rect x="70.0" y="90.0" width="130.0" height="130.0" fill="#dbeafe" stroke="#1f2933" stroke-width="3" fill-opacity="1"/>
+<text x="135.0" y="246.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">width</text>
+<text x="36.0" y="155.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">height</text>
+<text x="260.0" y="214.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">depth</text>
+<path d="M 400.0 90.0 L 462.0 42.0 L 592.0 42.0 L 530.0 90.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 530.0 90.0 L 592.0 42.0 L 592.0 172.0 L 530.0 220.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<rect x="400.0" y="90.0" width="130.0" height="130.0" fill="#dbeafe" stroke="#1f2933" stroke-width="3" fill-opacity="1"/>
+<text x="465.0" y="160.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">face</text>
+<line x1="530.0" y1="90.0" x2="530.0" y2="220.0" stroke="#d97706" stroke-width="5"/>
+<text x="506.0" y="206.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">edge</text>
+<circle cx="400.0" cy="90.0" r="8" fill="#059669" stroke="none"/>
+<text x="364.0" y="92.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">corner</text>
+</svg>

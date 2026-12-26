@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" role="img">
+<title>Four boxes with different sizes: a brick, a book, a fridge and a phone</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 55.1 183.6 L 134.6 163.8 L 134.6 137.3 L 55.1 157.1 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 35.4 166.2 L 55.1 183.6 L 55.1 157.1 L 35.4 139.7 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 55.1 157.1 L 134.6 137.3 L 114.9 119.9 L 35.4 139.7 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="85.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">brick</text>
+<path d="M 249.9 188.1 L 311.0 170.2 L 311.0 159.6 L 249.9 177.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 199.0 149.8 L 249.9 188.1 L 249.9 177.5 L 199.0 139.3 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 249.9 177.5 L 311.0 159.6 L 260.1 121.3 L 199.0 139.3 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="255.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">book</text>
+<path d="M 411.7 196.2 L 459.2 180.6 L 459.2 57.0 L 411.7 72.6 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 380.8 175.4 L 411.7 196.2 L 411.7 72.6 L 380.8 51.8 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 411.7 72.6 L 459.2 57.0 L 428.3 36.2 L 380.8 51.8 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="420.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fridge</text>
+<path d="M 531.0 168.9 L 561.0 179.9 L 561.0 175.5 L 531.0 164.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 561.0 179.9 L 609.0 151.1 L 609.0 146.6 L 561.0 175.5 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 531.0 164.5 L 561.0 175.5 L 609.0 146.6 L 579.0 135.7 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<text x="570.0" y="218.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">phone</text>
+</svg>

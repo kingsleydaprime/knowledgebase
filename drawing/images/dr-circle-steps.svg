@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" width="680" height="190" role="img">
+<title>A circle inside a square: it touches the middle of each side</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="25.0" width="100.0" height="100.0" fill="#ffffff" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="90.0" y="158.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. a light square</text>
+<rect x="205.0" y="25.0" width="100.0" height="100.0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.8" fill-opacity="1"/>
+<circle cx="255.0" cy="25.0" r="5" fill="#d97706" stroke="none"/>
+<circle cx="305.0" cy="75.0" r="5" fill="#d97706" stroke="none"/>
+<circle cx="255.0" cy="125.0" r="5" fill="#d97706" stroke="none"/>
+<circle cx="205.0" cy="75.0" r="5" fill="#d97706" stroke="none"/>
+<text x="255.0" y="158.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. the middle of each side</text>
+<rect x="370.0" y="25.0" width="100.0" height="100.0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.8" fill-opacity="1"/>
+<circle cx="420.0" cy="25.0" r="5" fill="#d97706" stroke="none"/>
+<circle cx="470.0" cy="75.0" r="5" fill="#d97706" stroke="none"/>
+<circle cx="420.0" cy="125.0" r="5" fill="#d97706" stroke="none"/>
+<circle cx="370.0" cy="75.0" r="5" fill="#d97706" stroke="none"/>
+<ellipse cx="420.0" cy="75.0" rx="50.0" ry="50.0" fill="none" stroke="#d97706" stroke-width="2"/>
+<text x="420.0" y="158.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. round the corners</text>
+<rect x="535.0" y="25.0" width="100.0" height="100.0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.8" fill-opacity="1"/>
+<circle cx="585.0" cy="25.0" r="5" fill="#9aa5b1" stroke="none"/>
+<circle cx="635.0" cy="75.0" r="5" fill="#9aa5b1" stroke="none"/>
+<circle cx="585.0" cy="125.0" r="5" fill="#9aa5b1" stroke="none"/>
+<circle cx="535.0" cy="75.0" r="5" fill="#9aa5b1" stroke="none"/>
+<ellipse cx="585.0" cy="75.0" rx="50.0" ry="50.0" fill="none" stroke="#1f2933" stroke-width="3.4"/>
+<text x="585.0" y="158.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. go round again</text>
+</svg>

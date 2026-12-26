@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 420" width="590" height="420" role="img">
+<title>A box from its nearest edge</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 88.4 172.9 L 88.4 89.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="95.0" y="196.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<path d="M 278.4 172.9 L 278.4 89.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 278.4 172.9 L 357.2 144.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 278.4 172.9 L 216.8 136.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 278.4 89.1 L 357.2 60.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 278.4 89.1 L 216.8 52.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="285.0" y="196.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<path d="M 468.4 172.9 L 468.4 89.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 468.4 172.9 L 547.2 144.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 468.4 172.9 L 406.8 136.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 468.4 89.1 L 547.2 60.2" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 468.4 89.1 L 406.8 52.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 547.2 144.0 L 547.2 60.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 406.8 136.0 L 406.8 52.1" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="475.0" y="196.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<path d="M 88.4 382.9 L 88.4 299.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 88.4 382.9 L 167.2 354.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 88.4 382.9 L 26.8 346.0" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 88.4 299.1 L 167.2 270.2" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 88.4 299.1 L 26.8 262.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 167.2 354.0 L 167.2 270.2" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 26.8 346.0 L 26.8 262.1" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<path d="M 26.8 262.1 L 105.6 233.2 L 167.2 270.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="95.0" y="406.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<path d="M 278.4 382.9 L 278.4 299.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 278.4 382.9 L 357.2 354.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 278.4 382.9 L 216.8 346.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 278.4 299.1 L 357.2 270.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 278.4 299.1 L 216.8 262.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 357.2 354.0 L 357.2 270.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 216.8 346.0 L 216.8 262.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 216.8 262.1 L 295.6 233.2 L 357.2 270.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="285.0" y="406.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished</text>
+</svg>

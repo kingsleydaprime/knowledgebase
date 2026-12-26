@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 420" width="590" height="420" role="img">
+<title>A fish from an ellipse, triangles and a circle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="92.0" cy="92.0" rx="62.0" ry="36.0" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<text x="95.0" y="196.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<ellipse cx="282.0" cy="92.0" rx="62.0" ry="36.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 338.0 92.0 L 376.0 60.0 L 376.0 124.0 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<text x="285.0" y="196.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<ellipse cx="472.0" cy="92.0" rx="62.0" ry="36.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 528.0 92.0 L 566.0 60.0 L 566.0 124.0 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<path d="M 458.0 92.0 L 490.0 80.0 L 490.0 106.0 Z" stroke="#d97706" stroke-width="3" fill="#ffffff"/>
+<ellipse cx="434.0" cy="82.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<text x="475.0" y="196.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<ellipse cx="92.0" cy="302.0" rx="62.0" ry="36.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 148.0 302.0 L 186.0 270.0 L 186.0 334.0 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<path d="M 78.0 302.0 L 110.0 290.0 L 110.0 316.0 Z" stroke="#6b7280" stroke-width="1.8" fill="#ffffff"/>
+<ellipse cx="54.0" cy="292.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.8"/>
+<path d="M 32.0 312.0 L 50.0 314.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 160.0 296.0 L 180.0 284.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M 160.0 308.0 L 180.0 320.0" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="95.0" y="406.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<ellipse cx="282.0" cy="302.0" rx="62.0" ry="36.0" fill="#ffffff" stroke="#1f2933" stroke-width="3"/>
+<path d="M 338.0 302.0 L 376.0 270.0 L 376.0 334.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<path d="M 268.0 302.0 L 300.0 290.0 L 300.0 316.0 Z" stroke="#1f2933" stroke-width="3" fill="#ffffff"/>
+<ellipse cx="244.0" cy="292.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#1f2933" stroke-width="3"/>
+<path d="M 222.0 312.0 L 240.0 314.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 350.0 296.0 L 370.0 284.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 350.0 308.0 L 370.0 320.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="285.0" y="406.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished</text>
+</svg>

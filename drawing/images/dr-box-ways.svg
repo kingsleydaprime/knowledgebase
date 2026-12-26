@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 200" width="660" height="200" role="img">
+<title>The same square with its depth going four ways</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 30.0 52.0 L 110.0 52.0 L 146.0 22.0 L 66.0 22.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 110.0 52.0 L 110.0 132.0 L 146.0 102.0 L 146.0 22.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 30.0 52.0 L 110.0 52.0 L 110.0 132.0 L 30.0 132.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<text x="70.0" y="188.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">up right</text>
+<path d="M 215.0 52.0 L 295.0 52.0 L 259.0 22.0 L 179.0 22.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 215.0 132.0 L 215.0 52.0 L 179.0 22.0 L 179.0 102.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 215.0 52.0 L 295.0 52.0 L 295.0 132.0 L 215.0 132.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<text x="255.0" y="188.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">up left</text>
+<path d="M 435.0 52.0 L 435.0 132.0 L 471.0 162.0 L 471.0 82.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 435.0 132.0 L 355.0 132.0 L 391.0 162.0 L 471.0 162.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 355.0 52.0 L 435.0 52.0 L 435.0 132.0 L 355.0 132.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<text x="395.0" y="188.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down right</text>
+<path d="M 620.0 132.0 L 540.0 132.0 L 504.0 162.0 L 584.0 162.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 540.0 132.0 L 540.0 52.0 L 504.0 82.0 L 504.0 162.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffedd5"/>
+<path d="M 540.0 52.0 L 620.0 52.0 L 620.0 132.0 L 540.0 132.0 Z" stroke="#1f2933" stroke-width="2.8" fill="#ffffff"/>
+<text x="580.0" y="188.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">down left</text>
+</svg>
