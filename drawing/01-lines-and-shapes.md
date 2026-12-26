@@ -302,7 +302,7 @@ Draw each one on paper, and then compare.
 
 You can draw a smooth line, an ellipse with round ends, and a cup built from a box.
 
-**Next:** [[drawing/02-proportion|Proportion]]. You used a ruler to find that the cup is 6 by 8. You can't put a ruler on a tree or on a person across the road! So the next thing to learn is how to measure with only your eye and your pencil.
+**Next:** [[drawing/02-flat-shapes|Flat Shapes]]. One cup needed a box, two ellipses and a handle. Nearly everything else you will draw starts from a few shapes like these, so now we fill whole pages with them, until your hand stops asking your head for permission.
 
 ## Related
 <!-- bite: 61a40b38-380a-4b7f-aee2-304ca3c60e42 -->

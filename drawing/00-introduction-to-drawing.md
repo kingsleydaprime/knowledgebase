@@ -87,8 +87,8 @@ Each part of the subject gives you something that the picture needs:
 
 | Part | You learn | In the stall |
 | :--- | :--- | :--- |
-| 1. Hand and eye | lines, shapes, sizes | the cup and the bowl |
-| 2. Solid things | boxes, tubes, distance | the table and the bench |
+| 1. Shapes | lines, flat shapes, solid shapes | the cup, the pots and the bench |
+| 2. Seeing and distance | sizes, edges, perspective | the table, and the road behind it |
 | 3. Light | shadow, shading, surfaces, copying a picture | the shade under the umbrella |
 | 4. Outdoors | trees, landscape | what stands behind the stall |
 | 5. People | bodies, movement, hands, faces | the seller and a customer |
