@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 176" width="760" height="176" role="img">
+<title>How the trust is shared</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="517.5" height="56.0" fill="#059669" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="278.8" y="107.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦900m</text>
+<text x="278.8" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">75%: build</text>
+<rect x="537.5" y="20.0" width="138.0" height="56.0" fill="#2563eb" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="606.5" y="107.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦240m</text>
+<text x="606.5" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20%: save</text>
+<rect x="675.5" y="20.0" width="34.5" height="56.0" fill="#d97706" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="692.8" y="107.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦60m</text>
+<text x="692.8" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5%: run it</text>
+<text x="380.0" y="163.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">the whole trust: ₦1,200 million, which is 3% of ₦40 billion</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 176" width="760" height="176" role="img">
+<title>Where the money for surprises goes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="288.0" height="56.0" fill="#2563eb" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="164.0" y="107.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦2,400,000</text>
+<text x="164.0" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the bridge</text>
+<rect x="308.0" y="20.0" width="306.0" height="56.0" fill="#dc2626" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="461.0" y="107.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦2,550,000</text>
+<text x="461.0" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 more days</text>
+<rect x="614.0" y="20.0" width="126.0" height="56.0" fill="#059669" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="677.0" y="107.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">₦1,050,000</text>
+<text x="677.0" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">left</text>
+<text x="380.0" y="163.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">money for surprises: ₦6,000,000</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 136" width="780" height="136" role="img">
+<title>Five steps for a complaint</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="129.2" height="96.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="79.6" y="53.5" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. Receive</text>
+<text x="79.6" y="75.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">write it in the</text>
+<text x="79.6" y="93.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">book</text>
+<line x1="147.2" y1="68.0" x2="167.2" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="167.2" y1="68.0" x2="158.6" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="167.2" y1="68.0" x2="158.6" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="170.2" y="20.0" width="129.2" height="96.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="234.8" y="62.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. Reply</text>
+<text x="234.8" y="84.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">within 2 days</text>
+<line x1="302.4" y1="68.0" x2="322.4" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="322.4" y1="68.0" x2="313.8" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="322.4" y1="68.0" x2="313.8" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="325.4" y="20.0" width="129.2" height="96.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="390.0" y="62.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. Look</text>
+<text x="390.0" y="84.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">go to the place</text>
+<line x1="457.6" y1="68.0" x2="477.6" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="477.6" y1="68.0" x2="469.0" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="477.6" y1="68.0" x2="469.0" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="480.6" y="20.0" width="129.2" height="96.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="545.2" y="53.5" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. Fix</text>
+<text x="545.2" y="75.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">wet the road,</text>
+<text x="545.2" y="93.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">slow down</text>
+<line x1="612.8" y1="68.0" x2="632.8" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="632.8" y1="68.0" x2="624.2" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="632.8" y1="68.0" x2="624.2" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="635.8" y="20.0" width="129.2" height="96.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="700.4" y="53.5" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. Close</text>
+<text x="700.4" y="75.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">when they say it</text>
+<text x="700.4" y="93.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">is better</text>
+</svg>

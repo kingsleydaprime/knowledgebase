@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" role="img">
+<title>Work breakdown structure of the clinic</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="380.0" y1="48.0" x2="380.0" y2="70.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="102.5" y1="70.0" x2="657.5" y2="70.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="290.0" y="12.0" width="180.0" height="38.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="380.0" y="37.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Clinic</text>
+<line x1="102.5" y1="70.0" x2="102.5" y2="90.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="18.0" y="90.0" width="169.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="102.5" y="115.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Site</text>
+<line x1="28.0" y1="128.0" x2="28.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="28.0" y1="163.0" x2="40.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="40.0" y="144.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="113.5" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cleared land</text>
+<line x1="28.0" y1="128.0" x2="28.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="28.0" y1="217.0" x2="40.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="40.0" y="198.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="113.5" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Foundation</text>
+<line x1="287.5" y1="70.0" x2="287.5" y2="90.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="203.0" y="90.0" width="169.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="287.5" y="115.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Building</text>
+<line x1="213.0" y1="128.0" x2="213.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="213.0" y1="163.0" x2="225.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="225.0" y="144.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="298.5" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Walls</text>
+<line x1="213.0" y1="128.0" x2="213.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="213.0" y1="217.0" x2="225.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="225.0" y="198.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="298.5" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Roof</text>
+<line x1="472.5" y1="70.0" x2="472.5" y2="90.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="388.0" y="90.0" width="169.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="472.5" y="115.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Equipment</text>
+<line x1="398.0" y1="128.0" x2="398.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="398.0" y1="163.0" x2="410.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="410.0" y="144.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="483.5" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Beds</text>
+<line x1="398.0" y1="128.0" x2="398.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="398.0" y1="217.0" x2="410.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="410.0" y="198.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="483.5" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Lamps</text>
+<line x1="657.5" y1="70.0" x2="657.5" y2="90.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="573.0" y="90.0" width="169.0" height="38.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="657.5" y="115.0" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Handover</text>
+<line x1="583.0" y1="128.0" x2="583.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="583.0" y1="163.0" x2="595.0" y2="163.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="595.0" y="144.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="668.5" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Final check</text>
+<line x1="583.0" y1="128.0" x2="583.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="583.0" y1="217.0" x2="595.0" y2="217.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="595.0" y="198.0" width="147.0" height="38.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="668.5" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Keys and papers</text>
+</svg>

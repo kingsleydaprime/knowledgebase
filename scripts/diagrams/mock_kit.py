@@ -1,4 +1,5 @@
 """Shared checks and drawings for the course mock exams: read a paper's parts, check its marks, and draw the common charts."""
+import math
 import os
 import re
 import sys
@@ -126,3 +127,113 @@ def axes(s, x, y, w, h, xr, yr, xt, yt, xl='', yl='', grid=True, fx=str, fy=str)
 
 def curve(s, P, f, a, b, color=BLUE, w=2.6, n=120, dash=None):
     s.path('M ' + ' L '.join('%.1f %.1f' % P(t, f(t)) for t in (a + (b - a) * i / n for i in range(n + 1))), color, w, dash=dash)
+
+
+def power_grid(name, out, title, names, w=600, h=350):
+    """The power-interest grid. names: who is high/low (power, interest) as (hh, hl, lh, ll)."""
+    s = Pic(w, h, title)
+    x0, y0, bw, bh = 70, 20, (w - 90) / 2, (h - 80) / 2
+    for i, (n, rule, c) in enumerate(((names[1], 'keep satisfied', '#ffedd5'), (names[0], 'manage closely', '#fee2e2'), (names[3], 'monitor', '#f1f5f9'), (names[2], 'keep informed', '#dcfce7'))):
+        x, y = x0 + bw * (i % 2), y0 + bh * (i // 2)
+        s.rect(x, y, bw, bh, c, INK, 1.8)
+        s.t(x + bw / 2, y + bh / 2 - 10, n, size=16), s.t(x + bw / 2, y + bh / 2 + 18, rule, GREY, 15)
+    for i, t in enumerate(('low', 'high')):
+        s.t(x0 + bw * (i + .5), h - 38, t, size=14), s.t(x0 - 12, y0 + bh * (1.5 - i) + 5, t, size=14, anchor='end')
+    s.t(x0 + bw, h - 12, 'interest', BLUE, 16), s.t(x0 - 12, y0 + bh + 5, 'power', BLUE, 16, 'end')
+    s.save(name, out)
+
+
+def tree(name, out, title, top, parts, w=760, h=262):
+    """A work breakdown structure with three levels. parts: [(part, [packages])]."""
+    s, n = Pic(w, h, title), len(parts)
+    cw = (w - 20) / n
+    s.line(w / 2, 48, w / 2, 70, INK, 1.8), s.line(10 + cw / 2, 70, w - 10 - cw / 2, 70, INK, 1.8)
+    s.rect(w / 2 - 90, 12, 180, 38, '#fde68a', INK, 1.8), s.t(w / 2, 37, top, size=16)
+    for i, (p, subs) in enumerate(parts):
+        x = 10 + cw * (i + .5)
+        s.line(x, 70, x, 90, INK, 1.8), s.rect(x - cw / 2 + 8, 90, cw - 16, 38, SKY, INK, 1.8), s.t(x, 115, p, size=15.5)
+        for j, t in enumerate(subs):
+            y = 144 + 54 * j
+            s.line(x - cw / 2 + 18, 128, x - cw / 2 + 18, y + 19, INK, 1.5), s.line(x - cw / 2 + 18, y + 19, x - cw / 2 + 30, y + 19, INK, 1.5)
+            s.rect(x - cw / 2 + 30, y, cw - 38, 38, '#dcfce7', INK, 1.5), s.t(x + 11, y + 24, t, size=14)
+    s.save(name, out)
+
+
+def corners(limits, atleast=False):
+    """Corners of a two-variable linear program. limits: (a, b, c) for ax + by <= c (or >= c), with x, y >= 0."""
+    L = [*limits, (1, 0, 0), (0, 1, 0)]
+    out = set()
+    for i in range(len(L)):
+        for j in range(i):
+            (a, b, c), (d, e, f) = L[i], L[j]
+            k = a * e - b * d
+            if abs(k) < 1e-9:
+                continue
+            x, y = (c * e - b * f) / k, (a * f - c * d) / k
+            if x > -1e-9 and y > -1e-9 and all((a * x + b * y >= c - 1e-9) if atleast else (a * x + b * y <= c + 1e-9) for a, b, c in limits):
+                out.add((round(x, 6) + 0., round(y, 6) + 0.))
+    return out
+
+
+def region(name, out, title, limits, labels, best, top, step=2, atleast=False, xl='x', yl='y'):
+    """The region of a two-variable linear program, its lines, and its corners. labels: (text, x, y) for each line."""
+    s = Pic(620, 390, title)
+    P = axes(s, 70, 325, 500, 285, (0, top[0]), (0, top[1]), range(0, top[0] + 1, step), range(0, top[1] + 1, step), xl, yl)
+    pts = sorted((p for p in corners(limits, atleast) if p != (0, 0)), key=lambda p: (p[0], -p[1]))
+    poly = pts + ([(top[0], 0), top, (0, top[1])] if atleast else [(0, 0)])
+    s.poly([P(*p) for p in poly], '#dcfce7', '#dcfce7', 1, .75)
+    for (a, b, c), col, (t, tx, ty) in zip(limits, (BLUE, ORANGE), labels):
+        s.line(*P(0, c / b), *P(c / a, 0), col, 3), s.t(*P(tx, ty), t, col, 15)
+    for p in sorted(corners(limits, atleast)):
+        hit = p == best
+        x, y = P(*p)
+        s.circle(x, y, 7 if hit else 5, RED if hit else INK)
+        inside = not atleast and not hit and p != (0, 0)   # corners on an axis: write inside the region, off the lines
+        dx, dy, side = (9, 40, 'start') if inside and p[0] == 0 else (-38, -10, 'end') if inside else (11, -10, 'start')
+        s.t(x + dx, y + dy, f'({p[0]:g}, {p[1]:g})' + (' best' if hit else ''), RED if hit else INK, 15, side)
+    s.save(name, out)
+
+
+# ------------------------------------------------------------------ answers for the project management papers
+phi = lambda z: (1 + math.erf(z / math.sqrt(2))) / 2  # noqa: E731
+pairs = lambda n: sum(range(n))  # noqa: E731
+
+
+def cpm(acts):
+    """{id: (days, [before])} in building order. Gives {id: (ES, EF, LS, LF)} and the duration."""
+    E, L = {}, {}
+    for k, (d, b) in acts.items():
+        s = max((E[x][1] for x in b), default=0)
+        E[k] = (s, s + d)
+    T = max(f for _, f in E.values())
+    for k in reversed(acts):
+        f = min((L[j][0] for j, (_, b) in acts.items() if k in b), default=T)
+        L[k] = (f - acts[k][0], f)
+    return {k: E[k] + L[k] for k in acts}, T
+
+
+def table(p, k, acts):
+    """Every row of the ES, EF, LS, LF and float table must stand in the solution."""
+    for a, (es, ef, ls, lf) in cpm(acts)[0].items():
+        row = f'| {a} | {acts[a][0]} | {es} | {ef} | {ls} | {lf} | ' + (f'**{ls - es}**' if ls == es else str(ls - es)) + ' |'
+        assert row in p[k], (k, row)
+
+
+def pert(rows):
+    return {k: ((a + 4 * m + b) / 6, ((b - a) / 6) ** 2) for k, a, m, b in rows}
+
+
+def earned(pv, ev, ac):
+    return [f'{v:g}' for v in (round(ev - pv, 4), round(ev - ac, 4), round(ev / pv, 2), round(ev / ac, 2))]
+
+
+def lp(limits, profit, least=False):
+    """Best corner by trying them all, then checked against a fine search of the region."""
+    f = lambda p: profit[0] * p[0] + profit[1] * p[1]  # noqa: E731
+    best = (min if least else max)(corners(limits, least), key=f)
+    for i in range(0, 61):
+        for j in range(0, 61):
+            q = (i / 4, j / 4)
+            if all((a * q[0] + b * q[1] >= c) if least else (a * q[0] + b * q[1] <= c) for a, b, c in limits):
+                assert (f(q) >= f(best) - 1e-9) if least else (f(q) <= f(best) + 1e-9), q
+    return best, f(best)

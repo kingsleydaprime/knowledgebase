@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>The mill and the school</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="760.0" height="280.0" fill="#f0fdf4" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 0 236 Q 190 214 380 240 T 760 232 L 760 280 L 0 280 Z" stroke="#60a5fa" stroke-width="1.5" fill="#bfdbfe"/>
+<text x="690.0" y="264.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stream</text>
+<rect x="40.0" y="84.0" width="128.0" height="74.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 30 84 L 104 44 L 178 84 Z" stroke="#1f2933" stroke-width="1.6" fill="#c2703d"/>
+<text x="104.0" y="128.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">school</text>
+<rect x="212.0" y="126.0" width="7.0" height="26.0" fill="#78350f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="215.5" cy="112.0" r="16" fill="#4ade80" stroke="#059669"/>
+<rect x="246.0" y="126.0" width="7.0" height="26.0" fill="#78350f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="249.5" cy="112.0" r="16" fill="#4ade80" stroke="#059669"/>
+<rect x="280.0" y="126.0" width="7.0" height="26.0" fill="#78350f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="283.5" cy="112.0" r="16" fill="#4ade80" stroke="#059669"/>
+<rect x="314.0" y="126.0" width="7.0" height="26.0" fill="#78350f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="317.5" cy="112.0" r="16" fill="#4ade80" stroke="#059669"/>
+<rect x="348.0" y="126.0" width="7.0" height="26.0" fill="#78350f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="351.5" cy="112.0" r="16" fill="#4ade80" stroke="#059669"/>
+<rect x="560.0" y="70.0" width="130.0" height="84.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="625.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mill</text>
+<rect x="530.0" y="56.0" width="10.0" height="108.0" fill="#64748b" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="540.0" y="36.0" width="60.0" height="24.0" fill="#ffedd5" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<path d="M 625 154 L 625 176" stroke="#2563eb" stroke-width="5" fill="none"/>
+<path d="M 570 190 Q 625 168 680 190 Q 625 216 570 190 Z" stroke="#2563eb" stroke-width="1.6" fill="#bfdbfe"/>
+<path d="M 625 206 L 625 230" stroke="#2563eb" stroke-width="5" fill="none"/>
+<line x1="350.0" y1="66.0" x2="182.0" y2="66.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="182.0" y1="66.0" x2="190.6" y2="60.8" stroke="#059669" stroke-width="2.4"/>
+<line x1="182.0" y1="66.0" x2="190.6" y2="71.2" stroke="#059669" stroke-width="2.4"/>
+<line x1="350.0" y1="66.0" x2="522.0" y2="66.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="522.0" y1="66.0" x2="513.4" y2="71.2" stroke="#059669" stroke-width="2.4"/>
+<line x1="522.0" y1="66.0" x2="513.4" y2="60.8" stroke="#059669" stroke-width="2.4"/>
+<text x="350.0" y="52.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. far apart</text>
+<text x="520.0" y="112.0" font-size="15" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">2. wall</text>
+<text x="570.0" y="28.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. dust bag</text>
+<text x="556.0" y="196.0" font-size="15" fill="#c2410c" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">3. pond</text>
+<text x="284.0" y="176.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. ten new trees</text>
+</svg>

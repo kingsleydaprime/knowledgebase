@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 170" width="780" height="170" role="img">
+<title>Where the foremen are stuck</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="16.0" width="136.0" height="88.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="78.0" y="54.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Awareness</text>
+<text x="78.0" y="76.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">they know why</text>
+<line x1="147.0" y1="60.0" x2="162.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="162.0" y1="60.0" x2="153.4" y2="65.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="162.0" y1="60.0" x2="153.4" y2="54.8" stroke="#1f2933" stroke-width="2"/>
+<path d="M 68.1 128 L 75.8 136.8 L 90.1 118.1" stroke="#059669" stroke-width="4.4" fill="none"/>
+<rect x="164.0" y="16.0" width="136.0" height="88.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="232.0" y="45.5" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Desire</text>
+<text x="232.0" y="67.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">they hate wet</text>
+<text x="232.0" y="85.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">paper</text>
+<line x1="301.0" y1="60.0" x2="316.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="316.0" y1="60.0" x2="307.4" y2="65.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="316.0" y1="60.0" x2="307.4" y2="54.8" stroke="#1f2933" stroke-width="2"/>
+<path d="M 222.1 128 L 229.8 136.8 L 244.1 118.1" stroke="#059669" stroke-width="4.4" fill="none"/>
+<rect x="318.0" y="16.0" width="136.0" height="88.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="386.0" y="45.5" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Knowledge</text>
+<text x="386.0" y="67.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">they had the</text>
+<text x="386.0" y="85.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lesson</text>
+<line x1="455.0" y1="60.0" x2="470.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="470.0" y1="60.0" x2="461.4" y2="65.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="470.0" y1="60.0" x2="461.4" y2="54.8" stroke="#1f2933" stroke-width="2"/>
+<path d="M 376.1 128 L 383.8 136.8 L 398.1 118.1" stroke="#059669" stroke-width="4.4" fill="none"/>
+<rect x="472.0" y="16.0" width="136.0" height="88.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="540.0" y="54.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ability</text>
+<text x="540.0" y="76.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">not yet on site</text>
+<line x1="609.0" y1="60.0" x2="624.0" y2="60.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="624.0" y1="60.0" x2="615.4" y2="65.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="624.0" y1="60.0" x2="615.4" y2="54.8" stroke="#1f2933" stroke-width="2"/>
+<path d="M 531.2 119.2 L 548.8 136.8 M 548.8 119.2 L 531.2 136.8" stroke="#dc2626" stroke-width="4.4" fill="none"/>
+<rect x="626.0" y="16.0" width="136.0" height="88.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="694.0" y="54.4" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Reinforcement</text>
+<text x="694.0" y="76.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">not reached</text>
+<text x="540.0" y="160.0" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start the repair here</text>
+</svg>

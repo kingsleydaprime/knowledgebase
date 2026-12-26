@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Five levels of say</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="16.0" y="222.0" width="146.0" height="88.0" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8" fill-opacity="1"/>
+<text x="89.0" y="249.8" font-size="16" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Inform</text>
+<text x="89.0" y="281.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">we will tell you</text>
+<rect x="162.0" y="178.0" width="146.0" height="132.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="235.0" y="205.8" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Consult</text>
+<text x="235.0" y="228.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">tell us what you</text>
+<text x="235.0" y="246.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">think</text>
+<rect x="308.0" y="134.0" width="146.0" height="176.0" fill="#dcfce7" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="381.0" y="161.8" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Involve</text>
+<text x="381.0" y="193.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">work on it with us</text>
+<rect x="454.0" y="90.0" width="146.0" height="220.0" fill="#ffedd5" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="527.0" y="117.8" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Collaborate</text>
+<text x="527.0" y="140.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">we choose</text>
+<text x="527.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">together</text>
+<rect x="600.0" y="46.0" width="146.0" height="264.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" fill-opacity="1"/>
+<text x="673.0" y="73.8" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Empower</text>
+<text x="673.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">you decide</text>
+<line x1="60.0" y1="170.0" x2="470.0" y2="46.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="470.0" y1="46.0" x2="463.3" y2="53.4" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="470.0" y1="46.0" x2="460.3" y2="43.5" stroke="#1f2933" stroke-width="2.6"/>
+<text x="190.0" y="79.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the people's power grows</text>
+</svg>

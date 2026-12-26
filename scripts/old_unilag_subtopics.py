@@ -276,6 +276,11 @@ SUBTOPICS = {
 }
 
 PAPERS = {
+  "BUS 430": [
+    ("Mock Exam 1: a clinic, blocks of concrete, and stalls in the way", "old-unilag-systems-engineering/500l/bus-430-mock-exam-1"),
+    ("Mock Exam 2: street lights, poles for three towns, and a festival", "old-unilag-systems-engineering/500l/bus-430-mock-exam-2"),
+    ("Mock Exam 3: a school library, two lorries, and a false fire alarm", "old-unilag-systems-engineering/500l/bus-430-mock-exam-3"),
+  ],
   "SSG 535": [
     ("Mock Exam 1: the real SSG 535 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-1"),
     ("Mock Exam 2: the real SSG 535 2024/25 paper", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-2"),

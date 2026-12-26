@@ -4,7 +4,7 @@
 
 **Ergonomics is designing work, tools and products to fit the people who use them, so the work is safe, comfortable and done well.**
 
-Every lesson here is planned but not written yet, so each one shows as Coming soon.
+Lesson 01 is written. The lessons after it are planned, and each one shows as Coming soon.
 
 ## Where to start
 
@@ -32,4 +32,4 @@ Every lesson here is planned but not written yet, so each one shows as Coming so
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the SSG 537 (Human Factors Engineering and Ergonomics) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Every lesson is a stub for now.
+- **Status:** planned on 2026-12-05 from the SSG 537 (Human Factors Engineering and Ergonomics) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lesson 01 was written on 2026-12-26; the others are stubs for now.

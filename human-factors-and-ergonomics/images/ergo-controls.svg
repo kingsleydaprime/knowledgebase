@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Shape coding in the cockpit</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="320.0" height="150.0" fill="#334155" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="180.0" y="25.8" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Before: they feel the same</text>
+<rect x="110.0" y="100.0" width="10.0" height="70.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="240.0" y="100.0" width="10.0" height="70.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="115.0" y="212.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wheels</text>
+<text x="245.0" y="212.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flaps</text>
+<rect x="380.0" y="40.0" width="320.0" height="150.0" fill="#334155" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="540.0" y="25.8" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">After: the hand can tell</text>
+<rect x="470.0" y="100.0" width="10.0" height="70.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="600.0" y="100.0" width="10.0" height="70.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="475.0" y="212.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wheels</text>
+<text x="605.0" y="212.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flaps</text>
+<circle cx="115.0" cy="90.0" r="19" fill="#e2e8f0" stroke="#1f2933"/>
+<circle cx="245.0" cy="90.0" r="19" fill="#e2e8f0" stroke="#1f2933"/>
+<circle cx="475.0" cy="86.0" r="27" fill="#111827" stroke="#e2e8f0"/>
+<circle cx="475.0" cy="86.0" r="11" fill="#94a3b8" stroke="#1f2933"/>
+<path d="M 566 102 L 650 102 L 650 70 Z" stroke="#1f2933" stroke-width="1.6" fill="#e2e8f0"/>
+<text x="360.0" y="243.2" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">only the ends changed</text>
+</svg>

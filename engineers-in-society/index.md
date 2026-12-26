@@ -15,7 +15,7 @@ Is this claim true? Is this bridge a good idea? Who answers for it if it falls? 
 2. [[engineers-in-society/02-engineers-in-nation-building|02 — Engineers in Nation Building]]: what engineers contribute to a country's development, with Nigerian examples.
 3. [[engineers-in-society/03-the-engineering-profession|03 — The Engineering Profession]]: the engineering family, the professional bodies such as COREN and the NSE, and what each does.
 4. [[engineers-in-society/04-engineering-competency-skills|04 — Engineering Competency Skills]]: the technical, soft and digital skills an engineer needs.
-5. [[engineers-in-society/05-community-relations|05 — Community Relations]]: working with host communities, communicating, and managing change. *Coming soon.*
+5. [[engineers-in-society/05-community-relations|05 — Community Relations]]: working with host communities, communicating, and managing change.
 6. [[engineers-in-society/06-logic-and-arguments|06 — Logic and Arguments]]: the nature of arguments, the laws of thought, and deductive and inductive reasoning.
 7. [[engineers-in-society/07-syllogisms|07 — Syllogisms]]: testing a two-premise argument for validity.
 8. [[engineers-in-society/08-informal-fallacies|08 — Informal Fallacies]]: the common ways arguments go wrong.
@@ -30,4 +30,4 @@ Is this claim true? Is this bridge a good idea? Who answers for it if it falls? 
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the GEG 228 (Engineers in Society) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01 to 04 and 17 were written on 2026-12-25 for GET 101, 06 to 10 and 18 on the same day for GST 102, and 11 for GST 105 and GST 111.
+- **Status:** planned on 2026-12-05 from the GEG 228 (Engineers in Society) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01 to 04 and 17 were written on 2026-12-25 for GET 101, 06 to 10 and 18 on the same day for GST 102, 11 for GST 105 and GST 111, and 05 on 2026-12-26 for BUS 430 and GET 501.

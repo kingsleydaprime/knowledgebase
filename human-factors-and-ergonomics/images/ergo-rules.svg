@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img">
+<title>Whom to design for</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="250.0" y1="14.0" x2="250.0" y2="280.0" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="505.0" y1="14.0" x2="505.0" y2="280.0" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60.0" y="26.0" width="12.0" height="190.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="176.0" y="26.0" width="12.0" height="190.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="60.0" y="18.0" width="128.0" height="12.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 108.25 215 L 111.75 155.5 M 139.75 215 L 136.25 155.5" stroke="#1f2933" stroke-width="10.5" fill="none"/>
+<path d="M 94.25 162.5 L 99.5 106.5 Q 124 92.5 148.5 106.5 L 153.75 162.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="124.0" cy="76.8" r="21.0" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="117.0" cy="73.2" r="2.6" fill="#ffffff" stroke="none"/>
+<circle cx="131.0" cy="73.2" r="2.6" fill="#ffffff" stroke="none"/>
+<path d="M 115.25 83.75 Q 124 92.5 132.75 83.75" stroke="#ffffff" stroke-width="2.625" fill="none"/>
+<path d="M 328.75 215 L 331.25 172.5 M 351.25 215 L 348.75 172.5" stroke="#1f2933" stroke-width="7.5" fill="none"/>
+<path d="M 318.75 177.5 L 322.5 137.5 Q 340 127.5 357.5 137.5 L 361.25 177.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="340.0" cy="116.2" r="15.0" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="335.0" cy="113.8" r="1.9" fill="#ffffff" stroke="none"/>
+<circle cx="345.0" cy="113.8" r="1.9" fill="#ffffff" stroke="none"/>
+<path d="M 333.75 121.25 Q 340 127.5 346.25 121.25" stroke="#ffffff" stroke-width="1.875" fill="none"/>
+<path d="M 354 138 L 392 98" stroke="#6b3e1f" stroke-width="7" fill="none"/>
+<rect x="376.0" y="92.0" width="100.0" height="9.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="402.0" y="64.0" width="28.0" height="28.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<rect x="436.0" y="70.0" width="24.0" height="22.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<rect x="590.0" y="120.0" width="80.0" height="12.0" fill="#059669" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="590.0" y="58.0" width="12.0" height="62.0" fill="#059669" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="624.0" y="132.0" width="10.0" height="66.0" fill="#94a3b8" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<line x1="596.0" y1="214.0" x2="662.0" y2="214.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="629.0" y1="198.0" x2="629.0" y2="212.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="706.0" y1="150.0" x2="706.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="706.0" y1="104.0" x2="711.2" y2="112.6" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="706.0" y1="104.0" x2="700.8" y2="112.6" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="706.0" y1="150.0" x2="706.0" y2="196.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="706.0" y1="196.0" x2="700.8" y2="187.4" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="706.0" y1="196.0" x2="711.2" y2="187.4" stroke="#1f2933" stroke-width="2.6"/>
+<text x="124.0" y="245.9" font-size="16.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fit through</text>
+<text x="124.0" y="269.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">use the biggest</text>
+<text x="378.0" y="245.9" font-size="16.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Reach</text>
+<text x="378.0" y="269.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">use the smallest</text>
+<text x="632.0" y="245.9" font-size="16.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">One size can't do it</text>
+<text x="632.0" y="269.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">make it move</text>
+</svg>

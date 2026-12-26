@@ -34,9 +34,9 @@ Where the analogy stops working is that fit at work is more than furniture. Tool
 ## What you'll learn in this subject
 <!-- bite: ee2d46af-8c3f-42c4-994e-046347837952 -->
 
-The planned route has twenty lessons, each a stub marked Coming soon. Read it as a map of intent, not finished teaching.
+The route has twenty lessons. The first one is ready, and the others are marked Coming soon. Read those as a plan.
 
-1. **What Ergonomics Is** (planned) — meaning, origins, and what it buys a workplace.
+1. **[[human-factors-and-ergonomics/01-what-ergonomics-is|What Ergonomics Is]]** (ready) — meaning, origins, and what it buys a workplace.
 2. **The Science Behind Ergonomics** (planned) — supporting sciences and core principles.
 3. **Designing Human-Work and Human-Technology Systems** (planned) — principles applied to whole systems.
 4. **Work Method Analysis** (planned) — recording and improving how a job is done.
@@ -57,7 +57,7 @@ The planned route has twenty lessons, each a stub marked Coming soon. Read it as
 19. **Designing Products for a Global Market** (planned) — products fitting users across cultures.
 20. **Visual Inspection and Industrial Applications** (planned) — human factors in inspection work.
 
-Done properly, that route moves from principles to studied work, environments, health, minds and applications. Until the stubs are written, treat each step as planned.
+Done properly, that route moves from principles to studied work, environments, health, minds and applications. Until the other lessons are written, treat each of those steps as planned.
 
 ## Check your understanding
 <!-- bite: e0adef33-d2ae-4544-b01b-c9f86ba5a4b7 -->
@@ -87,28 +87,28 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: open id="80e8035a" -->
-   In your own words, why must a reader treat the twenty-lesson route as a plan rather than as finished teaching they can start today?
+   In your own words, why must a reader treat most of the twenty-lesson route as a plan rather than as finished teaching?
 
    <details><summary>Answer</summary>
 
-   Model answer: every lesson after this introduction is still coming soon. The order and topics are planned from a course outline, but the lessons have not been written yet.
+   Model answer: only the first lesson after this introduction is ready. The others are still coming soon: their order and topics are planned from a course outline, but the lessons have not been written yet.
 
    </details>
 
 ## Before moving on
 <!-- bite: 09a8c13c-76c6-47e0-88bd-65345ec0c660 -->
 
-Done when you can summarise, in your own words, what ergonomics aims at, name the broad blocks of the planned route in order, and state honestly that those lessons are stubs for now rather than finished material.
+Done when you can summarise, in your own words, what ergonomics aims at, name the broad blocks of the planned route in order, and say which of those lessons can be read today.
 
-**Next:** [[human-factors-and-ergonomics/01-what-ergonomics-is|01 — What Ergonomics Is]] — because what ergonomics means, where it came from and what it buys a workplace are the planned starting point before its sciences, even though that lesson is presently a stub showing the intent.
+**Next:** [[human-factors-and-ergonomics/01-what-ergonomics-is|01 — What Ergonomics Is]] — because what ergonomics means, where it came from and what it buys a workplace come before its sciences.
 
 ## Related
 <!-- bite: 44f3fb46-c69c-4eec-a9aa-98278f28b4e0 -->
 
 - [[human-factors-and-ergonomics/index|Human Factors and Ergonomics]] — the subject map with the planned route.
-- [[human-factors-and-ergonomics/01-what-ergonomics-is|01 — What Ergonomics Is]] — the first planned lesson after this introduction.
+- [[human-factors-and-ergonomics/01-what-ergonomics-is|01 — What Ergonomics Is]] — the first lesson after this introduction.
 
 ## About this lesson
 <!-- bite: e1f4346e-5c57-450e-b5b3-a986e6ea7cdb -->
 
-**Level:** Beginner. **Covers:** what ergonomics is, the planned twenty-lesson route, its stub status, and what to read first. **Sources:** the Human Factors and Ergonomics subject index, planned on 2026-12-05 from the SSG 537 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what ergonomics is, the twenty-lesson route, which lessons are ready, and what to read first. **Sources:** the Human Factors and Ergonomics subject index, planned on 2026-12-05 from the SSG 537 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.

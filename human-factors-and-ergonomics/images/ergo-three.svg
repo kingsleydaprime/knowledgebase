@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img">
+<title>Three kinds of ergonomics</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="128.0" cy="120.0" r="112" fill="#dbeafe" stroke="#2563eb"/>
+<text x="128.0" y="82.8" font-size="19" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Physical</text>
+<text x="128.0" y="113.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the body</text>
+<text x="128.0" y="155.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lift, bend, reach, sit</text>
+<circle cx="380.0" cy="120.0" r="112" fill="#ffedd5" stroke="#d97706"/>
+<text x="380.0" y="82.8" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cognitive</text>
+<text x="380.0" y="113.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the mind</text>
+<text x="380.0" y="145.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">see, understand,</text>
+<text x="380.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">remember, decide</text>
+<circle cx="632.0" cy="120.0" r="112" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="632.0" y="82.8" font-size="19" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Organisational</text>
+<text x="632.0" y="113.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the arrangement</text>
+<text x="632.0" y="155.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">shifts, breaks, teams</text>
+</svg>

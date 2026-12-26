@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 304" width="620" height="304" role="img">
+<title>The door and the shelf of the site store</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="270.0" x2="600.0" y2="270.0" stroke="#1f2933" stroke-width="2.5"/>
+<rect x="120.0" y="28.5" width="10.0" height="241.5" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="230.0" y="28.5" width="10.0" height="241.5" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="120.0" y="18.5" width="120.0" height="10.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 159.0909090909091 270 L 163.73737373737373 191.010101010101 M 200.9090909090909 270 L 196.26262626262627 191.010101010101" stroke="#1f2933" stroke-width="13.939393939393938" fill="none"/>
+<path d="M 140.50505050505052 200.3030303030303 L 147.47474747474746 125.95959595959596 Q 180 107.37373737373738 212.52525252525254 125.95959595959596 L 219.49494949494948 200.3030303030303 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="180.0" cy="86.5" r="27.9" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="170.7" cy="81.8" r="3.5" fill="#ffffff" stroke="none"/>
+<circle cx="189.3" cy="81.8" r="3.5" fill="#ffffff" stroke="none"/>
+<path d="M 168.3838383838384 95.75757575757578 Q 180 107.37373737373738 191.6161616161616 95.75757575757578" stroke="#ffffff" stroke-width="3.4848484848484844" fill="none"/>
+<path d="M 142.82828282828282 72.52525252525254 L 217.17171717171718 72.52525252525254 L 207.87878787878788 67.8787878787879 Q 180 26.060606060606062 152.12121212121212 67.8787878787879 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<line x1="90.0" y1="170.0" x2="90.0" y2="28.5" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="90.0" y1="28.5" x2="95.2" y2="37.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="90.0" y1="28.5" x2="84.8" y2="37.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="90.0" y1="170.0" x2="90.0" y2="268.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="90.0" y1="268.0" x2="84.8" y2="259.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="90.0" y1="268.0" x2="95.2" y2="259.4" stroke="#dc2626" stroke-width="2.4"/>
+<text x="48.0" y="155.8" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">210 cm</text>
+<rect x="400.0" y="57.3" width="110.0" height="9.0" fill="#d6a878" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="440.0" y="23.3" width="34.0" height="34.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<path d="M 349.52 270 L 352.96 211.52 M 380.48 270 L 377.04 211.52" stroke="#1f2933" stroke-width="10.32" fill="none"/>
+<path d="M 335.76 218.4 L 340.92 163.36 Q 365 149.60000000000002 389.08 163.36 L 394.24 218.4 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="365.0" cy="134.1" r="20.6" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="358.1" cy="130.7" r="2.6" fill="#ffffff" stroke="none"/>
+<circle cx="371.9" cy="130.7" r="2.6" fill="#ffffff" stroke="none"/>
+<path d="M 356.4 141.0 Q 365 149.60000000000002 373.6 141.0" stroke="#ffffff" stroke-width="2.58" fill="none"/>
+<path d="M 384 166 L 416 59.55000000000001" stroke="#6b3e1f" stroke-width="8" fill="none"/>
+<line x1="540.0" y1="180.0" x2="540.0" y2="57.3" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="540.0" y1="57.3" x2="545.2" y2="65.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="540.0" y1="57.3" x2="534.8" y2="65.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="540.0" y1="180.0" x2="540.0" y2="268.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="540.0" y1="268.0" x2="534.8" y2="259.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="540.0" y1="268.0" x2="545.2" y2="259.4" stroke="#dc2626" stroke-width="2.4"/>
+<text x="580.0" y="165.8" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">185 cm</text>
+<text x="180.0" y="294.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the tallest, with boots and helmet</text>
+<text x="440.0" y="294.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the shortest</text>
+</svg>

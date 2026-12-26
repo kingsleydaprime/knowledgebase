@@ -43,6 +43,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/05-stakeholder-analysis#Finding out what they need|Finding out what they need]]
    - [[engineering-design-and-prototyping/05-stakeholder-analysis#When needs conflict|When needs conflict]]
 4. **[[engineers-in-society/05-community-relations|Community relations, communication and change management]]**
+   - [[engineers-in-society/05-community-relations#What community relations is|What community relations is]]
+   - [[engineers-in-society/05-community-relations#Who the host community is|Who the host community is]]
+   - [[engineers-in-society/05-community-relations#What a community gives and gets|What a community gives and gets]]
+   - [[engineers-in-society/05-community-relations#Worked example 1: what does silence cost?|Worked example 1: what does silence cost?]]
+   - [[engineers-in-society/05-community-relations#Five steps for working with a community|Five steps for working with a community]]
+   - [[engineers-in-society/05-community-relations#How much say do they get?|How much say do they get?]]
+   - [[engineers-in-society/05-community-relations#Worked example 2: a complaint about dust|Worked example 2: a complaint about dust]]
+   - [[engineers-in-society/05-community-relations#What the law says|What the law says]]
+   - [[engineers-in-society/05-community-relations#Worked example 3: the 3% trust|Worked example 3: the 3% trust]]
+   - [[engineers-in-society/05-community-relations#Communication|Communication]]
+   - [[engineers-in-society/05-community-relations#Worked example 4: too many people to talk to|Worked example 4: too many people to talk to]]
+   - [[engineers-in-society/05-community-relations#The communication plan|The communication plan]]
+   - [[engineers-in-society/05-community-relations#Managing change|Managing change]]
+   - [[engineers-in-society/05-community-relations#Worked example 5: the app that nobody opens|Worked example 5: the app that nobody opens]]
+   - [[engineers-in-society/05-community-relations#When the project itself must change|When the project itself must change]]
+   - [[engineers-in-society/05-community-relations#Worked example 6: can we afford the footbridge?|Worked example 6: can we afford the footbridge?]]
+   - [[engineers-in-society/05-community-relations#Mistakes to avoid|Mistakes to avoid]]
 5. **[[planning-and-scheduling/06-work-breakdown-structure|Work breakdown structure, deliverables and timelines]]**
    - [[planning-and-scheduling/06-work-breakdown-structure#What a work breakdown structure is|What a work breakdown structure is]]
    - [[planning-and-scheduling/06-work-breakdown-structure#The fence and gate, broken down|The fence and gate, broken down]]
@@ -75,6 +92,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/14-critical-path-method-1#The forward pass on the diagram|The forward pass on the diagram]]
    - [[planning-and-scheduling/14-critical-path-method-1#Worked example 2: a fresh five-activity project|Worked examples]] (3)
    - [[planning-and-scheduling/14-critical-path-method-1#Lesson exercise: an eight-activity project|Lesson exercise: an eight-activity project]]
+   - [[planning-and-scheduling/15-critical-path-method-2#What the backward pass does|What the backward pass does]]
+   - [[planning-and-scheduling/15-critical-path-method-2#The two latest times|The two latest times]]
+   - [[planning-and-scheduling/15-critical-path-method-2#Worked example 1: the fence backwards|Worked example 1: the fence backwards]]
+   - [[planning-and-scheduling/15-critical-path-method-2#The fence, backwards|The fence, backwards]]
+   - [[planning-and-scheduling/15-critical-path-method-2#Float|Float]]
+   - [[planning-and-scheduling/15-critical-path-method-2#The critical path|The critical path]]
+   - [[planning-and-scheduling/15-critical-path-method-2#The tabular method|The tabular method]]
+   - [[planning-and-scheduling/15-critical-path-method-2#Total float and free float|Total float and free float]]
+   - [[planning-and-scheduling/15-critical-path-method-2#Worked example 2: when two paths tie for critical|Worked examples]] (4)
 8. **[[planning-and-scheduling/19-pert-1|PERT]]**
    - [[planning-and-scheduling/19-pert-1#What PERT is|What PERT is]]
    - [[planning-and-scheduling/19-pert-1#The three estimates|The three estimates]]
@@ -83,6 +109,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/19-pert-1#The spread: standard deviation and variance|The spread: standard deviation and variance]]
    - [[planning-and-scheduling/19-pert-1#Reading the columns: a warning|Reading the columns: a warning]]
    - [[planning-and-scheduling/19-pert-1#Worked example 1: erecting the fence, formula first|Worked examples]] (5)
+   - [[planning-and-scheduling/20-pert-2#What this lesson does|What this lesson does]]
+   - [[planning-and-scheduling/20-pert-2#PERT on one page|PERT on one page]]
+   - [[planning-and-scheduling/20-pert-2#Reading the Z table|Reading the Z table]]
+   - [[planning-and-scheduling/20-pert-2#Worked example 1: the A to J project from three papers|Worked examples]] (2)
+   - [[planning-and-scheduling/20-pert-2#Steps 1 and 2: the critical path|Steps 1 and 2: the critical path]]
+   - [[planning-and-scheduling/20-pert-2#Step 3: the project's spread|Step 3: the project's spread]]
+   - [[planning-and-scheduling/20-pert-2#Step 4: three probabilities|Step 4: three probabilities]]
+   - [[planning-and-scheduling/20-pert-2#Worked example 2: a fresh four-activity PERT project|Worked examples]] (3)
 9. **[[engineering-economics/22-risk-and-uncertainty-1|Risk analysis and forecasting]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Getting a probability from records|Getting a probability from records]]
@@ -93,6 +127,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk|The five categories of risk]]
    - [[engineering-economics/22-risk-and-uncertainty-1#What each category does to a project|What each category does to a project]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: five pieces of news|Worked examples]] (3)
+   - [[engineering-economics/23-risk-and-uncertainty-2#What measuring risk means|What measuring risk means]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Expected value (mean)|Expected value (mean)]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 1: a day of selling zobo|Worked examples]] (2)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Why we square the distances|Why we square the distances]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Variance and standard deviation|Variance and standard deviation]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 3: Ada and Bola|Worked examples]] (2)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Coefficient of variation (CV)|Coefficient of variation (CV)]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 5: a small project and a big one|Worked example 5: a small project and a big one]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Attitude to risk|Attitude to risk]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Measuring risk on one page|Measuring risk on one page]]
 10. **[[operations-research/02-formulating-linear-programs|Linear programming as an aid to decisions; transport and materials handling]]**
    - [[operations-research/02-formulating-linear-programs#What a linear program is|What a linear program is]]
    - [[operations-research/02-formulating-linear-programs#1. Why this exists|1. Why this exists]]
@@ -101,6 +145,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/02-formulating-linear-programs#4. The standard patterns|4. The standard patterns]]
    - [[operations-research/02-formulating-linear-programs#5. Two tricks for objectives that don't look linear|5. Two tricks for objectives that don't look linear]]
    - [[operations-research/02-formulating-linear-programs#Worked example — solving the workshop with a real solver|Worked example — solving the workshop with a real solver]]
+   - [[operations-research/03-the-geometry-of-linear-programs#What the geometry of a linear program is|What the geometry of a linear program is]]
+   - [[operations-research/03-the-geometry-of-linear-programs#1. Why this exists|1. Why this exists]]
+   - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
+   - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]
+   - [[operations-research/03-the-geometry-of-linear-programs#4. The four possible outcomes|4. The four possible outcomes]]
+   - [[operations-research/03-the-geometry-of-linear-programs#5. The algebra of corners|5. The algebra of corners]]
 11. **[[planning-and-scheduling/39-earned-value|Monitoring and evaluation: key performance indices]]**
    - [[planning-and-scheduling/39-earned-value#What earned value is|What earned value is]]
    - [[planning-and-scheduling/39-earned-value#Worked example 1: the fence at day 6, measured three ways|Worked example 1: the fence at day 6, measured three ways]]
@@ -110,6 +160,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/39-earned-value#Reading all four together|Reading all four together]]
    - [[planning-and-scheduling/39-earned-value#Worked example 2: ahead of schedule, over budget|Worked examples]] (2)
 12. **[[human-factors-and-ergonomics/01-what-ergonomics-is|Human factors and environmental impact in project design]]**
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#What ergonomics is|What ergonomics is]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#The standard definition|The standard definition]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Three kinds of ergonomics|Three kinds of ergonomics]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 1: which kind is it?|Worked example 1: which kind is it?]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Where it came from|Where it came from]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#The two switches in the bomber|The two switches in the bomber]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Whom do you design for?|Whom do you design for?]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 2: a store's door and its shelf|Worked example 2: a store's door and its shelf]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#What it buys a workplace|What it buys a workplace]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 3: what does back pain cost?|Worked examples]] (3)
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#People in the design of a project|People in the design of a project]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#The environment in the design of a project|The environment in the design of a project]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 6: a mill beside a school|Worked example 6: a mill beside a school]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Mistakes to avoid|Mistakes to avoid]]
 13. **[[engineering-economics/37-projects-1|The project business case: financial, technical and social feasibility]]**
    - [[engineering-economics/37-projects-1#What a project is|What a project is]]
    - [[engineering-economics/37-projects-1#Worked example 1: project, operations or programme?|Worked example 1: project, operations or programme?]]
@@ -126,6 +190,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/40-leadership-and-project-management#Responsible, accountable, consulted, informed (RACI)|Responsible, accountable, consulted, informed (RACI)]]
    - [[planning-and-scheduling/40-leadership-and-project-management#Worked example 1: directing the first morning|Worked examples]] (4)
    - [[planning-and-scheduling/40-leadership-and-project-management#Five skills a project manager uses|Five skills a project manager uses]]
+   - [[planning-and-scheduling/41-managing-project-teams#What managing a project team is|What managing a project team is]]
+   - [[planning-and-scheduling/41-managing-project-teams#Worked example 1: forming the fence crew|Worked examples]] (3)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/bus-430-mock-exam-1|Mock Exam 1: a clinic, blocks of concrete, and stalls in the way]]
+- [[old-unilag-systems-engineering/500l/bus-430-mock-exam-2|Mock Exam 2: street lights, poles for three towns, and a festival]]
+- [[old-unilag-systems-engineering/500l/bus-430-mock-exam-3|Mock Exam 3: a school library, two lorries, and a false fire alarm]]
 
 ## About this page
 

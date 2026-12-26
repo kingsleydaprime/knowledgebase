@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" width="600" height="350" role="img">
+<title>Power and interest for the clinic</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.0" y="20.0" width="255.0" height="135.0" fill="#ffedd5" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="197.5" y="77.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">electricity company</text>
+<text x="197.5" y="105.5" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">keep satisfied</text>
+<rect x="325.0" y="20.0" width="255.0" height="135.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="452.5" y="77.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">health ministry</text>
+<text x="452.5" y="105.5" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">manage closely</text>
+<rect x="70.0" y="155.0" width="255.0" height="135.0" fill="#f1f5f9" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="197.5" y="212.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the far shop</text>
+<text x="197.5" y="240.5" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">monitor</text>
+<rect x="325.0" y="155.0" width="255.0" height="135.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="452.5" y="212.5" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mothers</text>
+<text x="452.5" y="240.5" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">keep informed</text>
+<text x="197.5" y="312.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">low</text>
+<text x="58.0" y="227.5" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">low</text>
+<text x="452.5" y="312.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">high</text>
+<text x="58.0" y="92.5" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">high</text>
+<text x="325.0" y="338.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">interest</text>
+<text x="58.0" y="160.0" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">power</text>
+</svg>
