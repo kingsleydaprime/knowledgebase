@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" width="620" height="280" role="img">
+<title>Stream and circulation make lift</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 170 150 C 175 105 260 95 330 112 C 390 126 430 146 470 166 C 390 160 230 178 170 150 Z" stroke="#1f2933" stroke-width="2.4" fill="#e2e8f0"/>
+<line x1="200.0" y1="78.0" x2="270.0" y2="78.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 259.9 82.3 L 270.0 78.0 L 259.9 73.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="275.0" y1="78.0" x2="315.0" y2="78.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 304.9 82.3 L 315.0 78.0 L 304.9 73.7" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="200.0" y1="214.0" x2="270.0" y2="214.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 259.9 218.3 L 270.0 214.0 L 259.9 209.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="270.0" y1="230.0" x2="230.0" y2="230.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 240.1 225.7 L 230.0 230.0 L 240.1 234.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="340.0" y1="78.0" x2="410.0" y2="78.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 399.9 82.3 L 410.0 78.0 L 399.9 73.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="415.0" y1="78.0" x2="455.0" y2="78.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 444.9 82.3 L 455.0 78.0 L 444.9 73.7" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="340.0" y1="214.0" x2="410.0" y2="214.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 399.9 218.3 L 410.0 214.0 L 399.9 209.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="410.0" y1="230.0" x2="370.0" y2="230.0" stroke="#d97706" stroke-width="3"/>
+<path d="M 380.1 225.7 L 370.0 230.0 L 380.1 234.3" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="150.0" y="74.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">fast,</text>
+<text x="150.0" y="92.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">low pressure</text>
+<text x="150.0" y="214.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">slow,</text>
+<text x="150.0" y="232.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">high pressure</text>
+<line x1="300.0" y1="140.0" x2="300.0" y2="24.0" stroke="#dc2626" stroke-width="4.5"/>
+<path d="M 304.3 34.1 L 300.0 24.0 L 295.7 34.1" stroke="#dc2626" stroke-width="4.5" fill="none"/>
+<text x="314.0" y="40.0" font-size="17" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">lift</text>
+<text x="490.0" y="74.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">stream</text>
+<text x="490.0" y="92.0" font-size="15" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">circulation</text>
+</svg>

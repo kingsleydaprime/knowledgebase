@@ -46,7 +46,39 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
 3. **[[fluid-mechanics/11-ideal-and-two-dimensional-flow|Ideal fluids and isochoric flow]]**
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#What ideal two-dimensional flow is|What ideal two-dimensional flow is]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Isochoric flow: no piece changes its volume|Isochoric flow: no piece changes its volume]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 1: which flow keeps its volume?|Worked example 1: which flow keeps its volume?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Does a small piece spin?|Does a small piece spin?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 2: a bucket and a wall|Worked example 2: a bucket and a wall]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#The stream function: one map for the whole flow|The stream function: one map for the whole flow]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 3: water turning a corner|Worked example 3: water turning a corner]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#The velocity potential, and the flow net|The velocity potential, and the flow net]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Building a flow from blocks|Building a flow from blocks]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 4: how much ground does a borehole drink from?|Worked example 4: how much ground does a borehole drink from?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Wind round a round tank|Wind round a round tank]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 5: a sheet on the side of the tank|Worked example 5: a sheet on the side of the tank]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#The surprise: no drag at all|The surprise: no drag at all]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Lift: add some circulation|Lift: add some circulation]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 6: can this wing carry the plane?|Worked example 6: can this wing carry the plane?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Ideal flow on one page|Ideal flow on one page]]
 4. **[[fluid-mechanics/14-pumps-and-turbines|Designing and analysing turbomachinery]]**
+   - [[fluid-mechanics/14-pumps-and-turbines#What turbomachinery is|What turbomachinery is]]
+   - [[fluid-mechanics/14-pumps-and-turbines#The parts, and their names|The parts, and their names]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Power and efficiency|Power and efficiency]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Worked example 1: water for a hostel, power from a river|Worked example 1: water for a hostel, power from a river]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Velocity triangles|Velocity triangles]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Euler's equation: where the head comes from|Euler's equation: where the head comes from]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Worked example 2: the head of an impeller|Worked examples]] (2)
+   - [[fluid-mechanics/14-pumps-and-turbines#The family: which wheel for which water?|The family: which wheel for which water?]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Where will the pump really work?|Where will the pump really work?]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Worked example 4: find the operating point|Worked example 4: find the operating point]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Change the speed: the affinity laws|Change the speed: the affinity laws]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Worked example 5: slow the pump down|Worked example 5: slow the pump down]]
+   - [[fluid-mechanics/14-pumps-and-turbines#When a pump boils cold water|When a pump boils cold water]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Worked example 6: how high may the pump stand?|Worked example 6: how high may the pump stand?]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Designing one, step by step|Designing one, step by step]]
+   - [[fluid-mechanics/14-pumps-and-turbines#Pumps and turbines on one page|Pumps and turbines on one page]]
 5. **[[continuum-mechanics/19-computational-methods-and-fem|Numerical methods and professional design software]]**
    - [[continuum-mechanics/19-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
    - [[continuum-mechanics/19-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
@@ -67,6 +99,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/19-computational-methods-and-fem#Tools|Tools]]
    - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 6. **[[fluid-mechanics/16-seeing-flow|Visualisation, animation and virtual laboratories]]**
+   - [[fluid-mechanics/16-seeing-flow#What flow visualisation is|What flow visualisation is]]
+   - [[fluid-mechanics/16-seeing-flow#Four lines that people mix up|Four lines that people mix up]]
+   - [[fluid-mechanics/16-seeing-flow#Worked example 1: the wind turns|Worked example 1: the wind turns]]
+   - [[fluid-mechanics/16-seeing-flow#Making a real flow visible|Making a real flow visible]]
+   - [[fluid-mechanics/16-seeing-flow#From seeing to measuring: PIV|From seeing to measuring: PIV]]
+   - [[fluid-mechanics/16-seeing-flow#Worked example 2: a speed from two photographs|Worked example 2: a speed from two photographs]]
+   - [[fluid-mechanics/16-seeing-flow#From numbers to a picture|From numbers to a picture]]
+   - [[fluid-mechanics/16-seeing-flow#A colour map can lie|A colour map can lie]]
+   - [[fluid-mechanics/16-seeing-flow#Worked example 3: the speed between the grid points|Worked examples]] (2)
+   - [[fluid-mechanics/16-seeing-flow#A program that moves a dot|A program that moves a dot]]
+   - [[fluid-mechanics/16-seeing-flow#Worked example 5: how many pictures?|Worked example 5: how many pictures?]]
+   - [[fluid-mechanics/16-seeing-flow#Virtual laboratories|Virtual laboratories]]
+   - [[fluid-mechanics/16-seeing-flow#Worked example 6: may we trust this virtual lab?|Worked example 6: may we trust this virtual lab?]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-569-mock-exam-1|Mock Exam 1: a fire hose, a farmer's well, and gravel in a pump]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-569-mock-exam-2|Mock Exam 2: a blocked tube, a bending free kick, and a stream in the hills]]
+- [[unilag-ccmas-systems-engineering/500l/lag-ssg-569-mock-exam-3|Mock Exam 3: a drop from a sneeze, a tower in a storm, and whirls in slow motion]]
 
 ## About this page
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>The same flow at every height</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 150.0 140.0 L 560.0 140.0 L 640.0 50.0 L 230.0 50.0 Z" fill="#f0f9ff" stroke="#2563eb" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 150.0 270.0 L 560.0 270.0 L 640.0 180.0 L 230.0 180.0 Z" fill="#f0f9ff" stroke="#2563eb" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 365.0 30.0 L 425.0 30.0 L 425.0 262.0 L 365.0 262.0 Z" fill="#e2e8f0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<ellipse cx="395" cy="30" rx="30" ry="10" fill="#cbd5e1" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="395" cy="95" rx="30" ry="10" fill="#cbd5e1" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="395" cy="225" rx="30" ry="10" fill="#cbd5e1" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="395" cy="262" rx="30" ry="10" fill="#cbd5e1" stroke="#1f2933" stroke-width="2"/>
+<path d="M 222 67 C 310 67 330 57 395 57 C 460 57 480 67 612 67" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="255.0" y1="67.0" x2="285.0" y2="67.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 274.9 71.3 L 285.0 67.0 L 274.9 62.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<path d="M 178 123 C 310 123 330 133 395 133 C 460 133 480 123 568 123" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="255.0" y1="123.0" x2="285.0" y2="123.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 274.9 127.3 L 285.0 123.0 L 274.9 118.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<text x="135.0" y="100.0" font-size="15" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">wind</text>
+<line x1="140.0" y1="95.0" x2="190.0" y2="95.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 179.9 99.3 L 190.0 95.0 L 179.9 90.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 222 197 C 310 197 330 187 395 187 C 460 187 480 197 612 197" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="255.0" y1="197.0" x2="285.0" y2="197.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 274.9 201.3 L 285.0 197.0 L 274.9 192.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<path d="M 178 253 C 310 253 330 263 395 263 C 460 263 480 253 568 253" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="255.0" y1="253.0" x2="285.0" y2="253.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 274.9 257.3 L 285.0 253.0 L 274.9 248.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<text x="135.0" y="230.0" font-size="15" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">wind</text>
+<line x1="140.0" y1="225.0" x2="190.0" y2="225.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 179.9 229.3 L 190.0 225.0 L 179.9 220.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="650.0" y="60.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">cut at</text>
+<text x="650.0" y="78.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">head</text>
+<text x="650.0" y="190.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">cut at</text>
+<text x="650.0" y="208.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">knee</text>
+</svg>

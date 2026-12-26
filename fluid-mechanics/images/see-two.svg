@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>Two roads to a picture of a flow</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="16.0" y="40.0" width="130.0" height="66.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="81.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">real flow</text>
+<text x="81.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">smoke, dye</text>
+<rect x="190.0" y="40.0" width="130.0" height="66.0" fill="#dcfce7" stroke="#059669" stroke-width="2.2" fill-opacity="1"/>
+<text x="255.0" y="78.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">camera</text>
+<rect x="16.0" y="220.0" width="130.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="81.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">equations</text>
+<text x="81.0" y="269.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">on a grid</text>
+<rect x="190.0" y="220.0" width="130.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<text x="255.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">numbers</text>
+<text x="255.0" y="269.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">u, v, p</text>
+<line x1="146.0" y1="73.0" x2="187.0" y2="73.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 176.9 77.3 L 187.0 73.0 L 176.9 68.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="146.0" y1="253.0" x2="187.0" y2="253.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 176.9 257.3 L 187.0 253.0 L 176.9 248.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<line x1="320.0" y1="80.0" x2="392.0" y2="130.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 381.2 127.7 L 392.0 130.0 L 386.1 120.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="320.0" y1="246.0" x2="392.0" y2="200.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 385.8 209.1 L 392.0 200.0 L 381.2 201.8" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<rect x="398.0" y="70.0" width="306.0" height="190.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 412 160 C 452 160 459 124 500 124 S 554 125 684 125" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 412 170 C 452 170 459 206 500 206 S 554 205 684 205" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 412 141 C 452 141 459 109 500 109 S 554 109 684 109" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 412 189 C 452 189 459 221 500 221 S 554 221 684 221" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 412 121 C 452 121 459 93 500 93 S 554 92 684 92" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 412 209 C 452 209 459 237 500 237 S 554 238 684 238" stroke="#6b7280" stroke-width="2" fill="none"/>
+<circle cx="500" cy="165" r="34" fill="#cbd5e1" stroke="#1f2933" stroke-width="2"/>
+<text x="550.0" y="290.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the same picture</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>A pump gives energy, a turbine takes it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="180.0" y="28.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">pump: energy into the water</text>
+<circle cx="220" cy="140" r="52" fill="#f0f9ff" stroke="#1f2933" stroke-width="2"/>
+<path d="M 236.6 140.0 L 239.5 141.2 L 242.4 142.8 L 245.0 144.7 L 247.5 147.0 L 249.9 149.6 L 251.9 152.5 L 253.8 155.7 L 255.3 159.2 L 256.5 163.0 L 257.4 166.9 L 258.0 171.1 L 258.1 175.4" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 230.4 127.0 L 233.1 125.5 L 236.1 124.3 L 239.3 123.4 L 242.7 122.8 L 246.1 122.7 L 249.7 122.8 L 253.4 123.4 L 257.1 124.4 L 260.7 125.7 L 264.4 127.5 L 268.0 129.7 L 271.4 132.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 216.3 123.8 L 216.8 120.7 L 217.8 117.6 L 219.0 114.5 L 220.7 111.6 L 222.7 108.7 L 225.1 106.1 L 227.8 103.6 L 230.9 101.3 L 234.3 99.3 L 237.9 97.5 L 241.8 96.1 L 246.0 95.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 205.0 132.8 L 202.9 130.4 L 201.1 127.8 L 199.5 124.9 L 198.2 121.7 L 197.3 118.4 L 196.7 114.8 L 196.4 111.2 L 196.5 107.3 L 197.0 103.5 L 197.9 99.5 L 199.3 95.5 L 201.0 91.6" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 205.0 147.2 L 201.9 147.4 L 198.6 147.2 L 195.4 146.6 L 192.1 145.6 L 188.9 144.3 L 185.8 142.6 L 182.7 140.5 L 179.8 138.0 L 177.1 135.2 L 174.6 132.0 L 172.3 128.5 L 170.3 124.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 216.3 156.2 L 214.5 158.8 L 212.3 161.2 L 209.8 163.4 L 207.0 165.3 L 204.0 167.0 L 200.7 168.4 L 197.1 169.4 L 193.4 170.2 L 189.5 170.5 L 185.4 170.5 L 181.3 170.1 L 177.0 169.3" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 230.4 153.0 L 231.2 156.0 L 231.7 159.2 L 231.9 162.5 L 231.7 165.9 L 231.1 169.3 L 230.1 172.8 L 228.7 176.2 L 227.0 179.6 L 224.8 182.9 L 222.3 186.0 L 219.4 189.0 L 216.1 191.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="220" cy="140" r="16.6" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<rect x="20.0" y="112.0" width="110.0" height="56.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="75.0" y="145.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">motor</text>
+<line x1="130.0" y1="140.0" x2="166.0" y2="140.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 155.9 144.3 L 166.0 140.0 L 155.9 135.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<line x1="220.0" y1="240.0" x2="220.0" y2="196.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 224.3 206.1 L 220.0 196.0 L 215.7 206.1" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="274.0" y1="110.0" x2="326.0" y2="76.0" stroke="#2563eb" stroke-width="6"/>
+<path d="M 319.9 85.1 L 326.0 76.0 L 315.2 78.0" stroke="#2563eb" stroke-width="6" fill="none"/>
+<text x="540.0" y="28.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">turbine: energy out of the water</text>
+<circle cx="580" cy="140" r="52" fill="#f0f9ff" stroke="#1f2933" stroke-width="2"/>
+<path d="M 596.6 140.0 L 599.5 141.2 L 602.4 142.8 L 605.0 144.7 L 607.5 147.0 L 609.9 149.6 L 611.9 152.5 L 613.8 155.7 L 615.3 159.2 L 616.5 163.0 L 617.4 166.9 L 618.0 171.1 L 618.1 175.4" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 590.4 127.0 L 593.1 125.5 L 596.1 124.3 L 599.3 123.4 L 602.7 122.8 L 606.1 122.7 L 609.7 122.8 L 613.4 123.4 L 617.1 124.4 L 620.7 125.7 L 624.4 127.5 L 628.0 129.7 L 631.4 132.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 576.3 123.8 L 576.8 120.7 L 577.8 117.6 L 579.0 114.5 L 580.7 111.6 L 582.7 108.7 L 585.1 106.1 L 587.8 103.6 L 590.9 101.3 L 594.3 99.3 L 597.9 97.5 L 601.8 96.1 L 606.0 95.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 565.0 132.8 L 562.9 130.4 L 561.1 127.8 L 559.5 124.9 L 558.2 121.7 L 557.3 118.4 L 556.7 114.8 L 556.4 111.2 L 556.5 107.3 L 557.0 103.5 L 557.9 99.5 L 559.3 95.5 L 561.0 91.6" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 565.0 147.2 L 561.9 147.4 L 558.6 147.2 L 555.4 146.6 L 552.1 145.6 L 548.9 144.3 L 545.8 142.6 L 542.7 140.5 L 539.8 138.0 L 537.1 135.2 L 534.6 132.0 L 532.3 128.5 L 530.3 124.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 576.3 156.2 L 574.5 158.8 L 572.3 161.2 L 569.8 163.4 L 567.0 165.3 L 564.0 167.0 L 560.7 168.4 L 557.1 169.4 L 553.4 170.2 L 549.5 170.5 L 545.4 170.5 L 541.3 170.1 L 537.0 169.3" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 590.4 153.0 L 591.2 156.0 L 591.7 159.2 L 591.9 162.5 L 591.7 165.9 L 591.1 169.3 L 590.1 172.8 L 588.7 176.2 L 587.0 179.6 L 584.8 182.9 L 582.3 186.0 L 579.4 189.0 L 576.1 191.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="580" cy="140" r="16.6" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<rect x="380.0" y="112.0" width="110.0" height="56.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<text x="435.0" y="145.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">generator</text>
+<line x1="526.0" y1="140.0" x2="493.0" y2="140.0" stroke="#059669" stroke-width="5"/>
+<path d="M 503.1 135.7 L 493.0 140.0 L 503.1 144.3" stroke="#059669" stroke-width="5" fill="none"/>
+<line x1="580.0" y1="240.0" x2="580.0" y2="196.0" stroke="#2563eb" stroke-width="6"/>
+<path d="M 584.3 206.1 L 580.0 196.0 L 575.7 206.1" stroke="#2563eb" stroke-width="6" fill="none"/>
+<line x1="634.0" y1="110.0" x2="686.0" y2="76.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 679.9 85.1 L 686.0 76.0 L 675.2 78.0" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<text x="240.0" y="250.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">little energy</text>
+<text x="320.0" y="60.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">much</text>
+<text x="600.0" y="250.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">much energy</text>
+<text x="690.0" y="62.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">little</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" role="img">
+<title>Smoke and threads on a model car</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="226.0" x2="680.0" y2="226.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="20.0" y1="30.0" x2="680.0" y2="30.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 200 206 L 205 170 C 240 160 270 160 285 150 C 310 118 330 112 380 112 C 430 112 440 125 462 150 L 490 158 L 494 206 Z" stroke="#1f2933" stroke-width="2.4" fill="#fde68a"/>
+<circle cx="250.0" cy="208.0" r="18" fill="#475569" stroke="#1f2933" stroke-width="2"/>
+<circle cx="440.0" cy="208.0" r="18" fill="#475569" stroke="#1f2933" stroke-width="2"/>
+<path d="M 20 168 C 150 168 210 152 290 100 S 420 92 480 104 S 600 110 680 110" stroke="#6b7280" stroke-width="2.2" fill="none"/>
+<path d="M 20 144 C 150 144 210 128 290 86 S 420 78 480 91 S 600 98 680 98" stroke="#6b7280" stroke-width="2.2" fill="none"/>
+<path d="M 20 120 C 150 120 210 104 290 72 S 420 64 480 78 S 600 86 680 86" stroke="#6b7280" stroke-width="2.2" fill="none"/>
+<path d="M 20 96 C 150 96 210 80 290 58 S 420 50 480 65 S 600 74 680 74" stroke="#6b7280" stroke-width="2.2" fill="none"/>
+<path d="M 20 72 C 150 72 210 56 290 44 S 420 36 480 52 S 600 62 680 62" stroke="#6b7280" stroke-width="2.2" fill="none"/>
+<line x1="325.0" y1="114.0" x2="342.8" y2="111.5" stroke="#dc2626" stroke-width="3"/>
+<line x1="355.0" y1="110.0" x2="373.0" y2="109.4" stroke="#dc2626" stroke-width="3"/>
+<line x1="385.0" y1="110.0" x2="403.0" y2="110.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="415.0" y1="113.0" x2="432.7" y2="116.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="464.0" y1="150.0" x2="470.2" y2="133.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="476.0" y1="156.0" x2="459.1" y2="162.2" stroke="#dc2626" stroke-width="3"/>
+<line x1="488.0" y1="158.0" x2="481.8" y2="141.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="492.0" y1="176.0" x2="507.6" y2="167.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="494.0" y1="192.0" x2="503.0" y2="207.6" stroke="#dc2626" stroke-width="3"/>
+<path d="M 525.9 155.1 L 525.3 153.2 L 525.0 151.2 L 525.0 149.1 L 525.3 147.1 L 525.8 145.2 L 526.6 143.3 L 527.6 141.6 L 528.9 140.0 L 530.3 138.6 L 531.9 137.3 L 533.7 136.4 L 535.6 135.7 L 537.6 135.2 L 539.6 135.0 L 541.6 135.1 L 543.6 135.4 L 545.6 136.1 L 547.4 136.9 L 549.1 138.1 L 550.6 139.4 L 551.9 140.9 L 553.1 142.6 L 553.9 144.4 L 554.6 146.4 L 554.9 148.4 L 555.0 150.4 L 554.8 152.4 L 554.3 154.4 L 553.6 156.3 L 552.7 158.1 L 551.4 159.7 L 550.0 161.1 L 548.4 162.4 L 546.7 163.4 L 544.8 164.2 L 542.9 164.7 L 540.9 165.0 L 538.8 165.0 L 536.8 164.7 L 534.9 164.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="538.8" y1="165.0" x2="534.9" y2="164.1" stroke="#6b7280" stroke-width="2"/>
+<path d="M 545.7 162.1 L 534.9 164.1 L 543.9 170.4" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 530.9 186.9 L 530.3 188.8 L 530.0 190.8 L 530.0 192.9 L 530.3 194.9 L 530.8 196.8 L 531.6 198.7 L 532.6 200.4 L 533.9 202.0 L 535.3 203.4 L 536.9 204.7 L 538.7 205.6 L 540.6 206.3 L 542.6 206.8 L 544.6 207.0 L 546.6 206.9 L 548.6 206.6 L 550.6 205.9 L 552.4 205.1 L 554.1 203.9 L 555.6 202.6 L 556.9 201.1 L 558.1 199.4 L 558.9 197.6 L 559.6 195.6 L 559.9 193.6 L 560.0 191.6 L 559.8 189.6 L 559.3 187.6 L 558.6 185.7 L 557.7 183.9 L 556.4 182.3 L 555.0 180.9 L 553.4 179.6 L 551.7 178.6 L 549.8 177.8 L 547.9 177.3 L 545.9 177.0 L 543.8 177.0 L 541.8 177.3 L 539.9 177.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="543.8" y1="177.0" x2="539.9" y2="177.9" stroke="#6b7280" stroke-width="2"/>
+<path d="M 548.9 171.6 L 539.9 177.9 L 550.7 179.9" stroke="#6b7280" stroke-width="2" fill="none"/>
+<path d="M 595.9 175.1 L 595.3 173.2 L 595.0 171.2 L 595.0 169.1 L 595.3 167.1 L 595.8 165.2 L 596.6 163.3 L 597.6 161.6 L 598.9 160.0 L 600.3 158.6 L 601.9 157.3 L 603.7 156.4 L 605.6 155.7 L 607.6 155.2 L 609.6 155.0 L 611.6 155.1 L 613.6 155.4 L 615.6 156.1 L 617.4 156.9 L 619.1 158.1 L 620.6 159.4 L 621.9 160.9 L 623.1 162.6 L 623.9 164.4 L 624.6 166.4 L 624.9 168.4 L 625.0 170.4 L 624.8 172.4 L 624.3 174.4 L 623.6 176.3 L 622.7 178.1 L 621.4 179.7 L 620.0 181.1 L 618.4 182.4 L 616.7 183.4 L 614.8 184.2 L 612.9 184.7 L 610.9 185.0 L 608.8 185.0 L 606.8 184.7 L 604.9 184.1" stroke="#6b7280" stroke-width="2" fill="none"/>
+<line x1="608.8" y1="185.0" x2="604.9" y2="184.1" stroke="#6b7280" stroke-width="2"/>
+<path d="M 615.7 182.1 L 604.9 184.1 L 613.9 190.4" stroke="#6b7280" stroke-width="2" fill="none"/>
+<text x="60.0" y="48.0" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">smoke</text>
+<text x="362.0" y="142.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">threads lie flat</text>
+<text x="560.0" y="252.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">threads shake: the flow has let go</text>
+</svg>

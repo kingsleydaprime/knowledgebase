@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
+<title>Matches in a bucket and round a drain</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="170" cy="170" r="125" fill="#f0f9ff" stroke="#1f2933" stroke-width="2.4"/>
+<text x="170.0" y="28.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">turning bucket: they spin</text>
+<path d="M 255.0 170.0 L 254.1 157.4 L 251.3 145.1 L 246.7 133.4 L 240.5 122.5 L 232.7 112.6 L 223.5 103.9 L 213.1 96.8 L 201.8 91.2 L 189.8 87.3 L 177.4 85.3 L 164.8 85.2 L 152.3 86.9 L 140.2 90.4 L 128.8 95.7 L 118.3 102.6 L 108.9 111.0 L 100.8 120.6 L 94.3 131.4 L 89.4 143.0 L 86.3 155.2 L 85.0 167.8 L 85.6 180.4 L 88.1 192.7 L 92.3 204.6 L 98.3 215.7 L 105.8 225.8 L 114.8 234.6 L 125.0 242.1 L 136.1 248.0 L 148.0 252.1 L 160.4 254.5 L 173.0 254.9 L 185.5 253.6 L 197.7 250.4 L 209.2 245.4 L 220.0 238.8 L 229.6 230.6 L 237.9 221.2 L 244.7 210.6 L 249.9 199.1" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="237.9" y1="221.2" x2="249.9" y2="199.1" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 248.8 210.0 L 249.9 199.1 L 241.3 205.9" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="170.0" y1="107.0" x2="170.0" y2="63.0" stroke="#b45309" stroke-width="6"/>
+<circle cx="170.0" cy="63.0" r="6" fill="#dc2626" stroke="none"/>
+<line x1="115.4" y1="201.5" x2="77.3" y2="223.5" stroke="#b45309" stroke-width="6"/>
+<circle cx="77.3" cy="223.5" r="6" fill="#dc2626" stroke="none"/>
+<line x1="224.6" y1="201.5" x2="262.7" y2="223.5" stroke="#b45309" stroke-width="6"/>
+<circle cx="262.7" cy="223.5" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="510" cy="170" r="125" fill="#f0f9ff" stroke="#6b7280" stroke-width="2.4"/>
+<text x="510.0" y="28.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">round a drain: they do not</text>
+<path d="M 595.0 170.0 L 594.1 157.4 L 591.3 145.1 L 586.7 133.4 L 580.5 122.5 L 572.7 112.6 L 563.5 103.9 L 553.1 96.8 L 541.8 91.2 L 529.8 87.3 L 517.4 85.3 L 504.8 85.2 L 492.3 86.9 L 480.2 90.4 L 468.8 95.7 L 458.3 102.6 L 448.9 111.0 L 440.8 120.6 L 434.3 131.4 L 429.4 143.0 L 426.3 155.2 L 425.0 167.8 L 425.6 180.4 L 428.1 192.7 L 432.3 204.6 L 438.3 215.7 L 445.8 225.8 L 454.8 234.6 L 465.0 242.1 L 476.1 248.0 L 488.0 252.1 L 500.4 254.5 L 513.0 254.9 L 525.5 253.6 L 537.7 250.4 L 549.2 245.4 L 560.0 238.8 L 569.6 230.6 L 577.9 221.2 L 584.7 210.6 L 589.9 199.1" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<line x1="577.9" y1="221.2" x2="589.9" y2="199.1" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 588.8 210.0 L 589.9 199.1 L 581.3 205.9" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<circle cx="510.0" cy="170.0" r="9" fill="#1f2933" stroke="none"/>
+<line x1="510.0" y1="107.0" x2="510.0" y2="63.0" stroke="#b45309" stroke-width="6"/>
+<circle cx="510.0" cy="63.0" r="6" fill="#dc2626" stroke="none"/>
+<line x1="436.4" y1="234.5" x2="436.4" y2="190.5" stroke="#b45309" stroke-width="6"/>
+<circle cx="436.4" cy="190.5" r="6" fill="#dc2626" stroke="none"/>
+<line x1="583.6" y1="234.5" x2="583.6" y2="190.5" stroke="#b45309" stroke-width="6"/>
+<circle cx="583.6" cy="190.5" r="6" fill="#dc2626" stroke="none"/>
+</svg>

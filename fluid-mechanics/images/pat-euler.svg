@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" width="620" height="330" role="img">
+<title>Water comes in without turning and leaves turning</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="250" cy="170" r="125" fill="#f0f9ff" stroke="#1f2933" stroke-width="2"/>
+<path d="M 300.0 170.0 L 306.2 173.1 L 312.1 176.9 L 317.8 181.3 L 323.2 186.4 L 328.2 192.1 L 332.8 198.4 L 336.9 205.2 L 340.5 212.6 L 343.5 220.5 L 345.9 228.8 L 347.7 237.5 L 348.7 246.6" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 281.2 130.9 L 287.4 128.0 L 294.1 125.7 L 301.1 124.0 L 308.4 123.0 L 316.0 122.6 L 323.8 123.0 L 331.7 124.0 L 339.7 125.8 L 347.8 128.4 L 355.8 131.7 L 363.7 135.7 L 371.5 140.6" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 238.9 121.3 L 240.5 114.6 L 242.9 107.9 L 245.9 101.4 L 249.7 95.0 L 254.1 88.9 L 259.2 83.0 L 265.0 77.5 L 271.4 72.3 L 278.4 67.6 L 286.0 63.4 L 294.1 59.7 L 302.7 56.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 205.0 148.3 L 200.7 142.8 L 197.0 136.9 L 193.8 130.4 L 191.2 123.5 L 189.1 116.2 L 187.7 108.5 L 187.0 100.6 L 187.0 92.4 L 187.7 84.0 L 189.1 75.4 L 191.3 66.8 L 194.3 58.1" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 205.0 191.7 L 198.1 191.6 L 191.1 190.8 L 184.0 189.3 L 177.0 187.0 L 170.0 184.1 L 163.1 180.4 L 156.4 176.0 L 150.0 170.9 L 143.9 165.1 L 138.1 158.6 L 132.7 151.5 L 127.8 143.8" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 238.9 218.7 L 234.5 224.1 L 229.5 229.0 L 223.9 233.6 L 217.8 237.7 L 211.1 241.3 L 203.9 244.4 L 196.3 246.9 L 188.3 248.7 L 180.0 249.9 L 171.3 250.4 L 162.4 250.2 L 153.3 249.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 281.2 209.1 L 282.6 215.8 L 283.4 222.8 L 283.5 230.1 L 282.8 237.4 L 281.5 244.9 L 279.4 252.4 L 276.6 259.9 L 273.1 267.3 L 268.8 274.6 L 263.8 281.6 L 258.1 288.5 L 251.6 295.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="250" cy="170" r="50.0" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<line x1="250.0" y1="170.0" x2="209.9" y2="140.1" stroke="#dc2626" stroke-width="2"/>
+<text x="224.0" y="176.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r₁</text>
+<line x1="250.0" y1="170.0" x2="295.3" y2="286.5" stroke="#dc2626" stroke-width="2"/>
+<text x="290.0" y="236.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">r₂</text>
+<line x1="356.6" y1="104.7" x2="306.9" y2="23.7" stroke="#dc2626" stroke-width="4"/>
+<path d="M 315.9 30.1 L 306.9 23.7 L 308.6 34.6" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="320.9" y="27.7" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Vₜ: the energy</text>
+<line x1="356.6" y1="104.7" x2="407.7" y2="73.3" stroke="#2563eb" stroke-width="4"/>
+<path d="M 401.3 82.3 L 407.7 73.3 L 396.8 74.9" stroke="#2563eb" stroke-width="4" fill="none"/>
+<text x="415.7" y="78.3" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Vᵣ: the flow</text>
+<line x1="265.6" y1="154.4" x2="282.5" y2="137.5" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 278.4 147.7 L 282.5 137.5 L 272.3 141.6" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="234.4" y1="154.4" x2="217.5" y2="137.5" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 227.7 141.6 L 217.5 137.5 L 221.6 147.7" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="234.4" y1="185.6" x2="217.5" y2="202.5" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 221.6 192.3 L 217.5 202.5 L 227.7 198.4" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="265.6" y1="185.6" x2="282.5" y2="202.5" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 272.3 198.4 L 282.5 202.5 L 278.4 192.3" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<path d="M 113.7 219.6 L 114.6 222.0 L 115.6 224.3 L 116.5 226.7 L 117.5 229.0 L 118.6 231.3 L 119.7 233.6 L 120.8 235.8 L 122.0 238.1 L 123.2 240.3 L 124.4 242.5 L 125.7 244.7 L 127.0 246.8 L 128.4 249.0 L 129.8 251.1 L 131.2 253.2 L 132.7 255.2 L 134.2 257.3 L 135.7 259.3 L 137.3 261.3 L 138.9 263.2 L 140.6 265.1 L 142.2 267.0 L 144.0 268.9 L 145.7 270.7 L 147.5 272.5 L 149.3 274.3 L 151.1 276.0 L 153.0 277.8 L 154.9 279.4 L 156.8 281.1 L 158.7 282.7 L 160.7 284.3 L 162.7 285.8 L 164.8 287.3 L 166.8 288.8 L 168.9 290.2 L 171.0 291.6 L 173.2 293.0 L 175.3 294.3 L 177.5 295.6" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="173.2" y1="293.0" x2="177.5" y2="295.6" stroke="#d97706" stroke-width="3"/>
+<path d="M 166.6 294.0 L 177.5 295.6 L 171.0 286.7" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="92.0" y="268.0" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ω</text>
+</svg>

@@ -48,6 +48,22 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[fluid-mechanics/08-flow-measurement-in-pipes|Flow measurement in pipes]]**
 5. **[[fluid-mechanics/12-dimensional-analysis|Dimensional analysis and similitude]]**
 6. **[[fluid-mechanics/11-ideal-and-two-dimensional-flow|Two-dimensional flows]]**
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#What ideal two-dimensional flow is|What ideal two-dimensional flow is]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Isochoric flow: no piece changes its volume|Isochoric flow: no piece changes its volume]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 1: which flow keeps its volume?|Worked example 1: which flow keeps its volume?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Does a small piece spin?|Does a small piece spin?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 2: a bucket and a wall|Worked example 2: a bucket and a wall]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#The stream function: one map for the whole flow|The stream function: one map for the whole flow]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 3: water turning a corner|Worked example 3: water turning a corner]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#The velocity potential, and the flow net|The velocity potential, and the flow net]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Building a flow from blocks|Building a flow from blocks]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 4: how much ground does a borehole drink from?|Worked example 4: how much ground does a borehole drink from?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Wind round a round tank|Wind round a round tank]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 5: a sheet on the side of the tank|Worked example 5: a sheet on the side of the tank]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#The surprise: no drag at all|The surprise: no drag at all]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Lift: add some circulation|Lift: add some circulation]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Worked example 6: can this wing carry the plane?|Worked example 6: can this wing carry the plane?]]
+   - [[fluid-mechanics/11-ideal-and-two-dimensional-flow#Ideal flow on one page|Ideal flow on one page]]
 7. **[[fluid-mechanics/15-hydropower-systems|Hydropower systems]]**
 
 ## About this page

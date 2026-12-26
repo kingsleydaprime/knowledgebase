@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" role="img">
+<title>A velocity triangle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="190.0" x2="564.0" y2="190.0" stroke="#d97706" stroke-width="3.6"/>
+<path d="M 553.9 194.3 L 564.0 190.0 L 553.9 185.7" stroke="#d97706" stroke-width="3.6" fill="none"/>
+<line x1="564.0" y1="190.0" x2="452.0" y2="78.0" stroke="#059669" stroke-width="3.6"/>
+<path d="M 462.2 82.1 L 452.0 78.0 L 456.1 88.2" stroke="#059669" stroke-width="3.6" fill="none"/>
+<line x1="60.0" y1="190.0" x2="452.0" y2="78.0" stroke="#2563eb" stroke-width="3.6"/>
+<path d="M 443.4 84.9 L 452.0 78.0 L 441.1 76.7" stroke="#2563eb" stroke-width="3.6" fill="none"/>
+<line x1="452.0" y1="78.0" x2="452.0" y2="190.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="312.0" y="216.0" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">U = 18</text>
+<text x="524.8" y="122.0" font-size="17" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">W</text>
+<text x="228.0" y="128.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<text x="442.0" y="150.0" font-size="16" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<path d="M 518.0 190.0 L 518.0 189.1 L 518.0 188.2 L 518.1 187.3 L 518.1 186.4 L 518.2 185.5 L 518.3 184.6 L 518.4 183.7 L 518.6 182.8 L 518.7 181.9 L 518.9 181.0 L 519.1 180.1 L 519.3 179.3 L 519.5 178.4 L 519.7 177.5 L 520.0 176.6 L 520.3 175.8 L 520.5 174.9 L 520.8 174.1 L 521.2 173.2 L 521.5 172.4 L 521.9 171.6 L 522.2 170.7 L 522.6 169.9 L 523.0 169.1 L 523.4 168.3 L 523.9 167.5 L 524.3 166.7 L 524.8 166.0 L 525.3 165.2 L 525.8 164.4 L 526.3 163.7 L 526.8 163.0 L 527.3 162.2 L 527.9 161.5 L 528.4 160.8 L 529.0 160.1 L 529.6 159.4 L 530.2 158.8 L 530.8 158.1 L 531.5 157.5" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="502.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">45°</text>
+<line x1="60.0" y1="50.0" x2="452.0" y2="50.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="60.0" y1="45.0" x2="60.0" y2="55.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="452.0" y1="45.0" x2="452.0" y2="55.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="256.0" y="43.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">14</text>
+</svg>
