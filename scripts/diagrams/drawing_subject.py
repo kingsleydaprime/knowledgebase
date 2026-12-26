@@ -1,4 +1,5 @@
-"""Pictures for the drawing subject. Run from the vault root: python3 scripts/diagrams/drawing_subject.py"""
+"""Pictures for the drawing subject. Run from the vault root: python3 scripts/diagrams/drawing_subject.py
+Add --only su to make only the pictures of one lesson from 12 on (su, co, tr); the earlier pencil strokes are then skipped, which is much quicker."""
 import math
 import os
 import random
@@ -10,9 +11,17 @@ from mechanics_kit import BLUE, GREEN, GREY, INK, ORANGE, RED, Pic  # noqa: E402
 OUT = 'drawing/images'
 LIGHT = '#9aa5b1'      # a light guide line
 made = []
+ONLY = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+NOW = ['']             # the lesson whose pictures are being made, from lesson 12 on
+
+
+def wanted():
+    return ONLY in (None, NOW[0])
 
 
 def save(s, name):
+    if not wanted():
+        return
     s.save(name, OUT)
     made.append(name)
 
@@ -2219,6 +2228,8 @@ def one_stroke(pts):
 
 def layer(dark, box, ang, pitch, w=1.0, op=.62, color=LEAD, ds=2.5, shake=.45):
     """Parallel strokes at one angle. dark(x, y) from 0 to 1 decides at every place how many of them are drawn."""
+    if not wanted():
+        return ''
     ux, uy = math.cos(math.radians(ang)), -math.sin(math.radians(ang))
     nx, ny = -uy, ux
     cs = [(box[i], box[j]) for i in (0, 2) for j in (1, 3)]
@@ -2508,5 +2519,877 @@ s = Pic(640, 130, 'Answer: a strip that fades evenly from dark on the left to wh
 pencil(s, inside(20, 20, 620, 100, lambda x, _: 1.02 * (1 - (x - 20) / 600)), (20, 20, 620, 100))
 s.rect(20, 20, 600, 80, 'none', LEAD, 1.2)
 save(s, 'dr-ans-sh-fade.svg')
+
+
+# ==== lesson 12: surfaces. The same strokes, laid in another way: jumps for metal, grain for wood, folds for cloth, soft fades for skin
+NOW[0] = 'su'
+METAL = [(0, .62), (.05, .12), (.15, 0), (.3, .95), (.42, .4), (.5, 0), (.67, .1), (.75, 1), (.87, .5), (.95, .14)]      # from left to right: where each band starts, and its grey
+assert max(abs(b - a) for (_, a), (_, b) in zip(METAL, METAL[1:])) == .95                         # a jump from white straight to nearly black
+VL = unit((-.62, .45, .75))                                                                          # towards the light, for things drawn flat: left, up, and out of the paper
+
+
+def bands(u, stops=METAL, soft=.012):
+    """Hard bands: the grey holds until the next stop, and the change takes hardly any room."""
+    g = stops[0][1]
+    for (a, _), (b, q) in zip(stops, stops[1:]):
+        g += (q - g) * min(1, max(0, (u - b) / soft + .5))
+    return g
+
+
+assert abs(bands(.2)) < .01 and bands(.35) > .9 and abs(bands(.58)) < .01
+
+
+def white(s, poly):
+    s.add('<path d="M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in poly) + ' Z" fill="#ffffff"/>')
+
+
+def edge(s, poly, w=1.4, closed=True):
+    put(s, ('p' if closed else 'l', poly), w=w, fill='none', color=LEAD)
+
+
+def metal_tube(s, v, x, y, z, r, h, li, cap=1, shadow=True, w=1.4, mouth=False):
+    a, b = ring(v, x, y, z, r), ring(v, x, y, z + h, r)
+    side = hull(a + b)
+    if shadow:
+        sh = cast_shape(v, li, ring3(x, y, z, r) + ring3(x, y, z + h, r), z)
+        pencil(s, shadow_dark(sh, v.pt(x, y, z), 130), box_of(sh))
+    white(s, side)
+    q = box_of(side)
+    pencil(s, lambda px, py: min(cap, bands((px - q[0]) / (q[2] - q[0]))) if in_poly((px, py), side) and not in_poly((px, py), b) else 0, q)
+    if mouth:
+        m = box_of(b)
+        pencil(s, lambda px, py: min(cap, .95 - .5 * (px - m[0]) / (m[2] - m[0])) if in_poly((px, py), b) else 0, m)
+    edge(s, side, w), edge(s, b, w)
+
+
+s = Pic(640, 250, 'Two tins of the same size in the same light. The left one is dull and fades softly. The right one is shiny: white stripes stand straight beside nearly black ones')
+soft_tube(s, View(125, -110, 560, 200), 0, 420, 38, 90, SL)
+metal_tube(s, View(430, -110, 560, 200), 0, 420, 0, 38, 90, SL)
+s.t(150, 240, 'dull', GREY, 15), s.t(455, 240, 'shiny', INK, 15)
+save(s, 'dr-su-tins.svg')
+
+s = Pic(640, 235, 'Two strips. Above, a slow fade from dark to white. Below, bands with hard edges: grey, white, nearly black, grey, white, black')
+pencil(s, inside(20, 15, 620, 85, lambda x, _: 1.02 * (1 - (x - 20) / 600)), (20, 15, 620, 85)), s.rect(20, 15, 600, 70, 'none', LEAD, 1.2)
+pencil(s, inside(20, 125, 620, 195, lambda x, _: bands((x - 20) / 600)), (20, 125, 620, 195)), s.rect(20, 125, 600, 70, 'none', LEAD, 1.2)
+s.t(320, 106, 'dull: the grey fades', INK, 15), s.t(320, 218, 'shiny: the grey jumps', INK, 15)
+save(s, 'dr-su-jumps.svg')
+
+
+def metal_step(s, i, cx):
+    v = View(cx - (0 if i < 2 else 22), -80, 480, 190)
+    if i == 0:
+        a, b = ring(v, 0, 420, 0, 33), ring(v, 0, 420, 84, 33)
+        side = hull(a + b)
+        q = box_of(side)
+        for u, _ in METAL[1:]:
+            x = q[0] + u * (q[2] - q[0])
+            ys = [y for y in range(int(q[1]), int(q[3]) + 1) if in_poly((x, y), side) and not in_poly((x, y), b)]
+            s.line(x, ys[0], x, ys[-1], ORANGE, 1.4)
+        edge(s, side), edge(s, b)
+    else:
+        metal_tube(s, v, 0, 420, 0, 33, 84, SL, (0, .42, 1)[i], i == 2)
+
+
+three('dr-su-metal.svg', 'A shiny tin in three steps: thin lines for the edges of the bands, then the greys, then the blacks and the shadow', ['1. edges of the bands', '2. the greys', '3. the blacks'], metal_step)
+
+
+def grain(s, M, L, W, n, knots=(), seed=1, w=1.1, op=.8, fine=True):
+    """Wood: n long lines on a board of L by W. They bend round the knots (place along, place across, size). M takes a place on the board to the picture."""
+    rr, d, dd = random.Random(seed), [], []
+    for k in range(n):
+        q0, ph, big = (k + .5 + rr.uniform(-.3, .3)) / n * W, rr.uniform(0, 6), k % 4 == 1
+        cuts = [] if big else sorted(rr.uniform(0, L) for _ in range(2 * rr.randint(1, 2)))
+        run = []
+        for i in range(81):
+            u = L * i / 80
+            q = q0 + W * .012 * math.sin(u / L * 5 + ph)
+            for ku, kq, r in knots:
+                e = q0 - kq
+                q += (1 if e > 0 else -1) * r * math.exp(-((u - ku) / (2.3 * r)) ** 2) * math.exp(-abs(e) / (2.2 * r))
+            gone = any(a < u < a + L * .07 for a in cuts) if fine else False
+            if 0 < q < W and not gone:
+                run.append(M(u, q))
+            elif len(run) > 2:
+                (dd if big else d).append(one_stroke(run))
+                run = []
+        if len(run) > 2:
+            (dd if big else d).append(one_stroke(run))
+    for ku, kq, r in knots:
+        for f in (.85, .55):
+            pts = [M(ku + 1.35 * f * r * math.cos(a / 12 * math.pi), kq + f * r * math.sin(a / 12 * math.pi)) for a in range(25)]
+            dd.append(one_stroke(pts))
+        white_ = [M(ku + .45 * r * math.cos(a / 12 * math.pi), kq + .32 * r * math.sin(a / 12 * math.pi)) for a in range(24)]
+        pencil(s, lambda x, y: .95 if in_poly((x, y), white_) else 0, box_of(white_), pitch=1.5)
+    s.add(f'<path d="{"".join(d)}" fill="none" stroke="{LEAD}" stroke-width="{w}" stroke-opacity="{op * .75}" stroke-linecap="round"/>')
+    s.add(f'<path d="{"".join(dd)}" fill="none" stroke="{LEAD}" stroke-width="{w * 1.7}" stroke-opacity="{op}" stroke-linecap="round"/>')
+
+
+def wood_step(s, i, cx, y0=30):
+    x0 = cx - 92
+    s.add(layer(inside(x0, y0, x0 + 184, y0 + 140, lambda x, y: .22), (x0, y0, x0 + 184, y0 + 140), 0, 2.4, 1, .45))
+    if i:
+        for j, kn in enumerate(([(120, 34, 13)], [(45, 40, 9)])):
+            grain(s, lambda u, q: (x0 + u, y0 + 71 * j + q), 184, 69, 13, kn, 3 + j, fine=i == 2)
+    if i == 2:
+        pencil(s, inside(x0, y0 + 68, x0 + 184, y0 + 72.5, lambda *_: 1), (x0, y0 + 67, x0 + 184, y0 + 74), pitch=1.3)
+        s.add(layer(inside(x0, y0 + 72, x0 + 184, y0 + 81, lambda x, y: .8 - (y - y0 - 72) / 12), (x0, y0 + 72, x0 + 184, y0 + 82), 0, 1.6, 1, .5))
+    s.rect(x0, y0, 184, 140, 'none', LEAD, 1.4)
+    if i == 0:
+        s.line(x0, y0 + 70, x0 + 184, y0 + 70, LEAD, 1.4)
+
+
+three('dr-su-wood.svg', 'Two boards in three steps: a light grey laid along the wood, then long lines that bend round a knot, then broken lines and a dark gap between the boards', ['1. a light grey, lengthwise', '2. lines round a knot', '3. the dark gap'], wood_step)
+
+
+def slope_grey(sx, sy=0):
+    """The grey of cloth that rises sx to the right and sy upwards, with the light from the left and above."""
+    n = unit((-sx, -sy, 1))
+    return max(0, grey_of(dotp(n, VL), 1) * 1.25 - .1)
+
+
+assert slope_grey(-.9) > slope_grey(0) > slope_grey(.6)          # falling to the right is away from the light
+
+
+def cloth(s, kind, cx, y0, i=2, W=86, H=150, seed=0):
+    """A piece of cloth. kind: 'nail' (folds spread like a fan), 'two' (they hang like smiles), 'edge' (they fall straight down)."""
+    if kind == 'nail':
+        hem = lambda t_: y0 + H - 14 * t_ * t_ + 6 * math.sin(11 * t_ + .6)  # noqa: E731
+        T = lambda x, y: (x - cx) / (8 + (y - y0) * .55)  # noqa: E731
+        f = lambda x, y: 1.25 * math.cos(11 * T(x, y) + .6 + .5 * math.sin(3 * T(x, y))) * min(1, .35 + (y - y0) / 60)  # noqa: E731
+        ts = [k / 24 - 1 for k in range(49)]
+        out = [(cx - 8, y0)] + [(cx + t_ * (8 + (hem(t_) - y0) * .55), hem(t_)) for t_ in ts] + [(cx + 8, y0)]
+        lines_ = [[(cx + t_ * (8 + a * .55), y0 + a) for a in range(14 + 22 * (j % 2), int(hem(t_) - y0) - 3, 6)] for j, t_ in enumerate((-.71, -.36, -.13, .2, .46, .76))]
+        dark = lambda x, y: slope_grey(f(x, y))  # noqa: E731
+    elif kind == 'two':
+        dp = lambda x: max(.02, 1 - ((x - cx) / W) ** 2)  # noqa: E731
+        D = lambda x, y: (y - y0) / dp(x)  # noqa: E731
+        out = [(cx - W, y0)] + [(cx + W * math.sin(a), y0 + 16 * (1 - math.sin(a) ** 2)) for a in [math.pi * (k / 20 - .5) for k in range(1, 20)]] + [(cx + W, y0)] + [(cx + W * math.sin(a), y0 + H * .92 * (1 - math.sin(a) ** 2)) for a in [math.pi * (.5 - k / 20) for k in range(1, 20)]]
+        lines_ = [[(cx + W * u / 10, y0 + q * dp(cx + W * u / 10)) for u in range(-8 + j % 2, 9 - j % 3)] for j, q in enumerate((42, 72, 104))]
+        dark = lambda x, y: slope_grey(.25 * (x - cx) / W, 1.2 * math.sin(D(x, y) / 5 + .4))  # noqa: E731
+    else:
+        f = lambda x, y: 1.35 * math.cos((x - cx) / W * 12.5 + .35 * math.sin(y / 40) + .8) * min(1, (y - y0) / 34)  # noqa: E731
+        hem = lambda x: y0 + H - 4 + 5 * math.sin((x - cx) / W * 12.5 + .8)  # noqa: E731
+        out = [(cx - W, y0)] + [(cx - W + k * W / 24, hem(cx - W + k * W / 24)) for k in range(49)] + [(cx + W, y0)]
+        lines_ = [[(cx + W * u + 2 * math.sin(a / 25), y0 + a) for a in range(20 + 18 * (j % 2), H - 6, 8)] for j, u in enumerate((-.69, -.19, .31, .81))]
+        dark = lambda x, y: slope_grey(f(x, y))  # noqa: E731
+    white(s, out)
+    if i:
+        pencil(s, lambda x, y: min((.0, .3, 1)[i], dark(x, y)) if in_poly((x, y), out) else 0, box_of(out))
+    for l in lines_:
+        put(s, ('l', l), w=1.3 if i < 2 else 1.6, color=ORANGE if i == 0 else LEAD)
+    edge(s, out, 1.5)
+    for x in (cx,) if kind == 'nail' else (cx - W, cx + W) if kind == 'two' else ():
+        s.circle(x, y0, 5, INK)
+    if kind == 'edge':
+        s.line(cx - W - 10, y0, cx + W + 10, y0, INK, 5)
+
+
+three('dr-su-cloth.svg', 'A cloth that hangs from a nail in three steps: lines for the folds, a light grey on the side of each fold away from the light, then the dark valleys', ['1. where the folds run', '2. one side of each fold', '3. the deep places'], lambda s, i, cx: cloth(s, 'nail', cx, 30, i))
+three('dr-su-folds.svg', 'Three cloths. From one nail the folds spread like a fan. Between two nails they hang like smiles. From an edge they fall straight down', ['from one nail', 'between two nails', 'from an edge'], lambda s, i, cx: cloth(s, ('nail', 'two', 'edge')[i], cx, 32))
+
+# one fold is half a tin
+s = Pic(640, 215, 'A tin on its left, and one fold of cloth on the right. Both fade from white to dark in the same way')
+soft_tube(s, View(170, -80, 520, 190), 0, 420, 34, 96, SL, shadow=False)
+fold = [(400, 60), (500, 60), (500, 182), (400, 182)]
+pencil(s, lambda x, y: max(0, grey_of(dotp(((x - 450) / 50, 0, math.sqrt(max(0, 1 - ((x - 450) / 50) ** 2))), unit((-.75, 0, .66))), 1)) if 400 < x < 500 and 60 < y < 182 else (.95 - (x - 500) / 40 if 500 <= x < 536 and 60 < y < 182 else 0), (400, 60, 540, 182))
+s.line(330, 60, 570, 60, LEAD, 1.4), s.line(500, 60, 500, 182, LEAD, 2), s.line(400, 60, 400, 182, LEAD, 1)
+s.t(170, 207, 'a tin', INK, 15), s.t(450, 207, 'one fold', INK, 15), s.t(560, 125, 'valley', GREY, 14, 'start')
+save(s, 'dr-su-fold.svg')
+
+
+def finger(s, cx, y0, i=2, hard=False, k=1.0):
+    """A finger from the back, pointing up. The greys stay light, and no line is hard."""
+    half = lambda t_: 25 + 1.6 * math.cos((t_ - 62) / 9) * math.exp(-((t_ - 62) / 22) ** 2) + 2.2 * math.exp(-((t_ - 118) / 16) ** 2) + t_ / 60  # noqa: E731
+    R = lambda t_: half(t_) * math.sqrt(max(0, 1 - max(0, 1 - t_ / 26) ** 2))  # noqa: E731
+    P = lambda a, t_: (cx + k * a, y0 + k * t_)  # noqa: E731
+    ts = [26 * (1 - math.cos(j / 10 * math.pi / 2)) for j in range(11)] + list(range(32, 165, 6))
+    out = [P(-R(t_), t_) for t_ in ts[::-1]] + [P(R(t_), t_) for t_ in ts]
+    nail = [P(14.5 * math.copysign(abs(math.cos(a)) ** .6, math.cos(a)), 27 + 17 * math.copysign(abs(math.sin(a)) ** .75, math.sin(a))) for a in [2 * math.pi * j / 40 for j in range(40)]]
+    white(s, out)
+
+    def dark(x, y):
+        a, t_ = (x - cx) / k, (y - y0) / k
+        if t_ < 1 or t_ > 162 or abs(a) >= R(t_) or in_poly((x, y), nail):
+            return 0
+        u = a / R(t_)
+        g = .5 * max(0, (u + .25) / 1.25) ** 1.7 + .1 * max(0, -u - .55)
+        for c_ in (62, 118):
+            g += .13 * math.exp(-((t_ - c_) / 7) ** 2)
+        return min(.55, g)
+    if i:
+        pencil(s, lambda x, y: min((0, .2, 1)[i], dark(x, y)), box_of(out), pitch=1.25, w=.8, op=.34)
+    edge(s, out, 5 if hard else 1.1, False)
+    edge(s, nail, 4 if hard else .9)
+    if i == 2:
+        for c_ in (62, 118):
+            for d_, w_ in ((-4, 12), (0, 15), (5, 11)):
+                put(s, ('l', [P(-w_ + w_ * j / 4, c_ + d_ - 2.4 * math.sin(j / 8 * math.pi)) for j in range(9)]), w=4 if hard else .9, color=INK if hard else LEAD)
+    return dark
+
+
+three('dr-su-skin.svg', 'A finger in three steps: a thin outline with a nail, a very light grey on one side, then a slightly darker one and a few thin creases at the joints', ['1. a thin outline', '2. a very light grey', '3. creases last, and thin'], lambda s, i, cx: finger(s, cx, 26, i))
+
+
+def swatch(s, kind, x, y, a=140):
+    box = (x, y, x + a, y + a)
+    if kind == 'metal':
+        pencil(s, inside(*box, lambda px, py: bands((px - x) / a)), box)
+    elif kind == 'wood':
+        s.add(layer(inside(*box, lambda *_: .2), box, 0, 2.4, 1, .45)), grain(s, lambda u, q: (x + u, y + q), a, a, 22, [(90, 62, 12)], 5)
+    elif kind == 'cloth':
+        pencil(s, inside(*box, lambda px, py: slope_grey(1.3 * math.cos((px - x - .32 * (py - y)) / a * 17 + .5 * math.sin((py - y) / 50)))), box)
+    elif kind == 'skin':
+        pencil(s, inside(*box, lambda px, py: .5 * max(0, (px - x) / a - .25 + .12 * (py - y) / a) ** 1.3), box, pitch=1.25, w=.8, op=.34)
+    s.rect(x, y, a, a, 'none', LEAD, 1.4)
+
+
+s = Pic(640, 190, 'Four squares: metal with hard stripes, wood with long lines round a knot, cloth with soft bands that lean, and skin with one very light fade')
+for i, k_ in enumerate(('metal', 'wood', 'cloth', 'skin')):
+    swatch(s, k_, 17 + 155 * i, 12), s.t(87 + 155 * i, 178, k_, INK, 16)
+save(s, 'dr-su-four.svg')
+s = Pic(640, 190, 'Four squares called A, B, C and D. A has soft bands that lean, B has long lines round a knot, C has one very light fade, and D has hard stripes')
+for i, k_ in enumerate(('cloth', 'wood', 'skin', 'metal')):
+    swatch(s, k_, 17 + 155 * i, 12), s.t(87 + 155 * i, 180, 'ABCD'[i], INK, 20)
+save(s, 'dr-su-q1.svg')
+
+
+# the pot, the table and the umbrella of the stall
+def metal_pot(s, v, x, y, z, r, h, li=SL, shadow=True):
+    """A cooking pot: a shiny wall, a rim, two handles, and a dark mouth."""
+    for d_ in (-1, 1):
+        c_ = v.pt(x + d_ * r, y, z + h * .72)
+        k_ = v.k(y)
+        for w_ in (9, 5):
+            put(s, ('l', [(c_[0] + d_ * k_ * r * .34 * math.sin(a), c_[1] - k_ * h * .13 * math.cos(a)) for a in [math.pi * j / 10 for j in range(11)]]), w=w_ * k_ / 2.6, color=LEAD if w_ == 9 else '#ffffff')
+    metal_tube(s, v, x, y, z, r, h, li, 1, shadow, 1.5, True)
+    p = ring(v, x, y, z + h, r * 1.06)
+    q = ring(v, x, y, z + h, r * .97)
+    s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in p) + ' Z M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in q[::-1]) + ' Z', LEAD, 1.3, '#ffffff')
+
+
+s = Pic(640, 270, 'A shiny cooking pot: white and nearly black stripes on its wall, a white rim, a dark mouth, two handles and a shadow')
+metal_pot(s, View(290, -120, 620, 210), 0, 420, 0, 72, 66)
+save(s, 'dr-su-pot.svg')
+
+
+def wood_table(s, v, a, x, y, top=(120, 76, 7), h=75, boards=3, li=LB, seed=11):
+    w_, d_, t_ = top
+    legs = sorted((turned(box_faces(7, 7, h - t_, (i * (w_ / 2 - 8), j * (d_ / 2 - 8), 0)), a, x, y) for i in (-1, 1) for j in (-1, 1)), key=lambda fs: -sum(q[1] for f in fs for q in f))
+    for fs in legs:
+        for c, p in lit_solid(Pic(10, 10, 'x'), v, fs, li):
+            white(s, p)
+            g, b = {T1: 0, T2: .38, T3: .8}[c], box_of(p)
+            s.add(layer(lambda px, py: min(1, g + .5 * max(0, 1 - (py - b[1]) / 26)) if in_poly((px, py), p) else 0, b, 90, 1.7, 1.1, .6)), edge(s, p, 1.3)
+    for c, p in lit_solid(Pic(10, 10, 'x'), v, turned(box_faces(w_, d_, t_, (0, 0, h - t_)), a, x, y), li):
+        white(s, p)
+        if c != T1:
+            g = {T2: .35, T3: .75}[c]
+            pencil(s, lambda px, py: g if in_poly((px, py), p) else 0, box_of(p), (0, 14))
+        edge(s, p, 1.5)
+    M = lambda u, q: v.pt(*turned([[(u - w_ / 2, q - d_ / 2, h)]], a, x, y)[0][0])  # noqa: E731
+    for j in range(boards):
+        q0, wd = d_ / boards * j, d_ / boards
+        grain(s, lambda u, q: M(u, q0 + q), w_, wd * .97, 9, [((34, 88, 52)[j % 3], wd * .5, 3.6)], seed + j, 1, .7)
+        if j:
+            put(s, ('l', [M(0, q0), M(w_, q0)]), w=2.6, color=LEAD)
+    return M
+
+
+s = Pic(640, 330, 'A wooden table from its corner. The boards of the top have long lines that run along them and bend round knots, with dark gaps between them')
+wood_table(s, View(320, -180, 860, 158), 28, 0, 330)
+save(s, 'dr-su-table.svg')
+
+
+def cloth_umbrella(s, v, x, y, rim, r, top, n=5):
+    """The near side of an umbrella from outside, one soft fade for each strip of cloth, and its grey underside."""
+    e, tip = ring(v, x, y, rim, r), v.pt(x, y, rim + top)
+    out = hull(e + [tip])
+    rimp = lambda b: v.pt(x + r * math.cos(b), y + r * math.sin(b), rim)  # noqa: E731
+    turn_ = lambda b: math.atan2(rimp(b)[0] - tip[0], rimp(b)[1] - tip[1])  # noqa: E731
+    grid_ = [math.pi * (.9 + 1.2 * j / 400) for j in range(401)]
+    b0, b1 = min(grid_, key=turn_), max(grid_, key=turn_)                                             # where the cloth turns out of sight
+    ends = [rimp(b0 + (b1 - b0) * j / n) for j in range(n + 1)]
+    ang = [math.atan2(p[0] - tip[0], p[1] - tip[1]) for p in ends]
+    assert ang == sorted(ang)
+
+    def dark(px, py):
+        if not in_poly((px, py), out):
+            return 0
+        if in_poly((px, py), e):
+            return .74
+        a = math.atan2(px - tip[0], py - tip[1])
+        j = max(0, min(n - 1, sum(a > q for q in ang) - 1))
+        f = (a - ang[j]) / (ang[j + 1] - ang[j])
+        return min(.8, .06 + .11 * j + .34 * max(0, f) ** 1.6)
+    white(s, out)
+    pencil(s, dark, box_of(out))
+    edge(s, out, 1.6), edge(s, e, 1.3)
+    near_rim = halves(e)[0]
+    for p in ends[1:-1]:
+        q = min(near_rim, key=lambda c: abs(c[0] - p[0]))
+        put(s, ('l', [tip, q]), w=1.5, color=LEAD)
+    return e, tip
+
+
+s = Pic(640, 250, 'The umbrella as cloth: each strip between two ribs fades from light to dark, and the underside is dark grey')
+v = View(320, 268, 700, 158)
+cloth_umbrella(s, v, 0, 330, 200, 125, 58)
+save(s, 'dr-su-umbrella.svg')
+
+s = Pic(660, 520, 'The corner of the stall: a cloth umbrella above, a wooden table with its grain, and on it a shiny pot and two tomatoes')
+v = View(330, 182, 820, 158)
+PU = (0, 330)
+cloth_umbrella(s, v, *PU, 182, 112, 46)
+e_ = ring(v, *PU, 182, 112)
+c_ = v.pt(*PU, 182)[0]
+y1, y2 = max(q[1] for q in e_), v.pt(*PU, 80)[1]
+lo_ = min(halves(e_)[0], key=lambda q: abs(q[0] - c_))[1]
+pole = [(c_ - 5, lo_), (c_ + 5, lo_), (c_ + 5, y2), (c_ - 5, y2)]
+white(s, pole), pencil(s, inside(c_ - 5, lo_, c_ + 5, y2, lambda x, _: .35 + .055 * (x - c_ + 5)), (c_ - 5, lo_, c_ + 5, y2)), edge(s, pole, 1.2)
+wood_table(s, v, 24, 0, 330, (150, 84, 7))
+for x, y, q in ((-25, 317, 22), (33, 321, 7), (46, 311, 7)):                 # under the umbrella the shadows are short and soft
+    sh = ring(v, x, y, 75, q)
+    pencil(s, lambda a, b: .85 if in_poly((a, b), sh) else 0, box_of(sh))
+metal_pot(s, v, -30, 318, 75, 21, 23, SL, False)
+for c_ in ((30, 322, 82), (43, 312, 82)):
+    white(s, ball_parts(v, c_, 7, SL)[0]), soft_ball(s, v, c_, 7, SL, .7, False)
+save(s, 'dr-su-stall.svg')
+
+s = Pic(640, 230, 'Three mistakes: a metal tin that only fades, boards whose lines run as straight as a ruler, and a finger with thick black lines')
+soft_tube(s, View(80, -100, 480, 190), 0, 420, 33, 84, SL)
+x0 = 228
+s.add(layer(inside(x0, 40, x0 + 184, 180, lambda *_: .22), (x0, 40, x0 + 184, 180), 0, 2.4, 1, .45))
+for j in range(15):
+    s.line(x0, 46 + 9 * j, x0 + 184, 46 + 9 * j, LEAD, 1.6)
+s.rect(x0, 40, 184, 140, 'none', LEAD, 1.4)
+finger(s, 535, 22, 2, True)
+for x, lab in ((105, 'a dull "mirror"'), (320, 'ruled lines'), (535, 'an old finger')):
+    s.t(x, 218, lab, RED, 15)
+save(s, 'dr-su-wrong.svg')
+
+s = Pic(640, 200, 'Answer: a metal strip with hard edges between white and black, and a wooden board whose lines bend round a knot')
+pencil(s, inside(20, 20, 300, 150, lambda x, _: bands((x - 20) / 280)), (20, 20, 300, 150)), s.rect(20, 20, 280, 130, 'none', LEAD, 1.4)
+s.add(layer(inside(340, 20, 620, 150, lambda *_: .2), (340, 20, 620, 150), 0, 2.4, 1, .45)), grain(s, lambda u, q: (340 + u, 20 + q), 280, 130, 21, [(165, 62, 15)], 9), s.rect(340, 20, 280, 130, 'none', LEAD, 1.4)
+s.t(160, 182, 'metal', INK, 16), s.t(480, 182, 'wood', INK, 16)
+save(s, 'dr-ans-su-two.svg')
+s = Pic(420, 240, 'Answer: a cloth between two nails, with folds that hang like smiles and are dark on the side away from the light')
+cloth(s, 'two', 210, 35, 2, 150, 180)
+save(s, 'dr-ans-su-cloth.svg')
+
+
+# ==== lesson 13: copying. One small still life, a pot and a tomato, that can be drawn at any size, in lines, in three flat greys or in full
+NOW[0] = 'co'
+W13, H13 = 240, 180
+OG = '#d9730d'
+POT13, TOM13 = (-18, 420, 48, 50), (74, 385, 20)
+
+
+def group(s, tr):
+    s.add(f'<g transform="{tr}">')
+
+
+def outlines(k, ox, oy, wide=1.0, low=1.0, tx=0):
+    """The lines of the still life: wall, mouth and tomato, and its two shadows."""
+    v = View(ox + k * 92, oy + k * -44, k * 420)
+    x, y, r, h = POT13
+    r, h = r * wide, h * low
+    a, b = ring(v, x, y, 0, r), ring(v, x, y, h, r)
+    c = (TOM13[0] + tx, TOM13[1], TOM13[2])
+    ball_ = ball_parts(v, c, TOM13[2], SL)
+    return v, hull(a + b), b, ball_[0], cast_shape(v, SL, ring3(x, y, 0, r) + ring3(x, y, h, r)), ball_[2], (x, y, r, h), c
+
+
+def still(s, k, ox, oy, lev=lambda g: g, tone=True, lines=True, w=1.4, color=LEAD, **kw):
+    v, wall, mouth, tom, sh1, sh2, (x, y, r, h), c = outlines(k, ox, oy, **kw)
+    if tone:
+        d1, d2 = shadow_dark(sh1, v.pt(x, y), 130 * k), shadow_dark(sh2, v.pt(c[0], c[1]), 60 * k)
+        both = hull(sh1 + sh2)
+        pencil(s, lambda a, b: lev(max(d1(a, b), d2(a, b))), box_of(both))
+        white(s, wall)
+        td, _, _ = tube_dark(v, x, y, 0, r, h, SL)
+        pencil(s, lambda a, b: lev(td(a, b)), box_of(wall))
+        m = box_of(mouth)
+        pencil(s, lambda a, b: lev(.95 - .35 * (a - m[0]) / (m[2] - m[0])) if in_poly((a, b), mouth) else 0, m)
+        white(s, tom)
+        bd = ball_dark(v, c, TOM13[2], SL)[0]
+        pencil(s, lambda a, b: lev(bd(a, b)), box_of(tom))
+    if lines:
+        for q in ((sh1, sh2) if not tone else ()):
+            put(s, ('l', q + q[:1]), w=w * .7, color='#94a3b8')
+        for q in (wall, mouth, tom):
+            if not tone:
+                white(s, q)
+            put(s, ('p', q), w=w, fill='none', color=color)
+
+
+three_greys = lambda g: 0 if g < .3 else .5 if g < .66 else 1  # noqa: E731
+
+
+def squares(s, ox, oy, k, nx=4, ny=3, letters=True, color=OG, kx=None):
+    a, b = 60 * (kx or k), 60 * k
+    for i in range(nx + 1):
+        s.line(ox + a * i, oy, ox + a * i, oy + b * ny, color, 1.3)
+    for j in range(ny + 1):
+        s.line(ox, oy + b * j, ox + a * nx, oy + b * j, color, 1.3)
+    if letters:
+        for i in range(nx):
+            s.t(ox + a * (i + .5), oy - 6, 'ABCDEF'[i], color, 14)
+        for j in range(ny):
+            s.t(ox - 10, oy + b * (j + .5) + 5, str(j + 1), color, 14)
+
+
+def crossings(polys, k, ox, oy, nx=4, ny=3):
+    """Where the lines of the picture cross the lines of the grid."""
+    out = []
+    for q in polys:
+        for (x1, y1), (x2, y2) in zip(q, q[1:] + q[:1]):
+            for i in range(nx + 1):
+                g = ox + 60 * k * i
+                if (x1 - g) * (x2 - g) < 0:
+                    out.append((g, y1 + (y2 - y1) * (g - x1) / (x2 - x1)))
+            for j in range(ny + 1):
+                g = oy + 60 * k * j
+                if (y1 - g) * (y2 - g) < 0:
+                    out.append((x1 + (x2 - x1) * (g - y1) / (y2 - y1), g))
+    return out
+
+
+s = Pic(660, 312, 'On the left the small picture with a grid of four by three squares. On the right a bigger empty paper with the same four by three squares')
+s.rect(26, 28, W13, H13, '#ffffff', INK, 1.4), still(s, 1, 26, 28), squares(s, 26, 28, 1), s.rect(300, 28, W13 * 1.4, H13 * 1.4, '#ffffff', INK, 1.4), squares(s, 300, 28, 1.4)
+s.t(146, 235, 'the picture', INK, 15), s.t(468, 298, 'your paper', INK, 15)
+save(s, 'dr-co-grid.svg')
+
+s = Pic(640, 250, 'Two wrong papers and a right one. The picture has a grid of squares. On a paper with wide boxes the pot gets fat, and on a paper with squares it keeps its shape')
+s.rect(26, 28, 160, 120, '#ffffff', INK, 1.3), still(s, 2 / 3, 26, 28, w=1.2), squares(s, 26, 28, 2 / 3, letters=False)
+group(s, 'translate(216 28) scale(1.5 1)'), still(s, 2 / 3, 0, 0, w=1), s.add('</g>'), squares(s, 216, 28, 2 / 3, letters=False, kx=1)
+s.rect(486, 28, 140, 105, '#ffffff', INK, 1.3), still(s, 7 / 12, 486, 28, w=1.2), squares(s, 486, 28, 7 / 12, letters=False)
+s.t(106, 180, 'the picture', INK, 15), s.t(336, 180, 'wide boxes', RED, 15), s.t(336, 202, 'a fat pot', RED, 15), s.t(556, 180, 'squares', GREEN, 15), s.t(556, 202, 'the same pot', GREEN, 15)
+save(s, 'dr-co-square.svg')
+
+# one square, big
+OV = outlines(1, 0, 0)
+CR = crossings([OV[1], OV[2], OV[3]], 1, 0, 0)
+q_ = [c for c in CR if 59 < c[0] < 121 and 59 < c[1] < 121]
+print('crossings', len(CR), [(round(a), round(b)) for a, b in CR if abs(a - 120) < .1])
+
+
+def zoom(s, ox, oy, i, j, k, dots_, lines=True):
+    """The square in column i and row j, k times as big."""
+    clips[0] += 1
+    s.add(f'<clipPath id="z{clips[0]}"><rect x="{ox}" y="{oy}" width="{60 * k}" height="{60 * k}"/></clipPath>')
+    s.rect(ox, oy, 60 * k, 60 * k, '#ffffff', OG, 2.4)
+    if lines:
+        s.add(f'<g clip-path="url(#z{clips[0]})">'), still(s, k, ox - 60 * k * i, oy - 60 * k * j, tone=False, w=2.6), s.add('</g>')
+        s.rect(ox, oy, 60 * k, 60 * k, 'none', OG, 2.4)
+    if dots_:
+        for a, b in CR:
+            if i - .001 <= a / 60 <= i + 1.001 and j - .001 <= b / 60 <= j + 1.001:
+                s.circle(ox + k * (a - 60 * i), oy + k * (b - 60 * j), 5, RED)
+
+
+s = Pic(640, 250, 'One square in three steps: the square of the picture, then only the red dots where its lines cross the sides, then the dots joined')
+for n_, (l_, d_, lab) in enumerate(((True, False, 'the square C2'), (False, True, '1. where do lines cross?'), (True, True, '2. join the dots'))):
+    zoom(s, 24 + 210 * n_, 20, 2, 1, 2.9, d_, l_), s.t(24 + 210 * n_ + 87, 226, lab, INK, 15)
+assert sum(120 <= a + .01 and a <= 180.01 and 60 <= b + .01 and b <= 120.01 for a, b in CR) >= 4
+save(s, 'dr-co-cross.svg')
+
+
+def stage13(s, i, cx):
+    ox, k = cx - 98, .82
+    s.rect(ox, 22, W13 * k, H13 * k, '#ffffff', '#cbd5e1', 1.2)
+    if i == 0:
+        squares(s, ox, 22, k, letters=False, color='#f0c9a0')
+        for a, b in CR:
+            s.circle(ox + k * a, 22 + k * b, 3, RED)
+        still(s, k, ox, 22, tone=False, w=1.2)
+        squares(s, ox, 22, k, letters=False, color='#f0c9a0')
+        for a, b in CR:
+            s.circle(ox + k * a, 22 + k * b, 3, RED)
+    elif i == 1:
+        still(s, k, ox, 22, lev=lambda g: .3 if g > .3 else 0, w=1)
+    else:
+        still(s, k, ox, 22, w=1.1)
+
+
+three('dr-co-steps.svg', 'The copy in three steps: lines from dot to dot on the grid, then one light grey over everything that is not in the light, then all the greys', ['1. places and lines', '2. one light grey', '3. dark, and edges'], stage13)
+
+s = Pic(640, 235, 'The picture as you see it, and beside it the same picture in only three greys: white, middle and dark')
+for ox, lv in ((26, lambda g: g), (374, three_greys)):
+    s.rect(ox, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2), still(s, 1, ox, 14, lev=lv, lines=ox < 100)
+s.t(146, 222, 'eyes open', INK, 15), s.t(494, 222, 'eyes nearly shut', INK, 15)
+save(s, 'dr-co-map.svg')
+
+s = Pic(640, 215, 'Three edges. A hard edge jumps from dark to white, a soft edge fades, and at a lost edge two darks meet and you cannot see the line')
+for i, (lab, f_) in enumerate((('hard: a jump', lambda u: .85 if u < .5 else 0), ('soft: a fade', lambda u: .85 * min(1, max(0, 1.25 - 1.5 * u))), ('lost: dark meets dark', lambda u: .8 if u < .5 else .86))):
+    x = 20 + 210 * i
+    pencil(s, inside(x, 18, x + 180, 160, lambda a, _, x=x, f_=f_: f_((a - x) / 180)), (x, 18, x + 180, 160)), s.rect(x, 18, 180, 142, 'none', LEAD, 1.2), s.t(x + 90, 192, lab, INK, 15)
+save(s, 'dr-co-edges.svg')
+
+s = Pic(640, 235, 'The picture the right way up, and beside it the same picture standing on its head')
+s.rect(26, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2), still(s, 1, 26, 14), s.rect(374, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2)
+group(s, f'rotate(180 {374 + W13 / 2} {14 + H13 / 2})'), still(s, 1, 374, 14), s.add('</g>')
+s.t(146, 222, '"a pot"', INK, 15), s.t(494, 222, 'only shapes', INK, 15)
+save(s, 'dr-co-upside.svg')
+
+# find the mistakes: the pot too wide and too low, the tomato too far left, no light grey on the wall
+s = Pic(640, 235, 'The picture, and a copy with three mistakes: the pot is too wide, the pot is too low, and the tomato touches the pot')
+for ox, kw, lab in ((26, {}, 'the picture'), (374, dict(wide=1.18, low=.72, tx=-24), 'the copy')):
+    s.rect(ox, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2), still(s, 1, ox, 14, **kw), s.t(ox + 120, 222, lab, INK, 15)
+save(s, 'dr-co-find.svg')
+wr = outlines(1, 0, 0, wide=1.18, low=.72, tx=-24)
+right_, tom_l = max(q[0] for q in OV[1]), min(q[0] for q in OV[3])
+assert tom_l - right_ > 4 and min(q[0] for q in wr[3]) < max(q[0] for q in wr[1])                   # a gap in the picture, none in the copy
+
+s = Pic(640, 250, 'Checking by measuring: in the picture the pot is a little wider than it is high, and a level line from the foot of the tomato meets the pot above its foot')
+s.rect(200, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2), still(s, 1, 200, 14)
+O2 = outlines(1, 200, 14)
+bx, tb = box_of(O2[1]), box_of(O2[3])
+s.dim(bx[0], bx[1] - 8, bx[2], bx[1] - 8, 'width', -12, RED), s.dim(bx[0] - 14, bx[1], bx[0] - 14, bx[3], 'height', 14, RED)
+s.line(tb[0] - 90, tb[3], tb[2] + 70, tb[3], BLUE, 1.6, '6 5'), s.line(tb[0], 20, tb[0], 190, GREEN, 1.6, '6 5')
+s.t(630, tb[3] + 5, 'level: what is on it?', BLUE, 14, 'end'), s.t(tb[0], 212, 'upright: what is above it?', GREEN, 14)
+print('pot, width over height', round((bx[2] - bx[0]) / (bx[3] - bx[1]), 2))
+save(s, 'dr-co-check.svg')
+
+s = Pic(640, 270, 'Three mistakes: the head of the pot finished in every detail while the rest is empty, one grey for everything, and a grid pressed so hard that it cannot be rubbed out')
+for i, lab in enumerate(('finished too early', 'only one grey', 'a grid for ever')):
+    ox, k = 14 + 210 * i, .8
+    s.rect(ox, 20, W13 * k, H13 * k, '#ffffff', '#cbd5e1', 1.2)
+    if i == 0:
+        clips[0] += 1
+        s.add(f'<clipPath id="m{clips[0]}"><rect x="{ox}" y="20" width="{60 * k * 1.4}" height="{H13 * k}"/></clipPath><g clip-path="url(#m{clips[0]})">'), still(s, k, ox, 20, w=1.2), s.add('</g>')
+    elif i == 1:
+        still(s, k, ox, 20, lev=lambda g: .45 if g > .05 else 0, w=1.2)
+    else:
+        still(s, k, ox, 20, w=1.2), squares(s, ox, 20, k, letters=False, color='#1f2933')
+    s.t(ox + 96, 200, lab, RED, 15)
+save(s, 'dr-co-wrong.svg')
+
+# questions
+FISH = [(18, 62), (50, 34), (96, 30), (128, 52), (166, 26), (158, 62), (168, 98), (128, 72), (94, 92), (48, 88)]
+s = Pic(640, 200, 'A fish on a grid of three by two squares, with letters A to C and numbers 1 and 2')
+squares(s, 230, 30, 1, 3, 2), put(s, ('p', [(230 + x, 30 + y) for x, y in FISH]), w=3, fill='none'), s.circle(230 + 44, 30 + 56, 4, INK)
+save(s, 'dr-co-q-fish.svg')
+s = Pic(640, 320, 'Answer: the fish twice as big, on squares that are twice as wide and twice as high')
+squares(s, 140, 34, 2, 3, 2), put(s, ('p', [(140 + 2 * x, 34 + 2 * y) for x, y in FISH]), w=4, fill='none'), s.circle(140 + 88, 34 + 112, 7, INK)
+save(s, 'dr-ans-co-fish.svg')
+s = Pic(420, 210, 'A pot and a tomato with their shadows, in many greys')
+s.rect(90, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2), still(s, 1, 90, 14)
+save(s, 'dr-co-q-still.svg')
+s = Pic(640, 215, 'Three edges called A, B and C. A fades slowly, B is dark on both sides, and C jumps from dark to white')
+for i, f_ in enumerate((lambda u: .85 * min(1, max(0, 1.25 - 1.5 * u)), lambda u: .8 if u < .5 else .86, lambda u: .85 if u < .5 else 0)):
+    x = 20 + 210 * i
+    pencil(s, inside(x, 18, x + 180, 160, lambda a, _, x=x, f_=f_: f_((a - x) / 180)), (x, 18, x + 180, 160)), s.rect(x, 18, 180, 142, 'none', LEAD, 1.2), s.t(x + 90, 195, 'ABC'[i], INK, 20)
+save(s, 'dr-co-q-edges.svg')
+s = Pic(420, 235, 'Answer: the still life in three greys: white where the light falls, a middle grey, and the darkest grey in the shadows and the mouth of the pot')
+s.rect(90, 14, W13, H13, '#ffffff', '#cbd5e1', 1.2), still(s, 1, 90, 14, lev=three_greys, lines=False)
+save(s, 'dr-ans-co-map.svg')
+
+
+# ==== lesson 14: plants and trees. A tree is a trunk with branches, and then a few big clumps. Places are given from the foot of the trunk, with up as minus
+NOW[0] = 'tr'
+
+
+def bent(pts, n=12):
+    """A smooth line through three places."""
+    (x0, y0), (x1, y1), (x2, y2) = pts
+    cx, cy = 2 * x1 - (x0 + x2) / 2, 2 * y1 - (y0 + y2) / 2
+    return [((1 - q) ** 2 * x0 + 2 * q * (1 - q) * cx + q * q * x2, (1 - q) ** 2 * y0 + 2 * q * (1 - q) * cy + q * q * y2) for q in [j / n for j in range(n + 1)]]
+
+
+def limb(pts, w0, w1, flare=0):
+    """A branch as a polygon that gets thinner. flare makes the foot of a trunk wider."""
+    p = bent(pts)
+    L, R = [], []
+    for j, (x, y) in enumerate(p):
+        a, b = p[max(0, j - 1)], p[min(len(p) - 1, j + 1)]
+        d = math.dist(a, b)
+        nx, ny = -(b[1] - a[1]) / d, (b[0] - a[0]) / d
+        h = (w0 + (w1 - w0) * j / (len(p) - 1)) / 2 + flare * math.exp(-j / 1.5)
+        L.append((x + nx * h, y + ny * h)), R.append((x - nx * h, y - ny * h))
+    if flare:                                                                    # a trunk stands level on the ground
+        L[0], R[0] = (L[0][0], p[0][1]), (R[0][0], p[0][1])
+    return L + R[::-1]
+
+
+MANGO = [((0, 0), (-3, -36), (0, -74), 28, 19, 9), ((0, -64), (-26, -100), (-72, -126), 14, 5, 0), ((-3, -68), (-15, -116), (-30, -166), 13, 4, 0), ((2, -68), (17, -114), (30, -170), 13, 4, 0),
+         ((2, -62), (36, -94), (80, -120), 14, 5, 0), ((-34, -106), (-62, -111), (-98, -102), 7, 3, 0), ((44, -100), (72, -102), (104, -94), 7, 3, 0)]
+for b_ in MANGO[1:]:
+    assert b_[3] < MANGO[0][4] and b_[4] < b_[3]                                   # every branch is thinner than the trunk, and gets thinner on its way
+rt = random.Random(4)
+TWIGS = []
+for *q, w0, w1, _ in MANGO[1:]:
+    (x1, y1), (x2, y2) = q[1], q[2]
+    a = math.atan2(y2 - y1, x2 - x1)
+    for d_ in (-.6, .05, .6):
+        b_, n_ = a + d_ + rt.uniform(-.15, .15), rt.uniform(18, 30)
+        TWIGS.append((q[2], (x2 + n_ * .5 * math.cos(b_ - .1), y2 + n_ * .5 * math.sin(b_ - .1)), (x2 + n_ * math.cos(b_), y2 + n_ * math.sin(b_)), w1 * .8, 1.2, 0))
+
+
+def limbs(s, bs, ox, oy, k, w=1.4, color=LEAD, shaded=True, bark=True):
+    """Branches that grow together: all the outlines first, and then all the insides, so that no line crosses a fork."""
+    ps = [[(ox + k * x, oy + k * y) for x, y in limb(b_[:3], b_[3], b_[4], b_[5])] for b_ in bs]
+    d = ''.join('M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in q) + ' Z ' for q in ps)
+    s.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{2 * w}" stroke-linejoin="round"/><path d="{d}" fill="#ffffff"/>')
+    if shaded:
+        for q, b_ in zip(ps, bs):
+            if b_[3] * k < 4:
+                continue
+            n_ = len(q) // 2
+            mid = [((a[0] + c[0]) / 2, (a[1] + c[1]) / 2) for a, c in zip(q[:n_], q[:n_ - 1:-1])]
+            right = q[:n_] if sum(a[0] for a in q[:n_]) > sum(a[0] for a in q[n_:]) else q[:n_ - 1:-1]
+            half_ = mid + right[::-1]
+            pencil(s, lambda x, y: .8 if in_poly((x, y), half_) else 0, box_of(half_), (80, 62), 1.8)
+
+
+def leaf_mark(kind, x, y, r, z):
+    """One small scribble that stands for some leaves."""
+    if kind == 'round':
+        a = r.uniform(0, 6.3)
+        pts = [(x + z * (.9 * math.cos(a + q) + .35 * q), y + z * (.7 * math.sin(a + q))) for q in (0, .9, 1.8, 2.7, 3.6)]
+        return one_stroke(pts)
+    if kind == 'long':
+        out = ''
+        for d_ in (-.55, 0, .5):
+            a = 1.45 + d_ + r.uniform(-.25, .25)
+            out += one_stroke([(x, y), (x + z * 1.1 * math.cos(a - .22), y + z * 1.1 * math.sin(a - .22)), (x + 2 * z * math.cos(a), y + 2 * z * math.sin(a))])
+        return out
+    a = -1.57 + r.uniform(-.5, .5)
+    return one_stroke([(x, y), (x + 2.2 * z * math.cos(a), y + 2.2 * z * math.sin(a))])
+
+
+def clump(s, cx, cy, rx, ry, kind='round', seed=0, z=2.4, cap=1, gap=4.6, w=1, deep=0, li=None):
+    """A bunch of leaves: a ball of light and dark, made of small marks. deep makes a clump that lies behind darker."""
+    r, li = random.Random(seed), li or VL
+    n = 34
+    out = [(cx + rx * (1 + .07 * math.sin(5 * a + seed) + .05 * math.sin(9 * a + 2 * seed)) * math.cos(a), cy + ry * (1 + .07 * math.sin(4 * a + seed) + .05 * math.sin(11 * a)) * math.sin(a)) for a in [2 * math.pi * j / n for j in range(n)]]
+    white(s, out)
+    d = ''
+    if not wanted():
+        return out
+    nx, ny = int(rx * 2.3 / gap) + 1, int(ry * 2.3 / gap) + 1
+    for i in range(nx):
+        for j in range(ny):
+            x, y = cx - rx * 1.15 + (i + r.uniform(0, 1)) * gap, cy - ry * 1.15 + (j + r.uniform(0, 1)) * gap
+            u, q = (x - cx) / rx, (y - cy) / ry
+            m = u * u + q * q
+            if not in_poly((x, y), out):
+                continue
+            g = grey_of(dotp((u, -q, math.sqrt(max(0, 1 - min(1, m)))), li), 1) * 1.4 + .03 + deep
+            if min(cap, g) > r.uniform(.04, .95):
+                d += leaf_mark(kind, x, y, r, z * r.uniform(.8, 1.25))
+    for x, y in out:                                                             # the edge, made of leaves, with holes on the bright side
+        if r.uniform(0, 1) < (.45 if (x - cx) * -li[0] + (y - cy) * li[1] < 0 else .95):
+            d += leaf_mark(kind, x, y, r, z * 1.1)
+    s.add(f'<path d="{d}" fill="none" stroke="{LEAD}" stroke-width="{w}" stroke-opacity=".85" stroke-linecap="round" stroke-linejoin="round"/>')
+    return out
+
+
+CROWN = [(0, -178, 64, 36, .12), (-58, -152, 50, 34, .1), (58, -152, 52, 34, .1), (-96, -112, 40, 25, .02), (98, -108, 42, 25, .02), (-34, -126, 46, 27, 0), (38, -122, 48, 27, 0)]
+
+
+def mango_tree(s, ox, oy, k, i=2, kind='long', shadow=True, gap=4.6, z=2.4, li=None):
+    if i == 2 and shadow:
+        sh = [(ox + k * (34 + 118 * math.cos(a)), oy + k * (3 + 15 * math.sin(a))) for a in [math.pi * j / 24 for j in range(48)]]
+        pencil(s, lambda x, y: .8 if in_poly((x, y), sh) else 0, box_of(sh), (4, 16))
+    limbs(s, TWIGS + MANGO, ox, oy, k, 1.1 if i else 1.3, shaded=i == 2 or i == 0, color=LEAD if i != 1 else '#94a3b8')
+    for j, (x, y, a, b, deep) in enumerate(CROWN):
+        if i == 1:
+            s.add(f'<ellipse cx="{ox + k * x:.1f}" cy="{oy + k * y:.1f}" rx="{k * a:.1f}" ry="{k * b:.1f}" fill="#ffffff" fill-opacity=".72" stroke="{ORANGE}" stroke-width="1.8"/>')
+        elif i == 2:
+            clump(s, ox + k * x, oy + k * y, k * a, k * b, kind, j + 1, z, 1, gap, deep=deep, li=li)
+            if j == 4:                                                           # some branches are seen in front of the clumps at the back
+                limbs(s, [MANGO[1], MANGO[4], MANGO[0]], ox, oy, k, 1.1)
+
+
+three('dr-tr-steps.svg', 'A tree in three steps: trunk and branches, then seven big ovals for the clumps of leaves, then leaves only where the clumps are dark', ['1. trunk and branches', '2. a few big clumps', '3. leaves in the dark'], lambda s, i, cx: mango_tree(s, cx - 8, 190, .7, i, gap=3.8, z=1.8), 235)
+s = Pic(640, 470, 'A mango tree in pencil: a thick trunk, seven clumps of leaves that are bright on the upper left and dark on the lower right, and a shadow on the ground')
+mango_tree(s, 305, 430, 1.85, 2, gap=5.4, z=3)
+save(s, 'dr-tr-mango.svg')
+
+s = Pic(640, 260, 'Two trees. The left one is a ball on a stick. The right one has branches, and clumps with gaps between them')
+s.rect(130, 130, 20, 95, '#ffffff', LEAD, 2.4), s.circle(140, 90, 62, LEAD), s.circle(140, 90, 60, '#ffffff'), s.line(40, 225, 240, 225, LEAD, 2)
+mango_tree(s, 460, 225, .92, 2, gap=4.4, z=2.1)
+s.t(140, 250, 'a sweet on a stick', GREY, 15), s.t(460, 254, 'a tree', INK, 15)
+save(s, 'dr-tr-two.svg')
+
+# branches
+s = Pic(640, 265, 'Branches in three steps: a trunk that is wide at the foot, then branches that are thinner than the trunk, then thin twigs at the ends')
+for i, (bs, lab) in enumerate(((MANGO[:1], '1. the trunk'), (MANGO, '2. branches, thinner'), (TWIGS + MANGO, '3. twigs, thinner still'))):
+    limbs(s, bs, 110 + 210 * i, 225, .8, 1.3), s.t(110 + 212 * i, 254, lab, INK, 15), s.line(40 + 212 * i, 226, 180 + 212 * i, 226, LEAD, 1.2)
+save(s, 'dr-tr-branches.svg')
+
+# marks
+s = Pic(640, 215, 'Three kinds of leaf marks: small round loops, long leaves that hang in threes, and short upright lines for grass')
+for i, (kind, lab) in enumerate((('round', 'small round leaves'), ('long', 'long leaves, hanging'), ('grass', 'grass'))):
+    r = random.Random(i)
+    x0 = 20 + 210 * i
+    d = ''.join(leaf_mark(kind, x0 + 8 + a, 28 + b, r, 5) for a in range(4, 168, 12) for b in range(0, 122, 13) if r.uniform(0, 1) < 1.05 * (a / 168) ** .8 + .06)
+    s.add(f'<path d="{d}" fill="none" stroke="{LEAD}" stroke-width="1.3" stroke-opacity=".9" stroke-linecap="round"/>'), s.rect(x0, 14, 180, 150, 'none', LEAD, 1.2), s.t(x0 + 90, 194, lab, INK, 15)
+save(s, 'dr-tr-marks.svg')
+
+
+# one clump is a ball
+s = Pic(640, 225, 'A ball in pencil, and beside it a clump of leaves with the same light: bright at the upper left, dark at the lower right')
+v = View(150, -148, 640, 210)
+LQ = Sun(.62, .75, -.45)
+soft_ball(s, v, (0, 420, 52), 52, SL, shadow=False)
+clump(s, 460, 100, 96, 78, 'round', 3, 3.4, 1, 5.6, 1.2)
+s.t(150, 214, 'a ball', INK, 15), s.t(460, 214, 'a clump of leaves', INK, 15)
+save(s, 'dr-tr-clump.svg')
+
+
+# palms
+def frond(x, y, a, L, drop, n=26):
+    """The middle line of a palm leaf: it leaves the trunk in direction a and bends down."""
+    return [(x + L * q * math.cos(a) * (1 - .12 * q), y - L * q * math.sin(a) + drop * q * q) for q in [j / n for j in range(n + 1)]]
+
+
+PALM = [(1.2, 78, 26), (1.95, 76, 28), (.75, 88, 46), (2.42, 86, 44), (.32, 88, 58), (2.85, 88, 60), (-.12, 74, 62), (3.3, 72, 62)]
+
+
+def palm(s, ox, oy, k, i=2, H=170):
+    tr = ((0, 0), (9, -H * .5), (2, -H), 15, 9, 6)
+    if i == 2:
+        sh = [(ox + k * (28 + 62 * math.cos(a)), oy + k * (3 + 8 * math.sin(a))) for a in [math.pi * j / 24 for j in range(48)]]
+        pencil(s, lambda x, y: .75 if in_poly((x, y), sh) else 0, box_of(sh), (4, 16))
+    limbs(s, [tr], ox, oy, k, 1.3, shaded=i == 2)
+    if i:
+        q = limb(tr[:3], *tr[3:])
+        n_ = len(q) // 2
+        for j in range(1, n_ - 1):
+            for f in (0, .5):
+                a, b = [q[j][c] + f * (q[j + 1][c] - q[j][c]) for c in (0, 1)], [q[-1 - j][c] + f * (q[-2 - j][c] - q[-1 - j][c]) for c in (0, 1)]
+                m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 3)
+                put(s, ('l', [(ox + k * u, oy + k * w_) for u, w_ in (a, m, b)]), w=.9, color=LEAD)
+    r = random.Random(8)
+    for j, (a, L, drop) in enumerate(PALM[::-1]):
+        p = [(ox + k * x, oy + k * y) for x, y in frond(2, -H, a, L, drop)]
+        if i:
+            d = ''
+            for m in range(3, len(p), 2 if i == 1 or k < .8 else 1):
+                (x1, y1), (x2, y2) = p[m - 1], p[m]
+                t_ = m / len(p)
+                n_, da = k * 26 * (math.sin(math.pi * min(1, .12 + .88 * t_)) ** .7 + .12), math.atan2(y2 - y1, x2 - x1)
+                for side_ in (-1, 1):
+                    b = da + side_ * (.85 - .3 * t_)
+                    e = (x2 + n_ * math.cos(b), y2 + n_ * math.sin(b) + n_ * .34)
+                    if i == 1 or side_ * math.cos(da) > 0 or r.uniform(0, 1) < .75:
+                        d += one_stroke([(x2, y2), ((x2 + e[0]) / 2, (y2 + e[1]) / 2 - n_ * .07), e])
+                        if i == 2 and side_ * math.cos(da) > 0:                      # the lower side of the leaf is in the shade: twice as many strokes
+                            d += one_stroke([((x1 + x2) / 2, (y1 + y2) / 2), (e[0] - (x2 - x1) / 2, e[1] - (y2 - y1) / 2)])
+            s.add(f'<path d="{d}" fill="none" stroke="{LEAD}" stroke-width="1" stroke-opacity=".85" stroke-linecap="round"/>')
+        put(s, ('l', p), w=2 if i else 1.6, color=LEAD if i else ORANGE)
+    if i == 2:
+        for x, y in ((-4, 7), (6, 8), (1, 12)):
+            s.circle(ox + k * (2 + x), oy + k * (-H + y), 4.6 * k, LEAD)
+
+
+three('dr-tr-palm.svg', 'A palm in three steps: a trunk and eight bent lines from its top, then thin leaflets along each line, then the shade under the leaves, on the trunk and on the ground', ['1. trunk and bent lines', '2. leaflets that hang', '3. the shade'], lambda s, i, cx: palm(s, cx - 4, 230, .98, i), 272)
+
+BAN = [(1.45, 92, 8, 17), (2.15, 96, 34, 18), (.85, 98, 34, 18), (2.75, 84, 58, 17), (.3, 86, 58, 17), (1.75, 66, 4, 13)]
+
+
+def banana(s, ox, oy, k, i=2, H=78):
+    r = random.Random(12)
+    if i == 2:
+        sh = [(ox + k * (24 + 66 * math.cos(a)), oy + k * (3 + 8 * math.sin(a))) for a in [math.pi * j / 24 for j in range(48)]]
+        pencil(s, lambda x, y: .75 if in_poly((x, y), sh) else 0, box_of(sh), (4, 16))
+    for a, L, drop, wd in BAN[::-1]:
+        p = frond(0, -H, a, L, drop, 30)
+        L_, R_ = [], []
+        for m, (x, y) in enumerate(p):
+            q0, q1 = p[max(0, m - 1)], p[min(30, m + 1)]
+            d_, h = math.dist(q0, q1), wd * math.sin(math.pi * min(1, max(0, (m / 30 - .12) / .88))) ** .55 if m > 3 else 0
+            nx, ny = -(q1[1] - q0[1]) / d_, (q1[0] - q0[0]) / d_
+            L_.append((x + nx * h, y + ny * h)), R_.append((x - nx * h, y - ny * h))
+        S_ = lambda q: [(ox + k * x, oy + k * y) for x, y in q]  # noqa: E731
+        L_, R_, p = S_(L_), S_(R_), S_(p)
+        if i:
+            white(s, L_ + R_[::-1]), put(s, ('p', L_ + R_[::-1]), w=1.3, fill='none', color=LEAD)
+            for side_, low_ in ((L_, math.cos(a) > 0), (R_, math.cos(a) <= 0)):
+                d = ''
+                for m in range(5, 29):
+                    e = side_[min(30, m + 2)]
+                    for f in (0, .5) if low_ and i == 2 else (0,):
+                        g = tuple(p[m][c] + f * (p[m + 1][c] - p[m][c]) for c in (0, 1))
+                        h = tuple(e[c] + f * (side_[min(30, m + 3)][c] - e[c]) for c in (0, 1))
+                        if low_ and i == 2 or m % 3 == 0:
+                            d += one_stroke([g, h])
+                    if i == 2 and m % 6 == (2 if low_ else 5):                       # a tear: a thin white gap from the edge towards the middle
+                        u, w_ = side_[m], side_[m + 1]
+                        mid = tuple(p[m][c] + .25 * (u[c] - p[m][c]) for c in (0, 1))
+                        s.add(f'<path d="{d}" fill="none" stroke="{LEAD}" stroke-width=".9" stroke-opacity=".8"/>')
+                        d = ''
+                        s.poly([mid, u, w_], '#ffffff', LEAD, 1.1)
+                s.add(f'<path d="{d}" fill="none" stroke="{LEAD}" stroke-width=".9" stroke-opacity=".8"/>')
+        put(s, ('l', p), w=2.2 if i else 1.6, color=LEAD if i else ORANGE)
+    limbs(s, [((0, 0), (1, -H * .5), (0, -H - 4), 21, 12, 3)], ox, oy, k, 1.3, shaded=i == 2)
+
+
+three('dr-tr-banana.svg', 'A banana plant in three steps: a thick stem and six bent lines, then a wide blade round each line, then side veins, tears and shade', ['1. stem and bent lines', '2. a wide blade on each', '3. veins, tears, shade'], lambda s, i, cx: banana(s, cx - 4, 205, 1.02, i), 250)
+
+# sky holes
+s = Pic(640, 250, 'Two crowns. The left one is closed like a wall. In the right one there are gaps where the sky and the branches show')
+for i, lab in enumerate(('closed like a wall', 'the birds can fly through')):
+    ox = 160 + 320 * i
+    if i == 0:
+        limbs(s, MANGO[:1], ox, 218, .95, 1.2)
+        clump(s, ox, 218 - 135, 128, 66, 'round', 5, 2.4, 1, 4.6, 1.1, .1)
+    else:
+        limbs(s, TWIGS + MANGO, ox, 218, .95, 1.2)
+        for j, (x, y, a, b, deep) in enumerate(CROWN):
+            clump(s, ox + .95 * x * 1.08, 218 + .95 * (y - 6), .95 * a * .74, .95 * b * .76, 'round', j + 2, 2.3, 1, 4.4, 1.1, deep)
+    s.t(ox, 242, lab, GREY if i == 0 else INK, 15)
+save(s, 'dr-tr-holes.svg')
+
+s = Pic(640, 250, 'Three mistakes: a crown full of the same leaves with no light, branches like a ladder, and a tree that stands on the ground like a pencil')
+ox = 105
+limbs(s, MANGO[:1], ox, 205, .8, 1.2), white(s, [(ox + 78 * math.cos(a / 8), 95 + 56 * math.sin(a / 8)) for a in range(50)])
+for a in range(-66, 67, 15):
+    for b in range(-45, 46, 13):
+        if (a / 76) ** 2 + (b / 52) ** 2 < 1:
+            s.add(f'<ellipse cx="{ox + a}" cy="{95 + b}" rx="6.5" ry="3.6" fill="none" stroke="{LEAD}" stroke-width="1.2" transform="rotate(30 {ox + a} {95 + b})"/>')
+s.circle(ox, 95, 0, INK)
+ox = 320
+limbs(s, [((ox - 320, 0), (0, -80), (0, -165), 12, 10, 0)] + [((0, -50 - 30 * j), (sd * 30, -50 - 30 * j), (sd * 60, -50 - 30 * j), 6, 6, 0) for j in range(4) for sd in (-1, 1)], ox, 205, .95, 1.2, shaded=False)
+ox = 535
+s.poly([(ox - 9, 205), (ox + 9, 205), (ox + 9, 130), (ox - 9, 130)], '#ffffff', LEAD, 1.6)
+for j, (x, y, a, b, deep) in enumerate(CROWN):
+    clump(s, ox + .64 * x, 208 + .64 * y, .64 * a, .64 * b, 'round', j + 1, 1.8, 1, 3.8, 1, deep)
+s.line(ox - 80, 205, ox + 80, 205, LEAD, 1.6)
+for x, lab in ((105, 'every leaf, no light'), (320, 'a ladder'), (535, 'standing like a pencil')):
+    s.t(x, 236, lab, RED, 15)
+save(s, 'dr-tr-wrong.svg')
+
+# the stall under the tree
+s = Pic(660, 410, 'The stall with a mango tree behind it on the left and a palm far away on the right')
+s.line(10, 214, 650, 214, LEAD, 1)
+palm(s, 575, 222, .62, 2)
+mango_tree(s, 165, 262, 1.12, 2, gap=4.8, z=2.3)
+PENCIL[0], shadows = True, []
+stall(s, View(380, 214, 760, EYES), True)
+PENCIL[0] = False
+save(s, 'dr-tr-stall.svg')
+
+# questions and answers
+LR = unit((.62, .45, .75))
+s = Pic(640, 225, 'Three clumps called A, B and C. A is dark on the lower right, B is grey all over, and C is dark on the lower left')
+for i, li_ in enumerate((VL, None, LR)):
+    cx = 110 + 210 * i
+    if li_:
+        clump(s, cx, 95, 84, 66, 'round', 7 + i, 3, 1, 5.2, 1.1, li=li_)
+    else:
+        out = [(cx + 84 * math.cos(a), 95 + 66 * math.sin(a)) for a in [math.pi * j / 20 for j in range(40)]]
+        r = random.Random(3)
+        d = ''.join(leaf_mark('round', cx + x, 95 + y, r, 3) for x in range(-80, 81, 7) for y in range(-62, 63, 7) if (x / 84) ** 2 + (y / 66) ** 2 < .97 and r.uniform(0, 1) < .6)
+        s.add(f'<path d="{d}" fill="none" stroke="{LEAD}" stroke-width="1.1" stroke-opacity=".85"/>')
+    s.t(cx, 204, 'ABC'[i], INK, 20)
+save(s, 'dr-tr-q1.svg')
+s = Pic(420, 300, 'Answer: a bare tree: a trunk that is wide at the foot, branches that get thinner, and thin twigs')
+limbs(s, TWIGS + MANGO, 210, 265, 1.2, 1.5), s.line(90, 266, 330, 266, LEAD, 1.2)
+save(s, 'dr-ans-tr-bare.svg')
+s = Pic(420, 270, 'Answer: a palm with a ringed trunk and leaves that bend down on all sides')
+palm(s, 206, 245, 1.02, 2)
+save(s, 'dr-ans-tr-palm.svg')
 
 print(len(made), 'pictures')

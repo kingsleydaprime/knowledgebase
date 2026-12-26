@@ -31,12 +31,12 @@ You have done it already: a map scratched in the sand, a face in the corner of a
 
 - [[drawing/10-light-and-shadow|10 — Light and Shadow]]: where the bright side, the dark side and the shadow go.
 - [[drawing/11-shading|11 — Shading]]: making smooth greys and lines that read as grey, with a pencil.
-- [[drawing/12-surfaces|12 — Surfaces]]: making metal, cloth, wood and skin look different. *Coming soon.*
-- [[drawing/13-copying-a-picture|13 — Copying a Picture in Detail]]: measuring, edges, then dark and light, until your copy matches. *Coming soon.*
+- [[drawing/12-surfaces|12 — Surfaces]]: making metal, cloth, wood and skin look different.
+- [[drawing/13-copying-a-picture|13 — Copying a Picture in Detail]]: measuring, edges, then dark and light, until your copy matches.
 
 ### Part 4: outdoors
 
-- [[drawing/14-plants-and-trees|14 — Plants and Trees]]: drawing a whole tree without drawing every leaf. *Coming soon.*
+- [[drawing/14-plants-and-trees|14 — Plants and Trees]]: drawing a whole tree without drawing every leaf.
 - [[drawing/15-landscape|15 — Landscape]]: near, middle and far, with sky, trees and buildings. *Coming soon.*
 
 ### Part 5: people
@@ -63,4 +63,4 @@ You have done it already: a map scratched in the sand, a face in the corner of a
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 to 11. The others are stubs. Shapes, sizes, perspective and shadows are drawn by `scripts/diagrams/drawing_subject.py`. Shading, surfaces, hands and faces are drawn by the script too, beside real drawings that are free to use, with their sources named. No picture that teaches drawing is made by AI.
+Started on 2026-12-26 with lessons 00 to 14. The others are stubs. Shapes, sizes, perspective and shadows are drawn by `scripts/diagrams/drawing_subject.py`. Shading, surfaces, hands and faces are drawn by the script too, beside real drawings that are free to use, with their sources named. No picture that teaches drawing is made by AI.
