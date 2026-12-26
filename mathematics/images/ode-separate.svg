@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="600" height="210" role="img">
+<title>Separating the variables</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="220.0" height="150.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="330.0" y="40.0" width="110.0" height="150.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="465.0" y="40.0" width="110.0" height="150.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<rect x="46.0" y="56.0" width="48.0" height="48.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="70.0" y="88.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">y</text>
+<rect x="161.0" y="121.0" width="48.0" height="48.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="185.0" y="153.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">dy</text>
+<rect x="161.0" y="61.0" width="48.0" height="48.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="185.0" y="93.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">x</text>
+<rect x="56.0" y="126.0" width="48.0" height="48.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="80.0" y="158.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">dx</text>
+<rect x="361.0" y="56.0" width="48.0" height="48.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="385.0" y="88.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">y</text>
+<rect x="361.0" y="126.0" width="48.0" height="48.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="385.0" y="158.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">dy</text>
+<rect x="496.0" y="56.0" width="48.0" height="48.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="520.0" y="88.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">x</text>
+<rect x="496.0" y="126.0" width="48.0" height="48.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="520.0" y="158.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">dx</text>
+<line x1="250.0" y1="115.0" x2="320.0" y2="115.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 309.9 119.3 L 320.0 115.0 L 309.9 110.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="130.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mixed</text>
+<text x="385.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">all the y</text>
+<text x="520.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">all the x</text>
+<text x="452.0" y="122.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">=</text>
+</svg>

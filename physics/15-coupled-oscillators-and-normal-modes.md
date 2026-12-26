@@ -575,7 +575,7 @@ Two joined blocks pass a push to each other. Now join a thousand of them in a li
 ## Related
 <!-- bite: 8136c000-cf7f-445a-b6ad-59465a7f8bed -->
 
-- [[mathematics/06-calculus/05-ode/09-systems-of-linear-odes|Systems of Linear ODEs]]: the same work with matrices
+- [[mathematics/06-calculus/05-ode/10-systems-of-linear-odes|Systems of Linear ODEs]]: the same work with matrices
 - [[physics/14-damping-resonance-and-transients|Damping, Resonance and Transients]]: each normal frequency has its own resonance
 
 ## About this lesson

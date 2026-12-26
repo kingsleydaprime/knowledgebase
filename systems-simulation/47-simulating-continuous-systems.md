@@ -9,7 +9,7 @@ id: 7da6bce3-bf66-4343-b31a-f7cc61c9feec
 ## Before you start
 <!-- bite: 4a764ff6-01fc-4489-b9ff-1963bcd02769 -->
 
-You should have read [[systems-simulation/05-modelling-2|05 — Modelling 2]] for the RC state equation stepped here, and note the mathematics ODE lessons are still planned: [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]] is a stub, so this lesson recaps the one first‑order equation it needs rather than depending on it.
+You should have read [[systems-simulation/05-modelling-2|05 — Modelling 2]] for the RC state equation stepped here. If differential equations are new to you, start with [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]. This lesson recaps the one first‑order equation it needs.
 
 After this lesson you will be able to:
 
@@ -364,7 +364,7 @@ You can write a state equation, step it by Euler and RK4 with every slope shown,
 
 - Previous: [[systems-simulation/46-proof-animation|46 — Proof Animation]] — event‑driven pictures, the discrete contrast to this lesson's smooth stepping.
 - [[systems-simulation/05-modelling-2|05 — Modelling 2]] — the RC state equation this lesson integrates.
-- [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]: planned mathematics lesson; this lesson recaps the one first‑order equation it uses.
+- [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]: the ideas behind the one first‑order equation used here.
 - [[systems-simulation/index|Systems simulation map]]
 
 ## About this lesson

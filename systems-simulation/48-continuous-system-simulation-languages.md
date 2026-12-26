@@ -9,7 +9,7 @@ id: 517eceee-85df-41ee-bb48-b9c4a574db66
 ## Before you start
 <!-- bite: f5b46e14-97aa-4804-8a5e-906d5b8e7f02 -->
 
-You should have read [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]] for Euler, RK4 and step‑size stability, and [[systems-simulation/05-modelling-2|05 — Modelling 2]] for state equations. The mathematics ODE lessons are still planned ([[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]] is a stub), so this lesson sticks to the one first‑order equation it steps.
+You should have read [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]] for Euler, RK4 and step‑size stability, and [[systems-simulation/05-modelling-2|05 — Modelling 2]] for state equations. If differential equations are new to you, start with [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]. This lesson uses only one first‑order equation.
 
 After this lesson you will be able to:
 
@@ -276,7 +276,7 @@ You can state a continuous model as derivatives feeding an integrator, step it a
 
 - Previous: [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]] — Euler, RK4 and step‑size stability hand‑stepped.
 - [[systems-simulation/05-modelling-2|05 — Modelling 2]] — the state equations and validity ranges built on.
-- [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]: planned mathematics lesson; this lesson recaps the first‑order need.
+- [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]: the ideas behind the one first‑order equation used here.
 - [[systems-simulation/ssg-517-question-bank|SSG 418 and SSG 517 question bank]]: past questions mapped to their lessons.
 - [[systems-simulation/index|Systems simulation map]]
 

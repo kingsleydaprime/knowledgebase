@@ -410,7 +410,7 @@ def lines(body):
 
 def cut(line):
     """(left side, right side, note) of one line of working."""
-    m = re.match(r'(.*?)(?:\s*&&\s*\\text\{(.*)\})?\s*$', line, re.S)
+    m = re.match(r'(.*?)(?:\s*&&\s*\\text\{(.*)\}[^{}&]*)?\s*$', line, re.S)  # a note may end in maths: \text{divide by } x
     l, eq, r = m[1].partition('=')
     return (l.replace('&', '').strip(), r.strip(), m[2]) if eq else (None, m[1].replace('&', '').strip(), m[2])
 

@@ -149,6 +149,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[finite-element-method/08-fea-of-heat-transfer#When the temperature is still changing|When the temperature is still changing]]
    - [[finite-element-method/08-fea-of-heat-transfer#Worked example 4: the first 16 seconds of an iron|Worked example 4: the first 16 seconds of an iron]]
 10. **[[finite-element-method/07-dynamic-analysis-of-complex-structures|Thermoelastic modal analysis: eigenvalues, mode shapes and participation factors]]**
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#What dynamic analysis is|What dynamic analysis is]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#The free-vibration equation|The free-vibration equation]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#A structure on one page|A structure on one page]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#Worked example 1: natural frequencies and modes of two masses|Worked example 1: natural frequencies and modes of two masses]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#Your turn: stiffer springs|Your turn: stiffer springs]]
+   - [[finite-element-method/07-dynamic-analysis-of-complex-structures#Worked example 2: the response from a starting position|Worked example 2: the response from a starting position]]
 11. **[[finite-element-method/09-nastran|Simulation and optimal design with commercial software]]**
    - [[finite-element-method/09-nastran#What NASTRAN is|What NASTRAN is]]
    - [[finite-element-method/09-nastran#Which NASTRAN?|Which NASTRAN?]]

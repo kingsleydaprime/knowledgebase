@@ -29,7 +29,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#3. The chain rule — the important one|3. The chain rule — the important one]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#4. Choosing the rule|4. Choosing the rule]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#5. Practice — problems|5. Practice — problems]]
-3. **[[mathematics/06-calculus/05-ode/02-first-order-odes-1|Linear first-order differential equations]]**
+3. **[[mathematics/06-calculus/05-ode/03-first-order-odes-2|Linear first-order differential equations]]**
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#What a linear first-order equation is|What a linear first-order equation is]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Why the factor works|Why the factor works]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Linear equations on one page|Linear equations on one page]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Worked example 1: a bucket that levels off|Worked examples]] (4)
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#What an exact equation is|What an exact equation is]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Is there a hill at all?|Is there a hill at all?]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Worked example 5: a ring round the hill|Worked examples]] (3)
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Which method?|Which method?]]
 4. **[[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Partial derivatives and composite functions]]**
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#What a partial derivative is|What a partial derivative is]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#1. Several inputs, one output|1. Several inputs, one output]]

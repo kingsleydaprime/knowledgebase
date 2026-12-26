@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 100" width="600" height="100" role="img">
+<title>How to check a solution</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="17.0" y="18.0" width="128.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="81.0" y="43.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">take</text>
+<text x="81.0" y="62.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the function</text>
+<line x1="147.0" y1="48.0" x2="161.0" y2="48.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 150.9 52.3 L 161.0 48.0 L 150.9 43.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="163.0" y="18.0" width="128.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="227.0" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">differentiate it</text>
+<line x1="293.0" y1="48.0" x2="307.0" y2="48.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 296.9 52.3 L 307.0 48.0 L 296.9 43.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="309.0" y="18.0" width="128.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="373.0" y="43.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">put it in</text>
+<text x="373.0" y="62.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">both sides</text>
+<line x1="439.0" y1="48.0" x2="453.0" y2="48.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 442.9 52.3 L 453.0 48.0 L 442.9 43.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="455.0" y="18.0" width="128.0" height="60.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="519.0" y="43.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the same for</text>
+<text x="519.0" y="62.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">every x?</text>
+</svg>

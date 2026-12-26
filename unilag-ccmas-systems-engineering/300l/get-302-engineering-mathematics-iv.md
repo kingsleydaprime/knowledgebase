@@ -15,8 +15,8 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[mathematics/06-calculus/05-ode/10-power-series-methods|Series solutions of second-order equations with variable coefficients]]**
-2. **[[mathematics/06-calculus/05-ode/13-bessels-equation|Bessel and Legendre equations]]**
+1. **[[mathematics/06-calculus/05-ode/11-power-series-methods|Series solutions of second-order equations with variable coefficients]]**
+2. **[[mathematics/06-calculus/05-ode/14-bessels-equation|Bessel and Legendre equations]]**
 3. **[[mathematics/06-calculus/06-pde/01-boundary-value-problems|Sturm-Liouville boundary value problems and eigenvalue problems]]**
 4. **[[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of variables in two and three dimensions]]**
 5. **[[mathematics/06-calculus/10-fourier-and-transforms/10-operational-methods-for-pdes|Operational methods for PDEs and linear integral equations]]**

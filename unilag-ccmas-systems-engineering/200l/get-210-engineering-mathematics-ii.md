@@ -16,8 +16,45 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/06-calculus/05-ode/01-what-differential-equations-are|Ordinary differential equations: theory and applications]]**
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#What a differential equation is|What a differential equation is]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Four ways to write one derivative|Four ways to write one derivative]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#How do you know it is a solution?|How do you know it is a solution?]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Worked example 1: a function that works|Worked examples]] (2)
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#One equation, many solutions|One equation, many solutions]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Worked example 3: finding your own curve|Worked example 3: finding your own curve]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#The order of an equation|The order of an equation]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#The degree of an equation|The degree of an equation]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Worked example 4: a root in the way|Worked example 4: a root in the way]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Linear or not?|Linear or not?]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Worked example 5: sorting five equations|Worked example 5: sorting five equations]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Classifying on one page|Classifying on one page]]
+   - [[mathematics/06-calculus/05-ode/01-what-differential-equations-are#Worked example 6: from the family to the equation|Worked example 6: from the family to the equation]]
 2. **[[mathematics/06-calculus/05-ode/02-first-order-odes-1|Methods of solution for first-order ODEs]]**
-3. **[[mathematics/06-calculus/05-ode/04-higher-order-linear-equations|Second-order differential equations]]**
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#What separating the variables means|What separating the variables means]]
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#Four integrals you will need|Four integrals you will need]]
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#The method on one page|The method on one page]]
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#Worked example 1: a square root at the end|Worked examples]] (3)
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#The solution you can lose|The solution you can lose]]
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#When it won't separate: homogeneous equations|When it won't separate: homogeneous equations]]
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#The trick: y = vx|The trick: y = vx]]
+   - [[mathematics/06-calculus/05-ode/02-first-order-odes-1#Worked example 4: the plus that wouldn't separate|Worked examples]] (3)
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#What a linear first-order equation is|What a linear first-order equation is]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Why the factor works|Why the factor works]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Linear equations on one page|Linear equations on one page]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Worked example 1: a bucket that levels off|Worked examples]] (4)
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#What an exact equation is|What an exact equation is]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Is there a hill at all?|Is there a hill at all?]]
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Worked example 5: a ring round the hill|Worked examples]] (3)
+   - [[mathematics/06-calculus/05-ode/03-first-order-odes-2#Which method?|Which method?]]
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#What Picard's method is|What Picard's method is]]
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Turn it into an integral|Turn it into an integral]]
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Picard on one page|Picard on one page]]
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Worked example 1: meeting an old friend|Worked examples]] (3)
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Does a solution always exist?|Does a solution always exist?]]
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Building the equation of a real thing|Building the equation of a real thing]]
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#Worked example 4: tea that cools|Worked examples]] (4)
+   - [[mathematics/06-calculus/05-ode/04-first-order-odes-3#One curve behind them all|One curve behind them all]]
+3. **[[mathematics/06-calculus/05-ode/05-higher-order-linear-equations|Second-order differential equations]]**
 4. **[[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Solving ODEs numerically]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
@@ -92,7 +129,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]
-14. **[[mathematics/06-calculus/05-ode/12-special-functions|Special functions]]**
+14. **[[mathematics/06-calculus/05-ode/13-special-functions|Special functions]]**
 
 ## About this page
 

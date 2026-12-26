@@ -590,7 +590,7 @@ So far one body swings alone. Now tie two swings together with a spring, and pul
 <!-- bite: 3beb0dc1-faee-481b-9463-fe5940ed6a7e -->
 
 - [[physics/25-lab-work-2-mechanics-and-resonance|Lab Work 2: Mechanics and Resonance]]: measure a resonance curve
-- [[mathematics/06-calculus/05-ode/05-constant-coefficients-1|Constant Coefficients 1]]: where $e^{-\gamma t}\cos\omega't$ comes from
+- [[mathematics/06-calculus/05-ode/06-constant-coefficients-1|Constant Coefficients 1]]: where $e^{-\gamma t}\cos\omega't$ comes from
 
 ## About this lesson
 <!-- bite: a0577b49-8a72-45f7-8849-a86ee08c2012 -->

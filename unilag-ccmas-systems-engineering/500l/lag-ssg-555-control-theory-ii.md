@@ -63,7 +63,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/16-signal-flow-graphs-1#Converting the overlapping-loop diagram|Converting the overlapping-loop diagram]]
    - [[control-theory/16-signal-flow-graphs-1#Its paths and loops|Its paths and loops]]
    - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4)
-6. **[[mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations|Solving the free and forced response of linear systems]]**
+6. **[[mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations|Solving the free and forced response of linear systems]]**
 
 ## About this page
 

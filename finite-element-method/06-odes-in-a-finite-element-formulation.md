@@ -324,7 +324,7 @@ The equation is set up. The next question is what it does: vibrate, settle, or s
 <!-- bite: df8ee49b-85c3-45db-911d-2867e1f8bfdb -->
 
 - [[control-theory/19-time-response-1|Time Response 1: First-Order Systems]]: how a first-order system responds in time
-- [[mathematics/06-calculus/05-ode/09-systems-of-linear-odes|Systems of Linear ODEs]]: solving equations with derivatives
+- [[mathematics/06-calculus/05-ode/10-systems-of-linear-odes|Systems of Linear ODEs]]: solving equations with derivatives
 
 ## About this lesson
 <!-- bite: adca8867-c925-4129-b60f-54f250ecb0a9 -->

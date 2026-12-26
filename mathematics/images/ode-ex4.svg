@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img">
+<title>Clear the root first</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="230.0" height="80.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="135.0" y="98.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">y'' = √(1 + y')</text>
+<line x1="258.0" y1="90.0" x2="342.0" y2="90.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 331.9 94.3 L 342.0 90.0 L 331.9 85.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<text x="300.0" y="76.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">square</text>
+<rect x="350.0" y="50.0" width="230.0" height="80.0" fill="#dcfce7" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="465.0" y="98.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">(y'')² = 1 + y'</text>
+<text x="135.0" y="36.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a root in the way</text>
+<text x="465.0" y="36.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">now read it</text>
+<text x="465.0" y="156.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">order 2, degree 2</text>
+</svg>

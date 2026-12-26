@@ -376,7 +376,7 @@ COURSES = [
   C(200, 1, "GET 209", "Engineering Mathematics I", "3", "C", topics=[
     ("Limits and continuity", ["mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition"]),
     ("Differentiation", ["mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules"]),
-    ("Linear first-order differential equations", ["mathematics/06-calculus/05-ode/02-first-order-odes-1"]),
+    ("Linear first-order differential equations", ["mathematics/06-calculus/05-ode/03-first-order-odes-2"]),
     ("Partial derivatives and composite functions", ["mathematics/06-calculus/04-calculus-3/01-partial-derivatives"]),
     ("Total derivatives", ["mathematics/06-calculus/04-calculus-3/04-total-differentials"]),
     ("Matrices and determinants", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
@@ -488,8 +488,8 @@ COURSES = [
   ]),
   C(200, 2, "GET 210", "Engineering Mathematics II", "3", "C", topics=[
     ("Ordinary differential equations: theory and applications", ["mathematics/06-calculus/05-ode/01-what-differential-equations-are"]),
-    ("Methods of solution for first-order ODEs", ["mathematics/06-calculus/05-ode/02-first-order-odes-1"]),
-    ("Second-order differential equations", ["mathematics/06-calculus/05-ode/04-higher-order-linear-equations"]),
+    ("Methods of solution for first-order ODEs", ["mathematics/06-calculus/05-ode/02-first-order-odes-1", "mathematics/06-calculus/05-ode/03-first-order-odes-2", "mathematics/06-calculus/05-ode/04-first-order-odes-3"]),
+    ("Second-order differential equations", ["mathematics/06-calculus/05-ode/05-higher-order-linear-equations"]),
     ("Solving ODEs numerically", ["mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1"]),
     ("Vectors and vector-valued functions", ["mathematics/06-calculus/07-vector-calculus/01-vector-functions"]),
     ("Line integrals", ["mathematics/06-calculus/07-vector-calculus/03-line-integrals"]),
@@ -500,7 +500,7 @@ COURSES = [
     ("Harmonic functions", ["mathematics/06-calculus/09-complex-analysis/03-analytic-functions"]),
     ("Conformal mapping and its applications", ["mathematics/06-calculus/09-complex-analysis/05-conformal-mapping"]),
     ("Complex integration and Cauchy's integral theorem and formula", ["mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula"]),
-    ("Special functions", ['mathematics/06-calculus/05-ode/12-special-functions']),
+    ("Special functions", ['mathematics/06-calculus/05-ode/13-special-functions']),
   ]),
   C(200, 2, "GET 299", "SIWES I: Student Work Experience Scheme", "3", "C", units_note="9 weeks, credited in the 400 Level second semester",
     note="Eight to ten weeks of practical work in the long vacation after 200 Level, in a workshop, an industrial production facility, a construction site or a suitable centre in the university. Students get hands-on work in workshop safety and ethics, maintaining tools and machines, welding, fabrication and foundry, making simple devices, and electrical wiring and installation."),
@@ -686,8 +686,8 @@ COURSES = [
     ("Managing post-conflict situations: refugees, IDPs and NGOs", ['nigerian-studies/19-after-conflict']),
   ]),
   C(300, 2, "GET 302", "Engineering Mathematics IV", "3", "C", topics=[
-    ("Series solutions of second-order equations with variable coefficients", ["mathematics/06-calculus/05-ode/10-power-series-methods"]),
-    ("Bessel and Legendre equations", ['mathematics/06-calculus/05-ode/13-bessels-equation', 'mathematics/06-calculus/05-ode/14-legendres-equation']),
+    ("Series solutions of second-order equations with variable coefficients", ["mathematics/06-calculus/05-ode/11-power-series-methods"]),
+    ("Bessel and Legendre equations", ['mathematics/06-calculus/05-ode/14-bessels-equation', 'mathematics/06-calculus/05-ode/15-legendres-equation']),
     ("Sturm-Liouville boundary value problems and eigenvalue problems", ["mathematics/06-calculus/06-pde/01-boundary-value-problems"]),
     ("Separation of variables in two and three dimensions", ["mathematics/06-calculus/06-pde/02-separation-of-variables"]),
     ("Operational methods for PDEs and linear integral equations", ['mathematics/06-calculus/10-fourier-and-transforms/10-operational-methods-for-pdes', 'mathematics/06-calculus/10-fourier-and-transforms/11-linear-integral-equations']),
@@ -1093,7 +1093,7 @@ COURSES = [
     ("Information, signals and feedback", ["information-theory/01-what-information-is"]),
     ("Representing system models and relating their variables", ["control-theory/03-modelling-1"]),
     ("Formulating equations for dynamic model networks", ["control-theory/16-signal-flow-graphs-1"]),
-    ("Solving the free and forced response of linear systems", ["mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations"]),
+    ("Solving the free and forced response of linear systems", ["mathematics/06-calculus/05-ode/08-applications-of-higher-order-equations"]),
   ]),
   C(500, 1, "LAG-SSG 557", "Computer Aided Control Systems Design", "3", "E", options=[4], topics=[
     ("Applied control systems engineering and design", ["control-theory/01-what-control-theory-is-1"]),
