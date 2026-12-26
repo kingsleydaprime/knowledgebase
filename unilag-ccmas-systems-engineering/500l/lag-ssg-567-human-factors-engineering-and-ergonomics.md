@@ -17,6 +17,20 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[human-factors-and-ergonomics/01-what-ergonomics-is|Ergonomics: definition, history and benefits]]**
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#What ergonomics is|What ergonomics is]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#The standard definition|The standard definition]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Three kinds of ergonomics|Three kinds of ergonomics]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 1: which kind is it?|Worked example 1: which kind is it?]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Where it came from|Where it came from]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#The two switches in the bomber|The two switches in the bomber]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Whom do you design for?|Whom do you design for?]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 2: a store's door and its shelf|Worked example 2: a store's door and its shelf]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#What it buys a workplace|What it buys a workplace]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 3: what does back pain cost?|Worked examples]] (3)
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#People in the design of a project|People in the design of a project]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#The environment in the design of a project|The environment in the design of a project]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Worked example 6: a mill beside a school|Worked example 6: a mill beside a school]]
+   - [[human-factors-and-ergonomics/01-what-ergonomics-is#Mistakes to avoid|Mistakes to avoid]]
 2. **[[human-factors-and-ergonomics/02-the-science-behind-ergonomics|Its scientific foundation and principles]]**
 3. **[[human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems|Designing human-work and human-technology systems]]**
 4. **[[human-factors-and-ergonomics/04-work-method-analysis|Work method analysis]]**
