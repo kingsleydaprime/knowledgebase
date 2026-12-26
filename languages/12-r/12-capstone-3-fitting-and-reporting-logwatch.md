@@ -9,7 +9,7 @@ id: 82b00b79-b4d3-469c-b12d-ce8a71b5e1d8
 ## Before you start
 <!-- bite: d0de37af-d81d-4706-8e65-a0c227ce2c7c -->
 
-You should be able to state the fixture counts from [[languages/12-r/07-capstone-1-parsing-and-aggregating-logwatch|07 — Capstone 1: Parsing and Aggregating Logwatch]], read a seeded run from [[languages/12-r/08-capstone-2-simulating-the-success-rate|08 — Capstone 2: Simulating the Success Rate]], and compute a least-squares slope from [[languages/12-r/06-modelling-real-data|06 — Modelling Real Data]].
+You should be able to state the fixture counts from [[languages/12-r/10-capstone-1-parsing-and-aggregating-logwatch|10 — Capstone 1: Parsing and Aggregating Logwatch]], read a seeded run from [[languages/12-r/11-capstone-2-simulating-the-success-rate|11 — Capstone 2: Simulating the Success Rate]], and compute a least-squares slope from [[languages/12-r/08-modelling-real-data-1|08 — Modelling Real Data 1: Generated Data, Least Squares and Residuals]].
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of threading a ruler through six pins on a board, one pin per day, higher 
 ## Where we stopped
 <!-- bite: 4e494b64-75af-4401-8d2d-f5b996e583bc -->
 
-The capstone thread by name: fixture counts and success rate $\frac{3}{4}$ from capstone 1, one seeded simulation settling near $0.75$ from capstone 2, and behind both, [[languages/12-r/06-modelling-real-data|lesson 06]]'s fitted frame. This lesson adds the last piece — six generated daily counts, one exact fit, one honest report. Still no cumulative tree is claimed: the programme is assembled from named fragments across lessons, and the filling left to you is the Practice.
+Capstone 1 counted the fixture and found a success rate of $\frac{3}{4}$. Capstone 2 simulated that rate and watched it settle near $0.75$. Behind both sits [[languages/12-r/08-modelling-real-data-1|lesson 08]]'s fitted frame. This lesson adds the last piece — six generated daily counts, one exact fit, one honest report putting all three capstone pieces together. The R lines are still fragments; assembling them is the Practice, at the end.
 
 ## Terms used in this lesson
 <!-- bite: 017c0a43-27d8-4881-a3b3-b6d09c5b8a6e -->
@@ -88,7 +88,7 @@ The intercept then follows from the means, $a = \bar{y} - b\bar{x}$, with $\bar{
 ## Step 3: the fit, against its generating truth
 <!-- bite: fcb01def-ef11-43f2-ad07-311ef114d1b1 -->
 
-The closed form on Step 1's counts gives slope $b = \frac{16}{5} = 3.2$ and intercept $a = \frac{112}{15} \approx 7.467$. Against the generating truth — slope $3$, intercept $8$ — the noise nudged the slope up by $0.2$ and the intercept down by about $0.533$. Neither is a miscalculation: least squares minimises squared residuals on the data given, noise included, and the model asserts these fractions exactly.
+The closed form on Step 1's counts gives slope $b = \frac{16}{5}$ — that is $3.2$ as a decimal — and intercept $a = \frac{112}{15}$, about $7.467$ as a decimal. Against the generating truth — slope $3$, intercept $8$ — the noise nudged the slope up by $0.2$ and the intercept down by about $0.533$. Neither is a miscalculation: least squares minimises squared residuals on the data given, noise included, and the model asserts these fractions exactly.
 
 Fitted values span $\hat{y}_1 = \frac{32}{3} \approx 10.667$ at day $1$ to $\hat{y}_6 = \frac{80}{3} \approx 26.667$ at day $6$.
 
@@ -97,22 +97,47 @@ Fitted values span $\hat{y}_1 = \frac{32}{3} \approx 10.667$ at day $1$ to $\hat
 ## Worked build 1: the four sums, operation by operation
 <!-- bite: 96dbe5a3-cd5b-4dfc-ac5e-fc87822f9981 -->
 
-**What we know:** $n = 6$, counts as in Step 1. **What we want:** $\sum x$, $\sum y$, $\sum x^2$, $\sum xy$.
+**What we know:** $n = 6$, counts as in Step 1. **What we want:** $\sum x = ?$, $\sum y = ?$, $\sum x^2 = ?$ and $\sum xy = ?$.
 
-1. $\sum x = 1 + 2 + 3 + 4 + 5 + 6 = 21$ — add the days.
-2. $\sum y = 12 + 12 + 18 + 20 + 22 + 28 = 112$ — add the counts.
-3. $\sum x^2 = 1 + 4 + 9 + 16 + 25 + 36 = 91$ — square each day, then add.
-4. $\sum xy = 12 + 24 + 54 + 80 + 110 + 168 = 448$ — pair each day with its count, then add.
+$$\begin{aligned}
+\sum x &= 1 + 2 + 3 + 4 + 5 + 6 = 21 &&\text{add the days}\\
+\sum y &= 12 + 12 + 18 + 20 + 22 + 28 = 112 &&\text{add the counts}\\
+\sum x^2 &= 1 + 4 + 9 + 16 + 25 + 36 = 91 &&\text{square each day, then add}\\
+\sum xy &= 12 + 24 + 54 + 80 + 110 + 168 = 448
+\end{aligned}$$
+
+The cross-products in the last line, term by term: $1 \times 12$, $2 \times 12$, $3 \times 18$, $4 \times 20$, $5 \times 22$, $6 \times 28$ — each day paired with its count before adding.
 
 ## Worked build 1 continued: slope and intercept
 <!-- bite: 0c9478e6-f4c8-4a9d-9e6f-2c35d6f24616 -->
 
-The slope, one operation per line, from those four sums:
+The slope and intercept from those four sums, one operation per line. We want $b = ?$ and $a = ?$:
 
-1. $b = \frac{6 \times 448 - 21 \times 112}{6 \times 91 - 21^2}$ — the slope formula with the sums in.
-2. $b = \frac{2688 - 2352}{546 - 441}$ — top and bottom, each in one multiplication.
-3. $b = \frac{336}{105} = \frac{16}{5} = 3.2$ — divide top and bottom, then cancel.
-4. $a = \bar{y} - b\bar{x} = \frac{112}{6} - \frac{16}{5} \times \frac{21}{6} = \frac{112}{15}$ — the intercept from the means.
+$$\begin{aligned}
+b &= \frac{n \sum xy - (\sum x)(\sum y)}{n \sum x^2 - (\sum x)^2} &&\text{put the sums in}\\
+&= \frac{6 \times 448 - 21 \times 112}{6 \times 91 - 21^2} &&\text{work out 21 squared}\\
+&= \frac{6 \times 448 - 21 \times 112}{6 \times 91 - 441} &&\text{multiply the bottom first product}\\
+&= \frac{6 \times 448 - 21 \times 112}{546 - 441} &&\text{multiply the top first product}\\
+&= \frac{2688 - 21 \times 112}{546 - 441} &&\text{multiply the top second product}\\
+&= \frac{2688 - 2352}{546 - 441} &&\text{subtract the top}\\
+&= \frac{336}{546 - 441} &&\text{subtract the bottom}\\
+&= \frac{336}{105} &&\text{cancel 21 top and bottom}\\
+&= \frac{16}{5} &&\text{now the means}\\
+\bar{x} &= \frac{\sum x}{n} &&\text{put the sums in}\\
+&= \frac{21}{6} &&\text{cancel 3 top and bottom}\\
+&= \frac{7}{2} &&\text{now the other mean}\\
+\bar{y} &= \frac{\sum y}{n} &&\text{put the sums in}\\
+&= \frac{112}{6} &&\text{cancel 2 top and bottom}\\
+&= \frac{56}{3} &&\text{now the intercept}\\
+a &= \bar{y} - b\bar{x} &&\text{put the values in}\\
+&= \frac{56}{3} - \frac{16}{5} \times \frac{7}{2} &&\text{multiply the top}\\
+&= \frac{56}{3} - \frac{112}{5 \times 2} &&\text{multiply the bottom}\\
+&= \frac{56}{3} - \frac{112}{10} &&\text{cancel 2 in the second fraction}\\
+&= \frac{56}{3} - \frac{56}{5} &&\text{put over a common denominator}\\
+&= \frac{280}{15} - \frac{168}{15} &&\text{subtract}\\
+&= \frac{112}{15} &&\text{now to a decimal}\\
+&\approx 7.467
+\end{aligned}$$
 
 **Answer:** slope $\frac{16}{5}$, intercept $\frac{112}{15}$ — Step 3's table, with no step hidden. A machine's `lm()` on the same frame should return these to rounding.
 
@@ -121,7 +146,19 @@ The slope, one operation per line, from those four sums:
 
 Residual per day, observed minus fitted, exactly as the model computes them: day $1$ residual $\frac{4}{3} \approx 1.333$, day $2$ residual $-\frac{28}{15} \approx -1.867$, day $3$ residual $\frac{14}{15} \approx 0.933$, day $4$ residual $-\frac{4}{15} \approx -0.267$, day $5$ residual $-\frac{22}{15} \approx -1.467$, day $6$ residual $\frac{4}{3} \approx 1.333$.
 
-Their sum is $0$, exactly, as least squares guarantees with an intercept fitted. Squared residuals sum to $\sum e^2 = \frac{152}{15}$, and total spread is $\sum (y - \bar{y})^2 = \frac{568}{3}$. So the explained share is $R^2 = 1 - \frac{152/15}{568/3} = \frac{336}{355} \approx 0.946$.
+Their sum is $0$, exactly, as least squares guarantees with an intercept fitted. Squared residuals sum to $\sum e^2 = \frac{152}{15}$, and total spread — the squared distance of every count from the mean count — is $\sum (y - \bar{y})^2 = \frac{568}{3}$. So the explained share is $R^2 = 1 - \frac{\sum e^2}{\text{total spread}}$. We want $R^2 = ?$:
+
+$$\begin{aligned}
+R^2 &= 1 - \frac{\sum e^2}{\sum (y - \bar{y})^2} &&\text{put the sums in}\\
+&= 1 - \frac{152/15}{568/3} &&\text{multiply by the flipped fraction}\\
+&= 1 - \frac{152 \times 3}{15 \times 568} &&\text{multiply the tops}\\
+&= 1 - \frac{456}{15 \times 568} &&\text{multiply the bottoms}\\
+&= 1 - \frac{456}{8520} &&\text{cancel 24 top and bottom}\\
+&= 1 - \frac{19}{355} &&\text{write 1 over 355}\\
+&= \frac{355}{355} - \frac{19}{355} &&\text{subtract}\\
+&= \frac{336}{355} &&\text{now to a decimal}\\
+&\approx 0.946
+\end{aligned}$$
 
 Signs run positive, negative, positive, negative, negative, positive — no long same-sign block, so no obvious curve is being missed in six points.
 
@@ -132,7 +169,18 @@ Signs run positive, negative, positive, negative, negative, positive — no long
 
 **What we know:** $\hat{y} = \frac{112}{15} + \frac{16}{5}x$; observed days ran $1$ to $6$. **What we want:** $\hat{y}$ at day $9$, with its status.
 
-Day $9$ fitted: $\frac{112}{15} + \frac{16}{5} \times 9 = \frac{112}{15} + \frac{432}{15} = \frac{544}{15} \approx 36.267$. Day $7$ would be $\frac{448}{15} \approx 29.867$, already extrapolation.
+Day $9$ fitted, one operation at a time:
+
+$$\begin{aligned}
+\hat{y}_x &= \frac{112}{15} + \frac{16}{5} x &&\text{put x = 9 in}\\
+\hat{y}_9 &= \frac{112}{15} + \frac{16}{5} \times 9 &&\text{multiply the fraction by 9}\\
+&= \frac{112}{15} + \frac{144}{5} &&\text{put over a common denominator}\\
+&= \frac{112}{15} + \frac{432}{15} &&\text{add}\\
+&= \frac{544}{15} &&\text{now to a decimal}\\
+&\approx 36.267
+\end{aligned}$$
+
+Day $7$ would be $\frac{448}{15}$, about $29.867$ — already extrapolation.
 
 **Answer:** $36.267$ by the formula, flagged extrapolation: days $7$ to $9$ have no counts behind them, the generating rule was stated only for days $1$ to $6$, and the picture draws the extension dashed with an open circle for exactly this reason.
 
@@ -234,7 +282,19 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $3$ — $b = \frac{5 \times 150 - 15 \times 40}{5 \times 55 - 15^2} = \frac{150}{50} = 3$.
+   $3$ — we want $b = ?$:
+
+   $$\begin{aligned}
+   b &= \frac{n \sum xy - (\sum x)(\sum y)}{n \sum x^2 - (\sum x)^2} &&\text{put the sums in}\\
+   &= \frac{5 \times 150 - 15 \times 40}{5 \times 55 - 15^2} &&\text{work out 15 squared}\\
+   &= \frac{5 \times 150 - 15 \times 40}{5 \times 55 - 225} &&\text{multiply the bottom first product}\\
+   &= \frac{5 \times 150 - 15 \times 40}{275 - 225} &&\text{multiply the top first product}\\
+   &= \frac{750 - 15 \times 40}{275 - 225} &&\text{multiply the top second product}\\
+   &= \frac{750 - 600}{275 - 225} &&\text{subtract the top}\\
+   &= \frac{150}{275 - 225} &&\text{subtract the bottom}\\
+   &= \frac{150}{50} &&\text{divide}\\
+   &= 3
+   \end{aligned}$$
 
    </details>
 
@@ -243,7 +303,14 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $-1$ — $a = \bar{y} - b\bar{x} = 8 - 3 \times 3 = -1$.
+   $-1$ — with $\bar{y} = 8$ and $\bar{x} = 3$ from the sums $40/5$ and $15/5$, we want $a = ?$:
+
+   $$\begin{aligned}
+   a &= \bar{y} - b\bar{x} &&\text{put the values in}\\
+   &= 8 - 3 \times 3 &&\text{multiply}\\
+   &= 8 - 9 &&\text{subtract}\\
+   &= -1
+   \end{aligned}$$
 
    </details>
 
@@ -291,13 +358,13 @@ Six generated counts fitted exactly: slope $\frac{16}{5}$, intercept $\frac{112}
 ## Related
 <!-- bite: 44529e2a-f8da-43a2-af4c-c526d8df282d -->
 
-- [[languages/12-r/06-modelling-real-data|06 — Modelling Real Data]] — the fitting loop this capstone completes
+- [[languages/12-r/08-modelling-real-data-1|08 — Modelling Real Data 1: Generated Data, Least Squares and Residuals]] — the fitting loop this capstone completes
 - [[languages/12-r/interview/index|R Interview Prep]] — defend every number in this report out loud
 - [[languages/projects|Projects]] — the languages project shelf
 
 ## About this lesson
 <!-- bite: 7e549a82-a720-4d5c-9dc5-498136895205 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `day_frame`, `model <- lm(y ~ x, ...)` and every plot call above are fragments — what they should return or draw, never recorded R behaviour. The numbers are computed in pure Python in `scripts/diagrams/r_course.py` on generated teaching data ($y = 8 + 3x + \text{noise}$, noise $1, -2, 1, 0, -1, 2$): slope $\frac{16}{5}$, intercept $\frac{112}{15}$, fitted $\frac{32}{3}$ to $\frac{80}{3}$, residuals summing to $0$, $\sum e^2 = \frac{152}{15}$, $R^2 = \frac{336}{355} \approx 0.946$, day-$9$ fitted $\frac{544}{15}$ flagged extrapolation — asserted there before drawing, and the picture is labelled modelled-not-R-plot in title, text and caption. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running the script models, exactly as stated here: no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|lesson 09]] first among its risks: install R, record `Rscript --version`, run everything, and confirm `lm()` returns these coefficients to rounding.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `day_frame`, `model <- lm(y ~ x, ...)` and every plot call above are fragments — what they should return or draw, never recorded R behaviour. The numbers are computed in pure Python in `scripts/diagrams/r_course.py` on generated teaching data ($y = 8 + 3x + \text{noise}$, noise $1, -2, 1, 0, -1, 2$): slope $\frac{16}{5}$, intercept $\frac{112}{15}$, fitted $\frac{32}{3}$ to $\frac{80}{3}$, residuals summing to $0$, $\sum e^2 = \frac{152}{15}$, $R^2 = \frac{336}{355} \approx 0.946$, day-$9$ fitted $\frac{544}{15}$ flagged extrapolation — asserted there before drawing, and the picture is labelled modelled-not-R-plot in title, text and caption. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running the script models, exactly as stated here: no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/12-capstone-3-fitting-and-reporting-logwatch|lesson 12]] first among its risks: install R, record `Rscript --version`, run everything, and confirm `lm()` returns these coefficients to rounding.
 - **Level:** Beginner. Capstone lesson 3 of 3 in [[languages/12-r/index|R]]: fitting the daily counts and reporting the assembled programme.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

@@ -83,17 +83,24 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/02-vectors-and-data-frames#Worked example 1: recycling, paired step by step|Worked examples]] (4)
    - [[languages/12-r/02-vectors-and-data-frames#The R in this lesson|The R in this lesson]]
 9. **[[languages/12-r/03-control-structures-functions-and-the-apply-family|R control structures, functions and the apply family]]**
-10. **[[languages/12-r/06-modelling-real-data|Statistical modelling and inference in R]]**
-   - [[languages/12-r/06-modelling-real-data#What modelling real data is|What modelling real data is]]
-   - [[languages/12-r/06-modelling-real-data#Where we stopped|Where we stopped]]
-   - [[languages/12-r/06-modelling-real-data#Step 1: the data — generated with a stated rule, on purpose|Step 1: the data — generated with a stated rule, on purpose]]
-   - [[languages/12-r/06-modelling-real-data#Step 2: least squares — the two closed forms|Step 2: least squares — the two closed forms]]
-   - [[languages/12-r/06-modelling-real-data#Step 3: the fit, computed from the sums|Step 3: the fit, computed from the sums]]
-   - [[languages/12-r/06-modelling-real-data#Step 4: residuals — the fit's own report card|Step 4: residuals — the fit's own report card]]
-   - [[languages/12-r/06-modelling-real-data#Step 5: the `lm()` spellings — fragments over the same arithmetic|Step 5: the `lm()` spellings — fragments over the same arithmetic]]
-   - [[languages/12-r/06-modelling-real-data#Step 5: reading a fitted line out loud|Step 5: reading a fitted line out loud]]
-   - [[languages/12-r/06-modelling-real-data#Worked example 1: five points by hand, the whole method|Worked examples]] (5)
-   - [[languages/12-r/06-modelling-real-data#The R in this lesson|The R in this lesson]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#What choosing, repeating and naming a job are|What choosing, repeating and naming a job are]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Where we stopped|Where we stopped]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Step 1: if — choosing one of two roads|Step 1: if — choosing one of two roads]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Step 2: for — the same lines, once per item|Step 2: for — the same lines, once per item]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Step 3: while — repeat until the answer changes|Step 3: while — repeat until the answer changes]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Step 4: your own function — write the job once|Step 4: your own function — write the job once]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Step 5: the apply family — one job, many places|Step 5: the apply family — one job, many places]]
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#Worked example 1: if, both roads walked|Worked examples]] (4)
+   - [[languages/12-r/03-control-structures-functions-and-the-apply-family#The R in this lesson|The R in this lesson]]
+10. **[[languages/12-r/08-modelling-real-data-1|Statistical modelling and inference in R]]**
+   - [[languages/12-r/08-modelling-real-data-1#What modelling real data is|What modelling real data is]]
+   - [[languages/12-r/08-modelling-real-data-1#Where we stopped|Where we stopped]]
+   - [[languages/12-r/08-modelling-real-data-1#Step 1: the data — generated with a stated rule, on purpose|Step 1: the data — generated with a stated rule, on purpose]]
+   - [[languages/12-r/08-modelling-real-data-1#Step 2: least squares — the two closed forms|Step 2: least squares — the two closed forms]]
+   - [[languages/12-r/08-modelling-real-data-1#Step 3: the fit, computed from the sums|Step 3: the fit, computed from the sums]]
+   - [[languages/12-r/08-modelling-real-data-1#Step 4: residuals — the fit's own report card|Step 4: residuals — the fit's own report card]]
+   - [[languages/12-r/08-modelling-real-data-1#Step 5: the `lm()` spellings — fragments over the same arithmetic|Step 5: the `lm()` spellings — fragments over the same arithmetic]]
+   - [[languages/12-r/08-modelling-real-data-1#Step 5: reading a fitted line out loud|Step 5: reading a fitted line out loud]]
 
 ## About this page
 

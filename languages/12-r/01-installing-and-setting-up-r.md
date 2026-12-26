@@ -9,7 +9,7 @@ id: 1590fc60-6bf6-4c4d-871d-4edc2c59b0b8
 ## Before you start
 <!-- bite: 3a4db843-cb65-4e0b-8c41-c051f6224998 -->
 
-[[languages/12-r/00-introduction|00 — Introduction to R]] said what R is for and what to have ready. No R is assumed yet: step 1 checks what your machine already has before anything gets installed.
+[[languages/12-r/00-introduction|00 — Introduction to R]] said what R is for and what to have ready. No R is assumed yet. Step 1 first checks what your machine already has, before anything gets installed.
 
 After this lesson you will be able to:
 
@@ -21,40 +21,40 @@ After this lesson you will be able to:
 ## What R is
 <!-- bite: c79b3ccf-33fd-4b5e-9aa8-3e12b7f5c3a1 -->
 
-What exactly do you install to "get R"? Two separate programs. **R** is the language itself: the program that reads your lines and runs them, downloaded from **CRAN**, R's official archive. On its own it gives you a plain console. **RStudio**, made by the company Posit, is the program most people work in: a script editor, the console, your variables and your plots on one screen. RStudio starts R for you, so it needs R installed first.
+What exactly do you install, to "get R"? Two separate programs. **R** is the language itself: the program that reads your lines and runs them. You download it from **CRAN**, R's official archive. On its own, R gives you a plain **console** — a text screen where you type one line, press Enter, and see the answer. **RStudio**, made by the company Posit, is the program most people work in. It puts a script editor, the console, your variables and your plots on one screen. RStudio starts R for you, so it needs R installed first.
 
 ## Think of it like this
 <!-- bite: 7279fed4-5685-4a5e-867d-5cb35e49ef6c -->
 
-Think of a car's engine and its dashboard. The engine (R) does all the work; the dashboard (RStudio) gives you the steering wheel, the gauges and the mirrors in one place. A dashboard with no engine goes nowhere, which is why R is installed first.
+Think of a car's engine and its dashboard. The engine (R) does all the work. The dashboard (RStudio) gives you the steering wheel, the gauges and the mirrors in one place. A dashboard with no engine goes nowhere — which is why R is installed first.
 
-**Where the analogy stops working.** You can drive R with no dashboard at all: a plain terminal running `R` or `Rscript` works fine, and servers run R that way every day. RStudio is a convenience, not a part of R.
+**Where the analogy stops working.** You can drive R with no dashboard at all. Open the plain text screen where commands are typed — a **terminal** — and run `R` or `Rscript` in it. Servers do exactly that every day. RStudio is a convenience, not part of R.
 
 ## Where we stopped
 <!-- bite: a257decd-2a28-415b-900f-748365d94b69 -->
 
-Nothing exists yet, and maybe no R either. By the end of this lesson, an RStudio project called `r-course/` will hold `hello.R`, a first script, run from RStudio and from a terminal. [[languages/12-r/02-vectors-and-data-frames|Lesson 02]] adds `first_script.R` beside it, and later lessons keep adding scripts to the same project.
+Nothing exists yet, and maybe no R either. By the end of this lesson, an RStudio project called `r-course/` will hold `hello.R` — a first script — run from RStudio and from a terminal. [[languages/12-r/02-vectors-and-data-frames|Lesson 02]] adds `first_script.R` beside it, and later lessons keep adding scripts to the same project.
 
 ## Terms used in this lesson
 <!-- bite: 6054dd06-c3c5-484a-b804-d7d4a66b9f3d -->
 
-1. **CRAN**: The Comprehensive R Archive Network, where R and its add-on packages are downloaded from.
-2. **Console**: The part of R that reads one typed line, runs it and shows the result. The prompt `>` is it waiting for a line.
-3. **Script**: A plain text file of R lines ending in `.R`, run top to bottom when asked. Typed console lines are not kept; a script is.
-4. **RStudio project**: A folder with an `.Rproj` file in it. Opening the project makes that folder R's working directory, so files are found by name.
-5. **Package**: An add-on bundle of functions from CRAN. `install.packages()` downloads it once; `library()` loads it into each session.
+1. **CRAN**: This is short for the Comprehensive R Archive Network. It is the official home where R and its add-on packages are downloaded from.
+2. **Console**: The part of R that reads one typed line, runs it, and shows the result. The prompt `>` is it waiting for a line.
+3. **Script**: A plain text file of R lines, ending in `.R`, run top to bottom when asked. Typed console lines are not kept. A script is kept.
+4. **RStudio project**: A folder with an `.Rproj` file in it. Opening the project makes that folder R's working folder, so files are found by name.
+5. **Package**: An add-on bundle of functions, downloaded from CRAN. `install.packages()` downloads it once. `library()` loads it into each session.
 
 ## Step 1: Install R, then RStudio
 <!-- bite: 506acb41-0483-410a-8aed-d90263c10a08 -->
 
-First check, do not assume: open a terminal and run `R --version`. If it prints a version, skip to RStudio. Otherwise install **R first**:
+First check, do not assume. Open a terminal and run `R --version`. If it prints a version, R is already there — skip to RStudio. Otherwise install **R first**:
 
 - **Windows:** `winget install RProject.R`, or from [cran.r-project.org](https://cran.r-project.org) pick **Download R for Windows → base** and run the installer with its defaults.
-- **macOS:** the `.pkg` from CRAN (pick **arm64** for Apple silicon, **x86_64** for older Intel Macs), or `brew install --cask r`.
-- **Ubuntu or Debian:** `sudo apt install r-base` (CRAN's Ubuntu page adds its own package source if you want the newest R).
+- **macOS:** the `.pkg` installer from CRAN (pick **arm64** for Apple silicon, **x86_64** for older Intel Macs), or `brew install --cask r`.
+- **Ubuntu or Debian:** `sudo apt install r-base`. CRAN's Ubuntu page can also add its own trusted shelf of packages, if you want the newest R.
 - **Fedora:** `sudo dnf install R`.
 
-Then **RStudio Desktop** (free) from [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/): `winget install Posit.RStudio` on Windows, `brew install --cask rstudio` on macOS, or the `.deb` / `.rpm` file on Linux.
+Then install **RStudio Desktop** (free) from [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/): `winget install Posit.RStudio` on Windows, `brew install --cask rstudio` on macOS, or the `.deb` / `.rpm` file on Linux.
 
 **Done when** RStudio opens and its Console pane shows a line starting `R version` and a `>` prompt.
 
@@ -76,41 +76,41 @@ Write the answer down. R releases a new `4.x` version every April, with small fi
 | 4.1 (2021) | the **native pipe** `\|>` and the short function form `\(x) x + 1` |
 | 4.2 (2022) | UTF-8 text on Windows; an `if` given more than one TRUE/FALSE value is an error |
 
-Code written before 4.0 may expect text columns to be factors, so check a tutorial's date.
+Two words in that table, explained: a **factor** is R's older way of storing labels — like `"male"` and `"female"` — as numbered categories, and **UTF-8** is the standard code computers use to store text, so words in many languages display properly. Code written before 4.0 may expect text columns to be factors. So check a tutorial's date before you copy from it.
 
 **Done when** your version string is written down and you can name the version that brought `|>`.
 
 ## Step 3: Set up your editor: RStudio
 <!-- bite: 3d8ac2ef-b17f-4a19-98d7-abe15cb88d73 -->
 
-RStudio is the editor this subject assumes. (Posit's newer **Positron**, and VS Code with the **R** extension, work too.) Its four panes:
+RStudio is the editor this subject assumes. (Posit's newer **Positron**, and VS Code with the **R** extension, work too.) Its screen is split into four parts called **panes** — a pane is one section of the screen:
 
-- **Source** (top left): your scripts. Appears once a file is open.
+- **Source** (top left): your scripts. It appears once a file is open.
 - **Console** (bottom left): the `>` prompt, where lines run.
 - **Environment** (top right): every variable you have made, with its value.
 - **Files / Plots / Help** (bottom right): the project's files, your plots, and the help pages.
 
-Three keys to learn now: `Ctrl+Enter` (macOS `Cmd+Enter`) runs the current line of a script; `Ctrl+Shift+S` (`Cmd+Shift+S`) sources the whole file; `?mean` in the Console opens the help for `mean`.
+Learn three keys now: `Ctrl+Enter` (macOS `Cmd+Enter`) runs the current line of a script; `Ctrl+Shift+S` (`Cmd+Shift+S`) **sources** the whole file — runs every line in it; and `?mean` in the Console opens the help page for `mean`.
 
 **Done when** you can point at all four panes and open the help page for `mean`.
 
 ## Step 4: Make an `r-course` project
 <!-- bite: 33d59185-3088-4a7b-88fe-3e4ac7f1b955 -->
 
-**File → New Project… → New Directory → New Project**, name it `r-course`, choose where it lives, and **Create Project**. RStudio restarts R inside the new folder and makes `r-course.Rproj`. Check where R is working:
+Click **File → New Project… → New Directory → New Project**, name it `r-course`, choose where it lives, and click **Create Project**. RStudio restarts R inside the new folder and makes `r-course.Rproj`. Now check where R is working:
 
 ```r
 getwd()
 ```
 
-It should print a path ending in `r-course`. Next time, open the project by double-clicking `r-course.Rproj`, and R starts in the right folder again.
+It should print a path ending in `r-course`. "wd" means working directory — the folder R looks in when you name a file. Next time, open the project by double-clicking `r-course.Rproj`, and R starts in the right folder again.
 
 **Done when** `getwd()` ends in `r-course` and the Files pane shows `r-course.Rproj`.
 
 ## Step 5: The console: a bare line prints, assignment does not
 <!-- bite: 1691a46e-ab57-4316-870b-64ddf3e5b354 -->
 
-Type each line in the Console and predict what it shows first:
+Type each line in the Console. Predict first what each one shows:
 
 ```r
 1 + 2
@@ -118,14 +118,14 @@ x <- 5
 x * 2
 ```
 
-`1 + 2` should print `[1] 3`. The `[1]` says the line starts at item 1 of the answer, because every value in R is a vector. `x <- 5` stores $5$ under the name `x` and prints nothing; `x` then appears in the Environment pane. `x * 2` should print `[1] 10`.
+`1 + 2` should print `[1] 3`. The `[1]` says the answer starts at item 1 — every value in R is a vector, so every answer is numbered from its first item. `x <- 5` stores $5$ under the name `x` and prints nothing; `x` then appears in the Environment pane. That storing is called **assignment**. `x * 2` should print `[1] 10`.
 
 **Done when** you can say which of the three lines printed nothing, and see `x` in the Environment pane.
 
 ## Step 6: Save and run a first script
 <!-- bite: baf7e47c-ab2b-45b9-8de1-dafc2636158a -->
 
-**File → New File → R Script**, type these lines, and save as `hello.R` in `r-course`:
+Click **File → New File → R Script**, type these lines, and save as `hello.R` in `r-course`:
 
 ```r
 # hello.R: a first script
@@ -137,7 +137,7 @@ print(mean(scores))
 
 Predict the output, then run it three ways:
 
-1. Click **Source**. It should print `Hello from R` then `[1] 13.5`, because $(12 + 18 + 15 + 9) / 4 = 54 / 4 = 13.5$.
+1. Click **Source**. It should print `Hello from R` and then `[1] 13.5`, because $(12 + 18 + 15 + 9) / 4 = 54 / 4 = 13.5$.
 2. Put the cursor on a line and press `Ctrl+Enter`: just that line runs.
 3. In a terminal inside `r-course`: `Rscript hello.R` prints the same two lines.
 
@@ -158,7 +158,7 @@ Decide from the version table, one step at a time:
 2. The table says `|>` came in **4.1**.
 3. Your R is 4.0.5, which is older than 4.1.
 
-**Answer:** it fails with an `unexpected '>'` error, because R 4.0 reads `|` and `>` as two separate symbols. Install the current R (step 1), or write `mean(c(12, 18, 15, 9))` instead.
+**Answer:** it fails with an `unexpected '>'` error, because R 4.0 reads `|` and `>` as two separate symbols. Install the current R (Step 1), or write `mean(c(12, 18, 15, 9))` instead.
 
 ## Worked example 2: why didn't my script print?
 <!-- bite: 2662e640-eb9d-4a54-9ce6-2606d556bffc -->
@@ -347,7 +347,13 @@ RStudio also adds a hidden `.Rproj.user/` folder of its own settings; R may writ
 ## Tradeoffs, limits and extensions
 <!-- bite: 8b791a42-cbb5-48c5-a2a5-c47030c436bc -->
 
-**R plus RStudio is two installs, but after that the statistics is all built in**, and that is R's set-up strength. The costs: R holds all your data in memory, so very large files need care or other tools; the language has odd corners (indexing from 1, two assignment arrows `<-` and `=`, three ways to run a script that print differently); and packages update often, so a script that ran last year may need an old package version (the `renv` package records them per project). Python with pandas does much of the same work and is the more general language; R stays ahead for statistics teaching, published methods and quick plots.
+**R plus RStudio is two installs, but after that the statistics is all built in.** That is R's set-up strength. The costs are real, too:
+
+- R holds all your data in its memory while it works, so very large files need care, or other tools.
+- The language has odd corners: indexing from 1, two assignment signs (`<-` and `=`), and three ways to run a script that print differently.
+- Packages update often, so a script that ran last year may need an older package version. The `renv` package records the versions a project used.
+
+Python with pandas does much of the same work, and is the more general language. R stays ahead for statistics teaching, published methods and quick plots.
 
 ## Before moving on
 <!-- bite: e7002351-07cc-43ab-9a5a-6dccb3fdd62e -->

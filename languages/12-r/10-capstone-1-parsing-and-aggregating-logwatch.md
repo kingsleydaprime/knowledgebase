@@ -9,7 +9,7 @@ id: 1de89b9e-6a05-4934-b34b-59eaede7efb8
 ## Before you start
 <!-- bite: 6c8de632-4958-4548-b001-9e0fa1a740f7 -->
 
-You should be able to build and subset a data frame from [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]], and condition on a group from [[languages/12-r/05-probability-ideas-in-r|05 — Probability Ideas in R]]. The capstone assembles those threads by name: no project file is claimed to exist yet.
+You should be able to build and subset a data frame from [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]], and condition on a group from [[languages/12-r/06-probability-ideas-in-r-1|06 — Probability Ideas in R 1: Conditioning, Bayes, Convolution and the Law of Large Numbers]]. This capstone puts those pieces together into one programme.
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ Nothing here was run on the authoring machine: there is no R there (one bounded 
 ## What parsing and aggregating logwatch is
 <!-- bite: ab9b7368-6cb6-4af8-9c8f-0fe4ff4ff118 -->
 
-[[languages/12-r/06-modelling-real-data|Lesson 06]] fitted a line to one small frame. But what happens when the data arrive as text lines nobody has counted yet? Logwatch starts there: $24$ log lines are the raw material, parsing turns each line into fields, vectors hold the fields column by column, and aggregation counts them by host, by path and by status class. The counts are the capstone's foundation — the simulation in [[languages/12-r/08-capstone-2-simulating-the-success-rate|lesson 08]] needs a success rate, and only an honest count can supply one.
+[[languages/12-r/08-modelling-real-data-1|Lesson 08]] fitted a line to one small frame. But what happens when the data arrive as text lines nobody has counted yet? Logwatch starts there: $24$ log lines are the raw material, parsing turns each line into fields, vectors hold the fields column by column, and aggregation counts them by host, by path and by status class. The counts are the capstone's foundation — the simulation in [[languages/12-r/11-capstone-2-simulating-the-success-rate|lesson 11]] needs a success rate, and only an honest count can supply one.
 
 ## Think of it like this
 <!-- bite: 49ec6a74-afff-4f9b-b89d-a93dbbc628fc -->
@@ -35,7 +35,7 @@ Think of a gatekeeper's tally book at a school gate. Each line is one pupil pass
 ## Where we stopped
 <!-- bite: 1277b01d-8d37-4361-aefc-548496df61a7 -->
 
-The snippet thread by name so far: vectors and frames in [[languages/12-r/02-vectors-and-data-frames|lesson 02]], draw vectors in [[languages/12-r/04-sampling-from-distributions|lesson 04]], conditioning and running proportions in [[languages/12-r/05-probability-ideas-in-r|lesson 05]], and the fitted frame `week_frame` in [[languages/12-r/06-modelling-real-data|lesson 06]]. This capstone picks those names up and assembles them into one programme, logwatch-r. No cumulative tree is claimed: the lessons before this one printed named fragments, and modelled fragments do not count as files that run here. The assembly begins with a fixture, generated deterministically in the diagram script so every count below can be re-verified.
+The lessons so far built named pieces: vectors and frames in [[languages/12-r/02-vectors-and-data-frames|lesson 02]], draw vectors in [[languages/12-r/04-sampling-from-distributions-1|lesson 04]], conditioning in [[languages/12-r/06-probability-ideas-in-r-1|lesson 06]], and the fitted frame `week_frame` in [[languages/12-r/08-modelling-real-data-1|lesson 08]]. This capstone picks those names up and assembles them into one programme, logwatch-r. The assembly begins with a fixture — $24$ log lines generated in the diagram script, so every count below can be re-verified. The R lines are still fragments to fill in; that filling is the Practice, at the end.
 
 ## Terms used in this lesson
 <!-- bite: b7cb40b7-2a66-44ca-84ff-7cfadd9ccd49 -->
@@ -50,7 +50,7 @@ The snippet thread by name so far: vectors and frames in [[languages/12-r/02-vec
 
 5. **Parse**: Recover fields from one text line by its spaces and quotes: host from the front, path from inside the quotes, status from after them.
 6. **Aggregate**: Count grouped values: how many lines per host, per path, per status class.
-7. **Status class**: The first digit of the status with the rest zeroed in words: $200$ is class 2xx, $404$ is class 4xx. Success in this capstone means class 2xx.
+7. **Status class**: The family a status belongs to, named by its first digit: $200$ is class 2xx, $404$ is class 4xx. Success in this capstone means class 2xx.
 8. **Fixture**: A small fixed input made for teaching, here $24$ log lines whose counts are known in advance and asserted in the model.
 
 ## Step 1: the fixture, first twelve lines
@@ -102,7 +102,7 @@ The fixture is the whole input. Nothing is drawn from it yet, and no count below
 ## Step 2: parse each line into three vectors
 <!-- bite: d6823666-566b-4f76-ab80-3c3631880e3e -->
 
-Parsing reads each line the same way: the first space-bounded token is the host; inside the quotes, the second token is the path; the first token after the closing quote is the status. Run over all $24$ lines, that gives three length-$24$ vectors — [[languages/12-r/02-vectors-and-data-frames|lesson 02]]'s columns, filled from text instead of typed by hand. The Python model below does exactly that split and asserts the recovered rows equal the fixture rows it generated.
+Parsing reads each line the same way: the first word (up to the first space) is the host; inside the quotes, the second word is the path; the first word after the closing quote is the status. Run over all $24$ lines, that gives three length-$24$ vectors — [[languages/12-r/02-vectors-and-data-frames|lesson 02]]'s columns, filled from text instead of typed by hand. The Python model below does exactly that split and asserts the recovered rows equal the fixture rows it generated.
 
 In R the same assembly is spelled as fragments over the parsed vectors. The spec you fill in the Practice is: one host entry, one path entry and one status entry per line, in file order, with the first entries as shown:
 
@@ -143,7 +143,7 @@ $$\frac{18}{24} = \frac{3}{4}$$
 ## Step 4: one frame, subset the way lesson 02 taught
 <!-- bite: 97209549-14bf-434b-a292-07d637d9c757 -->
 
-The three vectors become one frame, `log_frame`, by [[languages/12-r/02-vectors-and-data-frames|lesson 02]]'s equal-length rule. From there the old shapes run again on log data: take the status column whole, take one row by position, and keep only the rows whose status is class 2xx — that keep-test is what [[languages/12-r/05-probability-ideas-in-r|lesson 05]] called conditioning, now on fixture rows instead of rain.
+The three vectors become one frame, `log_frame`, by [[languages/12-r/02-vectors-and-data-frames|lesson 02]]'s equal-length rule. From there the old shapes run again on log data: take the status column whole, take one row by position, and keep only the rows whose status is class 2xx — that keep-test is what [[languages/12-r/06-probability-ideas-in-r-1|lesson 06]] called conditioning, now on fixture rows instead of rain.
 
 ```r
 log_frame <- data.frame(host = host, path = path, status = status)
@@ -171,7 +171,15 @@ Read the status column down the fixture and tally by first digit. The $200$s app
 ## Worked build 3: success inside each host
 <!-- bite: ae14dcc0-1bdd-406d-9808-f5288b2f89da -->
 
-Conditioning from [[languages/12-r/05-probability-ideas-in-r|lesson 05]], applied to fixture rows: inside ada's $8$ rows, $6$ are class 2xx, so $P(\text{success} \mid \text{ada}) = \frac{6}{8} = \frac{3}{4}$ modelled on this fixture. Bola has $5$ successes in $8$ rows, $\frac{5}{8}$. Chidi has $7$ in $8$, $\frac{7}{8}$. The overall $\frac{18}{24} = \frac{3}{4}$ sits between them, weighted equally because each host contributes $8$ rows.
+Conditioning from [[languages/12-r/06-probability-ideas-in-r-1|lesson 06]], applied to fixture rows. Inside ada's $8$ rows, $6$ are class 2xx, so the success rate for ada is:
+
+$$\begin{aligned}
+P(\text{success} \mid \text{ada}) &= \frac{\text{successes}}{\text{rows}} &&\text{put the values in}\\
+&= \frac{6}{8} &&\text{cancel 2 top and bottom}\\
+&= \frac{3}{4}
+\end{aligned}$$
+
+— modelled on this fixture. Bola has $5$ successes in $8$ rows, $\frac{5}{8}$. Chidi has $7$ in $8$, $\frac{7}{8}$. The overall $\frac{18}{24} = \frac{3}{4}$ sits between them, weighted equally because each host contributes $8$ rows.
 
 **Done when** you can compute all three host-conditional rates from the host-by-class table and say which host the fixture favours most.
 
@@ -312,25 +320,25 @@ Assemble logwatch-r part one yourself, from the spec in this lesson:
 ## Tradeoffs, limits and extensions
 <!-- bite: 9cc830ee-79da-4233-b546-0432de66be47 -->
 
-Parsing by quotes is robust to the date's spaces, which is exactly the fixture's trap, and it costs nothing here. Real logs add ragged lines, escaped quotes and missing fields, where the same anchor idea needs error handling this capstone does not pretend to teach. Aggregation by counting is exact on a fixture and merely descriptive on traffic: the rates in Worked build 3 describe these $24$ lines, and [[languages/12-r/08-capstone-2-simulating-the-success-rate|lesson 08]] is careful about what simulating from $\frac{3}{4}$ does and does not add.
+Parsing by quotes is robust to the date's spaces, which is exactly the fixture's trap, and it costs nothing here. Real logs add ragged lines, escaped quotes and missing fields, where the same anchor idea needs error handling this capstone does not pretend to teach. Aggregation by counting is exact on a fixture and merely descriptive on traffic: the rates in Worked build 3 describe these $24$ lines, and [[languages/12-r/11-capstone-2-simulating-the-success-rate|lesson 11]] is careful about what simulating from $\frac{3}{4}$ does and does not add.
 
 ## Before moving on
 <!-- bite: 7a2c2c53-cdf6-4d90-b77c-b101b7dc9042 -->
 
 The fixture's $24$ lines parse into three length-$24$ vectors and one frame; aggregates by host, path, status and class each sum to $24$; success is $\frac{18}{24} = \frac{3}{4}$ overall, and $\frac{3}{4}$, $\frac{5}{8}$, $\frac{7}{8}$ inside ada, bola and chidi. The counts are modelled and asserted, the R spellings are fragments awaiting a first real run.
 
-**Next:** [[languages/12-r/08-capstone-2-simulating-the-success-rate|08 — Capstone 2: Simulating the Success Rate]] — because a fixture rate of $\frac{3}{4}$ asks a new question: if requests succeeded independently with that probability, how would a long simulated run of successes settle, checkpoint by checkpoint?
+**Next:** [[languages/12-r/11-capstone-2-simulating-the-success-rate|11 — Capstone 2: Simulating the Success Rate]] — because a fixture rate of $\frac{3}{4}$ asks a new question: if requests succeeded independently with that probability, how would a long simulated run of successes settle, checkpoint by checkpoint?
 
 ## Related
 <!-- bite: ba00cb45-51fb-49d7-8799-2307cfdb4d5b -->
 
 - [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]] — the vectors and frames parsed here
-- [[languages/12-r/05-probability-ideas-in-r|05 — Probability Ideas in R]] — conditioning, reused on host rows
+- [[languages/12-r/06-probability-ideas-in-r-1|06 — Probability Ideas in R 1: Conditioning, Bayes, Convolution and the Law of Large Numbers]] — conditioning, reused on host rows
 - [[languages/index|Languages]] — the other language subjects, R among them
 
 ## About this lesson
 <!-- bite: 2a4ff172-60d4-43aa-b961-2adac8efad4c -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `log_frame` and every aggregate fragment above are written-not-run — what they should return, never recorded R behaviour. The fixture is generated deterministically in pure Python in `scripts/diagrams/r_course.py` and parsed there: $24$ rows, by host $8, 8, 8$, by path $6$ each, by status $200$: $18$, $301$: $2$, $404$: $3$, $500$: $1$, by class $18, 2, 3, 1$, success $\frac{3}{4}$, host-conditional $\frac{3}{4}, \frac{5}{8}, \frac{7}{8}$ — asserted there before drawing, and the pipeline picture is labelled modelled-not-R-plot. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running those script models; no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|lesson 09]] first among its risks: install R, record `Rscript --version`, run everything.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `log_frame` and every aggregate fragment above are written-not-run — what they should return, never recorded R behaviour. The fixture is generated deterministically in pure Python in `scripts/diagrams/r_course.py` and parsed there: $24$ rows, by host $8, 8, 8$, by path $6$ each, by status $200$: $18$, $301$: $2$, $404$: $3$, $500$: $1$, by class $18, 2, 3, 1$, success $\frac{3}{4}$, host-conditional $\frac{3}{4}, \frac{5}{8}, \frac{7}{8}$ — asserted there before drawing, and the pipeline picture is labelled modelled-not-R-plot. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running those script models; no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/12-capstone-3-fitting-and-reporting-logwatch|lesson 12]] first among its risks: install R, record `Rscript --version`, run everything.
 - **Level:** Beginner. Capstone lesson 1 of 3 in [[languages/12-r/index|R]]: parsing and aggregating the logwatch fixture.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

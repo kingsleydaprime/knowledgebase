@@ -288,14 +288,14 @@ c(1, "two")
 ### Categories without inventing factors
 <!-- q: interview id="421da1cd" level="intermediate" hot="1" -->
 
-In this subject's [[languages/12-r/01-installing-and-setting-up-r|lesson 01]] to [[languages/12-r/06-modelling-real-data|lesson 06]], how are categories such as host names held, and what should you not claim about them?
+In this subject's [[languages/12-r/01-installing-and-setting-up-r|lesson 01]] to [[languages/12-r/08-modelling-real-data-1|lesson 06]], how are categories such as host names held, and what should you not claim about them?
 
 <details><summary>Strong answer</summary>
 
 **Strong answer covers:**
 
 - Categories in these lessons are character columns in a data frame, built from quoted text vectors.
-- No factor type is taught anywhere in [[languages/12-r/01-installing-and-setting-up-r|lesson 01]] to [[languages/12-r/06-modelling-real-data|lesson 06]], so no claim about levels, ordering or conversion belongs in an answer drawn from this subject.
+- No factor type is taught anywhere in [[languages/12-r/01-installing-and-setting-up-r|lesson 01]] to [[languages/12-r/08-modelling-real-data-1|lesson 06]], so no claim about levels, ordering or conversion belongs in an answer drawn from this subject.
 - The honest answer names the gap: character columns are the thread's depth, and anything beyond that is waiting for a first real R run to check.
 - Inventing factor behaviour you cannot trace to a lesson is exactly the finished-looking-versus-finished error the standard bans.
 
@@ -314,7 +314,7 @@ host <- c("ada", "bola", "chidi")
 
 ## Related
 <!-- bite: 534e1c00-9fe8-4c5e-8641-1e6e09ed2bf9 -->
-- [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]] — the vectors these operations fill
+- [[languages/12-r/04-sampling-from-distributions-1|04 — Sampling from Distributions 1: Bernoulli, Binomial and Geometric]] — the vectors these operations fill
 - [[languages/12-r/index|R]] — all four lessons and the capstone
 
 *Source: [reference] — modelled-not-run, Dec 2026; every value asserted in `scripts/diagrams/r_course.py`.*

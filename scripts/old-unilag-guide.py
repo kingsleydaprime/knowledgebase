@@ -263,9 +263,9 @@ COURSES = [
     ("Linear regression", ["mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis"]),
     ("Lab: introduction to R", ["languages/12-r/01-installing-and-setting-up-r", "languages/12-r/02-vectors-and-data-frames"]),
     ("Lab: exploratory data analysis, visualisation and summary statistics", ["data-science/04-exploratory-data-analysis"]),
-    ("Lab: sampling from standard distributions (Bernoulli, geometric, Poisson, Gaussian, gamma)", ["languages/12-r/04-sampling-from-distributions"]),
-    ("Lab: conditioning, convolutions and the law of large numbers in R", ["languages/12-r/05-probability-ideas-in-r"]),
-    ("Lab: modelling real data and checking the fit with plots", ["languages/12-r/06-modelling-real-data"]),
+    ("Lab: sampling from standard distributions (Bernoulli, geometric, Poisson, Gaussian, gamma)", ["languages/12-r/04-sampling-from-distributions-1"]),
+    ("Lab: conditioning, convolutions and the law of large numbers in R", ["languages/12-r/06-probability-ideas-in-r-1"]),
+    ("Lab: modelling real data and checking the fit with plots", ["languages/12-r/08-modelling-real-data-1"]),
     ("Lab: generic methods for sampling from univariate distributions", ["systems-simulation/23-generating-random-variates"]),
   ]),
   dict(level=200, sem=2, code="GEG 228", title="Engineers in Society", units="1", status="Compulsory", topics=[

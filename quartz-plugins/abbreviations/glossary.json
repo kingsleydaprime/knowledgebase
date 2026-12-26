@@ -853,6 +853,7 @@
   "NDT": "non-destructive testing: checking a part for flaws without damaging it, such as by ultrasound or X-ray",
   "NEE": "next event estimation: also casting a shadow ray directly at a light at each bounce",
   "NEPA": "National Electric Power Authority: Nigeria's old electricity company; people still use the name for the power supply",
+  "NEWS": "R NEWS: the release notes R publishes with each version, listing what changed",
   "NF": "normal form, as in the 1NF, 2NF and 3NF levels of database normalization",
   "NFT": "non-fungible token: a token representing a unique asset, tracked by token id",
   "NG": "next generation, as in FakeNet-NG, the tool that simulates the internet for a malware lab",

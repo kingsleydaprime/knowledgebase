@@ -367,18 +367,18 @@ Loops and the apply family do the same work at different costs to the reader. A 
 
 You can choose with `if`, repeat over a list with `for`, repeat until with `while`, name a job with `function`, and run that job over many pieces with `lapply`, `sapply` and `apply` — all saved in `control.R`.
 
-**Next:** [[languages/12-r/04-sampling-from-distributions|lesson 04]] — because a hand-typed column of four scores is only useful once R can draw its own columns from a stated distribution: Bernoulli, geometric, Poisson, Gaussian and gamma draws.
+**Next:** [[languages/12-r/04-sampling-from-distributions-1|lesson 04]] — because a hand-typed column of four scores is only useful once R can draw its own columns from a stated distribution: Bernoulli, geometric, Poisson, Gaussian and gamma draws.
 
 ## Related
 <!-- bite: 14ae330c-a2ca-44f3-857e-8a7a190dee71 -->
 
-- [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]] — drawing columns from distributions with the vectors built in [[languages/12-r/02-vectors-and-data-frames|lesson 02]]
+- [[languages/12-r/04-sampling-from-distributions-1|04 — Sampling from Distributions 1: Bernoulli, Binomial and Geometric]] — drawing columns from distributions with the vectors built in [[languages/12-r/02-vectors-and-data-frames|lesson 02]]
 - [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]] — the vectors and frame this lesson chooses and repeats over
 - [[languages/index|Languages]] — the other language subjects, R among them
 
 ## About this lesson
 <!-- bite: 52f4babf-00ce-478d-9a10-7303ce9fa1a8 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `control.R` and every result above are what they should give, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `grade_score` verdicts *Keep practising, Pass, Pass, Keep practising* on `scores`, the `for` total $0, 12, 30, 45, 54$ with average $13.5$, the `while` adding $13$ stopping at $52$ after four turns, `apply` row sums $27$ and $38$ — asserted there before drawing, not observed R behaviour. A LIVE-style queue entry for this subject puts the first real R run of `control.R` with [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/06-modelling-real-data|lesson 06]]'s scripts: install R, record `Rscript --version`, run everything.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `control.R` and every result above are what they should give, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `grade_score` verdicts *Keep practising, Pass, Pass, Keep practising* on `scores`, the `for` total $0, 12, 30, 45, 54$ with average $13.5$, the `while` adding $13$ stopping at $52$ after four turns, `apply` row sums $27$ and $38$ — asserted there before drawing, not observed R behaviour. A LIVE-style queue entry for this subject puts the first real R run of `control.R` with [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/08-modelling-real-data-1|lesson 08]]'s scripts: install R, record `Rscript --version`, run everything.
 - **Level:** Beginner. Part of [[languages/12-r/index|R]]: choosing, repeating, naming a job, and applying it to many pieces.
 - **Sources:** planned on 2026-12-17 from the UNILAG Systems Engineering course contents (GET 305), to teach a topic nothing in the vault covered yet.

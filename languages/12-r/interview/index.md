@@ -14,7 +14,7 @@ Format: the question, what a **strong answer covers**, a follow-up, and the **de
 2. [[languages/12-r/interview/02-sampling-and-probability|02 — Sampling and Probability]] — Bernoulli, geometric, Poisson, Gaussian and gamma draw shapes with seeded modelled traces, fraction-exact binomial and closed-form Poisson values, a Gaussian range, conditioning, Bayes on counts, exact convolution, and Poisson means adding
 3. [[languages/12-r/interview/03-modelling-and-simulation-honesty|03 — Modelling and Simulation Honesty]] — reading seeded checkpoints, simulation versus proof, when simulation misleads, least squares by hand with residuals summing to zero, the `lm()` fragment, extrapolation flags, modelled-plot honesty, and generating rules as answer keys
 
-The capstone these questions probe is [[languages/12-r/07-capstone-1-parsing-and-aggregating-logwatch|07 — Capstone 1: Parsing and Aggregating Logwatch]], continued in [[languages/12-r/08-capstone-2-simulating-the-success-rate|08 — Capstone 2: Simulating the Success Rate]] and [[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|09 — Capstone 3: Fitting and Reporting Logwatch]].
+The capstone these questions probe is [[languages/12-r/10-capstone-1-parsing-and-aggregating-logwatch|10 — Capstone 1: Parsing and Aggregating Logwatch]], continued in [[languages/12-r/11-capstone-2-simulating-the-success-rate|11 — Capstone 2: Simulating the Success Rate]] and [[languages/12-r/12-capstone-3-fitting-and-reporting-logwatch|12 — Capstone 3: Fitting and Reporting Logwatch]].
 
 ## The three answers that matter most
 
@@ -42,6 +42,6 @@ If you prepare nothing else:
 
 ## Related
 - [[languages/12-r/index|R course]]
-- [[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|09 — Capstone 3: Fitting and Reporting Logwatch]] — the independent build these answers feed
+- [[languages/12-r/12-capstone-3-fitting-and-reporting-logwatch|12 — Capstone 3: Fitting and Reporting Logwatch]] — the independent build these answers feed
 - [[languages/projects|Projects]] — the languages project shelf
 

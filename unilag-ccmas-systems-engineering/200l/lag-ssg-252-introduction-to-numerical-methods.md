@@ -130,6 +130,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 10. **[[finite-element-method/index|Finite element methods]]**
    - [[finite-element-method/index#What the finite element method is|What the finite element method is]]
    - [[finite-element-method/index#Where to start|Where to start]]
+   - [[finite-element-method/index#Test yourself|Test yourself]]
    - [[finite-element-method/index#About this course|About this course]]
 11. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2|Stopping criteria, stability and convergence]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#What the secant method is|What the secant method is]]

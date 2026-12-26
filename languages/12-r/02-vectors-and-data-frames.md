@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What vectors and data frames are
 <!-- bite: 79d9373f-0ecb-4b4f-b848-a0a3f14d1056 -->
 
-How does a statistician actually get a column of numbers and start asking questions of it? In R the data usually arrives as **one column per variable** — names in one column, scores in another — and the questions are asked whole-column at a time: add $10$ to every score, keep only the passing rows, average the column. The console is where you ask, one line at a time. A script is where the same lines live so the asking can be repeated, checked and changed.
+How does a statistician actually get a column of numbers, and start asking questions of it? In R the data usually arrives as **one column per variable** — names in one column, scores in another. And you ask your questions of the whole column at once: add $10$ to every score, keep only the passing rows, average the column. The **console** is where you ask, one line at a time. A **script** is where the same lines live, so the asking can be repeated, checked and changed.
 
 ## Think of it like this
 <!-- bite: 58e1b26e-6ff2-406d-8ca1-0b55190baee0 -->
@@ -39,7 +39,7 @@ Think of a class register where each column is a separate list taped to the wall
 
 1. **Console**: The part of R that reads one typed line, runs it, and shows the result before you type the next. The prompt `>` is it asking for a line.
 2. **Vector**: An ordered list of values of one type: `c(12, 18, 15, 9)` is a numeric vector of length $4$. A single number is a vector of length $1$.
-3. **Element**: One value inside a vector. Element $2$ of the vector above is $18$ — counting starts at $1$, so there is no element $0$.
+3. **Element**: One value inside a vector. Element $2$ of the vector above is $18$ — counting starts at $1$, so there is no element $0$. Counting the places this way is called **indexing**.
 
 ## Terms used in this lesson: data frames and types
 <!-- bite: 5f34a9dd-d4eb-4b5c-9f1b-afe5016a6d47 -->
@@ -55,16 +55,16 @@ Three console rules cover most of what the next lessons lean on, all fragments h
 
 - `scores <- c(12, 18, 15, 9)` assigns. Assignment shows nothing — no echo, no `[1]` — the value just lands under the name.
 - Typing the name alone, `scores`, should print the vector back, usually with a leading `[1]` marking the first element's position.
-- A bare expression such as `12 + 18` should print its value the same way. A `#` starts a comment to the end of the line.
+- A line that is only a value, such as `12 + 18`, should print its value the same way. A `#` starts a comment — words for you, not for R — to the end of the line.
 
 **Done when** you can say, for `scores <- c(12)` and for `scores`, which lines should print something and which should stay silent.
 
 ## Step 2: vectors — one type, counted from 1
 <!-- bite: aeb57096-5e31-45d5-88dd-3ffb49965387 -->
 
-`c(...)` joins values into one vector. The type is decided by the contents: numbers make a numeric vector, quoted words a character vector, `TRUE`/`FALSE` a logical one. (An `L` after a number, as in `1L`, marks an integer — a fragment worth recognising, one line below.)
+`c(...)` joins values into one vector. The contents decide the type: numbers make a numeric vector, quoted words a character vector, and `TRUE`/`FALSE` a logical one. An `L` after a number, as in `1L`, marks an **integer** — a whole number stored exactly. You only need to recognise it for now.
 
-Indexing counts from $1$: `scores[3]` is the third element. The colon builds ranges the way you expect — `1:5` is $1, 2, 3, 4, 5$ — and `seq(1, 9, by = 2)` steps by $2$: $1, 3, 5, 7, 9$. A subscript can also pick several places at once, or exclude with a minus: `scores[-1]` should be everything but the first element.
+Indexing counts from $1$: `scores[3]` is the third element. The colon `:` builds a range — `1:5` is $1, 2, 3, 4, 5$ — and `seq(1, 9, by = 2)` steps by $2$: $1, 3, 5, 7, 9$. A subscript can also pick several places at once, or leave places out with a minus: `scores[-1]` should be everything but the first element.
 
 **Done when** you can predict `scores[3]` ($15$ in the model), the length of `seq(1, 9, by = 2)` ($5$), and say why `scores[0]` names nothing.
 
@@ -183,8 +183,8 @@ The third line's pairings: $12 + 10 = 22$, $18 + 20 = 38$, $15 + 10 = 25$, $9 + 
 1. **Counting from zero.** `scores[0]` names nothing; $1$ is the first element. Ported instincts from $0$-based languages misfire here on purpose.
 2. **Ignoring the recycling warning.** The values in Worked example 2 are still computed — the warning is the only sign the pairing cut a repeat short. Silencing it hides a length you likely got wrong.
 3. **Mixing types in one vector.** `c(1, "two")` should come back as character values — the number quietly becomes text, and later arithmetic on it fails. One vector, one type.
-5. **Losing the console work.** Typed lines vanish with the session. Anything you would want to defend, save as a script with its version noted.
-6. **Expecting assignment to print.** `scores <- c(12)` shows nothing by design. A bare `scores` is the print.
+4. **Losing the console work.** Typed lines vanish with the session. Anything you would want to defend, save as a script with its version noted.
+5. **Expecting assignment to print.** `scores <- c(12)` shows nothing by design. A bare `scores` is the print.
 
 ## Check your understanding
 <!-- bite: f4ac8880-f863-46ae-bfca-38e5fe6cf77e -->
@@ -303,25 +303,29 @@ Try each one before you open the answer.
 ## Tradeoffs, limits and extensions
 <!-- bite: ec5657ea-7399-4eb3-9e77-d6352554e877 -->
 
-The console is the fast path for asking one question and the worst place to keep an answer: typed lines die with the session, so the script is not bureaucracy, it is the reproducibility. Recycling buys short notation (`scores + 100`) at the price of one warning habit — exact multiples stay silent, so the warning is the only guard on the lengths you actually meant. RStudio earns its place the moment scripts get long, because editor and console share a screen; it never replaces R itself, and every line in this lesson runs in a bare R console too.
+The console is the fast way to ask one question — and the worst place to keep an answer. Typed lines die with the session. Saving them in a script is not bureaucracy; it is what lets anyone (including future you) repeat the asking and get the same answers.
+
+Recycling buys short notation, like `scores + 100`, at the price of one habit: listen for the warning. Exact multiples stay silent, so that warning is the only guard on the lengths you actually meant.
+
+RStudio earns its place once scripts get long, because the editor and the console share a screen. It never replaces R itself — every line in this lesson also runs in a bare R console.
 
 ## Before moving on
 <!-- bite: 28c76d69-1c62-4e19-b40d-d2437190d04e -->
 
 The console assigns silently and prints bare names, vectors count from $1$ and recycle the short ones, frames hold one column per variable, and the whole asking sits saved in `first_script.R`.
 
-**Next:** [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]] — because a column of scores you typed by hand is only useful once R can draw its own columns from a stated distribution: Bernoulli, geometric, Poisson, Gaussian and gamma draws.
+**Next:** [[languages/12-r/04-sampling-from-distributions-1|04 — Sampling from Distributions 1: Bernoulli, Binomial and Geometric]] — because a column of scores you typed by hand is only useful once R can draw its own columns from a stated distribution: Bernoulli, geometric, Poisson, Gaussian and gamma draws.
 
 ## Related
 <!-- bite: c06336b5-f2b3-46b4-bb7a-615dd354439b -->
 
-- [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]] — drawing columns from distributions with the vectors built here
+- [[languages/12-r/04-sampling-from-distributions-1|04 — Sampling from Distributions 1: Bernoulli, Binomial and Geometric]] — drawing columns from distributions with the vectors built here
 - [[programming-fundamentals/05-variables-and-types|variables and types]] — names and values, language-agnostic
 - [[languages/index|Languages]] — the other language subjects, R among them
 
 ## About this lesson
 <!-- bite: ce37afdd-87b7-4afd-9a80-5bed86998b89 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `first_script.R` and every console result above are what they should print, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `scores[3]` $15$, recycling $11, 22, 13, 24$ silent and $11, 22, 13$ flagged as the warning shape, `class_frame[2, 2]` $18$, the `>= 15` subset $2$ rows — asserted there before drawing, not observed R behaviour. Warning and version wordings are fragments, not recorded messages. A LIVE-style queue entry for this subject puts the first real R run of this script first among [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/06-modelling-real-data|lesson 06]]'s risks: install R, record `Rscript --version`, run everything.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `first_script.R` and every console result above are what they should print, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `scores[3]` $15$, recycling $11, 22, 13, 24$ silent and $11, 22, 13$ flagged as the warning shape, `class_frame[2, 2]` $18$, the `>= 15` subset $2$ rows — asserted there before drawing, not observed R behaviour. Warning and version wordings are fragments, not recorded messages. A LIVE-style queue entry for this subject puts the first real R run of this script first among [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/08-modelling-real-data-1|lesson 08]]'s risks: install R, record `Rscript --version`, run everything.
 - **Level:** Beginner. Part of [[languages/12-r/index|R]]: the console, vectors, recycling, data frames and a script that keeps them.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
