@@ -1,20 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
 <title>Two mode shapes: in phase and out of phase</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<line x1="110.0" y1="140.0" x2="250.0" y2="140.0" stroke="#1f2933" stroke-width="1.4"/>
-<circle cx="150.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
-<circle cx="210.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
-<text x="150.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
-<text x="210.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
-<line x1="410.0" y1="140.0" x2="550.0" y2="140.0" stroke="#1f2933" stroke-width="1.4"/>
-<circle cx="450.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
-<circle cx="510.0" cy="140.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
-<text x="450.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
-<text x="510.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
-<text x="110.0" y="165.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mode 1: in phase</text>
-<text x="410.0" y="165.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mode 2: out of phase</text>
-<circle cx="540.0" cy="105.0" r="10" fill="#fee2e2" stroke="#1f2933"/>
-<circle cx="540.0" cy="175.0" r="10" fill="#fee2e2" stroke="#1f2933"/>
-<text x="530.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
-<text x="530.0" y="170.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="165.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mode 1: (1, 1)</text>
+<line x1="40.0" y1="120.0" x2="290.0" y2="120.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="110.0" cy="165.0" r="17" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="110.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="110.0" y1="120.0" x2="110.0" y2="144.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 105.7 133.9 L 110.0 144.0 L 114.3 133.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<circle cx="220.0" cy="165.0" r="17" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="220.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="220.0" y1="120.0" x2="220.0" y2="144.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 215.7 133.9 L 220.0 144.0 L 224.3 133.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="165.0" y="212.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">together, in phase</text>
+<text x="475.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mode 2: (1, −1)</text>
+<line x1="350.0" y1="120.0" x2="600.0" y2="120.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="420.0" cy="165.0" r="17" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="420.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="420.0" y1="120.0" x2="420.0" y2="144.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 415.7 133.9 L 420.0 144.0 L 424.3 133.9" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<circle cx="530.0" cy="75.0" r="17" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="530.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="530.0" y1="120.0" x2="530.0" y2="96.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 534.3 106.1 L 530.0 96.0 L 525.7 106.1" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="475.0" y="212.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">against each other, out of phase</text>
 </svg>

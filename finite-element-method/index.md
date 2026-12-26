@@ -4,7 +4,7 @@
 
 **The finite element method is solving for the stresses, movements or temperatures in a complex part by splitting it into many small simple pieces and solving them together.**
 
-Have you ever seen a car body on a screen, painted from blue to red? That is this method, showing where the metal works hardest. Start with springs and trusses, which you can solve by hand, then give the same truss to a real program. Heat needs only the first lesson. The lessons marked Coming soon are not written yet.
+Have you ever seen a car body on a screen, painted from blue to red? That is this method, showing where the metal works hardest. Start with springs and trusses, which you can solve by hand, then give the same truss to a real program. Heat needs only the first lesson.
 
 ## Where to start
 
@@ -25,4 +25,4 @@ The 3 mock exams are on the course page, [[old-unilag-systems-engineering/500l/s
 
 ## About this course
 
-- **Status:** planned on 2026-12-05 from the SSG 533 (Computational Methods I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01, 02, 08 and 09 were written on 2026-12-26; 03 to 07 are stubs.
+- **Status:** planned on 2026-12-05 from the SSG 533 (Computational Methods I) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. All nine lessons were written on 2026-12-26.

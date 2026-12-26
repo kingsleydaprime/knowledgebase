@@ -195,6 +195,39 @@ def check():
     near(math.sqrt(4), 2), near(math.sqrt(16), 4), near(2 * math.pi / 2, 3.14, 0.01), near(2 * math.pi / 4, 1.57, 0.01)
     has(L7, '2 \\text{ rad/s}', '4 \\text{ rad/s}', '3.14 \\text{ s}', '1.57 \\text{ s}', '(1, 1)', '(1, -1)',
         '-3 \\text{ mm}', '0 \\text{ mm}', '1 \\text{ rad/s}', '3 \\text{ rad/s}')
+    near(RESP[0], -3), near(RESP[1], 0, 1e-6)
+    # every calculated quiz answer in lessons 03 to 07, worked out here
+    def quiz(text, **want):
+        got = {i: float(a) for i, a in re.findall(r'q: exact id="(\w+)" answer="([^"]+)"', text)}
+        want = {k[1:]: v for k, v in want.items()}
+        assert got.keys() == want.keys(), got.keys() ^ want.keys()
+        for k, v in want.items():
+            assert abs(got[k] - v) < .005 * max(1, abs(v)) and (got[k] == round(v, 3) or got[k] == round(v, 2)), (k, got[k], v)
+
+    def tip(EI, L, F):   # cantilever: tip movement and wall moment from the matrix
+        kb = EI / L**3
+        m = [[kb * x for x in r] for r in [[12, 6 * L, -12, 6 * L], [6 * L, 4 * L * L, -6 * L, 2 * L * L], [-12, -6 * L, 12, -6 * L], [6 * L, 2 * L * L, -6 * L, 4 * L * L]]]
+        u, r = beam(4, [((0, 1, 2, 3), m)], {2: -F}, {0, 1})
+        return u[2], r[1]
+
+    def mid(EI, L, F):   # fixed at both ends: middle movement, wall moment and wall force from the matrix
+        h = L / 2
+        kb = EI / h**3
+        m = [[kb * x for x in r] for r in [[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h], [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h * h, -6 * h, 4 * h * h]]]
+        u, r = beam(6, [((0, 1, 2, 3), m), ((2, 3, 4, 5), m)], {2: -F}, {0, 1, 4, 5})
+        return u[2], r[1], r[0]
+
+    quiz(L3, q03c1d2e3=2e5 * 1e6 / 500**3, q03d2e3f4=tip(6e11, 2000, 450)[0], q03e3f4a5=tip(4e11, 1500, 400)[1], q03f4a5b6=mid(4e11, 800, 500)[1])
+    m = mid(4e11, 600, 3200)   # the practice task
+    near(m[0], -.009), near(m[1], 240000), near(m[2], 1600)
+    has(L3, '$-0.009$ mm', '$240{,}000$ N mm', '1,600 N up')
+    quiz(L4, q04a6b7c8=25000 * 5000 / 4000, q04b7c8d9=25000 - 31250, q04c8d9e0=30000 * 4000 / 6000, q04d9e0f1=12000 / 800)
+    near(15000 * 2000 / 3000, 10000), near(10000 / 250, 40), near(5000 / 250, 20)
+    quiz(L5, q05f5a6b7=25000, q05a6b7c8=20000 * (.6 * .5 - .8 * .25), q05b7c8d9=4500, q05c8d9e0=15 / 5000)
+    U, R, N, S, _ = truss({1: (0, 0), 2: (3000, 0), 3: (1500, 2000)}, [(1, 3, 2e5, 625), (2, 3, 2e5, 625)], {3: (0, -64000)}, {(1, 0), (1, 1), (2, 0), (2, 1)})
+    near(U[3][1], -1), near(N[0], -40000), near(R[1][1], 32000), near(R[1][0], 24000)
+    quiz(L6, q06a6b7c8=400, q06b6c7d8=5, q06c7d8e9=-450, q06d8e9f0=600 / 4)
+    quiz(L7, q07b6c7d8=13 - 12, q07c7d8e9=math.sqrt(25), q07d8e9f0=2 * math.pi / 5, q07e9f0a1=2 * math.cos(math.pi) + 4 * math.cos(2 * math.pi))
     print('all numbers agree')
 
 
@@ -454,160 +487,126 @@ def lesson3():
     s = Pic(620, 230, 'A beam element: each node moves up or down and turns')
     s.line(110, 140, 490, 140, BLUE, 6)
     for x, n in ((110, '1'), (490, '2')):
-        s.circle(x, 140, 7, INK)
-        s.t(x + 14, 162, n, INK, 14)
-    s.arr(110, 95, 90, 40, 'v1', ORANGE)
-    s.arc(110, 140, 26, -40, 40, BLUE, 1.8, head=True)
-    s.t(75, 116, 'theta1', BLUE, 13, 'end')
-    s.arr(490, 95, 90, 40, 'v2', ORANGE)
-    s.arc(490, 140, 26, 140, 220, BLUE, 1.8, head=True)
-    s.t(490, 116, 'theta2', BLUE, 13)
-    s.dim(110, 182, 490, 182, 'L', 16)
+        s.arr(x, 128, 90, 60, f'v{SUB[n]}', ORANGE)
+        s.arc(x, 140, 34, -55, 55, GREEN, 2.4, head=True)
+        s.t(x + 44, 124, f'θ{SUB[n]}', GREEN)
+        node(s, x, 140, n, 28)
+    s.dim(110, 190, 490, 190, 'L', 16)
     s.save('fem-beam-element.svg', OUT)
 
     s = Pic(600, 200, 'One beam: E, I and L')
     s.line(110, 110, 490, 110, BLUE, 6)
-    s.circle(110, 110, 7, INK)
-    s.circle(490, 110, 7, INK)
-    s.t(110, 130, '1', INK, 14)
-    s.t(490, 130, '2', INK, 14)
+    node(s, 110, 110, '1', 26), node(s, 490, 110, '2', 26)
     s.dim(110, 155, 490, 155, 'L = 1000 mm', 16)
-    s.t(300, 70, 'E = 200,000 MPa', BLUE, 14)
-    s.t(300, 90, 'I = 2,000,000 mm⁴', BLUE, 14)
+    s.t(300, 60, 'E = 200,000 MPa', BLUE)
+    s.t(300, 84, 'I = 2,000,000 mm⁴', BLUE)
     s.save('fem-beam-matrix.svg', OUT)
 
-    s = Pic(620, 250, 'Cantilever fixed at node 1, loaded at node 2')
-    s.wall(90, 40, 150)
-    s.line(90, 130, 490, 130, BLUE, 6)
-    s.circle(90, 130, 7, INK)
-    s.circle(490, 130, 7, INK)
-    s.t(70, 142, '1', INK, 14, 'end')
-    s.t(500, 142, '2', INK, 14)
-    s.arr(490, 165, 270, 50, '960 N', RED)
-    s.t(495, 205, 'down', RED, 13, 'start')
-    s.dim(90, 185, 490, 185, '1000 mm', 16)
-    s.t(105, 80, 'fixed: v1 = 0, theta1 = 0', INK, 13)
-    s.t(460, 80, 'v2 down, theta2 turns', ORANGE, 13, 'end')
+    # the bent shapes are drawn from the true curves, stretched so that they can be seen
+    def bent(f, x1, x2, y, big):
+        s.path('M ' + ' L '.join(f'{x1 + (x2 - x1) * k / 60:.1f} {y + big * f(k / 60):.1f}' for k in range(61)), ORANGE, 3, dash='7 5')
+
+    s = Pic(620, 270, 'Cantilever fixed at node 1, loaded at node 2')
+    s.wall(100, 50, 170)
+    s.line(100, 110, 480, 110, BLUE, 6)
+    bent(lambda z: z * z * (3 - z) / 2, 100, 480, 110, 40)
+    node(s, 100, 110, '1', -16, 16), node(s, 480, 110, '2')
+    s.arr(480, 160, 270, 40, '960 N', RED)
+    s.t(120, 60, 'fixed: v₁ = 0, θ₁ = 0', INK, 13, 'start')
+    s.t(300, 172, 'bent shape, drawn much bigger', ORANGE, 13)
+    s.dim(100, 238, 480, 238, '1000 mm', 14)
     s.save('fem-cantilever.svg', OUT)
 
-    s = Pic(620, 250, 'Fixed-fixed beam, loaded at midspan node 2')
-    s.wall(90, 40, 150)
-    s.wall(510, 40, 150)
-    s.line(150, 130, 450, 130, BLUE, 6)
-    s.circle(150, 130, 7, INK)
-    s.circle(450, 130, 7, INK)
-    s.circle(300, 130, 7, INK)
-    s.t(130, 142, '1', INK, 14, 'end')
-    s.t(460, 142, '3', INK, 14)
-    s.t(300, 142, '2', INK, 14)
-    s.arr(300, 160, 270, 45, '768 N', RED)
-    s.t(305, 195, 'down', RED, 13, 'start')
-    s.dim(150, 185, 450, 185, '1000 mm', 16)
+    s = Pic(620, 270, 'Fixed-fixed beam, loaded at midspan node 2')
+    s.wall(110, 50, 170), s.wall(510, 50, 170, left=False)
+    s.line(110, 110, 510, 110, BLUE, 6)
+    bent(lambda z: (lambda q: q * q * (3 - 4 * q) * 4)(min(z, 1 - z)), 110, 510, 110, 32)
+    node(s, 110, 110, '1', -16, 16), node(s, 310, 110, '2'), node(s, 510, 110, '3', -16, -16)
+    s.arr(310, 150, 270, 40, '768 N', RED)
+    s.t(410, 172, 'bent shape, drawn much bigger', ORANGE, 13, 'middle')
+    s.dim(110, 230, 310, 230, '500 mm', 14), s.dim(310, 230, 510, 230, '500 mm', 14)
     s.save('fem-fixed-fixed.svg', OUT)
 
 
+SUB = {'1': '₁', '2': '₂'}
+
+
 def lesson4():
-    s = Pic(620, 230, 'A rigid bar pinned at A, held by a spring, loaded at the end')
-    s.wall(90, 95, 150)
-    s.line(150, 120, 510, 120, BLUE, 6)
-    s.circle(150, 120, 7, INK)
-    s.circle(510, 120, 7, INK)
-    s.t(130, 132, '1', INK, 14, 'end')
-    s.t(520, 132, '2', INK, 14)
-    s.line(420, 120, 420, 80, INK, 1.4)
-    s.line(420, 80, 430, 65, INK, 1.4)
-    s.line(430, 65, 410, 50, INK, 1.4)
-    s.line(410, 50, 430, 35, INK, 1.4)
-    s.line(430, 35, 420, 20, INK, 1.4)
-    s.line(390, 20, 450, 20, INK, 1.4)
-    s.t(425, 30, 'k = 400 N/mm', INK, 12)
-    s.arr(510, 148, 270, 45, '12,000 N', RED)
-    s.t(515, 183, 'down', RED, 13, 'start')
-    s.dim(150, 152, 510, 152, '4000 mm', 16)
-    s.t(230, 85, 'spring at 3000 mm from A', INK, 13)
+    s = Pic(620, 290, 'A rigid bar pinned at A, held by a spring, loaded at the end')   # 0.1 px for each mm
+    s.wall(110, 110, 190)
+    s.line(110, 150, 510, 150, BLUE, 9)
+    s.line(380, 30, 440, 30, INK, 2.5)
+    coil(s, 410, 30, 410, 146, GREEN)
+    s.t(428, 90, 'k = 400 N/mm', GREEN, 14, 'start')
+    node(s, 110, 150, 'A', -16, 16)
+    s.t(230, 134, 'rigid bar', BLUE)
+    s.arr(510, 158, 270, 42, '12,000 N', RED)
+    s.dim(110, 200, 410, 200, '3000 mm', 14)
+    s.dim(110, 248, 510, 248, '4000 mm', 14)
     s.save('fem-rigid-bar.svg', OUT)
 
-    s = Pic(620, 240, 'A rigid base on two springs, loaded off-centre')
-    s.line(110, 130, 490, 130, BLUE, 6)
-    for x in (110, 490):
-        s.line(x, 130, x, 75, INK, 1.4)
-        s.line(x, 75, x + 10, 60, INK, 1.4)
-        s.line(x + 10, 60, x - 10, 45, INK, 1.4)
-        s.line(x - 10, 45, x + 10, 30, INK, 1.4)
-        s.line(x + 10, 30, x - 20, 15, INK, 1.4)
-        s.line(x - 40, 15, x + 40, 15, INK, 1.4)
-        s.t(x - 30, 0, 'k = 400 N/mm', INK, 12)
-    s.circle(110, 130, 7, INK)
-    s.circle(490, 130, 7, INK)
-    s.t(90, 142, 'A', INK, 14, 'end')
-    s.t(500, 142, 'B', INK, 14)
-    s.arr(205, 160, 270, 40, '16,000 N', RED)
-    s.t(210, 190, 'down', RED, 13, 'start')
-    s.dim(110, 162, 490, 162, '4000 mm', 16)
-    s.t(260, 85, 'load 1000 mm from A', INK, 13)
+    s = Pic(620, 290, 'A rigid base on two springs, loaded off-centre')   # 0.1 px for each mm
+    s.line(110, 110, 510, 110, BLUE, 9)
+    for x, n in ((110, 'A'), (510, 'B')):
+        coil(s, x, 114, x, 200, GREEN)
+        s.ground(x - 40, x + 40, 200)
+        node(s, x, 110, n, 5, -22 if n == 'A' else 22)
+    s.t(128, 162, 'k = 400 N/mm', GREEN, 14, 'start'), s.t(492, 162, 'k = 400 N/mm', GREEN, 14, 'end')
+    s.t(360, 94, 'rigid base', BLUE)
+    s.arr(210, 50, 270, 52, None, RED)
+    s.t(210, 40, '16,000 N', RED)
+    s.dim(110, 78, 210, 78, '1000 mm', -14)
+    s.dim(110, 240, 510, 240, '4000 mm', 14)
     s.save('fem-rigid-base.svg', OUT)
 
 
 def lesson5():
-    s = Pic(600, 250, 'Roof truss: two sloping bars hold a load at the apex')
-    s.line(150, 170, 300, 55, BLUE, 5)
-    s.line(300, 55, 450, 170, BLUE, 5)
-    s.line(150, 170, 450, 170, BLUE, 5)
-    s.circle(150, 170, 7, INK)
-    s.circle(450, 170, 7, INK)
-    s.circle(300, 55, 7, INK)
-    s.t(130, 182, '1', INK, 14, 'end')
-    s.t(470, 182, '2', INK, 14)
-    s.t(300, 25, '3', INK, 14)
-    s.arr(300, 78, 270, 25, '28,800 N', RED)
-    s.t(305, 93, 'down', RED, 13, 'start')
-    s.dim(150, 188, 450, 188, '4000 mm', 16)
+    s = Pic(620, 290, 'Roof truss: two sloping bars hold a load at the apex')   # 0.09 px for each mm
+    s.wall(130, 155, 245), s.wall(490, 155, 245, left=False)
+    bar(s, 130, 200, 310, 65, BLUE, 7, 'bar 1'), bar(s, 310, 65, 490, 200, BLUE, 7, 'bar 2')
+    node(s, 130, 200, '1', 26, 14), node(s, 490, 200, '2', 26, -14), node(s, 310, 65, '3')
+    s.arr(310, 76, 270, 50, '28,800 N', RED)
+    s.dim(130, 250, 490, 250, '4000 mm', 14)
     s.save('fem-roof-truss.svg', OUT)
 
 
 def lesson6():
-    s = Pic(620, 220, 'Two masses between two walls')
-    s.wall(90, 95, 150)
-    s.wall(510, 95, 150)
-    s.line(150, 120, 220, 120, INK, 1.4)
-    s.rect(200, 100, 40, 40, SKY, INK, 1.6)
-    s.t(220, 120, 'm1', INK, 14)
-    s.line(240, 120, 360, 120, INK, 1.4)
-    s.rect(340, 100, 40, 40, SKY, INK, 1.6)
-    s.t(360, 120, 'm2', INK, 14)
-    s.line(380, 120, 450, 120, INK, 1.4)
-    s.t(95, 135, 'k1 = 600 N/m', INK, 12)
-    s.t(255, 135, 'k2 = 300 N/m', INK, 12)
-    s.t(460, 135, 'wall', INK, 12, 'start')
+    s = Pic(620, 200, 'A wall, a spring, a mass, a spring and a mass in a row')
+    s.wall(70, 50, 140)
+    s.ground(70, 560, 140)
+    coil(s, 70, 105, 210, 105, GREEN), coil(s, 290, 105, 430, 105, GREEN)
+    s.block(250, 105, 80, 68, 'm₁ = 2 kg'), s.block(470, 105, 80, 68, 'm₂ = 3 kg')
+    s.t(140, 82, 'k₁ = 600 N/m', GREEN), s.t(360, 82, 'k₂ = 300 N/m', GREEN)
+    s.arr(230, 52, 0, 40, 'x₁', ORANGE), s.arr(450, 52, 0, 40, 'x₂', ORANGE)
     s.save('fem-two-masses.svg', OUT)
 
 
 def lesson7():
-    s = Pic(620, 260, 'Two mode shapes: in phase and out of phase')
-    for x0 in (110, 410):
-        s.line(x0, 140, x0 + 140, 140, INK, 1.4)
-        s.circle(x0 + 40, 140, 10, SKY, INK)
-        s.circle(x0 + 100, 140, 10, SKY, INK)
-        s.t(x0 + 40, 140, '1', INK, 13)
-        s.t(x0 + 100, 140, '2', INK, 13)
-    s.t(110, 165, 'mode 1: in phase', INK, 13)
-    s.t(410, 165, 'mode 2: out of phase', INK, 13)
-    s.circle(540, 105, 10, '#fee2e2', INK)
-    s.circle(540, 175, 10, '#fee2e2', INK)
-    s.t(530, 100, '2', INK, 13)
-    s.t(530, 170, '1', INK, 13)
+    s = Pic(640, 230, 'Two mode shapes: in phase and out of phase')
+    for x0, head, note, m in ((40, 'Mode 1: (1, 1)', 'together, in phase', (1, 1)), (350, 'Mode 2: (1, −1)', 'against each other, out of phase', (1, -1))):
+        s.t(x0 + 125, 28, head, INK, 15)
+        s.line(x0, 120, x0 + 250, 120, GREY, 1.5, '5 5')
+        for k, d in enumerate(m):
+            x, y = x0 + 70 + 110 * k, 120 + 45 * d
+            s.ball(x, y, 17, str(k + 1), SKY)
+            s.arr(x, 120, -90 * d, 24, None, ORANGE)
+        s.t(x0 + 125, 212, note, INK, 13)
     s.save('fem-mode-shapes.svg', OUT)
 
-    s = Pic(560, 220, 'Response at t = pi/3: mass 1 down 3 mm, mass 2 at zero')
-    s.line(90, 130, 470, 130, INK, 1.4)
-    s.circle(220, 160, 10, '#fee2e2', INK)
-    s.circle(340, 130, 10, SKY, INK)
-    s.t(220, 160, '1', INK, 13)
-    s.t(340, 130, '2', INK, 13)
-    s.t(190, 175, '-3 mm', RED, 13)
-    s.t(315, 145, '0 mm', INK, 13)
-    s.dim(220, 140, 220, 160, '3 mm', 12, RED)
+    s = Pic(640, 250, 'The masses at the start and at t = pi/3 s; down is plus')   # 10 px for each mm
+    for x0, head, u in ((40, 'Start, t = 0', (6, 0)), (350, 't = π/3 s', RESP)):
+        s.t(x0 + 125, 28, head, INK, 15)
+        s.line(x0, 120, x0 + 250, 120, GREY, 1.5, '5 5')
+        for k, d in enumerate(u):
+            x, y = x0 + 70 + 110 * k, 120 + 10 * d
+            s.ball(x, y, 15, str(k + 1), SKY)
+            s.t(x + 22, y + (-12 if abs(d) < .5 else 5), f'{d:.0f} mm'.replace('-', '−').replace('−0', '0'), RED if abs(d) > .5 else INK, 14, 'start')
+    s.t(320, 232, 'down is plus; the dashed line is the rest position', GREY, 13)
     s.save('fem-response.svg', OUT)
+
+
+# u at t = pi/3 for a start of (6, 0) mm: 3 mm of each mode
+RESP = [3 * math.cos(2 * math.pi / 3) + d * 3 * math.cos(4 * math.pi / 3) for d in (1, -1)]
 
 
 if __name__ == '__main__':

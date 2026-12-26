@@ -7,7 +7,7 @@ id: 6be50071-a83d-4ba3-bdd3-18d6aabc149f
 **Many elements joined at many nodes: assemble them all, cross out the supports, and solve.**
 
 ## Before you start
-<!-- bite: 051a2b3c -->
+<!-- bite: 6d16f3f1-f342-49cb-9320-76d0df0c2ef9 -->
 
 - You can write the stiffness matrix of a sloping bar: [[finite-element-method/02-truss-elements|Truss Elements]].
 - You can assemble springs at a shared node: [[finite-element-method/01-what-the-finite-element-method-is|What the Finite Element Method Is]].
@@ -20,7 +20,7 @@ id: 6be50071-a83d-4ba3-bdd3-18d6aabc149f
 3. Check your answer with equilibrium.
 
 ## What static analysis of a complex structure is
-<!-- bite: 052d3e4f -->
+<!-- bite: 23a9c051-ede6-47e3-bafc-cbee8dd78f64 -->
 
 A real structure — a roof truss, a gantry, a bridge — has many bars and many nodes. Every bar has its own small stiffness matrix, and every shared node adds the bars' numbers together. That is assembly, and after it comes the same solve you already know: cross out the fixed dofs, solve for the rest, and go back for the forces and reactions.
 
@@ -29,24 +29,24 @@ A real structure — a roof truss, a gantry, a bridge — has many bars and many
 Nothing here moves with time — that is for lessons 06 and 07.
 
 ## Think of it like this
-<!-- bite: 053f4a5b -->
+<!-- bite: 554b8df4-8757-4083-bafe-ccf1d786cfd7 -->
 
 A row of people holding hands, each person joined to the neighbours on both sides. Pull one person, and the force spreads through every link in the row. To find how far each person moves, you write one rule for each pair of hands, add them where people meet, and solve the whole lot at once.
 
 Where it stops matching: people choose how hard to hold on. Nodes do not choose — the forces at a shared node must balance exactly.
 
 ## Terms used in static analysis
-<!-- bite: 054a5b6c -->
+<!-- bite: 4d336cef-aa92-4761-9d2b-353a8c25356d -->
 
 1. **Assembly**: adding each element's numbers into the big matrix at the rows and columns of its own nodes, where nodes are shared.
 2. **Free dof**: a movement that is not fixed — an unknown to be solved for.
 3. **Reaction**: the force a support pushes back with, read from a crossed-out row.
-4. **Statically determinate**: a structure whose reactions and forces follow from equilibrium alone. A fixed-fixed beam is not — its end moments need the stiffness, as you saw in lesson 03.
+4. **Statically determinate**: a structure whose reactions and forces follow from equilibrium alone. Both trusses in this lesson are, which is why we can check them with equilibrium. A fixed-fixed beam is not — its end moments need the stiffness, as you saw in lesson 03.
 
 ![A roof truss: two sloping bars hold a load at the apex, and both ends are supported.](images/fem-roof-truss.svg)
 
 ## A structure on one page
-<!-- bite: 055b6c7d -->
+<!-- bite: 883d2545-0f2c-4cc4-bc07-730a5998d1b8 -->
 
 1. **Number the nodes and bars**, and write down the node positions.
 2. **For each bar**, find $L$, $k = EA/L$, $c$ and $s$, then $kc^2$, $kcs$ and $ks^2$.
@@ -58,30 +58,34 @@ Where it stops matching: people choose how hard to hold on. Nodes do not choose 
 8. **Check:** forces balance at every joint, and loads plus reactions add to 0.
 
 ## Worked example 1: a roof truss
-<!-- bite: 056c7d8e -->
+<!-- bite: 6137f7b7-0d0c-48d2-9b71-fc1ec4aa1b02 -->
 
-A roof truss has two steel bars ($E = 200{,}000$ MPa, $A = 500$ mm² each) meeting at the apex, node 3. Node 1 (0, 0) is fixed into the left wall, node 2 (4000, 0) stands on the right wall, and the apex node 3 is at (2000, 1500), all in millimetres. A load of 28,800 N pulls down at the apex. Find how far the apex moves, the force in each bar, and the wall reactions.
+A roof truss has two steel bars ($E = 200{,}000$ MPa, $A = 500$ mm² each) meeting at the apex, node 3. Node 1 (0, 0) is pinned to the left wall, node 2 (4000, 0) is pinned to the right wall, so neither can move, and the apex node 3 is at (2000, 1500), all in millimetres. A load of 28,800 N pulls down at the apex. Find how far the apex moves, the force in each bar, and the wall reactions.
 
 ![A roof truss: two sloping bars hold a load at the apex, and both ends are supported.](images/fem-roof-truss.svg)
 
-**What we know:** node 1 (0, 0) fixed, node 2 (4000, 0) on rollers, node 3 (2000, 1500), $E = 200{,}000$ MPa, $A = 500$ mm², load 28,800 N down at node 3. **What we want:** $u_3 = ?$, $v_3 = ?$, $N_1 = ?$, $N_2 = ?$, reactions $= ?$
+**What we know:** node 1 (0, 0) and node 2 (4000, 0) fixed, node 3 (2000, 1500), $E = 200{,}000$ MPa, $A = 500$ mm², load 28,800 N down at node 3. **What we want:** $u_3 = ?$, $v_3 = ?$, $N_1 = ?$, $N_2 = ?$, reactions $= ?$
 
-**Bar 1-3:** across 2000 mm, up 1500 mm:
+**Bar 1-3:** from node 1 to node 3 is $x = 2000$ mm across and $y = 1500$ mm up:
 
 $$\begin{aligned}
-L &= \sqrt{2000^2 + 1500^2} &&\text{put the values in} \\
-L &= \sqrt{4{,}000{,}000 + 2{,}250{,}000} &&\text{square} \\
-L &= \sqrt{6{,}250{,}000} &&\text{add} \\
+L &= \sqrt{x^2 + y^2} &&\text{put the values in} \\
+L &= \sqrt{2000^2 + 1500^2} &&\text{square the first} \\
+L &= \sqrt{4{,}000{,}000 + 1500^2} &&\text{square the second} \\
+L &= \sqrt{4{,}000{,}000 + 2{,}250{,}000} &&\text{add} \\
+L &= \sqrt{6{,}250{,}000} &&\text{take the square root} \\
 L &= 2500 \text{ mm}
 \end{aligned}$$
 
 $$\begin{aligned}
-c &= \dfrac{2000}{2500} &&\text{put the values in} \\
+c &= \dfrac{x}{L} &&\text{put the values in} \\
+c &= \dfrac{2000}{2500} &&\text{divide} \\
 c &= 0.8
 \end{aligned}$$
 
 $$\begin{aligned}
-s &= \dfrac{1500}{2500} &&\text{put the values in} \\
+s &= \dfrac{y}{L} &&\text{put the values in} \\
+s &= \dfrac{1500}{2500} &&\text{divide} \\
 s &= 0.6
 \end{aligned}$$
 
@@ -92,21 +96,35 @@ k &= \dfrac{100{,}000{,}000}{2500} &&\text{divide} \\
 k &= 40{,}000 \text{ N/mm}
 \end{aligned}$$
 
-$$kc^2 = 40{,}000 \times 0.64 = 25{,}600, \qquad kcs = 40{,}000 \times 0.48 = 19{,}200, \qquad ks^2 = 40{,}000 \times 0.36 = 14{,}400$$
+Now the three numbers of the bar, with $k = 40{,}000$ N/mm:
 
-**Bar 2-3** goes 2000 left and 1500 up from node 3 to node 2, so $c = -0.8$ and $s = 0.6$:
+| | Multiplier | × $k$, in N/mm |
+|:--|--:|--:|
+| $kc^2$ | $0.8^2 = 0.64$ | 25,600 |
+| $kcs$ | $0.8 \times 0.6 = 0.48$ | 19,200 |
+| $ks^2$ | $0.6^2 = 0.36$ | 14,400 |
+
+**Bar 2-3** goes 2000 left and 1500 up from node 2 to node 3, so $c = -0.8$ and $s = 0.6$:
 
 $$kc^2 = 25{,}600, \qquad kcs = -19{,}200, \qquad ks^2 = 14{,}400$$
 
-**Assemble at node 3**, the only free node. The across terms cancel ($25{,}600 - 25{,}600$), and the $kcs$ terms cancel ($19{,}200 - 19{,}200$):
+**Assemble at node 3**, the only free node. The $kc^2$ and $ks^2$ numbers add, and the two $kcs$ numbers cancel:
+
+| N/mm | $kc^2$ | $kcs$ | $ks^2$ |
+|:--|--:|--:|--:|
+| Bar 1 | 25,600 | 19,200 | 14,400 |
+| Bar 2 | 25,600 | −19,200 | 14,400 |
+| **Total** | **51,200** | **0** | **28,800** |
+
+With 0 in the $kcs$ place, each row has one unknown:
 
 $$\begin{aligned}
-51{,}200u_3 &= 0 &&\text{put the rows in} \\
+51{,}200u_3 &= 0 &&\text{divide both sides by $51{,}200$} \\
 u_3 &= \mathbf{0 \text{ mm}}
 \end{aligned}$$
 
 $$\begin{aligned}
-28{,}800v_3 &= -28{,}800 &&\text{put the load in} \\
+28{,}800v_3 &= -28{,}800 &&\text{divide both sides by $28{,}800$} \\
 v_3 &= \mathbf{-1 \text{ mm}}
 \end{aligned}$$
 
@@ -116,14 +134,17 @@ The apex moves 1 mm down and not across — as symmetry demands.
 
 $$\begin{aligned}
 N_1 &= k\bigl[c(u_3 - u_1) + s(v_3 - v_1)\bigr] &&\text{put the values in} \\
-N_1 &= 40{,}000\bigl[0.8(0 - 0) + 0.6(-1 - 0)\bigr] &&\text{subtract in the brackets} \\
-N_1 &= 40{,}000(-0.6) &&\text{add in the bracket} \\
+N_1 &= 40{,}000\bigl[0.8(0) + 0.6(-1)\bigr] &&\text{multiply each pair} \\
+N_1 &= 40{,}000(0 - 0.6) &&\text{subtract in the bracket} \\
+N_1 &= 40{,}000(-0.6) &&\text{multiply} \\
 N_1 &= \mathbf{-24{,}000 \text{ N}}
 \end{aligned}$$
 
 $$\begin{aligned}
-N_2 &= 40{,}000\bigl[-0.8(0 - 0) + 0.6(-1 - 0)\bigr] &&\text{put the values in} \\
-N_2 &= 40{,}000(-0.6) &&\text{add in the bracket} \\
+N_2 &= k\bigl[c(u_3 - u_2) + s(v_3 - v_2)\bigr] &&\text{put the values in} \\
+N_2 &= 40{,}000\bigl[-0.8(0) + 0.6(-1)\bigr] &&\text{multiply each pair} \\
+N_2 &= 40{,}000(0 - 0.6) &&\text{subtract in the bracket} \\
+N_2 &= 40{,}000(-0.6) &&\text{multiply} \\
 N_2 &= \mathbf{-24{,}000 \text{ N}}
 \end{aligned}$$
 
@@ -132,13 +153,14 @@ Both bars are in compression: the load pushes the apex down, and the bars push b
 **Stresses:**
 
 $$\begin{aligned}
+\sigma_1 &= \dfrac{N_1}{A} &&\text{put the values in} \\
 \sigma_1 &= \dfrac{-24{,}000}{500} &&\text{divide} \\
 \sigma_1 &= \mathbf{-48 \text{ MPa}}
 \end{aligned}$$
 
 and the same for bar 2.
 
-**Reactions.** Each bar pushes its wall outwards and downwards with $0.8 \times 24{,}000 = 19{,}200$ N across and $0.6 \times 24{,}000 = 14{,}400$ N up:
+**Reactions.** Each bar pushes its wall outwards and downwards, so each wall pushes back inwards and upwards. The across part is 0.8 of the bar force, 19,200 N, and the up part is 0.6 of it, 14,400 N:
 
 | | across N | up N |
 |:--|--:|--:|
@@ -148,7 +170,7 @@ and the same for bar 2.
 **Check:** across: $19{,}200 - 19{,}200 = 0$ ✓. Up: $14{,}400 + 14{,}400 = 28{,}800$ N, the load ✓.
 
 ## Worked example 2: the wall bracket, solved by assembly
-<!-- bite: 057d8e9f -->
+<!-- bite: d3fedc45-1270-4b9c-b58c-98e50afd6a68 -->
 
 The bracket from lesson 02: node 1 (0, 0) and node 2 (0, 1500) are fixed into the wall, node 3 (2000, 0) carries a 12,000 N load straight down. Bar 1-3 is flat, $A = 400$ mm²; bar 2-3 slopes, $A = 625$ mm². Solve it again with the assembly table.
 
@@ -159,7 +181,9 @@ The bracket from lesson 02: node 1 (0, 0) and node 2 (0, 1500) are fixed into th
 **Bar 1-3** is flat: $L = 2000$ mm, $c = 1$, $s = 0$.
 
 $$\begin{aligned}
-k_1 &= \dfrac{200{,}000 \times 400}{2000} &&\text{put the values in} \\
+k_1 &= \dfrac{EA_1}{L_1} &&\text{put the values in} \\
+k_1 &= \dfrac{200{,}000 \times 400}{2000} &&\text{multiply on top} \\
+k_1 &= \dfrac{80{,}000{,}000}{2000} &&\text{divide} \\
 k_1 &= 40{,}000 \text{ N/mm}
 \end{aligned}$$
 
@@ -168,7 +192,9 @@ $$kc^2 = 40{,}000, \qquad kcs = 0, \qquad ks^2 = 0$$
 **Bar 2-3** is 2000 across and 1500 down, so $L = 2500$ mm, $c = 0.8$, $s = -0.6$:
 
 $$\begin{aligned}
-k_2 &= \dfrac{200{,}000 \times 625}{2500} &&\text{put the values in} \\
+k_2 &= \dfrac{EA_2}{L_2} &&\text{put the values in} \\
+k_2 &= \dfrac{200{,}000 \times 625}{2500} &&\text{multiply on top} \\
+k_2 &= \dfrac{125{,}000{,}000}{2500} &&\text{divide} \\
 k_2 &= 50{,}000 \text{ N/mm}
 \end{aligned}$$
 
@@ -213,24 +239,38 @@ v_3 &= \mathbf{-1.2 \text{ mm}}
 **Bar forces** (nodes 1 and 2 do not move):
 
 $$\begin{aligned}
-N_1 &= 40{,}000\bigl[1(-0.4) + 0(-1.2)\bigr] &&\text{put the values in} \\
-N_1 &= 40{,}000(-0.4) &&\text{add in the bracket} \\
+N_1 &= k_1(cu_3 + sv_3) &&\text{put the values in} \\
+N_1 &= 40{,}000\bigl[1(-0.4) + 0(-1.2)\bigr] &&\text{multiply each pair} \\
+N_1 &= 40{,}000(-0.4) &&\text{multiply} \\
 N_1 &= \mathbf{-16{,}000 \text{ N}}
 \end{aligned}$$
 
 $$\begin{aligned}
-N_2 &= 50{,}000\bigl[0.8(-0.4) + (-0.6)(-1.2)\bigr] &&\text{put the values in} \\
-N_2 &= 50{,}000(-0.32 + 0.72) &&\text{multiply each pair} \\
-N_2 &= 50{,}000(0.4) &&\text{add in the bracket} \\
+N_2 &= k_2(cu_3 + sv_3) &&\text{put the values in} \\
+N_2 &= 50{,}000\bigl[0.8(-0.4) + (-0.6)(-1.2)\bigr] &&\text{multiply each pair} \\
+N_2 &= 50{,}000(-0.32 + 0.72) &&\text{add in the bracket} \\
+N_2 &= 50{,}000(0.4) &&\text{multiply} \\
 N_2 &= \mathbf{20{,}000 \text{ N}}
 \end{aligned}$$
 
-**Stresses:** $\sigma_1 = -16{,}000/400 = \mathbf{-40}$ **MPa**, $\sigma_2 = 20{,}000/625 = \mathbf{32}$ **MPa**.
+**Stresses:**
+
+$$\begin{aligned}
+\sigma_1 &= \dfrac{N_1}{A_1} &&\text{put the values in} \\
+\sigma_1 &= \dfrac{-16{,}000}{400} &&\text{divide} \\
+\sigma_1 &= \mathbf{-40 \text{ MPa}}
+\end{aligned}$$
+
+$$\begin{aligned}
+\sigma_2 &= \dfrac{N_2}{A_2} &&\text{put the values in} \\
+\sigma_2 &= \dfrac{20{,}000}{625} &&\text{divide} \\
+\sigma_2 &= \mathbf{32 \text{ MPa}}
+\end{aligned}$$
 
 **Check at node 3:** bar 2 pulls up with $0.6 \times 20{,}000 = 12{,}000$ N — the load ✓; bar 2 pulls towards the wall with $0.8 \times 20{,}000 = 16{,}000$ N, and bar 1 pushes away with 16,000 N ✓.
 
 ## Common pitfalls and traps
-<!-- bite: 058e9f0a -->
+<!-- bite: 4dad3ee7-6968-47b7-be25-d37c75d60bb9 -->
 
 1. **Adding at the wrong node.** Each bar's numbers go on the rows and columns of its own two nodes — check both ends.
 2. **Losing the minus in $c$ or $s$.** Take end 2 minus end 1, for both across and up.
@@ -238,7 +278,7 @@ N_2 &= \mathbf{20{,}000 \text{ N}}
 4. **Stopping at the movements.** The movement is not the answer: the bar force and the reaction are what the structure needs.
 
 ## Check your understanding
-<!-- bite: 059f0a1b -->
+<!-- bite: 743fd168-3b39-4c16-bcaf-0e9a0d879037 -->
 
 Try each one before you open the answer.
 
@@ -266,11 +306,11 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: open id="05c2d3e4" -->
-   Why can you not solve a structure by writing equilibrium for each joint alone?
+   Why can you not always solve a structure by writing equilibrium for each joint alone?
 
    <details><summary>Answer</summary>
 
-   Equilibrium at a joint relates the bar forces meeting there, but with several bars the forces are more than the equations. The elements' stiffness — how much they stretch — supplies the missing equations.
+   Each joint gives two equations. A simple truss has just enough of them. Add extra bars or supports, and there are more unknown forces than equations. The elements' stiffness — how much they stretch — supplies the missing equations.
 
    </details>
 
@@ -289,7 +329,7 @@ Try each one before you open the answer.
    </details>
 
 ## Check your understanding: worked problems
-<!-- bite: 05e4f5a6 -->
+<!-- bite: 81e040f8-8a82-42a5-a0d7-ac55508396bf -->
 
 1. <!-- q: exact id="05f5a6b7" answer="25000" -->
    A node is held by two bars in the across direction: bar 1 gives $kc^2 = 10{,}000$ N/mm and bar 2 gives $kc^2 = 15{,}000$ N/mm. What number goes on the across row of the assembled matrix at that node?
@@ -299,8 +339,9 @@ Try each one before you open the answer.
    **What we know:** $kc^2_1 = 10{,}000$ N/mm, $kc^2_2 = 15{,}000$ N/mm. **What we want:** $K = ?$
 
    $$\begin{aligned}
-   K &= 10{,}000 + 15{,}000 &&\text{put the values in} \\
-   K &= \mathbf{25{,}000 \text{ N/mm}} &&\text{add}
+   K &= kc^2_1 + kc^2_2 &&\text{put the values in} \\
+   K &= 10{,}000 + 15{,}000 &&\text{add} \\
+   K &= \mathbf{25{,}000 \text{ N/mm}}
    \end{aligned}$$
 
    </details>
@@ -315,8 +356,8 @@ Try each one before you open the answer.
    $$\begin{aligned}
    N &= k\bigl[c(u_2 - u_1) + s(v_2 - v_1)\bigr] &&\text{put the values in} \\
    N &= 20{,}000\bigl[0.6(0.5) + 0.8(-0.25)\bigr] &&\text{multiply each pair} \\
-   N &= 20{,}000(0.3 - 0.2) &&\text{add in the bracket} \\
-   N &= 20{,}000(0.1) &&\text{subtract in the bracket} \\
+   N &= 20{,}000(0.3 - 0.2) &&\text{subtract in the bracket} \\
+   N &= 20{,}000(0.1) &&\text{multiply} \\
    N &= \mathbf{2{,}000 \text{ N}}
    \end{aligned}$$
 
@@ -327,11 +368,12 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   **What we know:** load 9,000 N, shared equally by two walls. **What we want:** $R = ?$
+   **What we know:** load $W = 9{,}000$ N, shared equally by two walls. **What we want:** $R = ?$
 
    $$\begin{aligned}
-   R &= \dfrac{9{,}000}{2} &&\text{put the values in} \\
-   R &= \mathbf{4{,}500 \text{ N}} &&\text{divide}
+   R &= \dfrac{W}{2} &&\text{put the values in} \\
+   R &= \dfrac{9{,}000}{2} &&\text{divide} \\
+   R &= \mathbf{4{,}500 \text{ N}}
    \end{aligned}$$
 
    </details>
@@ -341,18 +383,19 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   **What we know:** left end 25 mm down, right end 10 mm down, length 5000 mm. **What we want:** $\theta = ?$
+   **What we know:** left end $\delta_A = 25$ mm down, right end $\delta_B = 10$ mm down, length $L = 5000$ mm. **What we want:** $\theta = ?$
 
    $$\begin{aligned}
-   \theta &= \dfrac{25 - 10}{5000} &&\text{put the values in} \\
-   \theta &= \dfrac{15}{5000} &&\text{subtract on top} \\
+   \theta &= \dfrac{\delta_A - \delta_B}{L} &&\text{put the values in} \\
+   \theta &= \dfrac{25 - 10}{5000} &&\text{subtract on top} \\
+   \theta &= \dfrac{15}{5000} &&\text{divide} \\
    \theta &= \mathbf{0.003 \text{ rad}}
    \end{aligned}$$
 
    </details>
 
 ## Flashcards
-<!-- bite: 05d9e0f1 -->
+<!-- bite: 44de7525-903e-4bf1-adc0-a76ab15fc162 -->
 
 1. <!-- card: id="05e0f1a2" --> What is assembly?
 
@@ -387,14 +430,14 @@ Try each one before you open the answer.
    </details>
 
 ## Practice — independent task
-<!-- bite: 05c4d5e6 -->
+<!-- bite: 91b3d86a-b0fb-4978-be00-496dba20574e -->
 
-A small gantry: node 1 (0, 0) fixed, node 2 (3000, 0) on rollers, node 3 (1500, 2000) carries a 64,000 N load down. Two steel bars ($E = 200{,}000$ MPa, $A = 625$ mm²) join node 3 to the walls. Find the apex movement, each bar force, and each wall reaction.
+A small gantry: node 1 (0, 0) and node 2 (3000, 0) are both pinned to walls, and node 3 (1500, 2000) carries a 64,000 N load down. Two steel bars ($E = 200{,}000$ MPa, $A = 625$ mm²) join node 3 to the walls. Find the apex movement, each bar force, and each wall reaction.
 
-**Done when:** the apex moves straight down by 1 mm, each bar carries −40,000 N (compression), each wall reaction is 32,000 N up, and the across reactions cancel — forces adding to the load.
+**Done when:** the apex moves straight down by 1 mm, each bar carries −40,000 N (compression), each wall reaction is 32,000 N up, and the across reactions, 24,000 N each, cancel — forces adding to the load.
 
 ## Before moving on
-<!-- bite: 05d5e6f7 -->
+<!-- bite: 664dfe16-afc5-4f43-b095-dbff82ac6cf3 -->
 
 You are done when you can, with the lesson closed:
 
@@ -405,12 +448,12 @@ You are done when you can, with the lesson closed:
 Many elements under steady loads — solved. But structures do not always stay still: loads come and go, and things vibrate. **Next:** [[finite-element-method/06-odes-in-a-finite-element-formulation|Systems of Ordinary Differential Equations in a Finite Element Formulation]].
 
 ## Related
-<!-- bite: 05e6f7a8 -->
+<!-- bite: e6e84803-6d35-4426-868d-aeabe9420e28 -->
 
 - [[continuum-mechanics/19-computational-methods-and-fem|Computational Methods and FEM]]: elements and mesh checks
 - [[statics/08-trusses-and-structures|Trusses and Structures]]: truss equilibrium by hand
 
 ## About this lesson
-<!-- bite: 05f7a8b9 -->
+<!-- bite: 6388edd6-c193-48a0-b2cc-4b12d7127dd9 -->
 
 **Level:** Foundation. **Covers:** assembly of many bar elements, node movements, bar forces, reactions, and checking. Planned from the SSG 533 (Computational Methods I) outline. Every answer is checked, and every picture drawn, by `scripts/diagrams/finite_element.py`.
