@@ -33,9 +33,10 @@ By the end of this section you will be able to:
 14. [[16-sed-and-awk|16 — sed and awk]] — transforming text rather than just finding it: line-range extraction, substitution, and column/aggregate processing
 15. [[18-disks-and-filesystems|18 — Disks and Filesystems]] — partition → format → mount, `fstab` by UUID, the full-disk emergency (`df -i`, `lsof +L1`), and LVM for storage you can grow
 16. [[19-the-boot-process|19 — The Boot Process]] — firmware → GRUB → kernel → systemd, which handoff each symptom points at, and getting into rescue mode when a bad `fstab` line stops the boot
-17. [[13-network-fundamentals|13 — Networking Fundamentals]] — the networking concepts you need before SSH makes sense
-18. [[14-basic-ssh-config|14 — SSH — Secure Shell]] — remotely controlling another machine over an encrypted session — how you'll access every server/cloud instance you ever deploy to
-19. [[20-firewalls-and-hardening|20 — Firewalls and Hardening]] — `ss -tulpn` before any rule, ufw and firewalld, keys-only SSH, AppArmor vs SELinux, and the ten-minute baseline for any public box
+17. [[21-cleaning-up-a-linux-system|21 — Cleaning Up a Linux System]] — finding what fills a disk, telling a cache from real data, and checking a removal before you run it
+18. [[13-network-fundamentals|13 — Networking Fundamentals]] — the networking concepts you need before SSH makes sense
+19. [[14-basic-ssh-config|14 — SSH — Secure Shell]] — remotely controlling another machine over an encrypted session — how you'll access every server/cloud instance you ever deploy to
+20. [[20-firewalls-and-hardening|20 — Firewalls and Hardening]] — `ss -tulpn` before any rule, ufw and firewalld, keys-only SSH, AppArmor vs SELinux, and the ten-minute baseline for any public box
 
 > **On the numbering:** the list above is the reading order. The numbers in the link names are the lessons' file numbers, so from lesson 13 on they do not match the list position.
 
