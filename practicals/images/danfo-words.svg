@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img">
+<title>items points at four boxes. The first three hold ls, -l and my notes, and the last holds NULL. count is 3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="50.0" width="110.0" height="44.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="69.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">items</text>
+<line x1="124.0" y1="72.0" x2="160.0" y2="72.0" stroke="#059669" stroke-width="2"/>
+<path d="M 153 66 L 161 72 L 153 78" stroke="#059669" stroke-width="2" fill="none"/>
+<rect x="164.0" y="50.0" width="95.0" height="44.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="211.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ls</text>
+<text x="211.0" y="40.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="259.0" y="50.0" width="95.0" height="44.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="306.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-l</text>
+<text x="306.0" y="40.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="354.0" y="50.0" width="95.0" height="44.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="401.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">my notes</text>
+<text x="401.0" y="40.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="449.0" y="50.0" width="95.0" height="44.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="496.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">NULL</text>
+<text x="496.0" y="40.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="306.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">count = 3</text>
+<text x="496.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the end mark</text>
+</svg>

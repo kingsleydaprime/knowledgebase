@@ -1,0 +1,39 @@
+<svg role="img" width="701pt" height="74pt"
+ viewBox="0.00 0.00 701.00 74.00" xmlns="http://www.w3.org/2000/svg">
+<title>echo writes jollof into ends 1 of the pipe, and tr reads it from ends 0 and writes JOLLOF to the terminal</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 56)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-56 682.75,-56 682.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M64.75,-37C64.75,-37 12,-37 12,-37 6,-37 0,-31 0,-25 0,-25 0,-13 0,-13 0,-7 6,-1 12,-1 12,-1 64.75,-1 64.75,-1 70.75,-1 76.75,-7 76.75,-13 76.75,-13 76.75,-25 76.75,-25 76.75,-31 70.75,-37 64.75,-37"/>
+<text xml:space="preserve" text-anchor="middle" x="38.38" y="-13.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">echo jollof</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M301.25,-38C301.25,-38 193.75,-38 193.75,-38 187.75,-38 181.75,-32 181.75,-26 181.75,-26 181.75,-12 181.75,-12 181.75,-6 187.75,0 193.75,0 193.75,0 301.25,0 301.25,0 307.25,0 313.25,-6 313.25,-12 313.25,-12 313.25,-26 313.25,-26 313.25,-32 307.25,-38 301.25,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="247.5" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the pipe</text>
+<text xml:space="preserve" text-anchor="middle" x="247.5" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">(kept by the kernel)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M77.36,-19C103.83,-19 140.01,-19 172.11,-19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="171.97,-21.8 179.97,-19 171.97,-16.2 171.97,-21.8"/>
+<text xml:space="preserve" text-anchor="middle" x="129.25" y="-20.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">ends[1]</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M477.75,-37C477.75,-37 430.25,-37 430.25,-37 424.25,-37 418.25,-31 418.25,-25 418.25,-25 418.25,-13 418.25,-13 418.25,-7 424.25,-1 430.25,-1 430.25,-1 477.75,-1 477.75,-1 483.75,-1 489.75,-7 489.75,-13 489.75,-13 489.75,-25 489.75,-25 489.75,-31 483.75,-37 477.75,-37"/>
+<text xml:space="preserve" text-anchor="middle" x="454" y="-13.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">tr a&#45;z A&#45;Z</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M313.77,-19C344.61,-19 380.65,-19 408.33,-19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="408.24,-21.8 416.24,-19 408.24,-16.2 408.24,-21.8"/>
+<text xml:space="preserve" text-anchor="middle" x="365.75" y="-20.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">ends[0]</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M652.75,-37C652.75,-37 612,-37 612,-37 606,-37 600,-31 600,-25 600,-25 600,-13 600,-13 600,-7 606,-1 612,-1 612,-1 652.75,-1 652.75,-1 658.75,-1 664.75,-7 664.75,-13 664.75,-13 664.75,-25 664.75,-25 664.75,-31 658.75,-37 652.75,-37"/>
+<text xml:space="preserve" text-anchor="middle" x="632.38" y="-13.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">terminal</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M490.27,-19C519.02,-19 559.69,-19 589.99,-19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="589.92,-21.8 597.92,-19 589.92,-16.2 589.92,-21.8"/>
+<text xml:space="preserve" text-anchor="middle" x="544.88" y="-20.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">JOLLOF</text>
+</g>
+</g>
+</svg>

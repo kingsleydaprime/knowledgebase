@@ -1,0 +1,22 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/07-a-room-for-each-job/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "python3",
+      "keys.py",
+      "./danfo"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "jobs.h",
+    "run.c"
+  ]
+}

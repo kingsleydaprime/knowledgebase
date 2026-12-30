@@ -1,0 +1,56 @@
+<svg role="img" width="787pt" height="128pt"
+ viewBox="0.00 0.00 787.00 128.00" xmlns="http://www.w3.org/2000/svg">
+<title>danfo calls fork and becomes two. The child calls execvp and becomes echo, then finishes. The parent calls waitpid and gets the exit status</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 110)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-110 769,-110 769,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M42,-68C42,-68 12,-68 12,-68 6,-68 0,-62 0,-56 0,-56 0,-44 0,-44 0,-38 6,-32 12,-32 12,-32 42,-32 42,-32 48,-32 54,-38 54,-44 54,-44 54,-56 54,-56 54,-62 48,-68 42,-68"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-44.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M328.25,-92C328.25,-92 251.5,-92 251.5,-92 245.5,-92 239.5,-86 239.5,-80 239.5,-80 239.5,-66 239.5,-66 239.5,-60 245.5,-54 251.5,-54 251.5,-54 328.25,-54 328.25,-54 334.25,-54 340.25,-60 340.25,-66 340.25,-66 340.25,-80 340.25,-80 340.25,-86 334.25,-92 328.25,-92"/>
+<text xml:space="preserve" text-anchor="middle" x="289.88" y="-74.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo (parent)</text>
+<text xml:space="preserve" text-anchor="middle" x="289.88" y="-59.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">child = 4213</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.45,-52.33C95.35,-55.94 174.95,-62.96 229.97,-67.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="229.54,-70.58 237.75,-68.49 230.03,-65 229.54,-70.58"/>
+<text xml:space="preserve" text-anchor="middle" x="88.75" y="-57.17" font-family="Helvetica,Arial,sans-serif" font-size="12.00">fork</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M202.5,-44C202.5,-44 135.5,-44 135.5,-44 129.5,-44 123.5,-38 123.5,-32 123.5,-32 123.5,-18 123.5,-18 123.5,-12 129.5,-6 135.5,-6 135.5,-6 202.5,-6 202.5,-6 208.5,-6 214.5,-12 214.5,-18 214.5,-18 214.5,-32 214.5,-32 214.5,-38 208.5,-44 202.5,-44"/>
+<text xml:space="preserve" text-anchor="middle" x="169" y="-26.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo (child)</text>
+<text xml:space="preserve" text-anchor="middle" x="169" y="-11.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">child = 0</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.65,-43.44C62.47,-41.63 71.05,-39.75 79,-38.25 90.26,-36.12 102.38,-34.12 113.94,-32.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="114.07,-35.16 121.57,-31.21 113.24,-29.63 114.07,-35.16"/>
+<text xml:space="preserve" text-anchor="middle" x="88.75" y="-39.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">fork</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M739,-66C739,-66 617.25,-66 617.25,-66 611.25,-66 605.25,-60 605.25,-54 605.25,-54 605.25,-40 605.25,-40 605.25,-34 611.25,-28 617.25,-28 617.25,-28 739,-28 739,-28 745,-28 751,-34 751,-40 751,-40 751,-54 751,-54 751,-60 745,-66 739,-66"/>
+<text xml:space="preserve" text-anchor="middle" x="678.12" y="-48.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo</text>
+<text xml:space="preserve" text-anchor="middle" x="678.12" y="-33.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">ready for the next line</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M340.58,-69.65C405.09,-65.31 518.52,-57.68 595.69,-52.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="595.62,-55.29 603.41,-51.96 595.24,-49.71 595.62,-55.29"/>
+<text xml:space="preserve" text-anchor="middle" x="434" y="-69.2" font-family="Helvetica,Arial,sans-serif" font-size="12.00">waitpid</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M490.75,-38C490.75,-38 377.25,-38 377.25,-38 371.25,-38 365.25,-32 365.25,-26 365.25,-26 365.25,-12 365.25,-12 365.25,-6 371.25,0 377.25,0 377.25,0 490.75,0 490.75,0 496.75,0 502.75,-6 502.75,-12 502.75,-12 502.75,-26 502.75,-26 502.75,-32 496.75,-38 490.75,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="434" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">echo</text>
+<text xml:space="preserve" text-anchor="middle" x="434" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">in the same process</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.91,-23.98C253.41,-23.1 309.74,-21.81 355.5,-20.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="355.35,-23.57 363.29,-20.59 355.23,-17.97 355.35,-23.57"/>
+<text xml:space="preserve" text-anchor="middle" x="289.88" y="-24.74" font-family="Helvetica,Arial,sans-serif" font-size="12.00">execvp</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M503.09,-26.87C531.86,-30.2 565.61,-34.1 595.69,-37.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="595.13,-40.34 603.39,-38.47 595.77,-34.77 595.13,-40.34"/>
+<text xml:space="preserve" text-anchor="middle" x="554" y="-36.86" font-family="Helvetica,Arial,sans-serif" font-size="12.00">exit status</text>
+</g>
+</g>
+</svg>

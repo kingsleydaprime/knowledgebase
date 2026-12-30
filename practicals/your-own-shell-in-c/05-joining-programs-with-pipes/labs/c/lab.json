@@ -1,0 +1,14 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/05-joining-programs-with-pipes/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": []
+}

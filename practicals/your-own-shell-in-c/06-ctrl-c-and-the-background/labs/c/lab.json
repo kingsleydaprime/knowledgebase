@@ -1,0 +1,14 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/06-ctrl-c-and-the-background/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": []
+}

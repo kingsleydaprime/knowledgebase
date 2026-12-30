@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 214" width="620" height="214" role="img">
+<title>Left: a child changes its own folder to usr and ends, and danfo is still in tmp. Right: danfo changes its own folder, and is in usr</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="154.0" y="22.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cd as a program</text>
+<rect x="44.0" y="36.0" width="220.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="154.0" y="61.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">danfo: /tmp</text>
+<rect x="44.0" y="96.0" width="220.0" height="40.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="154.0" y="121.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">child: /tmp, then /usr</text>
+<line x1="154.0" y1="76.0" x2="154.0" y2="94.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 149 88 L 154 94 L 159 88" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="44.0" y="156.0" width="220.0" height="40.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="154.0" y="181.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">danfo: still /tmp</text>
+<line x1="154.0" y1="136.0" x2="154.0" y2="154.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 149 148 L 154 154 L 159 148" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="464.0" y="22.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cd inside danfo</text>
+<rect x="354.0" y="36.0" width="220.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="464.0" y="61.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">danfo: /tmp</text>
+<rect x="354.0" y="96.0" width="220.0" height="40.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="464.0" y="121.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">danfo calls chdir</text>
+<line x1="464.0" y1="76.0" x2="464.0" y2="94.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 459 88 L 464 94 L 469 88" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="354.0" y="156.0" width="220.0" height="40.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="464.0" y="181.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">danfo: /usr</text>
+<line x1="464.0" y1="136.0" x2="464.0" y2="154.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 459 148 L 464 154 L 469 148" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+</svg>

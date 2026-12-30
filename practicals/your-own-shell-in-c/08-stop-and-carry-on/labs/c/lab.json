@@ -1,0 +1,19 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/08-stop-and-carry-on/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "python3",
+      "keys.py",
+      "./danfo"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": []
+}

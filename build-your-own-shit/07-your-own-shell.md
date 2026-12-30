@@ -292,6 +292,7 @@ This pairs naturally with [[build-your-own-shit/01-http-server|the HTTP server]]
 
 ## Related
 <!-- bite: 0c3ebd99-4a5d-4d76-9446-cf35c96d9d15 -->
+- [[practicals/your-own-shell-in-c/index|Your Own Shell in C]] — this guide built step by step, with every file explained
 - [[os/02-processes-and-threads|Processes and Threads]] — `fork`/`exec`, the core prerequisite
 - [[os/12-signals-and-ipc|Signals and IPC]] — pipes, `dup2`, signal handling
 - [[devops/01-linux/12-bash-scripting|Bash Scripting]] — the thing you're reimplementing

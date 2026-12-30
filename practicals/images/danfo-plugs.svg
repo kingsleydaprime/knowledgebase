@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 196" width="620" height="196" role="img">
+<title>Before: numbers 0, 1 and 2 all go to the terminal. After dup2: 0 and 2 go to the terminal, and 1 goes to menu.txt</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="154.0" y="22.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">before</text>
+<rect x="14.0" y="38.0" width="100.0" height="36.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="64.0" y="61.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 input</text>
+<line x1="114.0" y1="56.0" x2="180.0" y2="56.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 174 51 L 180 56 L 174 61" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="182.0" y="38.0" width="108.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="236.0" y="61.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">terminal</text>
+<rect x="14.0" y="88.0" width="100.0" height="36.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="64.0" y="111.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 output</text>
+<line x1="114.0" y1="106.0" x2="180.0" y2="106.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 174 101 L 180 106 L 174 111" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="182.0" y="88.0" width="108.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="236.0" y="111.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">terminal</text>
+<rect x="14.0" y="138.0" width="100.0" height="36.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="64.0" y="161.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 errors</text>
+<line x1="114.0" y1="156.0" x2="180.0" y2="156.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 174 151 L 180 156 L 174 161" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="182.0" y="138.0" width="108.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="236.0" y="161.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">terminal</text>
+<text x="464.0" y="22.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">after dup2(file, 1)</text>
+<rect x="324.0" y="38.0" width="100.0" height="36.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="374.0" y="61.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 input</text>
+<line x1="424.0" y1="56.0" x2="490.0" y2="56.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 484 51 L 490 56 L 484 61" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="492.0" y="38.0" width="108.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="61.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">terminal</text>
+<rect x="324.0" y="88.0" width="100.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="374.0" y="111.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 output</text>
+<line x1="424.0" y1="106.0" x2="490.0" y2="106.0" stroke="#059669" stroke-width="1.8"/>
+<path d="M 484 101 L 490 106 L 484 111" stroke="#059669" stroke-width="1.8" fill="none"/>
+<rect x="492.0" y="88.0" width="108.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="111.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">menu.txt</text>
+<rect x="324.0" y="138.0" width="100.0" height="36.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="374.0" y="161.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 errors</text>
+<line x1="424.0" y1="156.0" x2="490.0" y2="156.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 484 151 L 490 156 L 484 161" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="492.0" y="138.0" width="108.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="161.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">terminal</text>
+</svg>

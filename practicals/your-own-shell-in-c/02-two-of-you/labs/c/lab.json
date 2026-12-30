@@ -1,0 +1,18 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/02-two-of-you/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "main.c",
+    "run.h",
+    "test.sh"
+  ]
+}

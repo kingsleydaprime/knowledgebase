@@ -1,0 +1,17 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/04-swapping-the-plugs/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "command.c",
+    "command.h"
+  ]
+}

@@ -1,0 +1,51 @@
+<svg role="img" width="591pt" height="170pt"
+ viewBox="0.00 0.00 591.00 170.00" xmlns="http://www.w3.org/2000/svg">
+<title>A job moves between foreground, background and stopped. Ctrl-Z stops it, bg and fg carry it on, and it ends from the foreground or the background</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 152.09)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-152.09 572.75,-152.09 572.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M69.25,-118C69.25,-118 12,-118 12,-118 6,-118 0,-112 0,-106 0,-106 0,-94 0,-94 0,-88 6,-82 12,-82 12,-82 69.25,-82 69.25,-82 75.25,-82 81.25,-88 81.25,-94 81.25,-94 81.25,-106 81.25,-106 81.25,-112 75.25,-118 69.25,-118"/>
+<text xml:space="preserve" text-anchor="middle" x="40.62" y="-94.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">foreground</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M235.25,-95C235.25,-95 195.25,-95 195.25,-95 189.25,-95 183.25,-89 183.25,-83 183.25,-83 183.25,-71 183.25,-71 183.25,-65 189.25,-59 195.25,-59 195.25,-59 235.25,-59 235.25,-59 241.25,-59 247.25,-65 247.25,-71 247.25,-71 247.25,-83 247.25,-83 247.25,-89 241.25,-95 235.25,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="215.25" y="-71.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">stopped</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M76.42,-81.4C88.93,-75.67 103.38,-70.12 117.25,-67.25 135.57,-63.45 156.15,-64.75 173.63,-67.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.13,-70.21 181.49,-68.82 174.09,-64.69 173.13,-70.21"/>
+<text xml:space="preserve" text-anchor="middle" x="132.25" y="-68.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Ctrl&#45;Z</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.3" d="M542.75,-36C542.75,-36 504.25,-36 504.25,-36 498.25,-36 492.25,-30 492.25,-24 492.25,-24 492.25,-12 492.25,-12 492.25,-6 498.25,0 504.25,0 504.25,0 542.75,0 542.75,0 548.75,0 554.75,-6 554.75,-12 554.75,-12 554.75,-24 554.75,-24 554.75,-30 548.75,-36 542.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="523.5" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">finished</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M68.65,-81.36C82.65,-72.37 100.32,-62.05 117.25,-55 242.5,-2.86 407.88,-8.13 482.7,-14.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="482.08,-16.77 490.29,-14.64 482.55,-11.19 482.08,-16.77"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M407.25,-95C407.25,-95 344.75,-95 344.75,-95 338.75,-95 332.75,-89 332.75,-83 332.75,-83 332.75,-71 332.75,-71 332.75,-65 338.75,-59 344.75,-59 344.75,-59 407.25,-59 407.25,-59 413.25,-59 419.25,-65 419.25,-71 419.25,-71 419.25,-83 419.25,-83 419.25,-89 413.25,-95 407.25,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-71.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">background</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M332.31,-93.94C307.85,-102.74 276.31,-112.56 247.25,-117 190.11,-125.74 174.67,-119.66 117.25,-113 108.7,-112.01 99.64,-110.69 90.89,-109.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="91.39,-106.52 83.03,-107.95 90.46,-112.04 91.39,-106.52"/>
+<text xml:space="preserve" text-anchor="middle" x="215.25" y="-122.69" font-family="Helvetica,Arial,sans-serif" font-size="12.00">fg</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M419.87,-59.62C439.93,-51.48 463.66,-41.86 483.25,-33.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="484.17,-36.57 490.53,-30.96 482.06,-31.38 484.17,-36.57"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M182.76,-81.2C157.13,-84.61 120.5,-89.49 90.97,-93.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.72,-90.63 83.16,-94.47 91.46,-96.18 90.72,-90.63"/>
+<text xml:space="preserve" text-anchor="middle" x="132.25" y="-91.23" font-family="Helvetica,Arial,sans-serif" font-size="12.00">fg</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M247.61,-77C269.09,-77 298.07,-77 322.96,-77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="322.77,-79.8 330.77,-77 322.77,-74.2 322.77,-79.8"/>
+<text xml:space="preserve" text-anchor="middle" x="290" y="-78.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">bg</text>
+</g>
+</g>
+</svg>

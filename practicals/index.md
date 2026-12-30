@@ -43,6 +43,12 @@ You design a 16-bit processor called PRIME-1 and build the same chip in four med
 
 - [[practicals/your-own-cpu/index|Your Own CPU]]: 4 lessons. The emulator first, because it becomes the reference the other three are tested against.
 
+**Your own shell** (guide: [[build-your-own-shit/07-your-own-shell|Shell]])
+
+You build danfo, a small shell that runs programs, sends their output to files, joins them with pipes, and stops and carries on with Ctrl-Z and `fg`.
+
+- [[practicals/your-own-shell-in-c/index|Your Own Shell in C]]: 8 lessons. C, because the calls that start a program on Linux were made for it.
+
 ## Related
 
 - [[languages/index|Languages]]: learn the language first, then build with it here.

@@ -1,0 +1,49 @@
+<svg role="img" width="436pt" height="210pt"
+ viewBox="0.00 0.00 436.00 210.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three process groups: danfo alone, sleep 60 in the background, and yes with head in the foreground. The keyboard is joined only to the foreground group</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 192)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-192 418,-192 418,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" d="M23,-8C23,-8 96.75,-8 96.75,-8 102.75,-8 108.75,-14 108.75,-20 108.75,-20 108.75,-71 108.75,-71 108.75,-77 102.75,-83 96.75,-83 96.75,-83 23,-83 23,-83 17,-83 11,-77 11,-71 11,-71 11,-20 11,-20 11,-14 17,-8 23,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="59.88" y="-65.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo&#39;s group</text>
+</g>
+<g id="clust2" class="cluster">
+<path fill="white" stroke="black" d="M173.75,-8C173.75,-8 273,-8 273,-8 279,-8 285,-14 285,-20 285,-20 285,-71 285,-71 285,-77 279,-83 273,-83 273,-83 173.75,-83 173.75,-83 167.75,-83 161.75,-77 161.75,-71 161.75,-71 161.75,-20 161.75,-20 161.75,-14 167.75,-8 173.75,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="223.38" y="-65.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">job 1, background</text>
+</g>
+<g id="clust3" class="cluster">
+<path fill="white" stroke="black" d="M199.88,-91C199.88,-91 380,-91 380,-91 386,-91 392,-97 392,-103 392,-103 392,-154 392,-154 392,-160 386,-166 380,-166 380,-166 199.88,-166 199.88,-166 193.88,-166 187.88,-160 187.88,-154 187.88,-154 187.88,-103 187.88,-103 187.88,-97 193.88,-91 199.88,-91"/>
+<text xml:space="preserve" text-anchor="middle" x="289.94" y="-148.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the foreground group</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M74.38,-52C74.38,-52 44.38,-52 44.38,-52 38.38,-52 32.38,-46 32.38,-40 32.38,-40 32.38,-28 32.38,-28 32.38,-22 38.38,-16 44.38,-16 44.38,-16 74.38,-16 74.38,-16 80.38,-16 86.38,-22 86.38,-28 86.38,-28 86.38,-40 86.38,-40 86.38,-46 80.38,-52 74.38,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="59.38" y="-28.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.3" d="M244.38,-52C244.38,-52 201.38,-52 201.38,-52 195.38,-52 189.38,-46 189.38,-40 189.38,-40 189.38,-28 189.38,-28 189.38,-22 195.38,-16 201.38,-16 201.38,-16 244.38,-16 244.38,-16 250.38,-16 256.38,-22 256.38,-28 256.38,-28 256.38,-40 256.38,-40 256.38,-46 250.38,-52 244.38,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="222.88" y="-28.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">sleep 60</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M237.88,-135C237.88,-135 207.88,-135 207.88,-135 201.88,-135 195.88,-129 195.88,-123 195.88,-123 195.88,-111 195.88,-111 195.88,-105 201.88,-99 207.88,-99 207.88,-99 237.88,-99 237.88,-99 243.88,-99 249.88,-105 249.88,-111 249.88,-111 249.88,-123 249.88,-123 249.88,-129 243.88,-135 237.88,-135"/>
+<text xml:space="preserve" text-anchor="middle" x="222.88" y="-111.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">cat</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M372,-135C372,-135 342,-135 342,-135 336,-135 330,-129 330,-123 330,-123 330,-111 330,-111 330,-105 336,-99 342,-99 342,-99 372,-99 372,-99 378,-99 384,-105 384,-111 384,-111 384,-123 384,-123 384,-129 378,-135 372,-135"/>
+<text xml:space="preserve" text-anchor="middle" x="357" y="-111.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">sort</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M250.29,-117C270.37,-117 298.19,-117 320.25,-117"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="320.11,-119.8 328.11,-117 320.11,-114.2 320.11,-119.8"/>
+<text xml:space="preserve" text-anchor="middle" x="303.5" y="-118.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">|</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M106.75,-136C106.75,-136 12,-136 12,-136 6,-136 0,-130 0,-124 0,-124 0,-110 0,-110 0,-104 6,-98 12,-98 12,-98 106.75,-98 106.75,-98 112.75,-98 118.75,-104 118.75,-110 118.75,-110 118.75,-124 118.75,-124 118.75,-130 112.75,-136 106.75,-136"/>
+<text xml:space="preserve" text-anchor="middle" x="59.38" y="-118.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">keyboard: typing,</text>
+<text xml:space="preserve" text-anchor="middle" x="59.38" y="-103.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Ctrl&#45;C, Ctrl&#45;Z</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M119.14,-117C141.51,-117 166.32,-117 185.96,-117"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="178.36,-119.8 186.36,-117 178.36,-114.2 178.36,-119.8"/>
+</g>
+</g>
+</svg>

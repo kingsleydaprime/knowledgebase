@@ -1,0 +1,39 @@
+<svg role="img" width="388pt" height="130pt"
+ viewBox="0.00 0.00 388.00 130.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ctrl-C goes to the terminal, which sends SIGINT to danfo, which ignores it, and to sleep 60, which ends</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 112)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-112 370,-112 370,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M42,-65C42,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-41 0,-41 0,-35 6,-29 12,-29 12,-29 42,-29 42,-29 48,-29 54,-35 54,-41 54,-41 54,-53 54,-53 54,-59 48,-65 42,-65"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-41.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Ctrl&#45;C</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.3" d="M180.25,-65C180.25,-65 117,-65 117,-65 111,-65 105,-59 105,-53 105,-53 105,-41 105,-41 105,-35 111,-29 117,-29 117,-29 180.25,-29 180.25,-29 186.25,-29 192.25,-35 192.25,-41 192.25,-41 192.25,-53 192.25,-53 192.25,-59 186.25,-65 180.25,-65"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-41.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the terminal</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.55,-47C66.63,-47 81.37,-47 95.52,-47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="95.19,-49.8 103.19,-47 95.19,-44.2 95.19,-49.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M340,-94C340,-94 293.25,-94 293.25,-94 287.25,-94 281.25,-88 281.25,-82 281.25,-82 281.25,-68 281.25,-68 281.25,-62 287.25,-56 293.25,-56 293.25,-56 340,-56 340,-56 346,-56 352,-62 352,-68 352,-68 352,-82 352,-82 352,-88 346,-94 340,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="316.62" y="-76.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">danfo</text>
+<text xml:space="preserve" text-anchor="middle" x="316.62" y="-61.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">ignores it</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.81,-54.28C216.98,-58.36 247.05,-63.43 271.39,-67.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="270.9,-70.3 279.26,-68.87 271.84,-64.77 270.9,-70.3"/>
+<text xml:space="preserve" text-anchor="middle" x="236.75" y="-65.68" font-family="Helvetica,Arial,sans-serif" font-size="12.00">SIGINT</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M338.12,-38C338.12,-38 295.12,-38 295.12,-38 289.12,-38 283.12,-32 283.12,-26 283.12,-26 283.12,-12 283.12,-12 283.12,-6 289.12,0 295.12,0 295.12,0 338.12,0 338.12,0 344.12,0 350.12,-6 350.12,-12 350.12,-12 350.12,-26 350.12,-26 350.12,-32 344.12,-38 338.12,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="316.62" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">sleep 60</text>
+<text xml:space="preserve" text-anchor="middle" x="316.62" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">ends</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.81,-39.72C217.68,-35.52 248.81,-30.27 273.5,-26.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.71,-28.91 281.13,-24.82 272.77,-23.39 273.71,-28.91"/>
+<text xml:space="preserve" text-anchor="middle" x="236.75" y="-36.86" font-family="Helvetica,Arial,sans-serif" font-size="12.00">SIGINT</text>
+</g>
+</g>
+</svg>

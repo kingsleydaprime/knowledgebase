@@ -1,0 +1,16 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/03-the-command-that-cannot-be-a-program/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "builtins.h"
+  ]
+}

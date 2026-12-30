@@ -1,0 +1,19 @@
+{
+  "lesson": "practicals/your-own-shell-in-c/01-a-loop-that-listens/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "Makefile",
+    "main.c",
+    "test.sh",
+    "words.h"
+  ]
+}
