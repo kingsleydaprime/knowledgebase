@@ -44,8 +44,8 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 ### Part 5: playing and sharing
 
-- [[music/19-playing-by-ear|19 — Playing by Ear]]: finding the notes and chords of a song you hear. *Coming soon.*
-- [[music/20-recording-your-song|20 — Recording Your Song]]: a clean recording with a phone, one layer at a time. *Coming soon.*
+- [[music/19-playing-by-ear|19 — Playing by Ear]]: finding the notes and chords of a song you hear.
+- [[music/20-recording-your-song|20 — Recording Your Song]]: a clean recording with a phone, one layer at a time.
 
 ## Related
 
@@ -54,4 +54,4 @@ You meet it every day: a ringtone, a choir, the speaker at the bus stop. Here yo
 
 ## About this subject
 
-Started on 2026-12-26 with lessons 00 to 18. The others are stubs. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.
+Started on 2026-12-26 with lessons 00 to 18, and finished with 19 and 20 on 2026-12-31. The sounds in `music/audio/` and the pictures are made by `scripts/diagrams/music_subject.py`.

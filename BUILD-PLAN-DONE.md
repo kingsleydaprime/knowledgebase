@@ -9,6 +9,7 @@ When something in the build plan is finished, move it here under the same headin
 ### In progress now
 
 - *From the open thread "Drawing and music subjects":*
+  - **Music, first section finished (2026-12-31):** `music/19-playing-by-ear` (home, major or minor, tune, bass; a "radio song" in F made for it, 8 sounds, 11 pictures) and `music/20-recording-your-song` (room, level, count-in, tracks, a late layer, mixing; 7 sounds, 8 pictures). All 21 lessons are written.
   - [x] **Drawing: go further** (raised 2026-12-26, his words: "I want to be able to draw a man and draw a picture I see in detail and draw a moving person", "loomis method. Landscape, shading, perspective"). Lesson map changed 2026-12-26: new stubs `11` (copying a picture), `13` (landscape), `15` (building the body), `17` (a moving person) and `20` (the head turned and tilted); `19` is now the Loomis head. Sources for writing them: `sources/drawing-with-shapes-chat.md` and the Loomis face in `sources/Making an animated robot ad with Python/`.
   - [x] **Music 02, Rhythm** (written 2026-12-26): 7 sounds, 12 pictures, 8 questions; both pilots approved the same day.
 - *From the open thread "Why companies change languages, a language built in Go, PHP, and Laravel":*

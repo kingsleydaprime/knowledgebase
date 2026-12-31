@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>Two sets of volume sliders. Before: the chords stand higher than the voice. After: the voice is the highest, and the chords are down</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="160.0" y="26.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<line x1="55.0" y1="45.0" x2="55.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="36.0" y="55.0" width="38.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="87.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<text x="55.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chords</text>
+<line x1="125.0" y1="45.0" x2="125.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="106.0" y="55.0" width="38.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="157.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<text x="125.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">beat</text>
+<line x1="195.0" y1="45.0" x2="195.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="176.0" y="91.0" width="38.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="227.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="195.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bass</text>
+<line x1="265.0" y1="45.0" x2="265.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="246.0" y="109.0" width="38.0" height="16.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="297.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<text x="265.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">voice</text>
+<text x="480.0" y="26.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after</text>
+<line x1="375.0" y1="45.0" x2="375.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="356.0" y="127.0" width="38.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="407.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<text x="375.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chords</text>
+<line x1="445.0" y1="45.0" x2="445.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="426.0" y="91.0" width="38.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="477.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="445.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">beat</text>
+<line x1="515.0" y1="45.0" x2="515.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="496.0" y="109.0" width="38.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="547.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<text x="515.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bass</text>
+<line x1="585.0" y1="45.0" x2="585.0" y2="225.0" stroke="#94a3b8" stroke-width="5"/>
+<rect x="566.0" y="55.0" width="38.0" height="16.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="617.0" y="68.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<text x="585.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">voice</text>
+</svg>

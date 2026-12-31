@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" width="640" height="235" role="img">
+<title>Voice and room at three distances. At 20 cm the voice is 8 and the room 1. At 40 cm 4 and 1. At 80 cm 2 and 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="33.0" width="55.0" height="152.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="87.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="125.0" y="166.0" width="55.0" height="19.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="152.0" y="159.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="120.0" y="220.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20 cm</text>
+<text x="87.0" y="201.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">voice</text>
+<text x="152.0" y="201.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">room</text>
+<rect x="255.0" y="109.0" width="55.0" height="76.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="282.0" y="102.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="320.0" y="166.0" width="55.0" height="19.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="347.0" y="159.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="315.0" y="220.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40 cm</text>
+<text x="282.0" y="201.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">voice</text>
+<text x="347.0" y="201.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">room</text>
+<rect x="450.0" y="147.0" width="55.0" height="38.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="477.0" y="140.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="515.0" y="166.0" width="55.0" height="19.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="542.0" y="159.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="510.0" y="220.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">80 cm</text>
+<text x="477.0" y="201.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">voice</text>
+<text x="542.0" y="201.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">room</text>
+</svg>

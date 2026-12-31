@@ -2759,3 +2759,246 @@ save(s, 'ms-ar-gaps.svg')
 s = Pic(640, 200, 'A tune in one bar: notes on beats 1 and 2, and then a note held over beats 3 and 4')
 rows(s, 20, [('tune A', ev([.5, .5, .5, .5, 2]), LC['tune']), ('tune B', ev([2, .5, .5, 1]), LC['tune']), ('tune C', ev([1, .5, .5, 1, 1]), LC['tune'])])
 save(s, 'ms-ar-q2.svg')
+
+
+# ==== lesson 19: playing by ear. The "radio song" was made for this lesson: four bars in F
+EAR = [[('A4', 1), ('B♭4', .5), ('A4', .5), ('F4', 2)], [('B♭4', 1), ('C5', .5), ('B♭4', .5), ('D5', 2)], [('C5', 1), ('C5', .5), ('B♭4', .5), ('G4', 2)], [('A4', 1), ('G4', 1), ('F4', 2)]]
+EARC = ['F', 'B♭', 'C', 'F']
+for bar, ch in zip(EAR, EARC):
+    at_ = 0
+    for n, d in bar:
+        assert at_ not in (0, 2) or n[:-1] in bare(tri(ch)), (n, ch)                                    # beats 1 and 3 stand on notes of the chord
+        at_ += d
+    assert at_ == 4
+EAR_SOLFA = [solfa(up_all, 5) for up_all in ([pitch(n) - 60 for n, _ in bar] for bar in EAR)]
+assert [' '.join(b) for b in EAR_SOLFA] == ['m f m d', 'f s f l', 's s f r', 'm r d'] and numbers('F', EARC) == ['I', 'IV', 'V', 'I']
+assert spell(scale(5), True) == ['F', 'G', 'A', 'B♭', 'C', 'D', 'E', 'F']
+names_in = lambda doh, so, flat=False: spell([doh + dict(zip('drmfslt', scale(0)))[c] for c in so], flat)  # noqa: E731
+assert names_in(0, 'mfmd') == ['E', 'F', 'E', 'C'] and names_in(7, 'mfmd') == ['B', 'C', 'B', 'G']      # example 5 and its turn
+assert in_key('C', ['I', 'IV', 'V', 'I']) == ['C', 'F', 'G', 'C'] and in_key('G', ['I', 'IV', 'V', 'I']) == ['G', 'C', 'D', 'G'] and in_key('D', ['V']) == ['A'] and in_key('G', ['vi']) == ['Em']
+assert spell([5 + 4, 5 + 3, 9 + 4, 9 + 3], False) == ['A', 'G♯', 'C♯', 'C'] and names_in(2, 'm') == ['F♯'] and names_in(7, 'm') == ['B']
+MYST_X = [('dmrd', 'G B A G'), ('sfmd', 'D C B G'), ('drms', 'G A B D')]
+for so, want in MYST_X:
+    assert names_in(7, so) == want.split()
+assert in_key('G', ['I', 'vi', 'IV', 'V', 'I']) == ['G', 'Em', 'C', 'D', 'G']
+so_hz = lambda doh, so: [hz(60 + doh + dict(zip('drmfslt', scale(0)))[c]) for c in so]  # noqa: E731
+
+VOICE_, BANDS_ = {'solo'}, {'kick', 'snare', 'hats', 'chords', 'bass', 'tune'}
+hunt = [x for f in ('G4', 'E4', 'F4') for x in [(hz(pitch('F4')), 1, .4), (hz(pitch(f)), 1, .4), ([hz(pitch('F4')), hz(pitch(f))], 1.8, .35), (0, .8, 0)]]
+sounds('19', [(stage, 'ea-radio', [part(EARC, flat15(EAR), None, BANDS_)] * 2), (stage, 'ea-tune', [part(EARC, flat15(EAR), None, VOICE_)], 72, 1.2, False), (notes, 'ea-hunt', hunt),
+              (notes, 'ea-third', broken(triad('F4')) + gap(.5) + broken(triad('F4', 'minor')) + gap(.8) + [(hz(pitch(n)), d * .6, .5) for n, d in EAR[0]]),
+              (stage, 'ea-bass', [part(EARC, flat15(EAR), None, {'bass', 'tune', 'chords'}), part(EARC, (), None, {'bass'})], BPM, 1.6, False),
+              (stage, 'ea-try', [x for c in ('F', 'C', 'B♭') for x in (part([c], EAR[1], None, {'chords', 'bass', 'tune'}), part(['F'], (), None, set()))], BPM, 1, False),
+              (stage, 'ea-move', [part(EARC, flat15(EAR), None, BANDS_), part(['C'], (), None, set()), part(['C', 'F', 'G', 'C'], [(NAMES[(pitch(n) - 5) % 12] + str((pitch(n) - 5) // 12 - 1), d) for b in EAR for n, d in b], None, BANDS_)], BPM, 1.6, False),
+              (notes, 'mystery-x', [x for so, _ in MYST_X for _ in range(2) for x in [(so_hz(7, 'dms'), 1.4, .3), (0, .3, 0)] + [(f, .7, .5) for f in so_hz(7, so)] + gap(1.2)] + gap(1) + slow_chords(in_key('G', ['I', 'vi', 'IV', 'V', 'I']), 2, 2.8))])
+
+s = Pic(640, 175, 'Four questions in order: where is home, major or minor, which way does the tune go, and what does the bass play')
+for i, (a, b_, c, col) in enumerate((('1. Home', 'Where can the', 'song stop?', '#fdba74'), ('2. Colour', 'Major or', 'minor?', '#fde68a'), ('3. Tune', 'Up, down or', 'the same?', '#fca5a5'), ('4. Chords', 'What does the', 'bass play?', '#93c5fd'))):
+    x = 15 + 156 * i
+    s.rect(x, 25, 138, 122, col, INK, 1.8), s.t(x + 69, 58, a, INK, 19), s.t(x + 69, 95, b_, INK, 15), s.t(x + 69, 117, c, INK, 15)
+    if i < 3:
+        s.t(x + 147, 92, '→', INK, 18)
+save(s, 'ms-ea-steps.svg')
+
+s = Pic(640, 235, 'The hummed note is F. The key G is too high, the key E is too low, and F is the same')
+keys(s, 112, 20, 1, 52, 160, {7: '#fca5a5', 4: '#fca5a5', 5: '#86efac'}, {7: 'G', 4: 'E', 5: 'F'})
+s.t(294, 204, 'yes!', GREEN, 16), s.t(352, 224, '1st try', RED, 14), s.t(238, 224, '2nd try', RED, 14)
+save(s, 'ms-ea-hunt.svg')
+scale_keys('ms-ea-house.svg', 'The seven notes of F major on the keyboard: F G A B flat C D E, and F again', scale(5), spell(scale(5), True), arcs=False)
+
+s = Pic(640, 240, 'From F, four half steps up is A, the major third. Three half steps up is A flat, the minor third')
+mid = keys(s, 112, 30, 1, 52, 160, {5: '#fdba74', 9: '#86efac', 8: '#fca5a5'}, {5: 'F', 9: 'A'}, {8: ('A♭',)})
+s.t(mid[5][0], 212, 'home', ORANGE, 15), s.t(mid[9][0] + 4, 212, '4 up: major', GREEN, 14), s.t(mid[8][0], 22, '3 up: minor', RED, 14)
+save(s, 'ms-ea-third.svg')
+
+
+def contour(name, title, steps, lens, labels, words=None, col='#fca5a5', w=640, first=None):
+    """The shape of a tune: a block for each note. steps: half steps, lens: beats, labels: in the blocks."""
+    lo, hi, tot = min(steps), max(steps), sum(lens)
+    s, u, x = Pic(w, 13 * (hi - lo) + 74 + (26 if words else 0), title), (w - 40) / tot, 20
+    for i, (v, d) in enumerate(zip(steps, lens)):
+        y = 24 + 13 * (hi - v)
+        s.rect(x + 2, y, u * d - 4, 30, '#fdba74' if first and i in first else col, INK, 1.4), s.t(x + u * d / 2, y + 21, labels[i], INK, 16)
+        if words:
+            s.t(x + u * d / 2, 13 * (hi - lo) + 84, words[i], INK, 14)
+        x += u * d
+    save(s, name)
+
+
+half = lambda so: [dict(zip('drmfslt', scale(0)))[c] for c in so]  # noqa: E731
+contour('ms-ea-shape.svg', 'The shape of bar 1: a start, a step up, a step down, and a jump down to a long note', half('mfmd'), [1, .8, .8, 1.6], '????', ['start', 'step up', 'step down', 'jump down'])
+contour('ms-ea-x3.svg', 'Bar 1 is A, B flat, A, F, which is me, fah, me, doh', half('mfmd'), [1, .8, .8, 1.6], ['m = A', 'f = B♭', 'm = A', 'd = F'], first=[3])
+contour('ms-ea-turn.svg', 'The shape of bar 2: a start, a step up, a step down, and a jump up to a long note', half('fsfl'), [1, .8, .8, 1.6], '????', ['start', 'step up', 'step down', 'jump up'])
+contour('ms-ea-q1.svg', 'A tune of five notes: the second is the same as the first, the third and the fourth each go one step up, and the last jumps back to the start', half('ddrmd'), [1, 1, 1, 1, 1], ['d', '?', '?', '?', '?'], first=[0])
+contour('ms-ea-ans.svg', 'Answer: soh, then the same, one step up to lah, back to soh, and a jump down to me', half('sslsm'), [1, 1, 1, 1, 2], 'sslsm', ['start', 'same', 'step up', 'step down', 'jump down'])
+
+s = Pic(640, 235, 'The whole tune: m f m d, f s f l, s s f r, m r d, with the notes in F')
+xb, hi = 20, max(pitch(n) for b in EAR for n, _ in b)
+for k, (bar, so, ch) in enumerate(zip(EAR, EAR_SOLFA, EARC)):
+    s.line(20 + 150 * k, 34, 20 + 150 * k, 215, '#cbd2d9', 1.8), s.t(95 + 150 * k, 24, f'{ch}  ({numbers("F", [ch])[0]})', GREEN, 17)
+    x = 20 + 150 * k
+    for (n, d), l in zip(bar, so):
+        y = 44 + 14 * (hi - pitch(n))
+        s.rect(x + 1.5, y, 37.5 * d - 3, 24, '#fdba74' if l == 'd' else '#fca5a5', INK, 1.2), s.t(x + 37.5 * d / 2, y + 17, l, INK, 15), s.t(x + 37.5 * d / 2, y + 40, n[:-1], GREY, 12)
+        x += 37.5 * d
+s.line(620, 34, 620, 215, '#cbd2d9', 1.8)
+save(s, 'ms-ea-tune.svg')
+
+s = Pic(640, 215, 'If the bass plays doh, try I. If it plays fah, try IV. If it plays soh, try V. If it plays lah, try vi')
+for i, (l, r_, col) in enumerate((('d', 'I', '#bfdbfe'), ('f', 'IV', '#fde68a'), ('s', 'V', '#fca5a5'), ('l', 'vi', '#ddd6fe'))):
+    x, ch = 90 + 138 * i, in_key('F', [r_])[0]
+    assert bare(tri(ch))[0] == names_in(5, l, True)[0]
+    s.t(x + 60, 40, l, INK, 24), s.t(x + 60, 72, '↓', GREY, 20), s.rect(x, 85, 120, 50, col, INK, 1.8), s.t(x + 60, 118, r_, INK, 22)
+    s.t(x + 60, 168, ch, INK, 20), s.t(x + 60, 192, ' '.join(bare(tri(ch))), GREY, 14)
+s.t(45, 40, 'bass', GREY, 14), s.t(45, 116, 'try', GREY, 14), s.t(45, 168, 'in F', GREY, 14)
+save(s, 'ms-ea-bass.svg')
+
+
+# ==== lesson 20: recording your song. The faults are made by the script on purpose
+near((1 + sum(len(c) for _, c, _, _ in ARR)) * 4 * 60 / BPM, 88.8), near(36 * 4 * .6, 86.4), near((1 + 8) * 4 * 60 / 90, 24)      # example 1 and its turn
+near(8 * 20 / 80, 2), near(8 * 20 / 40, 4)                                                              # example 2: four times as far, a quarter as strong
+near(.15 / (60 / BPM), 1 / 4), near(.25 / (60 / 120), 1 / 2)                                            # example 3
+assert 9 + 2 > 10                                                                                       # example 4
+NOISE = random.Random(5)
+
+
+def voice(seq, b=60 / BPM, k=.42):
+    """The tune with the sung voice, as a list of numbers."""
+    t, at_ = Track(sum(d for _, d in seq) * b), 0
+    for n, d in seq:
+        t.put(at_, [k * v for v in raised(n, d * b * .96, 0)])
+        at_ += d * b
+    return t.b
+
+
+def room(w, level, sound=1.0, echo_=False):
+    """The voice in a room: made softer by `sound`, with the noise of the room, and with echoes from bare walls."""
+    out = [v * sound for v in w] + [0.0] * int(.4 * SR)
+    if echo_:
+        dry = out[:]
+        for sec, g in ((.023, .5), (.037, .45), (.053, .4), (.079, .32), (.113, .25), (.151, .18), (.211, .12), (.29, .07)):
+            j = int(sec * SR)
+            for i in range(j, len(out)):
+                out[i] += g * dry[i - j]
+    return [v + level * (NOISE.uniform(-1, 1) + .8 * math.sin(2 * math.pi * 100 * i / SR)) for i, v in enumerate(out)]
+
+
+def grab(parts, **k):
+    """What stage() would save, as a list of numbers instead of a file."""
+    box, old = [], Track.save
+    Track.save = lambda self, name: box.append(self.b)
+    stage('-', parts, end=False, tails=.4, **k)
+    Track.save = old
+    top = max(abs(v) for v in box[0])
+    return [v / top for v in box[0]]
+
+
+def level(w, top):
+    m = max(abs(v) for v in w)
+    return [v * top / m for v in w]
+
+
+cut = lambda w, g: [max(-.7, min(.7, v * g)) for v in w]  # noqa: E731                                  a recorder that has no numbers above its top
+LINE2 = flat15(RAIN[:2])
+BACK = {'kick', 'snare', 'hats', 'chords', 'bass', 'solo'}
+LATE = [(None, .25)] + LINE2[:-1] + [(LINE2[-1][0], LINE2[-1][1] - .25)]                                # a quarter of a beat: 0.15 s
+assert sum(d for _, d in LATE) == 8
+two = lambda seq, vol=.12: grab([part(PB[:2], seq, None, BACK, vol=vol)])  # noqa: E731
+
+
+def clips(name, wait=.8):
+    """Clips one after another: the ones that CLIPS names."""
+    ws = CLIPS[name]()
+    t, at_ = Track(sum(len(w) for w in ws) / SR + wait * len(ws)), 0
+    for w in ws:
+        t.put(at_, w)
+        at_ += len(w) / SR + wait
+    t.save(name)
+
+
+near_ = lambda: level(room(voice(LINE2), .012), .8)  # noqa: E731
+far_ = lambda: level(room(voice(LINE2), .012, .25, True), .8)  # noqa: E731
+clipped = lambda: cut(level(voice(LINE2), .7), 6)  # noqa: E731
+CLIPS = {'re-near-far': lambda: [near_(), far_()], 're-clip': lambda: [level(voice(LINE2), .7), clipped()], 're-late': lambda: [two(LATE), two(LINE2)],
+         're-mix': lambda: [two(LINE2, .6), two(LINE2)], 'mystery-y': lambda: [two(LATE), clipped(), two(LINE2, .6), far_()]}
+sounds('20', [(clips, 're-near-far'), (clips, 're-clip'), (clips, 're-late'), (clips, 're-mix'), (arrange, 're-count', PB[:4], None, None, False, 2, BPM, .2, 1.6, True),
+              (stage, 're-layers', [layer_part(PB[:4], flat15(RAIN[:4]), l) for l in (['chords'], ['chords', 'drums', 'shaker'], ['chords', 'drums', 'shaker', 'bass'], BAND)]),
+              (clips, 'mystery-y', 1.6)])
+
+s = Pic(640, 270, 'Sit with a curtain or a bed in front of you. The phone stands a hand span from your mouth and a little to the side')
+s.rect(20, 25, 70, 200, '#ddd6fe', INK, 1.8)
+for x in (34, 48, 62, 76):
+    s.line(x, 25, x, 225, '#a78bfa', 2)
+s.t(20, 250, 'curtain or clothes', GREY, 13, 'start')
+s.circle(430, 100, 42, '#fde68a', INK), s.path('M 380 225 Q 385 150 430 150 Q 475 150 480 225 Z', INK, 2, '#bfdbfe')
+s.circle(414, 92, 3.5, INK), s.path('M 390 116 Q 398 122 408 118', INK, 2.6)
+s.rect(255, 70, 34, 72, '#e2e8f0', INK, 2.4), s.circle(272, 134, 2.5, INK), s.rect(260, 78, 24, 46, '#ffffff', INK, 1)
+s.rect(240, 142, 64, 83, '#fdba74', INK, 1.6), s.t(272, 190, 'books', INK, 14)
+s.path('M 384 128 L 294 134', ORANGE, 2.2, dash='6 5'), s.t(338, 112, 'a hand span', ORANGE, 14)
+s.rect(570, 25, 50, 200, '#e2e8f0', INK, 1.8), s.t(625, 250, 'window and fan: far away', GREY, 13, 'end')
+save(s, 'ms-re-room.svg')
+
+
+def wavebox(s, x, w, amp, lab, col, top=46, note=None):
+    """A recording as an app draws it. amp is the loudest part, and all that is above `top` is cut off."""
+    y, r = 95, random.Random(3)
+    s.rect(x, y - top, w, 2 * top, '#ffffff', INK, 1.6)
+    n = int(w // 5) - 1
+    for i in range(n):
+        env = amp * (.35 + .65 * abs(math.sin(math.pi * 3 * i / n))) * r.uniform(.75, 1)
+        h = min(top, max(2, env))
+        s.line(x + 6 + 5 * i, y - h, x + 6 + 5 * i, y + h, RED if env > top else col, 3)
+    s.t(x + w / 2, y + top + 24, lab, INK, 16)
+    if note:
+        s.t(x + w / 2, y + top + 45, note, GREY, 13)
+
+
+s = Pic(640, 200, 'Three recordings. Too soft: a thin line. Good: up to about two thirds of the box. Too loud: the tops are cut off flat')
+for i, (a, l, n) in enumerate(((7, 'too soft', 'the room is as loud'), (31, 'good', 'space above the tops'), (85, 'too loud', 'tops cut off, in red'))):
+    wavebox(s, 15 + 210 * i, 190, a, l, BLUE, note=n)
+save(s, 'ms-re-level.svg')
+s = Pic(640, 180, 'Three recordings, A, B and C. A fills the whole box and its tops are flat. B is a thin line. C fills about two thirds')
+for i, (a, l) in enumerate(((85, 'A'), (7, 'B'), (31, 'C'))):
+    wavebox(s, 15 + 210 * i, 190, a, l, INK) if a < 60 else wavebox(s, 15 + 210 * i, 190, a, l, RED)
+save(s, 'ms-re-q1.svg')
+
+s = Pic(640, 235, 'Voice and room at three distances. At 20 cm the voice is 8 and the room 1. At 40 cm 4 and 1. At 80 cm 2 and 1')
+for i, (d, v) in enumerate(((20, 8), (40, 4), (80, 2))):
+    x = 60 + 195 * i
+    s.rect(x, 185 - 19 * v, 55, 19 * v, '#fca5a5', INK, 1.6), s.t(x + 27, 178 - 19 * v, str(v), INK, 16)
+    s.rect(x + 65, 185 - 19, 55, 19, '#cbd5e1', INK, 1.6), s.t(x + 92, 159, '1', INK, 16), s.t(x + 60, 220, f'{d} cm', INK, 17)
+    s.t(x + 27, 201, 'voice', RED, 13), s.t(x + 92, 201, 'room', GREY, 13)
+save(s, 'ms-re-distance.svg')
+
+TR = [('1 chords', LC['chords']), ('2 beat', LC['drums']), ('3 bass', LC['bass']), ('4 voice', LC['tune']), ('5 friends', LC['friends'])]
+
+
+def tracks(name, title, items, bars=8, foot=None, count=True):
+    """Tracks as an app shows them. items: (label, colour, [(first bar, number of bars, how late in beats)])."""
+    s = Pic(640, 52 + 38 * len(items) + (28 if foot else 6), title)
+    u = 510 / (bars + count)
+    for k in range(bars + count):
+        s.t(110 + u * (k + .5), 24, 'count' if count and k == 0 else str(k + 1 - count), GREY, 13)
+    for j, (l, c, bl) in enumerate(items):
+        y = 34 + 38 * j
+        s.t(100, y + 22, l, INK, 15, 'end'), s.rect(110, y, 510, 34, '#ffffff', '#dbe2ea', 1.2)
+        for a, n, late in bl:
+            s.rect(110 + u * (a - 1 + count + late / 4) + 1, y + 2, u * n - 2 - (u * late / 4 if a - 1 + n == bars else 0), 30, c, INK, 1.2)
+    for k in range(bars + count + 1):
+        s.line(110 + u * k, 30, 110 + u * k, 34 + 38 * len(items), '#94a3b8', 1, '3 4')
+    if foot:
+        s.t(320, 60 + 38 * len(items), foot, GREY, 14)
+    save(s, name)
+
+
+tracks('ms-re-tracks.svg', 'Five tracks under each other. Chords, beat, bass and voice play in bars 1 to 8. The friends sing only in bars 5 to 8', [(l, c, [(5, 4, 0)] if 'friends' in l else [(1, 8, 0)]) for l, c in TR], foot='time runs from left to right, and all of them play together')
+tracks('ms-re-late.svg', 'The voice starts a little after the line of bar 1, while chords and beat start on the line', [('chords', LC['chords'], [(1, 2, 0)]), ('beat', LC['drums'], [(1, 2, 0)]), ('voice', LC['tune'], [(1, 2, .25)])], 2, 'the voice comes a quarter of a beat late', False)
+tracks('ms-re-ans.svg', 'Answer: chords in bars 1 to 4, beat in bars 1 to 4, bass in bars 3 and 4, voice in bars 1 to 4', [('chords', LC['chords'], [(1, 4, 0)]), ('beat', LC['drums'], [(1, 4, 0)]), ('bass', LC['bass'], [(3, 2, 0)]), ('voice', LC['tune'], [(1, 4, 0)])], 4)
+
+s = Pic(640, 270, 'Two sets of volume sliders. Before: the chords stand higher than the voice. After: the voice is the highest, and the chords are down')
+for x0, lab, vals in ((20, 'before', (9, 9, 7, 6)), (340, 'after', (5, 7, 6, 9))):
+    s.t(x0 + 140, 26, lab, INK, 17)
+    for i, (l, v) in enumerate(zip(('chords', 'beat', 'bass', 'voice'), vals)):
+        x = x0 + 35 + 70 * i
+        s.line(x, 45, x, 225, '#94a3b8', 5), s.rect(x - 19, 225 - 18 * v - 8, 38, 16, LC['tune'] if l == 'voice' else '#cbd5e1', INK, 1.6), s.t(x + 32, 225 - 18 * v + 5, str(v), INK, 14), s.t(x, 252, l, INK, 14)
+save(s, 'ms-re-mix.svg')

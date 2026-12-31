@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>Sit with a curtain or a bed in front of you. The phone stands a hand span from your mouth and a little to the side</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="25.0" width="70.0" height="200.0" fill="#ddd6fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="34.0" y1="25.0" x2="34.0" y2="225.0" stroke="#a78bfa" stroke-width="2"/>
+<line x1="48.0" y1="25.0" x2="48.0" y2="225.0" stroke="#a78bfa" stroke-width="2"/>
+<line x1="62.0" y1="25.0" x2="62.0" y2="225.0" stroke="#a78bfa" stroke-width="2"/>
+<line x1="76.0" y1="25.0" x2="76.0" y2="225.0" stroke="#a78bfa" stroke-width="2"/>
+<text x="20.0" y="250.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">curtain or clothes</text>
+<circle cx="430.0" cy="100.0" r="42" fill="#fde68a" stroke="#1f2933"/>
+<path d="M 380 225 Q 385 150 430 150 Q 475 150 480 225 Z" stroke="#1f2933" stroke-width="2" fill="#bfdbfe"/>
+<circle cx="414.0" cy="92.0" r="3.5" fill="#1f2933" stroke="none"/>
+<path d="M 390 116 Q 398 122 408 118" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<rect x="255.0" y="70.0" width="34.0" height="72.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<circle cx="272.0" cy="134.0" r="2.5" fill="#1f2933" stroke="none"/>
+<rect x="260.0" y="78.0" width="24.0" height="46.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="240.0" y="142.0" width="64.0" height="83.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="272.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">books</text>
+<path d="M 384 128 L 294 134" stroke="#d97706" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+<text x="338.0" y="112.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a hand span</text>
+<rect x="570.0" y="25.0" width="50.0" height="200.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="625.0" y="250.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">window and fan: far away</text>
+</svg>

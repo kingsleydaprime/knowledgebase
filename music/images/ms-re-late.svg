@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 194" width="640" height="194" role="img">
+<title>The voice starts a little after the line of bar 1, while chords and beat start on the line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="237.5" y="24.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="492.5" y="24.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="100.0" y="56.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">chords</text>
+<rect x="110.0" y="34.0" width="510.0" height="34.0" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2" fill-opacity="1"/>
+<rect x="111.0" y="36.0" width="508.0" height="30.0" fill="#86efac" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="100.0" y="94.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">beat</text>
+<rect x="110.0" y="72.0" width="510.0" height="34.0" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2" fill-opacity="1"/>
+<rect x="111.0" y="74.0" width="508.0" height="30.0" fill="#fdba74" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="100.0" y="132.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">voice</text>
+<rect x="110.0" y="110.0" width="510.0" height="34.0" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2" fill-opacity="1"/>
+<rect x="126.9" y="112.0" width="492.1" height="30.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="110.0" y1="30.0" x2="110.0" y2="148.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="365.0" y1="30.0" x2="365.0" y2="148.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="620.0" y1="30.0" x2="620.0" y2="148.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="320.0" y="174.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the voice comes a quarter of a beat late</text>
+</svg>
