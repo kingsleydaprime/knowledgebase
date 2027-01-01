@@ -1,0 +1,57 @@
+<svg role="img" width="582pt" height="133pt"
+ viewBox="0.00 0.00 582.00 133.00" xmlns="http://www.w3.org/2000/svg">
+<title>One number travels with the work. The gateway gives the request the number 9f1c. The app gets it in a header, and writes it into its log, into the job and into the event. The worker finds it in the job, notifications finds it in the event, and sends it along when it asks the app.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 115)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-115 563.8,-115 563.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M77.1,-56.54C77.1,-56.54 12,-56.54 12,-56.54 6,-56.54 0,-50.54 0,-44.54 0,-44.54 0,-31.46 0,-31.46 0,-25.46 6,-19.46 12,-19.46 12,-19.46 77.1,-19.46 77.1,-19.46 83.1,-19.46 89.1,-25.46 89.1,-31.46 89.1,-31.46 89.1,-44.54 89.1,-44.54 89.1,-50.54 83.1,-56.54 77.1,-56.54"/>
+<text xml:space="preserve" text-anchor="middle" x="44.55" y="-39.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gateway</text>
+<text xml:space="preserve" text-anchor="middle" x="44.55" y="-25.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">makes 9f1c</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M196.85,-56C196.85,-56 166.85,-56 166.85,-56 160.85,-56 154.85,-50 154.85,-44 154.85,-44 154.85,-32 154.85,-32 154.85,-26 160.85,-20 166.85,-20 166.85,-20 196.85,-20 196.85,-20 202.85,-20 208.85,-26 208.85,-32 208.85,-32 208.85,-44 208.85,-44 208.85,-50 202.85,-56 196.85,-56"/>
+<text xml:space="preserve" text-anchor="middle" x="181.85" y="-32.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M89.48,-38C107.58,-38 128.27,-38 145.38,-38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.97,-40.8 152.97,-38 144.97,-35.2 144.97,-40.8"/>
+<text xml:space="preserve" text-anchor="middle" x="121.97" y="-38.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">header</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M370.82,-97C370.82,-97 334.22,-97 334.22,-97 328.22,-97 322.22,-91 322.22,-85 322.22,-85 322.22,-73 322.22,-73 322.22,-67 328.22,-61 334.22,-61 334.22,-61 370.82,-61 370.82,-61 376.82,-61 382.82,-67 382.82,-73 382.82,-73 382.82,-85 382.82,-85 382.82,-91 376.82,-97 370.82,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="352.52" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M209.45,-45.83C214.55,-47.27 219.86,-48.72 224.85,-50 254.11,-57.52 287.41,-65.11 312.53,-70.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="311.83,-73.35 320.25,-72.32 313.03,-67.88 311.83,-73.35"/>
+<text xml:space="preserve" text-anchor="middle" x="257.85" y="-66.48" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">in the job</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M386.2,-36C386.2,-36 318.85,-36 318.85,-36 312.85,-36 306.85,-30 306.85,-24 306.85,-24 306.85,-12 306.85,-12 306.85,-6 312.85,0 318.85,0 318.85,0 386.2,0 386.2,0 392.2,0 398.2,-6 398.2,-12 398.2,-12 398.2,-24 398.2,-24 398.2,-30 392.2,-36 386.2,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="352.52" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M209.21,-34.88C232.62,-32.1 267.58,-27.95 296.99,-24.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.21,-27.26 304.82,-23.54 296.55,-21.7 297.21,-27.26"/>
+<text xml:space="preserve" text-anchor="middle" x="257.85" y="-33.44" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">in the event</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M533.8,-66.54C533.8,-66.54 443.2,-66.54 443.2,-66.54 437.2,-66.54 431.2,-60.54 431.2,-54.54 431.2,-54.54 431.2,-41.46 431.2,-41.46 431.2,-35.46 437.2,-29.46 443.2,-29.46 443.2,-29.46 533.8,-29.46 533.8,-29.46 539.8,-29.46 545.8,-35.46 545.8,-41.46 545.8,-41.46 545.8,-54.54 545.8,-54.54 545.8,-60.54 539.8,-66.54 533.8,-66.54"/>
+<text xml:space="preserve" text-anchor="middle" x="488.5" y="-49.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">search for 9f1c:</text>
+<text xml:space="preserve" text-anchor="middle" x="488.5" y="-35.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all lines</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M383.26,-72.12C394.6,-69.5 408.02,-66.39 421.4,-63.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="421.99,-66.03 429.15,-61.5 420.72,-60.58 421.99,-66.03"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M306.32,-6.68C281.72,-2.49 251.04,-0.53 224.85,-8.75 220.52,-10.11 216.25,-12.09 212.18,-14.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.71,-12.01 205.45,-18.65 213.71,-16.74 210.71,-12.01"/>
+<text xml:space="preserve" text-anchor="middle" x="257.85" y="-9.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">gRPC header</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M398.51,-28.07C405.94,-29.74 413.78,-31.49 421.59,-33.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="420.84,-35.94 429.26,-34.96 422.07,-30.48 420.84,-35.94"/>
+</g>
+</g>
+</svg>

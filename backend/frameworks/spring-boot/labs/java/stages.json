@@ -967,5 +967,42 @@
       "scripts/make-keys.sh",
       "src/main/resources/application-tls.properties"
     ]
+  },
+  "072": {
+    "base": "071",
+    "remove": [],
+    "embedded": []
+  },
+  "073": {
+    "base": "072",
+    "remove": [],
+    "embedded": []
+  },
+  "074": {
+    "base": "073",
+    "remove": [],
+    "embedded": []
+  },
+  "075": {
+    "base": "074",
+    "remove": [],
+    "embedded": [
+      "src/main/resources/db/migration/V027__kitchen_board.sql"
+    ]
+  },
+  "076": {
+    "base": "075",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/kitchen/Place.java",
+      "src/main/resources/db/migration/V028__board_rebuild.sql"
+    ]
+  },
+  "077": {
+    "base": "076",
+    "remove": [],
+    "embedded": [
+      "src/main/resources/db/migration/V029__job_trail.sql"
+    ]
   }
 }

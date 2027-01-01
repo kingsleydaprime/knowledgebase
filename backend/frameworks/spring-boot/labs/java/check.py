@@ -58,9 +58,9 @@ KEY = {"X-Staff-Key": "jollof123"}
 PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
 PROBLEM = "application/problem+json"
 JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
-STREAMS = {"SCREEN_PING": "1s", "SCREEN_LIFE": "10s", "CHAT_PING": "2s"}  # instead of 25 seconds and an hour
+STREAMS = {"SCREEN_PING": "1s", "SCREEN_LIFE": "10s", "CHAT_PING": "2s", "BOARD_CHECK": "3s"}  # instead of 25 seconds and an hour
 LIMITS = {"REQUESTS_PER_ADDRESS": "2000", "PASSWORDS_PER_ADDRESS": "100"}  # these checks send more than a customer does
-SECRETS = {"PAYSTACK_SECRET_KEY": "demo-paystack-secret", "OKADA_WEBHOOK_SECRET": "demo-okada-secret"}
+SECRETS = {"PAYSTACK_SECRET_KEY": "demo-paystack-secret", "OKADA_WEBHOOK_SECRET": "demo-okada-secret", "OKADA_API_KEY": "demo-okada-key"}
 KEEP_ALL = ("--maxmemory-policy", "noeviction")   # for the Redis with the limits: full means an error, not a lost key
 SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
@@ -504,7 +504,7 @@ def photo_requests(ok, sql, same, port, photos) -> None:
 def repeat_requests(ok, sql, same, port) -> None:
     keyed = lambda key, who="1": bearer(make_token(sub=who)) | {"Idempotency-Key": key}
     left = lambda: json.loads(ok("GET", "/v2/menu/1", 200, h=bearer(make_token(sub="100"))))["data"]["portionsLeft"]
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40 WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40 WHERE id = 1", "")
     two = {"dishId": 1, "quantity": 2}
     first = ok("POST", "/orders", 201, b=two, h=keyed("tunnel-0001"), hd={"Idempotent-Replayed": ""})
     where = f"/orders/{json.loads(first)['data']['id']}"
@@ -723,7 +723,7 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
     keyed = lambda key: ada | {"Idempotency-Key": key}
     _, till = start("FakePaystack")
     paystack = "http://localhost:" + re.search(r"localhost:(\d+)", till.read_text())[1]
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1; "
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40, available = true WHERE id = 1; "
         "DELETE FROM dishes WHERE id = 99", "")
 
     def new_order() -> int:
@@ -902,12 +902,17 @@ class Stream:
         return [(name, json.loads(data)) for name, data in re.findall(r"^event: ?(\S+)\n(?:retry:.*\n)?data: ?(.*)$", self.text(), re.M) if name != "ping"]
 
 
+# Behind the app's back. From 075 on, the kitchen has a board of its own, and it wouldn't hear about this.
+EMPTY_KITCHEN = """UPDATE orders SET status = 'collected'; DO $$ BEGIN IF to_regclass('kitchen_board') IS NOT NULL THEN
+DELETE FROM order_history; DELETE FROM kitchen_board; END IF; END $$; """
+
+
 def stream_requests(ok, sql, same, port, start, pay_for) -> None:
     """The kitchen's screen hears about a paid order at once, and the app can still stop."""
     staff, path = bearer(make_token(sub="100")), "/kitchen/orders/stream"
     ok("GET", path, 401, "login-required", h={"Accept": "text/event-stream"}, ct=PROBLEM)
     ok("GET", path, 403, "not-allowed", h=bearer(make_token(sub="102")) | {"Accept": "text/event-stream"}, ct=PROBLEM)
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
     screen = Stream(port, path, staff)
     got = screen.answer.headers
     same("a stream", (screen.answer.status, got["Content-Type"], got["Cache-Control"], got["X-Accel-Buffering"]), (200, "text/event-stream", "no-store", "no"))
@@ -915,7 +920,7 @@ def stream_requests(ok, sql, same, port, start, pay_for) -> None:
     order = pay_for()
     same("heard within a second", wait_for(lambda: len(screen.messages()) == 2, 1), True)
     name, news = screen.messages()[-1]
-    same("the news", (name, sorted(news), news["id"], news["dish"], news["quantity"], news["status"]),
+    same("the news", (name, sorted(news.keys() - {"place", "delivery", "number"}), news["id"], news["dish"], news["quantity"], news["status"]),
          ("order", ["dish", "id", "paidAt", "quantity", "status"], order, "Jollof rice", 2, "pending"))
     late = Stream(port, path, staff)
     same("who comes later sees it", wait_for(lambda: [o["id"] for _, o in late.messages()[:1] for o in o] == [order], 5), True)
@@ -938,7 +943,7 @@ def news_requests(ok, sql, same, port, start, pay_for, limits_port) -> None:
     ok("POST", "/stream-tickets", 503, "no-tickets", b={"path": kitchen}, h=staff)
     _, output = start("copy")
     other = int(re.search(r"port (\d+) \(http\)", output.read_text())[1])
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
 
     def ticket(path, who):
         return json.loads(ok("POST", "/stream-tickets", 201, '"expiresIn":30', b={"path": path}, h=who))["data"]["ticket"]
@@ -1020,7 +1025,7 @@ class Phone:
 def chat_requests(stage, ok, sql, same, port, start, limits_port) -> None:
     """Ada (1) and her rider (102) write to each other. Since 053 also over two copies of the app."""
     staff, ada, rider, mama = (bearer(make_token(sub=n)) for n in ("100", "1", "102", "101"))
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
     ok("GET", "/chat.html", 200, "WebSocket")
     order = json.loads(ok("POST", "/orders", 201, '"riderId":null', b={"dishId": 1, "quantity": 1}, h=ada))["data"]["id"]
     path, assign = f"/orders/{order}/chat", f"/orders/{order}/rider"
@@ -1091,7 +1096,7 @@ def graphql_requests(stage, ok, sql, same, port) -> None:
         return json.loads(ok("POST", "/graphql", 200, b={"query": query, "variables": variables}, h=who, ct="application/json"))
 
     code = lambda answer: answer["errors"][0]["extensions"].get("code")
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true, price_naira = 1500 WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40, available = true, price_naira = 1500 WHERE id = 1", "")
     wait_for(lambda: False, 1)
     place = "mutation($key: String!, $n: Int!) { placeOrder(input: {dishId: 1, quantity: $n, idempotencyKey: $key}) { id total { amount } } }"
     first = ask(place, ada, key="graphql-0001", n=2)
@@ -1453,7 +1458,7 @@ def consumer_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_fo
     """Notifications reads the stream: one copy, no copy, two copies, and a copy that can't reach the app."""
     ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
     tunde = bearer(make_token(sub="100"))
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
     logs = []
 
     def begin(which="notifications"):
@@ -1532,7 +1537,7 @@ def platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
     ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
     ada, tunde = bearer(make_token(sub="1")), bearer(make_token(sub="100"))
     ok("PATCH", "/auth/me", 200, b={"phone": "08031234567"}, h=ada)
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
 
     with redis(limits_port, *KEEP_ALL):
         worker, _ = start("worker")
@@ -1541,7 +1546,7 @@ def platform_requests(ok, sql, same, pg, name, start, limits_port, pay_for) -> N
         there = start.port("notifications")
 
         def office(method, path, status, body=None, h=None) -> str:
-            got, text, _ = send(there, method, path, body, h)
+            got, text, _ = send(there, method, path, body, h or start.staff())
             same(f"{method} {path} {str(body)[:60]}", (got, text if got != status else ""), (status, ""))
             return text
 
@@ -1620,7 +1625,7 @@ def rabbit_requests(ok, sql, same, pg, name, start, pay_for) -> None:
     tunde = bearer(make_token(sub="100"))
     waiting = lambda: int(sql.look("SELECT count(*) FROM outbox WHERE passed_on_at IS NULL"))
     receipt = lambda order: ours(f"SELECT count(*) FROM messages WHERE kind = 'RECEIPT' AND about = '{order}' AND status = 'sent'") == "1"
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
     sql("UPDATE outbox SET passed_on_at = now() WHERE passed_on_at IS NULL", "")
     port, folder = free_port(), pathlib.Path(tempfile.mkdtemp(prefix="mama-put-mq-"))
     there = {"EVENT_BUS": "rabbitmq", "RABBIT_URL": f"amqp://guest:guest@127.0.0.1:{port}", "PAUSES": "1s,2s"}
@@ -1653,7 +1658,7 @@ def rabbit_requests(ok, sql, same, pg, name, start, pay_for) -> None:
             same("the same event again changes nothing", one_log.read_text().count(f"receipt for order {order} "), 1)
 
             sql("""INSERT INTO outbox (event) VALUES ('{"type": "order.paid", "version": 1, "data": {}}')""", "")
-            looks = lambda: json.loads(send(door, "GET", "/dead-letters")[1])
+            looks = lambda: json.loads(send(door, "GET", "/dead-letters", None, start.staff())[1])
             same("it can't be read", wait_for(lambda: len(looks()) == 1), True)
             same("and we see why", "we can't read it" in looks()[0]["why"], True)
             same("looking changes nothing", [len(looks()) for _ in range(25)], [1] * 25)
@@ -1665,7 +1670,7 @@ def rabbit_requests(ok, sql, same, pg, name, start, pay_for) -> None:
             same("and then it's heard", wait_for(lambda: receipt(order)), True)
             same("we said so", "try 1 didn't work, the next one is in 1 s" in one_log.read_text(), True)
 
-            same("send it again", json.loads(send(door, "POST", "/dead-letters/send-again")[1]), {"sent": 1})
+            same("send it again", json.loads(send(door, "POST", "/dead-letters/send-again", None, start.staff())[1]), {"sent": 1})
             same("it still can't be read", wait_for(lambda: len(looks()) == 1), True)
 
             two, two_log, _ = begin("notifications-queue-2")
@@ -1702,7 +1707,7 @@ def kafka_requests(ok, sql, same, pg, name, start, pay_for) -> None:
     waiting = lambda: int(sql.look("SELECT count(*) FROM outbox WHERE passed_on_at IS NULL"))
     receipt = lambda order: ours(f"SELECT count(*) FROM messages WHERE kind = 'RECEIPT' AND about = '{order}' AND status = 'sent'") == "1"
     kinds = lambda order: ours(f"SELECT string_agg(kind || ' ' || status, ', ' ORDER BY kind) FROM messages WHERE about = '{order}'")
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
     sql("UPDATE outbox SET passed_on_at = now() WHERE passed_on_at IS NULL", "")
     port, folder = free_port(), pathlib.Path(tempfile.mkdtemp(prefix="mama-put-mq-"))
     there = {"EVENT_BUS": "kafka", "KAFKA_SERVERS": f"127.0.0.1:{port}", "SPRING_KAFKA_CONSUMER_PROPERTIES_SESSION_TIMEOUT_MS": "6000"}   # instead of 45 s
@@ -1777,11 +1782,17 @@ def service_token(folder: pathlib.Path, **changes) -> str:
     return (text + b"." + part(b"".join(int.from_bytes(n, "big").to_bytes(32, "big") for n in (r, s)))).decode()
 
 
+def user_token(folder: pathlib.Path, sub: str, role: str) -> dict:
+    """From 072 on, the app signs its tokens with a key pair, and the other programs know only this kind."""
+    now = int(time.time())
+    return bearer(service_token(folder, key=folder / "users-private.pem", iss="mama-put-api", aud="mama-put-app", sub=sub, role=role, iat=now, exp=now + 900))
+
+
 def careful_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for) -> None:
     """The app freezes while notifications needs it. Then the breakers, the name of the dish, and who may call."""
     ours = lambda query: psql(pg, f"run_{name}_notifications", "-c", query)
     ada, tunde = bearer(make_token(sub="1")), bearer(make_token(sub="100"))
-    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
     say = lambda first, many: sql("INSERT INTO outbox (event) SELECT json_build_object('id', gen_random_uuid(), 'type', 'order.paid', 'version', 1, 'occurredAt', now(), "
                                   f"'data', json_build_object('orderId', n, 'customerId', 1, 'totalNaira', 3000)) FROM generate_series({first}, {first + many - 1}) n", "")
     sent = lambda first, many: int(ours(f"SELECT count(*) FROM messages WHERE kind = 'RECEIPT' AND about BETWEEN '{first}' AND '{first + many - 1}' AND status = 'sent'"))
@@ -1809,8 +1820,8 @@ def careful_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for
         if stage >= "070":
             same("we said that it's back", "the app is back" in log.read_text(), True)
             there = start.port("notifications")
-            got = send(there, "POST", "/texts/READY/EMAIL", {"subject": "Order {{order}}", "body": "{{name}}, {{dish}} is ready!"})
-            send(there, "POST", f"/texts/READY/EMAIL/{json.loads(got[1])['version']}/use")
+            got = send(there, "POST", "/texts/READY/EMAIL", {"subject": "Order {{order}}", "body": "{{name}}, {{dish}} is ready!"}, start.staff())
+            send(there, "POST", f"/texts/READY/EMAIL/{json.loads(got[1])['version']}/use", None, start.staff())
             ours("INSERT INTO preferences VALUES (1, '{EMAIL}', false) ON CONFLICT (customer_id) DO UPDATE SET channels = '{EMAIL}'")
             order = pay_for()
             ok("PATCH", f"/orders/{order}/status", 200, b={"status": "ready"}, h=tunde)
@@ -1861,6 +1872,254 @@ def careful_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for
                 one.wait(timeout=40)
         worker.send_signal(signal.SIGTERM)
         worker.wait(timeout=40)
+
+
+def gateway_requests(stage, ok, sql, same, start, limits_port) -> None:
+    """One door for the app and for notifications. Behind it, the app runs with the profile behind-gateway."""
+    mama_site, folder = {"Origin": "https://mamaput.example"}, start.keys
+    old_ada, ada, staff = bearer(make_token(sub="1")), user_token(folder, "1", "customer"), start.staff()
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+    with redis(limits_port, *KEEP_ALL):
+        _, output = start("copy-behind", SPRING_PROFILES_ACTIVE="postgres,behind-gateway", REQUESTS_PER_ADDRESS="1", JWT_SECRET="" if stage > "072" else JWT_SECRET)
+        app = int(re.search(r"port (\d+) \(http\)", output.read_text())[1])
+        notes, _ = start("notifications", APP_URL=f"http://localhost:{app}")
+        door_program, log = start("gateway", APP_URL=f"http://localhost:{app}", REQUESTS_PER_ADDRESS="150")
+        door, there = start.port("gateway"), start.port("notifications")
+        def status(where, method, path, body=None, h=None):
+            return send(where, method, path, body, h)[0]
+
+        keys = json.loads(send(door, "GET", "/.well-known/jwks.json")[1])["keys"]
+        same("only the public key", [sorted(key) for key in keys], [["alg", "crv", "kid", "kty", "use", "x", "y"]])
+        login = send(door, "POST", "/auth/login", {"email": "ada@example.com", "password": "jollof-is-life"})
+        if login[0] == 200:   # whoever logs in now gets the new kind, and it's good everywhere
+            fresh = bearer(json.loads(login[1])["data"]["accessToken"])
+            same("a fresh token", [status(door, "GET", p, None, fresh) for p in ("/auth/me", "/notifications/preferences")], [200, 200])
+        same("a login through the door", login[0], 200)
+        same("an old token is still good in the app", status(app, "GET", "/auth/me", None, old_ada), 200)
+
+        wish = {"channels": ["EMAIL"], "adverts": True}
+        same("who may do what through the door", [
+            status(door, "GET", "/v2/menu"), status(door, "PUT", "/notifications/preferences", wish), status(door, "PUT", "/notifications/preferences", wish, ada),
+            status(door, "GET", "/notifications/messages?customerId=1", None, ada), status(door, "GET", "/notifications/messages?customerId=1", None, staff),
+            status(door, "GET", "/notifications/health", None, ada), status(door, "POST", "/notifications/receipts/SMS", b"{}", {"X-Signature": "00", "Content-Type": "application/json"})],
+             [200, 401, 204, 403, 200, 403, 401])
+        same("her wish", json.loads(send(door, "GET", "/notifications/preferences", None, ada)[1]), wish)
+        same("and nobody gets in around the door", [status(there, "GET", "/messages?customerId=1", None, h) for h in ({}, ada, staff)], [401, 403, 200])
+
+        got, _, headers = send(door, "GET", "/v2/menu", None, mama_site | {"X-Request-Id": "mine", "X-Forwarded-For": "9.9.9.9"})
+        number = headers["X-Request-Id"]
+        same("each header once", [len(headers.get_all(k) or []) for k in ("X-Request-Id", "Access-Control-Allow-Origin", "X-Content-Type-Options", "X-Frame-Options", "Cache-Control")], [1] * 5)
+        same("one number everywhere", (number != "mine", wait_for(lambda: f"[{number}]" in output.read_text(), 3)), (True, True))
+        same("another website", status(door, "GET", "/v2/menu", None, {"Origin": "https://evil.example"}), 403)
+
+        event = json.dumps({"event":  "something.else", "data": {}}, indent=3).encode()   # its signature is only right if no byte changes
+        signed = {"x-paystack-signature": hmac.new(SECRETS["PAYSTACK_SECRET_KEY"].encode(), event, "sha512").hexdigest(), "Content-Type": "application/json"}
+        same("a webhook keeps its signature", [status(door, "POST", "/webhooks/paystack", event, signed), status(door, "POST", "/webhooks/paystack", event + b" ", signed)], [200, 401])
+
+        screen = Stream(door, "/kitchen/orders/stream", staff)
+        same("a stream comes through", (screen.answer.status, wait_for(lambda: len(screen.messages()) == 1, 5)), (200, True))
+        order = json.loads(send(door, "POST", "/orders", {"dishId": 1, "quantity": 1}, ada)[1])["data"]["id"]
+        sql(f"UPDATE orders SET rider_id = 102 WHERE id = {order}; UPDATE users SET role = 'rider' WHERE id = 102", "")
+        phone = Phone(door, f"/orders/{order}/chat", ada)
+        same("and the chat", (phone.status, phone.write("g1", "I'm at the gate"), wait_for(lambda: [m[2] for m in phone.messages()] == ["I'm at the gate"], 5)), (101, None, True))
+        same("not from another website", Phone(door, f"/orders/{order}/chat", ada | {"Origin": "https://evil.example"}).status, 403)
+        same("pings, too", wait_for(lambda: "event:ping" in screen.text(), 5), True)
+
+        with cf.ThreadPoolExecutor(20) as pool:
+            flood = [job.result() for job in [pool.submit(send, door, "GET", "/v2/menu/1", None, {"X-Forwarded-For": f"1.2.3.{n}"}) for n in range(200)]]
+        same("a flood is refused at the door", ({got[0] for got in flood}, 20 < [got[0] for got in flood].count(429) < 180), ({200, 429}, True))
+        same("and says so", next((h["Content-Type"], "Retry-After" in h) for s, _, h in flood if s == 429), (PROBLEM, True))
+        same("but not Paystack", status(door, "POST", "/webhooks/paystack", event, signed), 200)
+    notes.terminate()
+    notes.wait(timeout=40)
+    time.sleep(1)
+    same("without notifications, only that part rests", [status(door, "GET", "/notifications/preferences", None, ada), status(door, "GET", "/v2/menu")], [503, 200])
+    door_program.terminate()
+
+
+def delivery_requests(stage, ok, sql, same, start, limits_port) -> None:
+    """Ada wants her rice at home: the app, the worker and a fake Okada Riders."""
+    ada, bayo, tunde = (bearer(make_token(sub=n)) for n in ("1", "102", "100"))
+    sql("UPDATE orders SET status = 'collected' WHERE status IN ('pending', 'ready'); UPDATE dishes SET portions_left = 60, available = true WHERE id = 1; UPDATE users SET role = 'customer' WHERE id = 102", "")
+    okada, shop, rides = start.okada, start.paystack, BUILD / f"{stage}-FakeOkada.txt"
+    with contextlib.suppress(RuntimeError):   # it may be here already, from an earlier check
+        rides = start("FakeOkada-rides")[1]
+    say = lambda event, reference: visit(f"{okada}/say/{event}/{reference}")
+
+    def wants(address="3 Akoka Road", pays=True) -> int:
+        order = json.loads(ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 2}, h=ada))["data"]["id"]
+        ok("PUT", f"/orders/{order}/delivery", 200, '"state":"WANTED"', b={"address": address}, h=ada)
+        if pays:
+            reference = json.loads(ok("POST", f"/orders/{order}/payments", 201, h=ada | {"Idempotency-Key": str(uuid.uuid4())}))["data"]["reference"]
+            visit(f"{shop}/pay/{reference}?card=good")
+        return order
+
+    state = lambda order: json.loads(ok("GET", f"/orders/{order}/delivery", 200, h=ada))["data"]["state"]
+    status = lambda order: json.loads(ok("GET", f"/orders/{order}", 200, h=ada))["data"]["status"]
+    with redis(limits_port, *KEEP_ALL):
+        order = wants(pays=False)
+        ok("PUT", f"/orders/{order}/delivery", 400, "address must have", b={"address": "x"}, h=ada)
+        ok("PUT", f"/orders/{order}/delivery", 404, b={"address": "5 Yaba Street"}, h=bayo)
+        ok("GET", f"/orders/{order}/delivery", 401)
+        paid = wants()
+        same("paid, but nobody cooks yet", (status(paid), state(paid)), ("awaiting_rider", "LOOKING"))
+        ok("PATCH", f"/orders/{paid}/status", 409, "waiting-for-rider", b={"status": "ready"}, h=tunde)
+        ok("PUT", f"/orders/{paid}/delivery", 409, b={"address": "5 Yaba Street"}, h=ada)
+        ok("GET", "/orders?status=awaiting_rider", 200, f'"id":{paid}', h=tunde)
+        worker, log = start("worker")   # it was away until now, and nothing is lost
+        same("a rider comes", wait_for(lambda: state(paid) == "COMING"), True)
+        same("and now they cook", status(paid), "pending")
+        ok("PATCH", f"/orders/{paid}/status", 200, b={"status": "ready"}, h=tunde)
+        same("arrived before it was picked up?", (say("food.arrived", f"{paid}:1"), state(paid)), ("Mama Put said 200\n", "COMING"))
+        say("food.picked-up", f"{paid}:1")
+        same("on its way", (state(paid), status(paid)), ("ON_THE_WAY", "collected"))
+        say("food.arrived", f"{paid}:1")
+        same("eaten", state(paid), "DELIVERED")
+        same("one booking", rides.read_text().count(f"a new wish: {{"), 1)
+
+        visit(f"{okada}/mood/broken")
+        late = wants()
+        same("they're broken, so we wait", wait_for(lambda: f"book-rider {late}:1: failed" in log.read_text()), True)
+        same("still looking", state(late), "LOOKING")
+        visit(f"{okada}/mood/normal")
+        sql("UPDATE jobs SET run_at = now() WHERE kind = 'book-rider' AND status = 'waiting'", "")   # or we'd wait half a minute
+        same("and then a rider comes", wait_for(lambda: state(late) == "COMING", 30), True)
+        if stage >= "074":
+            saga_requests(ok, sql, same, okada, wants, state, status, say, log, ada)
+    worker.terminate()
+
+
+def saga_requests(ok, sql, same, okada, wants, state, status, say, log, ada) -> None:
+    """Everything that can go wrong with a rider, and how it's undone."""
+    hurry = lambda kind: sql(f"UPDATE jobs SET run_at = now() WHERE kind = '{kind}' AND status = 'waiting'", "")
+    refund = lambda order: sql.look(f"SELECT count(*), min(refunds.amount_kobo), min(reason) FROM refunds JOIN payments ON payments.id = payment_id WHERE order_id = {order}")
+    left = lambda: int(sql.look("SELECT portions_left FROM dishes WHERE id = 1"))
+    price = int(sql.look("SELECT price_naira FROM dishes WHERE id = 1"))
+    done = lambda what: wait_for(lambda: f"{what}: done" in log.read_text(), 20)
+
+    visit(f"{okada}/mood/no-riders")
+    before = left()
+    order = wants()
+    same("nobody is free, twice", wait_for(lambda: state(order) == "CANCELLED"), True)
+    same("all is back", (status(order), left(), refund(order)), ("cancelled", before, f"1|{price * 200}|no-rider"))
+    same("the refund was sent", wait_for(lambda: sql.look(f"SELECT refunds.status FROM refunds JOIN payments ON payments.id = payment_id WHERE order_id = {order}") in ("pending", "processed")), True)
+
+    visit(f"{okada}/mood/silent")
+    order = wants()
+    same("the first wish is there", done(f"book-rider {order}:1"), True)
+    hurry("stop-waiting")   # instead of ten minutes
+    same("and the second one", done(f"book-rider {order}:2"), True)
+    first = re.search(rf"Accepted\[attempt=1, bookingId=(ok-\d+)\]", "\n".join(json.loads(ok("GET", f"/orders/{order}/delivery/diary", 200, h=bearer(make_token(sub="100"))))["data"]))[1]
+    same("the first one is cancelled", done(f"cancel-booking {first}"), True)
+    say("rider.found", f"{order}:1")   # too late, and for the wrong attempt
+    same("a late yes changes nothing", state(order), "LOOKING")
+    hurry("stop-waiting")
+    same("then we give up", wait_for(lambda: state(order) == "CANCELLED"), True)
+    say("rider.found", f"{order}:2")
+    same("an even later yes", (state(order), status(order), refund(order)), ("CANCELLED", "cancelled", f"1|{price * 200}|no-rider"))
+
+    order = wants()
+    ok("GET", f"/orders/{order}/delivery/diary", 403, h=ada)
+    ok("POST", f"/orders/{order}/cancel", 200, '"state":"CANCELLED"', h=ada)
+    ok("POST", f"/orders/{order}/cancel", 200, h=ada)
+    same("one refund", refund(order), f"1|{price * 200}|customer-cancelled")
+    visit(f"{okada}/mood/normal")
+    order = wants()
+    same("a rider", wait_for(lambda: state(order) == "COMING"), True)
+    ok("POST", f"/orders/{order}/cancel", 409, "too-late-to-cancel", h=ada)
+    sql(f"SELECT string_agg(event::jsonb->'data'->>'reason', ',' ORDER BY event::jsonb->>'occurredAt') FROM outbox WHERE event::jsonb->>'type' = 'order.cancelled'", "no-rider,no-rider,customer-cancelled")
+
+
+def cqrs_requests(stage, ok, sql, same, start, limits_port) -> None:
+    """The kitchen's board: a moment behind, never wrong for long, and nobody waits for it."""
+    ada, cook = bearer(make_token(sub="1")), bearer(make_token(sub="100"))
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1", "")
+
+    def pays() -> int:
+        order = json.loads(ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 2}, h=ada))["data"]["id"]
+        reference = json.loads(ok("POST", f"/orders/{order}/payments", 201, h=ada | {"Idempotency-Key": str(uuid.uuid4())}))["data"]["reference"]
+        visit(f"{start.paystack}/pay/{reference}?card=good")
+        return order
+
+    board = lambda: sql.look("SELECT string_agg(order_id || ' ' || place, ',' ORDER BY order_id) FROM kitchen_board WHERE place <> 'GONE'")
+    with redis(limits_port, *KEEP_ALL):
+        order = pays()
+        same("on the board", wait_for(lambda: board() == f"{order} TO_COOK", 3), True)
+        ok("PATCH", f"/orders/{order}/status", 200, b={"status": "ready"}, h=cook)
+        same("moved", wait_for(lambda: board() == f"{order} READY", 3), True)
+        ok("PATCH", f"/orders/{order}/status", 200, b={"status": "collected"}, h=cook)
+        same("gone", wait_for(lambda: board() == "", 3), True)
+
+        sql("ALTER TABLE kitchen_board RENAME TO broken_board", "")
+        order = pays()   # the board is broken, and nobody but the kitchen notices
+        same("paid all the same", sql.look(f"SELECT paid_at IS NOT NULL FROM orders WHERE id = {order}"), "t")
+        sql("ALTER TABLE broken_board RENAME TO kitchen_board", "")
+        time.sleep(1)
+        same("nobody has put it up", board(), "")
+        worker, _ = start("worker")   # it looks every second
+        same("the worker finds what was left lying", wait_for(lambda: board() == f"{order} TO_COOK", 30), True)
+        if stage >= "076":
+            rebuild_requests(ok, sql, same, start, board, pays, order, ada, cook)
+    worker.terminate()
+
+
+def rebuild_requests(ok, sql, same, start, board, pays, order, ada, cook) -> None:
+    """Somebody has broken the board. We find it, and we make it new."""
+    boss, log = bearer(make_token(sub="101")), start.log("worker")
+    screen = Stream(start.own_port, "/kitchen/orders/stream", cook)
+    same("the screen is there", wait_for(lambda: len(screen.messages()) == 1), True)
+    sql(f"UPDATE order_history SET happened_at = now() - interval '2 minutes'; UPDATE kitchen_board SET place = 'GONE' WHERE order_id = {order}", "")
+    ok("GET", "/admin/board/mistakes", 200, f"order {order} belongs to TO_COOK with 2 plates, but the board says GONE with 2", h=cook)
+    same("the worker shouts", wait_for(lambda: "THE BOARD IS WRONG" in log.read_text(), 10), True)
+    ok("POST", "/admin/board/rebuild", 403, h=ada)
+    ok("POST", "/admin/board/rebuild", 200, '"cards":', h=boss)
+    same("right again", board(), f"{order} TO_COOK")
+    same("the screen starts over", wait_for(lambda: [n for n, _ in screen.messages()].count("all-orders") == 2, 5), True)
+    ok("GET", "/admin/board/mistakes", 200, '"data":[]', h=cook)
+    ok("GET", "/kitchen/plates", 200, '"dish":"Jollof rice","ordered":', h=cook)
+    ok("GET", "/kitchen/plates", 403, h=ada)
+
+
+def signals_requests(stage, ok, sql, same, start, limits_port) -> None:
+    """One request goes through four programs, and one search finds all of its lines."""
+    json_lines, ada = {"LOG_FORMAT": "logstash"}, user_token(start.keys, "1", "customer")
+    sql(EMPTY_KITCHEN + "UPDATE dishes SET portions_left = 60, available = true WHERE id = 1; UPDATE jobs SET status = 'done' WHERE status = 'waiting'", "")
+    grpc = str(free_port())
+    with redis(limits_port, *KEEP_ALL):
+        _, log = start("copy-json", SPRING_PROFILES_ACTIVE="postgres,behind-gateway", GRPC_PORT=grpc, **json_lines)
+        app = int(re.search(r"port (\d+) \(http\)", log.read_text())[1])
+        programs = [start(name, APP_URL=f"http://localhost:{app}", APP_GRPC=f"static://127.0.0.1:{grpc}", **json_lines)[0]
+                    for name in ("gateway", "notifications", "worker")]
+        door = start.port("gateway")
+
+        def lines(**wanted) -> list:
+            found = []
+            for name in ("gateway", "copy-json", "notifications", "worker"):
+                for line in start.log(name).read_text().splitlines():
+                    with contextlib.suppress(ValueError):
+                        found.append(json.loads(line))
+            return [line for line in found if isinstance(line, dict) and all(line.get(k) == v for k, v in wanted.items())]
+
+        order = json.loads(send(door, "POST", "/orders", {"dishId": 1, "quantity": 2}, ada)[1])["data"]["id"]
+        sql(f"UPDATE orders SET paid_at = now() WHERE id = {order}", "")
+        code, _, headers = send(door, "PATCH", f"/orders/{order}/status", {"status": "ready"}, start.staff())
+        number = headers["X-Request-Id"]
+        same("ready", code, 200)
+        story = lambda: {(line["service"], line["message"].split(" (")[0]) for line in lines(requestId=number)}
+        wait_for(lambda: any("went out" in m for _, m in story()), 20)
+        same("one search, four programs", story() >= {("gateway", f"PATCH /orders/{order}/status -> 200"), ("app", f"PATCH /orders/{order}/status -> 200"),
+             ("app", f"order {order} is ready"), ("notifications", "heard order.ready"), ("app", "mamaput.customers.v1.CustomerLookup/GetContact -> OK")}, True)
+        same("the message went out", any(s == "notifications" and "went out by" in m for s, m in story()), True)
+        same("the worker's job has it, too", any(s == "worker" and "send-webhook" in m for s, m in story()), True)
+        same("fields to search for", [(line["orderId"], line["orderStatus"]) for line in lines(requestId=number, service="app") if "orderStatus" in line], [(order, "ready")])
+
+        send(door, "POST", "/auth/login", {"email": "ada@example.com", "password": "a-very-wrong-one"})
+        send(door, "GET", "/menu/bayo@example.com?ticket=t-very-private")
+        same("a name in the path is hidden", len(lines(service="app", path="/menu/[email]")), 1)
+        everything = "\n".join(json.dumps(line) for line in lines())
+        same("no secrets", [w for w in ("ada@example.com", "bayo@example.com", "a-very-wrong-one", "t-very-private", "eyJ", "demo-paystack-secret") if w in everything], [])
+        for program in programs:
+            program.terminate()
 
 
 def security_requests(stage, ok, together, same, port) -> None:
@@ -2162,7 +2421,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066", "067", "068", "069", "070", "071"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059", "060", "061", "062", "063", "064", "065", "066", "067", "068", "069", "070", "071") or stage >= "072":
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -2215,7 +2474,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61, "067": 61, "068": 61, "069": 61, "070": 61, "071": 61}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56, "060": 58, "061": 58, "062": 60, "063": 60, "064": 60, "065": 60, "066": 61, "067": 61, "068": 61, "069": 61, "070": 61, "071": 61}.get(stage[:3], 70 if stage >= "076" else 67 if stage >= "074" else 65 if stage >= "073" else 62 if stage >= "072" else 0) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -2229,7 +2488,7 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35, "067": 35, "068": 35, "069": 35, "070": 35, "071": 35}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33, "060": 34, "061": 34, "062": 35, "063": 35, "064": 35, "065": 35, "066": 35, "067": 35, "068": 35, "069": 35, "070": 35, "071": 35}.get(stage, 39 if stage >= "074" else 37 if stage >= "073" else 35 if stage >= "072" else 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -2285,6 +2544,14 @@ def requests_for(stage: str, pg: int, name: str, ok, race, sql, together, get, s
             kafka_requests(ok, sql, same, pg, name, start, pay_for)
         if stage >= "069":
             careful_requests(stage, ok, sql, same, pg, name, start, limits_port, pay_for)
+        if stage >= "072":
+            gateway_requests(stage, ok, sql, same, start, limits_port)
+        if stage >= "073":
+            delivery_requests(stage, ok, sql, same, start, limits_port)
+        if stage >= "075":
+            cqrs_requests(stage, ok, sql, same, start, limits_port)
+        if stage >= "077":
+            signals_requests(stage, ok, sql, same, start, limits_port)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
@@ -2315,7 +2582,8 @@ def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | Non
     if (project / "scripts/make-keys.sh").exists():   # new keys each time, and only in our build folder
         shutil.rmtree(project / "keys", ignore_errors=True)
         subprocess.run(["scripts/make-keys.sh"], cwd=project, check=True, capture_output=True)
-        env |= {"CALLERS_FOLDER": str(project / "keys/callers"), "TLS_FOLDER": str(project / "keys/tls"), "PRIVATE_KEY_FILE": str(project / "keys/notifications-private.pem")}
+        env |= {"CALLERS_FOLDER": str(project / "keys/callers"), "TLS_FOLDER": str(project / "keys/tls"), "PRIVATE_KEY_FILE": str(project / "keys/notifications-private.pem"),
+                "USERS_KEY_FILE": str(project / "keys/users-private.pem")}
     # `package` compiles, runs the stage's own tests, and makes the jar.
     built = subprocess.run(["./mvnw", "-B", "-ntp", "-q", "package"], cwd=project, env=env,
                            capture_output=True, text=True, timeout=600)
@@ -2335,6 +2603,13 @@ def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | Non
         count += 1
         env["NOTIFICATIONS_DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}_notifications"
         env["NOTIFICATIONS_PORT"] = str(free_port())
+    if (project / "gateway").exists():   # the front door, with no database
+        built = subprocess.run(["../mvnw", "-B", "-ntp", "-q", "package"], cwd=project / "gateway", env=env, capture_output=True, text=True, timeout=300)
+        if built.returncode:
+            return count, [f"{stage}: build or tests of gateway failed", *[line[:300] for line in built.stdout.splitlines() if "ERROR]" in line][:8]]
+        count += 1
+        env["GATEWAY_PORT"] = str(free_port())
+        env["NOTIFICATIONS_URL"] = f"http://localhost:{env['NOTIFICATIONS_PORT']}"
     if stage == "001":
         return count, problems
     if stage.startswith("015c"):  # the tests have migrated the database, so generating again must give the saved classes
@@ -2350,9 +2625,12 @@ def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | Non
     shutil.rmtree(photos, ignore_errors=True)
     env["PHOTO_FOLDER"] = str(photos)
     env["SERVER_PORT"] = str(port)
+    env["APP_URL"] = f"http://localhost:{port}"
     env |= {"FAKE_PAYSTACK_PORT": str(free_port()), "FAKE_OKADA_PORT": str(free_port()), "FAKE_LOGIN_PORT": str(free_port()), "WORKER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
     env["PAYSTACK_URL"] = f"http://localhost:{env['FAKE_PAYSTACK_PORT']}"
     env["OKADA_URL"] = f"http://localhost:{env['FAKE_OKADA_PORT']}/hooks/mama-put"
+    env["OKADA_API"] = f"http://localhost:{env['FAKE_OKADA_PORT']}"
+    env["OKADA_NEWS_URL"] = f"http://localhost:{port}/webhooks/okada"
     env["LOGIN_SERVER"] = f"http://localhost:{env['FAKE_LOGIN_PORT']}"
     env["LOGIN_SERVER_KEYS"] = f"{env['LOGIN_SERVER']}/keys"
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
@@ -2380,7 +2658,7 @@ def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | Non
         return text
 
     def start(name, **more):
-        command, extra, ready = ["java", project / "tools" / f"{name}.java"], {}, "listens on"
+        command, extra, ready = ["java", project / "tools" / f"{name.split('-')[0]}.java"], {}, "listens on"
         if name.startswith("worker"):   # its clock is in New York, but its days must be days in Lagos
             command, ready = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication"
             extra = {"SPRING_PROFILES_ACTIVE": "postgres,worker", "SERVER_PORT": env["WORKER_PORT"], "TZ": "America/New_York"}
@@ -2392,8 +2670,11 @@ def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | Non
             if name.endswith("night"):   # quiet from an hour ago until in two hours, whatever the time is
                 lagos = lambda hours: time.strftime("%H:%M", time.gmtime(time.time() + 3600 * (1 + hours)))
                 extra |= {"QUIET_FROM": lagos(-1), "QUIET_UNTIL": lagos(2)}
-        if name == "copy":
+        if name.startswith("copy"):
             command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
+        if name.startswith("gateway"):
+            command, ready = ["java", "-Xmx192m", "-jar", next((project / "gateway/target").glob("*-SNAPSHOT.jar"))], "Started GatewayApplication"
+            extra = {"SERVER_PORT": env["GATEWAY_PORT"]}   # or it would take the port of the app
         output = BUILD / f"{stage}-{name}.txt"
         with output.open("w") as out:
             program = subprocess.Popen(command, env=env | extra | more, stdout=out, stderr=subprocess.STDOUT)
@@ -2403,8 +2684,11 @@ def check(stage: str, pg: int, broker: Rabbit | None = None, topics: Kafka | Non
             raise RuntimeError(f"{name} did not start, see {output}")
         return program, output
 
-    start.port = lambda name: int(env["NOTIFICATIONS_PORT"])
+    start.port = lambda name: int(env[{"gateway": "GATEWAY_PORT"}.get(name, "NOTIFICATIONS_PORT")])
+    start.log = lambda name: BUILD / f"{stage}-{name}.txt"
+    start.staff = lambda: user_token(project / "keys", "100", "staff") if stage >= "072" else {}
     start.app, start.keys, start.grpc, start.paystack = app, project / "keys", env["GRPC_PORT"], env["PAYSTACK_URL"]
+    start.okada, start.own_port = env["OKADA_API"], port
 
     def sql(query, want):
         nonlocal count

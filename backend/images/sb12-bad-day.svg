@@ -1,0 +1,58 @@
+<svg role="img" width="843pt" height="100pt"
+ viewBox="0.00 0.00 843.00 100.00" xmlns="http://www.w3.org/2000/svg">
+<title>A bad day. Paid, and first attempt: nobody is free. Second attempt: no answer for ten minutes. Then everything is undone, the last thing first: the booking is cancelled, the plates go back, the money goes back, and Ada hears why.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 82.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-82.08 824.65,-82.08 824.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M42,-50.04C42,-50.04 12,-50.04 12,-50.04 6,-50.04 0,-44.04 0,-38.04 0,-38.04 0,-26.04 0,-26.04 0,-20.04 6,-14.04 12,-14.04 12,-14.04 42,-14.04 42,-14.04 48,-14.04 54,-20.04 54,-26.04 54,-26.04 54,-38.04 54,-38.04 54,-44.04 48,-50.04 42,-50.04"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paid</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M151.35,-50.04C151.35,-50.04 99,-50.04 99,-50.04 93,-50.04 87,-44.04 87,-38.04 87,-38.04 87,-26.04 87,-26.04 87,-20.04 93,-14.04 99,-14.04 99,-14.04 151.35,-14.04 151.35,-14.04 157.35,-14.04 163.35,-20.04 163.35,-26.04 163.35,-26.04 163.35,-38.04 163.35,-38.04 163.35,-44.04 157.35,-50.04 151.35,-50.04"/>
+<text xml:space="preserve" text-anchor="middle" x="125.17" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.53,-32.04C61.57,-32.04 69.38,-32.04 77.16,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="77.05,-34.84 85.05,-32.04 77.05,-29.24 77.05,-34.84"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M327.2,-50.04C327.2,-50.04 274.85,-50.04 274.85,-50.04 268.85,-50.04 262.85,-44.04 262.85,-38.04 262.85,-38.04 262.85,-26.04 262.85,-26.04 262.85,-20.04 268.85,-14.04 274.85,-14.04 274.85,-14.04 327.2,-14.04 327.2,-14.04 333.2,-14.04 339.2,-20.04 339.2,-26.04 339.2,-26.04 339.2,-38.04 339.2,-38.04 339.2,-44.04 333.2,-50.04 327.2,-50.04"/>
+<text xml:space="preserve" text-anchor="middle" x="301.02" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 2</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.9,-32.04C190.1,-32.04 225.19,-32.04 253.18,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="252.86,-34.84 260.86,-32.04 252.86,-29.24 252.86,-34.84"/>
+<text xml:space="preserve" text-anchor="middle" x="213.1" y="-32.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">nobody is free</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M468.7,-50.04C468.7,-50.04 438.7,-50.04 438.7,-50.04 432.7,-50.04 426.7,-44.04 426.7,-38.04 426.7,-38.04 426.7,-26.04 426.7,-26.04 426.7,-20.04 432.7,-14.04 438.7,-14.04 438.7,-14.04 468.7,-14.04 468.7,-14.04 474.7,-14.04 480.7,-20.04 480.7,-26.04 480.7,-26.04 480.7,-38.04 480.7,-38.04 480.7,-44.04 474.7,-50.04 468.7,-50.04"/>
+<text xml:space="preserve" text-anchor="middle" x="453.7" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">undo</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M339.66,-32.04C363.3,-32.04 393.62,-32.04 416.91,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="416.9,-34.84 424.9,-32.04 416.9,-29.24 416.9,-34.84"/>
+<text xml:space="preserve" text-anchor="middle" x="382.95" y="-44.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">ten minutes</text>
+<text xml:space="preserve" text-anchor="middle" x="382.95" y="-32.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">of silence</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M650.8,-64.08C650.8,-64.08 525.7,-64.08 525.7,-64.08 519.7,-64.08 513.7,-58.08 513.7,-52.08 513.7,-52.08 513.7,-12 513.7,-12 513.7,-6 519.7,0 525.7,0 525.7,0 650.8,0 650.8,0 656.8,0 662.8,-6 662.8,-12 662.8,-12 662.8,-52.08 662.8,-52.08 662.8,-58.08 656.8,-64.08 650.8,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="588.25" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. cancel the booking</text>
+<text xml:space="preserve" text-anchor="middle" x="588.25" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. plates back</text>
+<text xml:space="preserve" text-anchor="middle" x="588.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. money back</text>
+<text xml:space="preserve" text-anchor="middle" x="588.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. tell Ada</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M481.2,-32.04C488.07,-32.04 495.83,-32.04 503.96,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="503.75,-34.84 511.75,-32.04 503.75,-29.24 503.75,-34.84"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M794.65,-50.58C794.65,-50.58 707.8,-50.58 707.8,-50.58 701.8,-50.58 695.8,-44.58 695.8,-38.58 695.8,-38.58 695.8,-25.5 695.8,-25.5 695.8,-19.5 701.8,-13.5 707.8,-13.5 707.8,-13.5 794.65,-13.5 794.65,-13.5 800.65,-13.5 806.65,-19.5 806.65,-25.5 806.65,-25.5 806.65,-38.58 806.65,-38.58 806.65,-44.58 800.65,-50.58 794.65,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="751.23" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CANCELLED</text>
+<text xml:space="preserve" text-anchor="middle" x="751.23" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and all is clean</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M663.14,-32.04C670.81,-32.04 678.56,-32.04 686.12,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="686.04,-34.84 694.04,-32.04 686.04,-29.24 686.04,-34.84"/>
+</g>
+</g>
+</svg>

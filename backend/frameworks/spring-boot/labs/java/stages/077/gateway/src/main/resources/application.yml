@@ -1,0 +1,72 @@
+server:
+  port: ${GATEWAY_PORT:8000}
+
+gateway:
+  proxies-in-front: ${PROXIES_IN_FRONT:0}
+  website: ${WEBSITE:https://mamaput.example}
+  websites: ${ALLOWED_ORIGINS:https://kitchen.mamaput.example,https://mamaput.example}
+  requests-per-address: ${REQUESTS_PER_ADDRESS:600}
+  keys: ${APP_URL:http://localhost:8080}/.well-known/jwks.json
+
+spring:
+  application.name: gateway
+  data.redis:
+    url: ${LIMITS_REDIS_URL:redis://localhost:6381}
+    connect-timeout: 200ms
+    timeout: 200ms
+  cloud.gateway.server.webflux:
+    trusted-proxies: ".*"   # Edge has written these headers new, so there is nothing to throw away here,
+    forwarded.enabled: false
+    x-forwarded: { for-enabled: false, host-enabled: false, port-enabled: false, prefix-enabled: false, proto-enabled: false }   # or to add
+    httpclient:
+      connect-timeout: 500
+      response-timeout: 30s
+      max-header-size: 16KB
+    default-filters:
+      - name: RequestSize
+        args: { maxSize: 3MB }
+      - PreserveHostHeader
+    routes:   # from the top to the bottom, and the first one that fits wins
+      - id: receipts
+        uri: ${NOTIFICATIONS_URL:http://localhost:8082}
+        predicates: [ "Path=/notifications/receipts/**" ]
+        filters: [ StripPrefix=1 ]
+      - id: preferences
+        uri: ${NOTIFICATIONS_URL:http://localhost:8082}
+        predicates: [ Path=/notifications/preferences ]
+        filters: [ Limit, Login=customer, StripPrefix=1 ]
+      - id: office
+        uri: ${NOTIFICATIONS_URL:http://localhost:8082}
+        predicates: [ "Path=/notifications/**" ]
+        filters: [ Limit, Login=staff, StripPrefix=1 ]
+      - id: long-lines
+        uri: ${APP_URL:http://localhost:8080}
+        predicates: [ "Path=/orders/*/stream,/kitchen/orders/stream,/orders/*/chat" ]
+        filters: [ Limit ]
+        metadata: { response-timeout: -1 }
+      - id: many-behind-one-address
+        uri: ${APP_URL:http://localhost:8080}
+        predicates: [ "Path=/webhooks/**,/l/**,/mcp" ]
+      - id: app
+        uri: ${APP_URL:http://localhost:8080}
+        predicates: [ "Path=/**" ]
+        filters: [ Limit ]
+    websocket.allowed-origins: ${gateway.websites}
+    globalcors:
+      add-to-simple-url-handler-mapping: true
+      cors-configurations:
+        "[/**]":
+          allowed-origins: ${gateway.websites}
+          allowed-methods: GET, POST, PUT, PATCH, DELETE
+          allowed-headers: Authorization, Content-Type, Api-Version, Idempotency-Key
+          exposed-headers: Location, Retry-After, X-Request-Id, Deprecation, Sunset
+          max-age: 600
+
+logging:
+  structured:
+    format:
+      console: ${LOG_FORMAT:}
+    json:
+      customizer: com.mamaput.gateway.HidePrivateThings
+      add:
+        service: gateway

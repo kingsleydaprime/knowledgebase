@@ -1,0 +1,47 @@
+<svg role="img" width="661pt" height="159pt"
+ viewBox="0.00 0.00 661.00 159.00" xmlns="http://www.w3.org/2000/svg">
+<title>Until when can we go back? While we look for a rider, everything can be undone. When a rider is found, the kitchen cooks, and only a person decides. When the rider has the food, there is only forward.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 140.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-140.54 642.9,-140.54 642.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M163.35,-122.54C163.35,-122.54 12,-122.54 12,-122.54 6,-122.54 0,-116.54 0,-110.54 0,-110.54 0,-97.46 0,-97.46 0,-91.46 6,-85.46 12,-85.46 12,-85.46 163.35,-85.46 163.35,-85.46 169.35,-85.46 175.35,-91.46 175.35,-97.46 175.35,-97.46 175.35,-110.54 175.35,-110.54 175.35,-116.54 169.35,-122.54 163.35,-122.54"/>
+<text xml:space="preserve" text-anchor="middle" x="87.68" y="-105.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">LOOKING</text>
+<text xml:space="preserve" text-anchor="middle" x="87.68" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">everything can be undone</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M341.7,-122.54C341.7,-122.54 220.35,-122.54 220.35,-122.54 214.35,-122.54 208.35,-116.54 208.35,-110.54 208.35,-110.54 208.35,-97.46 208.35,-97.46 208.35,-91.46 214.35,-85.46 220.35,-85.46 220.35,-85.46 341.7,-85.46 341.7,-85.46 347.7,-85.46 353.7,-91.46 353.7,-97.46 353.7,-97.46 353.7,-110.54 353.7,-110.54 353.7,-116.54 347.7,-122.54 341.7,-122.54"/>
+<text xml:space="preserve" text-anchor="middle" x="281.03" y="-105.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">COMING</text>
+<text xml:space="preserve" text-anchor="middle" x="281.03" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">they cook: call Mama</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M175.95,-104C183.44,-104 190.99,-104 198.43,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="198.26,-106.8 206.26,-104 198.26,-101.2 198.26,-106.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M126.23,-36C126.23,-36 49.13,-36 49.13,-36 43.13,-36 37.13,-30 37.13,-24 37.13,-24 37.13,-12 37.13,-12 37.13,-6 43.13,0 49.13,0 49.13,0 126.23,0 126.23,0 132.23,0 138.23,-6 138.23,-12 138.23,-12 138.23,-24 138.23,-24 138.23,-30 132.23,-36 126.23,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="87.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CANCELLED</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M87.68,-84.89C87.68,-73.33 87.68,-58.38 87.68,-45.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.48,-45.75 87.68,-37.75 84.88,-45.75 90.48,-45.75"/>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-55.91" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">undo</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M484.8,-122.54C484.8,-122.54 398.7,-122.54 398.7,-122.54 392.7,-122.54 386.7,-116.54 386.7,-110.54 386.7,-110.54 386.7,-97.46 386.7,-97.46 386.7,-91.46 392.7,-85.46 398.7,-85.46 398.7,-85.46 484.8,-85.46 484.8,-85.46 490.8,-85.46 496.8,-91.46 496.8,-97.46 496.8,-97.46 496.8,-110.54 496.8,-110.54 496.8,-116.54 490.8,-122.54 484.8,-122.54"/>
+<text xml:space="preserve" text-anchor="middle" x="441.75" y="-105.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ON_THE_WAY</text>
+<text xml:space="preserve" text-anchor="middle" x="441.75" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only forward</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M353.96,-104C361.57,-104 369.27,-104 376.79,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="376.67,-106.8 384.67,-104 376.67,-101.2 376.67,-106.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M612.9,-122C612.9,-122 541.8,-122 541.8,-122 535.8,-122 529.8,-116 529.8,-110 529.8,-110 529.8,-98 529.8,-98 529.8,-92 535.8,-86 541.8,-86 541.8,-86 612.9,-86 612.9,-86 618.9,-86 624.9,-92 624.9,-98 624.9,-98 624.9,-110 624.9,-110 624.9,-116 618.9,-122 612.9,-122"/>
+<text xml:space="preserve" text-anchor="middle" x="577.35" y="-98.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DELIVERED</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M497.09,-104C504.61,-104 512.34,-104 519.9,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="519.83,-106.8 527.83,-104 519.83,-101.2 519.83,-106.8"/>
+</g>
+</g>
+</svg>

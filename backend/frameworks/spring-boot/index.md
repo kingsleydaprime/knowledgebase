@@ -113,14 +113,14 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/spring-boot/07-more-than-one-service/069-calling-services-safely-1|069 — Calling Other Services Safely 1: Deadlines and Retries]]: why slow is worse than down, a deadline on every call, and retries that back off.
 - [[backend/frameworks/spring-boot/07-more-than-one-service/070-calling-services-safely-2|070 — Calling Other Services Safely 2: Circuit Breakers and Fallbacks]]: a breaker with three states, fallbacks, bulkheads, and the same habits for Paystack.
 - [[backend/frameworks/spring-boot/07-more-than-one-service/071-calling-services-safely-3|071 — Calling Other Services Safely 3: Who's Calling?]]: short-lived service tokens, scopes per call, TLS, and testing failure on purpose.
-- [[backend/frameworks/spring-boot/07-more-than-one-service/072-api-gateway|072 — API Gateway: One Front Door]]: one gateway for both services, the edge jobs done once, and a login check with the API's public keys. *Coming soon.*
-- [[backend/frameworks/spring-boot/07-more-than-one-service/073-sagas-1|073 — Sagas 1: Booking a Rider, Step by Step]]: delivery orders, orchestration, a pure state machine, and commands that survive crashes. *Coming soon.*
-- [[backend/frameworks/spring-boot/07-more-than-one-service/074-sagas-2|074 — Sagas 2: When No Rider Comes]]: a second attempt, deadlines, compensations that always finish, late answers, and the point of no return. *Coming soon.*
-- [[backend/frameworks/spring-boot/07-more-than-one-service/075-cqrs-1|075 — CQRS 1: A Board Shaped for the Kitchen]]: a read model for the kitchen screen, filled from events, where newer versions win. *Coming soon.*
-- [[backend/frameworks/spring-boot/07-more-than-one-service/076-cqrs-2|076 — CQRS 2: Rebuilding the Board from History]]: replays from the outbox, a new read model with no gap, a blue-green swap, and a drift check. *Coming soon.*
+- [[backend/frameworks/spring-boot/07-more-than-one-service/072-api-gateway|072 — API Gateway: One Front Door]]: one gateway for both services, the edge jobs done once, and a login check with the API's public keys.
+- [[backend/frameworks/spring-boot/07-more-than-one-service/073-sagas-1|073 — Sagas 1: Booking a Rider, Step by Step]]: delivery orders, orchestration, a pure state machine, and steps that survive crashes.
+- [[backend/frameworks/spring-boot/07-more-than-one-service/074-sagas-2|074 — Sagas 2: When No Rider Comes]]: a second attempt, deadlines, compensations that always finish, late answers, and the point of no return.
+- [[backend/frameworks/spring-boot/07-more-than-one-service/075-cqrs-1|075 — CQRS 1: A Board Shaped for the Kitchen]]: a history of our own, a projector, and a read model for the kitchen screen where newer news wins.
+- [[backend/frameworks/spring-boot/07-more-than-one-service/076-cqrs-2|076 — CQRS 2: Rebuilding the Board from History]]: finding a wrong board, making it new in one transaction while everybody works on, and counting plates without a sum.
 
 ### Part 7: production
-- [[backend/frameworks/spring-boot/08-production/077-observability-1|077 — Observability 1: Logs You Can Search]]: structured logs, redaction, and one id across HTTP, gRPC and events. *Coming soon.*
+- [[backend/frameworks/spring-boot/08-production/077-observability-1|077 — Observability 1: Logs You Can Search]]: structured logs, hiding private data, and one id across HTTP, gRPC, events and jobs.
 - [[backend/frameworks/spring-boot/08-production/078-observability-2|078 — Observability 2: Metrics]]: a metrics library, labels and cardinality, Prometheus, RED, and percentiles instead of averages. *Coming soon.*
 - [[backend/frameworks/spring-boot/08-production/079-observability-3|079 — Observability 3: Traces and Alerts]]: OpenTelemetry and Jaeger, traces through the stream, and alerts on what customers feel. *Coming soon.*
 - [[backend/frameworks/spring-boot/08-production/080-profiling|080 — Profiling: Where Lunchtime's Time Goes]]: where the runtime spends its time, flame graphs, heap snapshots, and why one slow function slows every customer. *Coming soon.*

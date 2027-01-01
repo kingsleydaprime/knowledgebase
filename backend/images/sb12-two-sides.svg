@@ -1,0 +1,50 @@
+<svg role="img" width="843pt" height="73pt"
+ viewBox="0.00 0.00 843.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two sides. On the left, a payment or a tap on ready changes the orders, and adds a line to the history in the same transaction. A moment later, the projector takes the line and changes a card on the board. The kitchen screen only reads the board.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 825.5,-55.08 825.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M78.6,-37.08C78.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 78.6,0 78.6,0 84.6,0 90.6,-6 90.6,-12 90.6,-12 90.6,-25.08 90.6,-25.08 90.6,-31.08 84.6,-37.08 78.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="45.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada pays,</text>
+<text xml:space="preserve" text-anchor="middle" x="45.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a cook taps</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M284.45,-37.08C284.45,-37.08 169.85,-37.08 169.85,-37.08 163.85,-37.08 157.85,-31.08 157.85,-25.08 157.85,-25.08 157.85,-12 157.85,-12 157.85,-6 163.85,0 169.85,0 169.85,0 284.45,0 284.45,0 290.45,0 296.45,-6 296.45,-12 296.45,-12 296.45,-25.08 296.45,-25.08 296.45,-31.08 290.45,-37.08 284.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="227.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+<text xml:space="preserve" text-anchor="middle" x="227.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ one line of history</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.22,-18.54C108.39,-18.54 128.5,-18.54 147.88,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147.81,-21.34 155.81,-18.54 147.81,-15.74 147.81,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="124.22" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">change</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M462.55,-36.54C462.55,-36.54 412.45,-36.54 412.45,-36.54 406.45,-36.54 400.45,-30.54 400.45,-24.54 400.45,-24.54 400.45,-12.54 400.45,-12.54 400.45,-6.54 406.45,-0.54 412.45,-0.54 412.45,-0.54 462.55,-0.54 462.55,-0.54 468.55,-0.54 474.55,-6.54 474.55,-12.54 474.55,-12.54 474.55,-24.54 474.55,-24.54 474.55,-30.54 468.55,-36.54 462.55,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="437.5" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">projector</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M296.95,-18.54C327.7,-18.54 363.11,-18.54 390.57,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="390.42,-21.34 398.42,-18.54 390.42,-15.74 390.42,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="348.45" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">a moment later</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M654.9,-36.54C654.9,-36.54 572.55,-36.54 572.55,-36.54 566.55,-36.54 560.55,-30.54 560.55,-24.54 560.55,-24.54 560.55,-12.54 560.55,-12.54 560.55,-6.54 566.55,-0.54 572.55,-0.54 572.55,-0.54 654.9,-0.54 654.9,-0.54 660.9,-0.54 666.9,-6.54 666.9,-12.54 666.9,-12.54 666.9,-24.54 666.9,-24.54 666.9,-30.54 660.9,-36.54 654.9,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="613.72" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen_board</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M475.02,-18.54C496.97,-18.54 525.48,-18.54 550.86,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="550.54,-21.34 558.54,-18.54 550.54,-15.74 550.54,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="517.55" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">newer wins</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M795.5,-37.08C795.5,-37.08 732.65,-37.08 732.65,-37.08 726.65,-37.08 720.65,-31.08 720.65,-25.08 720.65,-25.08 720.65,-12 720.65,-12 720.65,-6 726.65,0 732.65,0 732.65,0 795.5,0 795.5,0 801.5,0 807.5,-6 807.5,-12 807.5,-12 807.5,-25.08 807.5,-25.08 807.5,-31.08 801.5,-37.08 795.5,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="764.07" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">screen in</text>
+<text xml:space="preserve" text-anchor="middle" x="764.07" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the kitchen</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M667.45,-18.54C681.66,-18.54 697.01,-18.54 711.18,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="710.78,-21.34 718.78,-18.54 710.78,-15.74 710.78,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="693.77" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">read</text>
+</g>
+</g>
+</svg>

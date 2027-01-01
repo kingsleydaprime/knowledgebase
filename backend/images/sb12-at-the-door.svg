@@ -1,0 +1,63 @@
+<svg role="img" width="759pt" height="165pt"
+ viewBox="0.00 0.00 759.00 165.00" xmlns="http://www.w3.org/2000/svg">
+<title>What happens at the door. The request gets a number, and headers that only we may write are taken away. Too many requests: 429. No good token for a closed path: 401. Then it goes on, with the same token, and the program behind looks at it again.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 146.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-146.54 741.25,-146.54 741.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M65.85,-50C65.85,-50 12,-50 12,-50 6,-50 0,-44 0,-38 0,-38 0,-26 0,-26 0,-20 6,-14 12,-14 12,-14 65.85,-14 65.85,-14 71.85,-14 77.85,-20 77.85,-26 77.85,-26 77.85,-38 77.85,-38 77.85,-44 71.85,-50 65.85,-50"/>
+<text xml:space="preserve" text-anchor="middle" x="38.92" y="-26.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a request</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M205.2,-50.54C205.2,-50.54 122.85,-50.54 122.85,-50.54 116.85,-50.54 110.85,-44.54 110.85,-38.54 110.85,-38.54 110.85,-25.46 110.85,-25.46 110.85,-19.46 116.85,-13.46 122.85,-13.46 122.85,-13.46 205.2,-13.46 205.2,-13.46 211.2,-13.46 217.2,-19.46 217.2,-25.46 217.2,-25.46 217.2,-38.54 217.2,-38.54 217.2,-44.54 211.2,-50.54 205.2,-50.54"/>
+<text xml:space="preserve" text-anchor="middle" x="164.02" y="-33.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. a number,</text>
+<text xml:space="preserve" text-anchor="middle" x="164.02" y="-19.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">clean headers</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M78.2,-32C85.43,-32 93.15,-32 100.89,-32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="100.79,-34.8 108.79,-32 100.79,-29.2 100.79,-34.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M335.55,-50C335.55,-50 262.2,-50 262.2,-50 256.2,-50 250.2,-44 250.2,-38 250.2,-38 250.2,-26 250.2,-26 250.2,-20 256.2,-14 262.2,-14 262.2,-14 335.55,-14 335.55,-14 341.55,-14 347.55,-20 347.55,-26 347.55,-26 347.55,-38 347.55,-38 347.55,-44 341.55,-50 335.55,-50"/>
+<text xml:space="preserve" text-anchor="middle" x="298.87" y="-26.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. too many?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M217.53,-32C224.98,-32 232.67,-32 240.2,-32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="240.12,-34.8 248.12,-32 240.12,-29.2 240.12,-34.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M505.4,-97C505.4,-97 408.05,-97 408.05,-97 402.05,-97 396.05,-91 396.05,-85 396.05,-85 396.05,-73 396.05,-73 396.05,-67 402.05,-61 408.05,-61 408.05,-61 505.4,-61 505.4,-61 511.4,-61 517.4,-67 517.4,-73 517.4,-73 517.4,-85 517.4,-85 517.4,-91 511.4,-97 505.4,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="456.72" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. a good token?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M347.91,-46.49C360.12,-50.17 373.48,-54.2 386.51,-58.13"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="385.55,-60.76 394.01,-60.39 387.16,-55.4 385.55,-60.76"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M471.72,-36C471.72,-36 441.72,-36 441.72,-36 435.72,-36 429.72,-30 429.72,-24 429.72,-24 429.72,-12 429.72,-12 429.72,-6 435.72,0 441.72,0 441.72,0 471.72,0 471.72,0 477.72,0 483.72,-6 483.72,-12 483.72,-12 483.72,-24 483.72,-24 483.72,-30 477.72,-36 471.72,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="456.72" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">429</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M347.91,-27.69C371.17,-25.6 398.63,-23.13 420.02,-21.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="420.15,-24.01 427.87,-20.5 419.65,-18.43 420.15,-24.01"/>
+<text xml:space="preserve" text-anchor="middle" x="371.8" y="-27.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M711.25,-128.54C711.25,-128.54 573.4,-128.54 573.4,-128.54 567.4,-128.54 561.4,-122.54 561.4,-116.54 561.4,-116.54 561.4,-103.46 561.4,-103.46 561.4,-97.46 567.4,-91.46 573.4,-91.46 573.4,-91.46 711.25,-91.46 711.25,-91.46 717.25,-91.46 723.25,-97.46 723.25,-103.46 723.25,-103.46 723.25,-116.54 723.25,-116.54 723.25,-122.54 717.25,-128.54 711.25,-128.54"/>
+<text xml:space="preserve" text-anchor="middle" x="642.32" y="-111.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the program</text>
+<text xml:space="preserve" text-anchor="middle" x="642.32" y="-97.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">looks at the token again</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M517.84,-89.15C528.74,-90.99 540.31,-92.94 551.83,-94.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="551.2,-97.62 559.55,-96.19 552.13,-92.1 551.2,-97.62"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M673.37,-66C673.37,-66 611.27,-66 611.27,-66 605.27,-66 599.27,-60 599.27,-54 599.27,-54 599.27,-42 599.27,-42 599.27,-36 605.27,-30 611.27,-30 611.27,-30 673.37,-30 673.37,-30 679.37,-30 685.37,-36 685.37,-42 685.37,-42 685.37,-54 685.37,-54 685.37,-60 679.37,-66 673.37,-66"/>
+<text xml:space="preserve" text-anchor="middle" x="642.32" y="-42.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 or 403</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M517.84,-68.85C540.99,-64.94 567.21,-60.51 589.51,-56.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="589.9,-59.52 597.32,-55.43 588.96,-54 589.9,-59.52"/>
+<text xml:space="preserve" text-anchor="middle" x="539.4" y="-66.16" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+</g>
+</svg>
